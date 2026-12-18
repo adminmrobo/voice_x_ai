@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1회차 · 소리는 숫자다 — 소리를 듣는 기계, 소리를 만드는 기계</title>
+<meta name="description" content="파형 읽기, 표본화와 나이퀴스트, 정리, 프리엠퍼시스, 창 함수, STFT, 멜 필터와 로그, MFCC·F0, 증강. 소리를 인식기와 합성기가 함께 쓰는 숫자로 바꾸는 전처리를 한 단계씩 직접 돌려 봅니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="1회차 · 소리는 숫자다">
+<meta property="og:description" content="파형에서 로그 멜 스펙트로그램까지. 인식과 생성이 함께 쓰는 전처리를 한 단계씩 듣고 움직여 봅니다.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">소리를 듣는 기계, 소리를 만드는 기계</a> · 1회차 · <a href="../00_math_stats/index.html">← 0회차</a></div>
+  <h1>소리는 숫자다</h1>
+  <p class="sub">파형에서 로그 멜 스펙트로그램까지, 인식기와 합성기가 함께 쓰는 전처리를 한 단계씩 직접 돌려 봅니다.</p>
+  <p class="by">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표 · v0.1(2026-12-18)</p>
+</header>
+
+<section>
+  <div class="box key">
+    <h3>처음 오신 분께 — 이 페이지를 3줄로</h3>
+    <ol class="three">
+      <li><b>무엇을:</b> 마이크에 들어온 떨림을 컴퓨터가 쓰는 숫자 그림(로그 멜 스펙트로그램)으로 바꾸는 아홉 단계를 하나씩 돌려 봅니다.</li>
+      <li><b>왜 중요한가:</b> Whisper 같은 인식기는 이 그림을 <b>읽고</b>, Tacotron 같은 합성기는 이 그림을 <b>씁니다</b>. 인식과 생성이 만나는 접점입니다.</li>
+      <li><b>실제로는:</b> 녹음 상태가 나쁘면 아무리 좋은 모델도 틀립니다. 모델을 바꾸기 전에 전처리부터 확인하는 습관이 결과를 가장 많이 바꿉니다.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">코드와 수식을 몰라도 됩니다. 이 페이지의 목소리 "사아"는 사람 녹음이 아니라 코드로 만든 소리입니다(소스-필터 합성, 6회차에서 자세히 다룹니다).</p>
+    <details><summary>이 페이지에 나오는 영어 약어 풀이</summary>
+      <p style="margin:0">kHz(킬로헤르츠, 1초에 1,000번) · DC(직류, 0점에서 한쪽으로 치우친 값) · VAD(음성 구간 찾기) · LUFS(사람이 느끼는 음량 단위) · FFT(빠른 푸리에 변환) · STFT(짧은 조각마다 푸리에 변환) · MFCC(멜 주파수 켑스트럼 계수) · F0(기본 주파수, 목소리 높이) · ZCR(영교차율) · SNR(신호 대 잡음비) · ASR(음성 인식) · TTS(음성 합성)</p>
+    </details>
+  </div>
+</section>
+
+<section id="why">
+  <h2>왜 전처리부터 할까요</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>0회차에서 소리는 사인파의 합이고, 푸리에 변환으로 나눌 수 있다고 했지요. 오늘은 그걸 실제 목소리에 차례로 적용합니다.</p></div>
+    <div class="line"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p><b>하루</b>그냥 녹음 파일을 모델에 넣으면 안 돼요?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>녹음마다 크기도, 길이도, 잡음도 다릅니다. 같은 규격으로 다듬어야 모델이 "같은 말"을 같은 그림으로 봅니다. 그 다듬는 순서가 오늘의 사다리입니다.</p></div>
+  </div>
+</section>
+
+<section id="ladder">
+  <h2>큰 그림 — 전처리 사다리</h2>
+  <p>인식은 위에서 아래로 정보를 줄이며 내려가고, 생성은 같은 칸을 거꾸로 밟아 올라옵니다. 칸을 누르면 그 단계로 갑니다. <b>⑦ 로그 멜</b>이 두 방향이 만나는 접점입니다.</p>
+  <div class="panel">
+    <svg id="ladderSvg" class="chart" viewBox="0 0 900 520" role="img" aria-label="파형에서 특징까지 아홉 칸의 전처리 사다리와 인식·생성 방향"></svg>
+  </div>
+  <nav class="toc box soft" aria-label="단계 목차">
+    <b>오늘의 단계</b>
+    <ol>
+      <li><a href="#s1">파형 들여다보기</a></li>
+      <li><a href="#s2">표본화와 나이퀴스트</a></li>
+      <li><a href="#s3">정리: 치우침·크기·무음·클리핑</a></li>
+      <li><a href="#s4">프리엠퍼시스</a></li>
+      <li><a href="#s5">프레이밍과 창 함수</a></li>
+      <li><a href="#s6">STFT와 스펙트로그램</a></li>
+      <li><a href="#s7">멜 필터뱅크와 로그</a></li>
+      <li><a href="#s8">고전 특징: MFCC·F0·영교차율</a></li>
+      <li><a href="#s9">증강: 일부러 흔들기</a></li>
+    </ol>
+    <a href="#voice">→ 오늘의 목소리</a> · <a href="#links">→ ahnboat.xyz에서 더 읽기</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">단계 1</span><span class="badge">방법: 파형 읽기</span><span class="badge">0회차 단계 1과 연결</span>
+  <h2>파형 들여다보기 — 크기·높이·침묵</h2>
+  <p>박사가 묻습니다. "녹음 파일을 열었더니 꼬불꼬불한 선이 나왔어요. 여기서 무엇을 읽을 수 있을까요?" 파형은 <b>시간에 따른 공기 압력</b>입니다. 세로 폭이 크기, 반복 무늬의 간격이 높이, 평평한 곳이 침묵입니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 모델에 넣기 전, 녹음이 제대로 됐는지 알아야 합니다.</p>
+      <p>해법: 파형을 크게 확대해 두 종류의 무늬를 구별합니다. 모음은 같은 모양이 되풀이되고, 'ㅅ' 같은 자음은 무늬 없는 잡음입니다.</p>
+      <p><b>쉽게 말하면:</b> 심전도를 보고 맥박이 규칙적인지 읽는 것과 같습니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">파형의 숫자가 몇 개나 돼요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 비례식, 역수</p>
+      <div class="eq">숫자 개수 = 표본화 주파수 × 길이,&nbsp; 주기(칸) = 표본화 주파수 / F0</div>
+      <table>
+        <tr><td>16 kHz</td><td>1초에 16,000번 잰다는 뜻(음성 인식의 표준).</td></tr>
+        <tr><td>F0</td><td>목소리 높이. 1초에 성대가 몇 번 떨리나.</td></tr>
+        <tr><td>주기</td><td>반복 무늬 하나가 차지하는 숫자 칸 수.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 16kHz로 0.25초 침묵을 재면 16,000 × 0.25 = <b>4,000개</b>의 숫자가 생깁니다.</p>
+        <p>"아"의 높이가 220Hz이면 반복 무늬 하나는 16,000 / 220 ≈ <b>72.7칸</b>(약 4.5ms)입니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">1초짜리 "사아"도 숫자가 만 개가 넘네요. 그래서 요약이 필요하군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 녹음 앱의 파형 막대만 봐도 어디서 말을 시작했는지 알 수 있습니다.</div>
+    <div><b>소리 작업에서는</b> 학습 데이터 수천 개를 쓰기 전에 몇 개를 열어 파형을 눈으로 봅니다. 잘린 녹음, 무음 파일, 잡음 파일을 이 단계에서 걸러 냅니다.</div>
+  </div>
+  <div class="clips"><div class="clip" data-src="../../audio/ep01/saa_22k.wav" data-label="코드로 만든 '사아' (22.05kHz)"></div></div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>'ㅅ' 구간과 '아' 구간을 확대하면 무엇이 다를까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>둘 다 꼬불꼬불하니까 똑같습니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>20ms만 잘라서 나란히 놓아 봐. 되풀이되는 모양이 있는지.</p></div>
+  </div>
+  <div class="panel">
+    <h4>파형 확대경</h4>
+    <canvas id="wvCv" width="900" height="330" aria-label="'사아' 전체 파형과 확대한 20ms 구간"></canvas>
+    <div class="ctl">
+      <button data-zoom="s">'ㅅ' 구간 20ms</button>
+      <button data-zoom="a" class="on">'아' 구간 20ms</button>
+      <button data-zoom="sil">침묵 구간 20ms</button>
+      <button id="wvPlay">전체 듣기</button>
+    </div>
+    <div class="out" id="wvOut"></div>
+  </div>
+  <p><b>풀이.</b> '아'는 약 4.5ms마다 같은 모양이 되풀이됩니다. 220Hz 목소리의 성대 떨림 한 번입니다. 'ㅅ'은 되풀이가 없는 잡음이고, 위아래로 훨씬 촘촘하게 흔들립니다(높은 주파수). 침묵은 거의 0입니다. 해석 문장으로 정리하면 <b>"반복 무늬가 있으면 높이가 있는 소리, 없으면 바람 소리"</b>입니다.</p>
+  <p class="limit">이 단계의 한계: 눈으로 읽을 수 있는 것은 여기까지입니다. 숫자가 너무 많고, 몇 개의 주파수가 섞였는지도 보이지 않습니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>y, sr = librosa.load("saa.wav", sr=None)   # 숫자 줄과 표본화 주파수
+plt.plot(y[8000:8320])                     # 20ms 확대</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">확인 질문. 16kHz로 잰 2초짜리 녹음에는 숫자가 몇 개 있나요?</div>
+    <div class="opts"><button>2,000개</button><button>16,000개</button><button>32,000개</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>16,000 × 2 = 32,000개입니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">단계 2</span><span class="badge">방법: 표본화와 양자화</span><span class="badge">설정: 인식 16kHz, 합성 22.05~24kHz</span>
+  <h2>표본화와 나이퀴스트 — 얼마나 자주 재야 하나</h2>
+  <p>박사가 묻습니다. "1초에 몇 번 재야 소리를 놓치지 않을까요?" 너무 드물게 재면 높은 소리가 <b>엉뚱한 낮은 소리로 둔갑</b>합니다. 이 현상을 앨리어싱(겹침)이라고 합니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 녹음 장비마다 재는 빠르기(표본화 주파수)가 44.1kHz, 48kHz, 8kHz 등으로 다릅니다.</p>
+      <p>해법: 나이퀴스트 정리에 따라 "표본화 주파수의 절반까지만 담긴다"를 기준으로 모두 같은 빠르기로 맞춥니다(리샘플링). 줄일 때는 담지 못할 높은 소리를 <b>먼저 걸러 내야</b> 둔갑이 생기지 않습니다. 스테레오는 모노로 합칩니다.</p>
+      <p><b>쉽게 말하면:</b> 영화 속 바퀴가 거꾸로 도는 것처럼 보이는 현상과 같습니다. 카메라가 너무 드물게 찍었기 때문입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">둔갑한 소리는 몇 Hz가 되는 거예요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 절댓값, 가장 가까운 배수 찾기</p>
+      <div class="eq">담기는 최고 높이 = f<sub>s</sub> / 2,&nbsp; 둔갑한 높이 = | f − k·f<sub>s</sub> |</div>
+      <table>
+        <tr><td>f<sub>s</sub></td><td>표본화 주파수. 1초에 재는 횟수.</td></tr>
+        <tr><td>f<sub>s</sub>/2</td><td>나이퀴스트 주파수. 이보다 높은 소리는 담기지 않습니다.</td></tr>
+        <tr><td>k</td><td>f에 가장 가까운 f<sub>s</sub>의 배수를 만드는 정수.</td></tr>
+        <tr><td>비트</td><td>한 번 잴 때 쓰는 눈금 수. 16비트 = 65,536칸.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 8kHz로 재면 4,000Hz까지만 담깁니다. 5,000Hz 소리를 거르지 않고 재면 |5,000 − 1 × 8,000| = <b>3,000Hz</b>로 둔갑합니다.</p>
+        <p>눈금 수는 1비트마다 두 배라서, 잡음 여유는 비트당 약 6dB입니다. 16비트면 약 <b>96dB</b>입니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">높은 소리가 접혀서 아래로 내려오는 거네요. 그래서 먼저 걸러야 하는군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 전화 목소리가 답답한 이유는 옛 전화망이 8kHz로 재서 4kHz 위가 없기 때문입니다.</div>
+    <div><b>소리 작업에서는</b> 음성 인식은 16kHz(8kHz까지), 합성은 22.05~24kHz(11~12kHz까지)로 맞춥니다. 'ㅅ'·'ㅊ'의 날카로운 소리가 높은 곳에 있어서 합성은 더 촘촘히 잽니다.</div>
+  </div>
+  <h3>먼저 들어 보기</h3>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep01/saa_22k.wav" data-label="'사아' 22.05kHz (원본)"></div>
+    <div class="clip" data-src="../../audio/ep01/saa_16k.wav" data-label="'사아' 16kHz (인식용)"></div>
+    <div class="clip" data-src="../../audio/ep01/saa_8k.wav" data-label="'사아' 8kHz (전화 음질)"></div>
+    <div class="clip" data-src="../../audio/ep01/sweep_22k.wav" data-label="스윕 100Hz→10kHz (원본)"></div>
+    <div class="clip" data-src="../../audio/ep01/sweep_7k_alias.wav" data-label="7.35kHz, 거르지 않고 줄임"></div>
+    <div class="clip" data-src="../../audio/ep01/sweep_7k_clean.wav" data-label="7.35kHz, 먼저 걸러서 줄임"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>"거르지 않고 줄임"의 스윕을 들어 보세요. 소리가 계속 올라가나요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>원본이 올라가니 당연히 끝까지 올라갑니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>중간에 내려오는 소리가 들려. 아래 손잡이로 진동수를 나이퀴스트 위로 올려 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>표본 찍기와 둔갑 — 위: 원래 사인파와 잰 점, 아래: 양자화 눈금</h4>
+    <canvas id="smpCv" width="900" height="380" aria-label="사인파와 표본 점, 둔갑한 사인파, 양자화된 계단 모양"></canvas>
+    <div class="ctl">
+      <label>소리 높이 f <input type="range" id="smpF" min="200" max="15000" step="100" value="5000"><output id="smpFo"></output></label>
+      <label>표본화 f<sub>s</sub> <input type="range" id="smpS" min="4000" max="24000" step="1000" value="8000"><output id="smpSo"></output></label>
+      <label>비트 <input type="range" id="smpB" min="2" max="16" step="1" value="4"><output id="smpBo"></output></label>
+      <button id="smpPlay">이 비트로 '사아' 듣기</button>
+    </div>
+    <div class="out" id="smpOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI 판단 코너 — "8kHz면 충분합니다"</h4>
+    <p style="margin:0">음성 인식 모델의 설명서에 "8kHz 녹음도 됩니다"라고 써 있어도, 그 녹음을 16kHz 모델에 넣으면 4~8kHz 칸이 텅 빈 그림이 들어갑니다. 'ㅅ'·'ㅆ'을 헷갈리는 오류가 늘 수 있습니다. 결과를 믿기 전에 <b>"모델이 배운 표본화 주파수와 내 녹음이 같은가?"</b>를 먼저 확인하세요.</p>
+  </div>
+  <p><b>풀이.</b> 5,000Hz를 8kHz로 재면 점들이 3,000Hz 사인파 위에 놓입니다. 원래 소리가 무엇이었는지 점만으로는 구별할 수 없습니다. 그래서 거르지 않고 줄인 스윕은 중간에 꺾여 내려옵니다. 비트를 4로 낮추면 계단이 거칠어져 "지글지글" 잡음이 생깁니다.</p>
+  <p class="limit">이 단계의 한계: 같은 빠르기로 맞춰도 녹음마다 크기·치우침·앞뒤 무음이 다릅니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>y16 = librosa.resample(y, orig_sr=sr, target_sr=16000)   # 거른 뒤 다시 재기
+y = librosa.to_mono(y_stereo)                            # 스테레오를 모노로</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">확인 질문. 16kHz로 잰 녹음에 담길 수 있는 가장 높은 소리는?</div>
+    <div class="opts"><button>16,000Hz</button><button>8,000Hz</button><button>32,000Hz</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>나이퀴스트 주파수는 표본화 주파수의 절반, 8,000Hz입니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">단계 3</span><span class="badge">방법: 치우침·크기·무음·클리핑 정리</span>
+  <h2>정리 — 같은 규격으로 다듬기</h2>
+  <p>박사가 묻습니다. "녹음 100개가 있는데, 어떤 건 작고 어떤 건 앞에 3초 침묵이 있어요. 그대로 써도 될까요?" 정리 단계는 네 가지를 맞춥니다. ① 0점 치우침(DC 오프셋) 빼기 ② 크기 맞추기(정규화) ③ 앞뒤 무음 자르기(VAD) ④ 잘린 파형(클리핑) 찾기.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 2단계에서 빠르기는 맞췄지만, 마이크·거리·녹음 버릇에 따라 같은 말도 숫자가 크게 다릅니다.</p>
+      <p>해법: 평균을 빼서 0점을 맞추고, 가장 큰 값(또는 체감 음량 LUFS)을 기준으로 크기를 맞추고, 짧은 조각의 에너지가 문턱값보다 작은 앞뒤를 자릅니다. 위아래가 평평하게 잘린 파일은 되살릴 수 없으니 걸러 냅니다.</p>
+      <p><b>쉽게 말하면:</b> 사진을 쓰기 전에 기울기를 바로잡고, 밝기를 맞추고, 여백을 자르는 일입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">평균을 왜 빼요? 소리가 바뀌지 않아요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 평균, 비례식</p>
+      <div class="eq">x′ = x − 평균(x),&nbsp;&nbsp; x″ = x′ × (0.9 / 최대|x′|)</div>
+      <table>
+        <tr><td>평균(x)</td><td>DC 오프셋. 0Hz 성분이라 귀에는 안 들리지만 그림을 한쪽으로 밉니다.</td></tr>
+        <tr><td>최대|x′|</td><td>가장 큰 진폭. 0.9로 맞추면 여유를 조금 남깁니다.</td></tr>
+        <tr><td>에너지 문턱</td><td>20ms 조각의 크기(dB)가 이보다 작으면 무음으로 봅니다.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> [0.3, 0.5, 0.1]의 평균은 0.3. 빼면 [0, 0.2, −0.2]입니다.</p>
+        <p>최대가 0.2이므로 0.9 / 0.2 = 4.5배 하면 [0, <b>0.9</b>, <b>−0.9</b>]가 됩니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">0Hz는 안 들리니까 빼도 소리는 그대로고, 그림만 가운데로 오는 거군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 음악 앱이 곡마다 음량을 비슷하게 맞춰 주는 기능이 정규화입니다.</div>
+    <div><b>소리 작업에서는</b> 합성(TTS) 데이터는 문장 앞뒤 무음 길이까지 맞춥니다. 무음이 들쭉날쭉하면 합성기가 "말 앞에 쉬는 버릇"까지 배웁니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>이 지저분한 녹음, 크기만 맞추면 될까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>정규화 한 번이면 완벽합니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>빨간 표시 보여? 위가 잘린 곳은 크기를 줄여도 그대로 평평해. 하나씩 켜 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>지저분한 녹음 정리하기</h4>
+    <canvas id="clnCv" width="900" height="300" aria-label="지저분한 녹음 파형과 정리 단계별 결과"></canvas>
+    <div class="ctl">
+      <button data-cln="dc">① 치우침 빼기</button>
+      <button data-cln="norm">② 크기 맞추기</button>
+      <button data-cln="vad">③ 앞뒤 무음 자르기</button>
+      <label>무음 문턱 <input type="range" id="clnT" min="-60" max="-10" step="1" value="-35"><output id="clnTo"></output></label>
+      <button id="clnPlay">지금 상태 듣기</button>
+    </div>
+    <div class="out" id="clnOut"></div>
+  </div>
+  <p><b>풀이.</b> 치우침을 빼면 파형이 가운데로 오고, 크기를 맞추면 다른 녹음과 같은 높이가 됩니다. 무음 문턱을 너무 높이면(−10dB 쪽) 'ㅅ'까지 잘려 나갑니다. 클리핑은 정리로 되살릴 수 없어서, 빨간 표시가 많은 파일은 <b>데이터에서 빼는 것</b>이 답입니다.</p>
+  <p class="limit">이 단계의 한계: 규격은 맞췄지만, 사람 목소리는 낮은 소리가 강하고 높은 소리가 약해서 그림이 한쪽으로 쏠립니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>y = y - y.mean()                          # 치우침 빼기
+y = y / np.abs(y).max() * 0.9             # 크기 맞추기
+y, _ = librosa.effects.trim(y, top_db=35) # 앞뒤 무음 자르기
+clipped = np.mean(np.abs(y) > 0.999)      # 클리핑 비율</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">확인 질문. 위아래가 평평하게 잘린(클리핑) 녹음은 어떻게 하는 것이 가장 안전한가요?</div>
+    <div class="opts"><button>학습 데이터에서 뺀다</button><button>크기를 줄이면 해결된다</button><button>무음 자르기로 해결된다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>잘린 부분의 원래 모양은 남아 있지 않습니다. 크기를 줄여도 평평한 모양은 그대로입니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">단계 4</span><span class="badge">방법: 프리엠퍼시스</span>
+  <h2>프리엠퍼시스 — 고음을 미리 키우기</h2>
+  <p>박사가 묻습니다. "'아'의 스펙트럼을 보면 왼쪽(저음)만 높고 오른쪽은 바닥이에요. 고음 쪽 정보는 쓸모없을까요?" 사람 목소리는 높은 주파수로 갈수록 힘이 약해집니다. 그래서 <b>고음을 미리 키워</b> 균형을 맞춥니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 3단계로 정리한 소리도 저음이 너무 강해, 고음 쪽 포먼트와 자음 정보가 묻힙니다.</p>
+      <p>해법: 지금 값에서 바로 앞 값의 0.97배를 뺍니다. 천천히 변하는(저음) 부분은 거의 지워지고, 빠르게 변하는(고음) 부분은 커집니다.</p>
+      <p><b>쉽게 말하면:</b> 오디오의 "고음" 손잡이를 미리 조금 올려 두는 일입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">n−1은 뭐예요? 0.97은 왜 그 숫자예요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 수열의 이웃 항 차이(계차)</p>
+      <div class="eq">y[n] = x[n] − 0.97 · x[n−1]</div>
+      <table>
+        <tr><td>x[n]</td><td>n번째 숫자(지금).</td></tr>
+        <tr><td>x[n−1]</td><td>바로 앞 숫자.</td></tr>
+        <tr><td>0.97</td><td>얼마나 뺄지. 1에 가까울수록 저음을 더 많이 지웁니다. 관례로 0.95~0.97.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 변하지 않는 값 [1, 1, 1, 1](가장 낮은 소리)은 [1, <b>0.03</b>, 0.03, 0.03]이 됩니다. 거의 지워집니다.</p>
+        <p>매번 뒤집히는 값 [1, −1, 1, −1](가장 높은 소리)은 [1, <b>−1.97</b>, 1.97, −1.97]. 약 두 배가 됩니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">앞 값과 비슷하면 지워지고, 다르면 커지는 거네요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 옛 레코드판은 고음을 키워 새기고 재생할 때 다시 낮췄습니다. 같은 생각입니다.</div>
+    <div><b>소리 작업에서는</b> MFCC를 쓰는 고전 인식기와 일부 합성기는 이 단계를 거칩니다. 최근 딥러닝 모델은 생략하기도 하니, 모델이 배운 방식과 맞추는 것이 중요합니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>계수를 0에서 0.97로 올리면 스펙트럼이 어떻게 기울까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>뺐으니까 전부 작아집니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>저음 쪽과 고음 쪽을 따로 봐. 손잡이를 움직여 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>'아'의 평균 스펙트럼: 회색 = 원래, 청록 = 프리엠퍼시스 뒤</h4>
+    <canvas id="preCv" width="900" height="300" aria-label="프리엠퍼시스 전후의 평균 스펙트럼"></canvas>
+    <div class="ctl">
+      <label>계수 α <input type="range" id="preA" min="0" max="0.99" step="0.01" value="0.97"><output id="preAo"></output></label>
+      <button id="prePlay">프리엠퍼시스 뒤 소리 듣기</button>
+    </div>
+    <div class="out" id="preOut"></div>
+  </div>
+  <p><b>풀이.</b> 저음(200Hz 근처)은 낮아지고 고음(3~6kHz)은 높아져서 스펙트럼이 평평해집니다. 전부 작아지는 게 아니라 <b>기울기가 바뀝니다</b>. 들어 보면 조금 "쨍한" 소리가 됩니다.</p>
+  <p class="limit">이 단계의 한계: 아직 소리 전체를 한 덩어리로 봤습니다. 말은 시간에 따라 바뀌니 짧게 잘라야 합니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>y = np.append(y[0], y[1:] - 0.97 * y[:-1])</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">확인 질문. 프리엠퍼시스가 하는 일은?</div>
+    <div class="opts"><button>모든 소리를 줄인다</button><button>저음을 줄이고 고음을 키운다</button><button>잡음을 없앤다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>천천히 변하는 저음은 이웃 값끼리 비슷해서 지워지고, 빠르게 변하는 고음은 커집니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">단계 5</span><span class="badge">설정: 25ms 조각, 10ms씩 이동</span>
+  <h2>프레이밍과 창 함수 — 짧게 자르고 가장자리 다듬기</h2>
+  <p>박사가 묻습니다. "'사아'를 통째로 푸리에 변환하면 'ㅅ'과 '아'가 한 그림에 섞여요. 어떻게 할까요?" 말소리는 약 20~30ms 동안은 거의 변하지 않습니다. 그래서 <b>25ms 조각으로 잘라</b> 조각마다 따로 봅니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 그냥 자르면 조각 양 끝이 뚝 끊깁니다. 푸리에 변환은 이 끊김을 "있지도 않은 높은 소리"로 읽습니다(누설).</p>
+      <p>해법: 가운데는 1, 양 끝은 0으로 부드럽게 줄어드는 창(해밍·한 창)을 곱합니다. 조각은 10ms씩 겹쳐 밀어서 사이에 놓치는 곳이 없게 합니다.</p>
+      <p><b>쉽게 말하면:</b> 긴 천에서 견본을 자를 때 가장자리를 접어 올이 풀리지 않게 하는 일입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">조각이 몇 개나 나와요? 창 식은 또 뭐예요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 등차수열의 항 수, 코사인 그래프</p>
+      <div class="eq">조각 수 = 1 + ⌊(전체 − 조각 길이) / 이동⌋,&nbsp; w[n] = 0.5 − 0.5·cos(2πn / (N−1))</div>
+      <table>
+        <tr><td>⌊ ⌋</td><td>소수점 아래를 버리기.</td></tr>
+        <tr><td>N</td><td>조각 길이(칸). 16kHz에서 25ms = 400칸.</td></tr>
+        <tr><td>w[n]</td><td>한(Hann) 창. n = 0에서 0, 가운데서 1.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 16kHz 1초 = 16,000칸, 조각 400칸, 이동 160칸이면 1 + ⌊(16,000 − 400) / 160⌋ = 1 + 97 = <b>98조각</b>입니다.</p>
+        <p>창은 n = 0에서 0.5 − 0.5 × cos 0 = <b>0</b>, 가운데 n ≈ 200에서 0.5 − 0.5 × cos π = <b>1</b>입니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">1초가 98장의 사진이 되고, 사진마다 테두리를 흐리게 하는 거군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 동영상이 1초에 수십 장의 정지 사진으로 이루어진 것과 같습니다.</div>
+    <div><b>소리 작업에서는</b> Whisper는 25ms 조각을 10ms씩, 합성기들은 보통 46ms(1,024칸) 조각을 약 12ms씩 밉니다. 모델마다 다르니 꼭 맞춰야 합니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>사인파 하나를 사각 창으로 자르면 스펙트럼에 막대가 하나만 설까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>사인파 하나니까 막대도 하나입니다! 0회차에서 배웠어요!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>그건 끊김 없이 딱 맞게 잘랐을 때야. 창을 바꿔 가며 바닥을 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>위: 조각이 파형 위를 미끄러지는 모습 · 아래: 1,030Hz 사인파 한 조각의 스펙트럼(dB)</h4>
+    <canvas id="winCv" width="900" height="380" aria-label="파형 위를 움직이는 25ms 조각과 창 함수별 누설 비교"></canvas>
+    <div class="ctl">
+      <button data-win="rect">사각 창(그냥 자르기)</button>
+      <button data-win="hamming">해밍 창</button>
+      <button data-win="hann" class="on">한 창</button>
+      <button id="winRun">조각 움직이기</button>
+    </div>
+    <div class="out" id="winOut"></div>
+  </div>
+  <p><b>풀이.</b> 사각 창은 봉우리 옆으로 바닥이 넓게 깔립니다. 있지도 않은 주파수가 생긴 것처럼 보이는 누설입니다. 한·해밍 창은 봉우리가 조금 넓어지는 대신 바닥이 훨씬 낮아집니다. 넓이와 깨끗함을 맞바꾼 것입니다.</p>
+  <p class="limit">이 단계의 한계: 조각 하나의 스펙트럼은 한 순간입니다. 시간에 따른 변화를 보려면 조각들을 이어 붙여야 합니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>frames = librosa.util.frame(y, frame_length=400, hop_length=160)
+frames = frames * np.hanning(400)[:, None]</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">확인 질문. 창 함수를 곱하는 가장 큰 이유는?</div>
+    <div class="opts"><button>소리를 크게 하려고</button><button>조각 수를 줄이려고</button><button>잘린 끝의 끊김 때문에 생기는 가짜 주파수(누설)를 줄이려고</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>양 끝을 0으로 부드럽게 줄이면 끊김이 사라져 누설이 줄어듭니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">단계 6</span><span class="badge">방법: STFT</span><span class="badge">0회차 단계 4와 연결</span>
+  <h2>STFT와 스펙트로그램 — 시간 × 주파수 그림</h2>
+  <p>박사가 묻습니다. "98장의 조각 스펙트럼을 옆으로 나란히 세우면 무엇이 될까요?" 가로가 시간, 세로가 주파수, 밝기가 세기인 그림, <b>스펙트로그램</b>입니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 5단계의 조각 하나로는 "언제" 무엇이 났는지 알 수 없습니다.</p>
+      <p>해법: 조각마다 푸리에 변환(FFT)을 해서 세로 줄로 세우고 이어 붙입니다. 조각을 길게 자르면 주파수는 촘촘해지지만 시간이 흐려지고, 짧게 자르면 그 반대입니다.</p>
+      <p><b>쉽게 말하면:</b> 악보와 같습니다. 가로로 시간이 흐르고, 세로 위치가 음 높이입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">왜 둘 다 촘촘하게는 안 돼요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 반비례</p>
+      <div class="eq">주파수 칸 간격 Δf = f<sub>s</sub> / N,&nbsp;&nbsp; 시간 폭 = N / f<sub>s</sub></div>
+      <table>
+        <tr><td>N</td><td>조각 길이(칸).</td></tr>
+        <tr><td>Δf</td><td>세로 칸 하나의 주파수 폭. 작을수록 높이를 잘 가립니다.</td></tr>
+        <tr><td>시간 폭</td><td>조각 하나가 덮는 시간. 짧을수록 순간을 잘 잡습니다.</td></tr>
+        <tr><td>곱</td><td>Δf × 시간 폭 = 1. 하나를 줄이면 다른 하나가 커집니다.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 16kHz, 25ms(400칸)이면 Δf = 16,000 / 400 = <b>40Hz</b>입니다.</p>
+        <p>100ms(1,600칸)로 늘리면 Δf = <b>10Hz</b>로 촘촘해지지만, 한 조각이 0.1초를 덮어 짧은 소리가 번집니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">둘을 곱하면 늘 1이니까, 시소처럼 맞바뀌는 거군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 사진을 오래 노출하면 어두운 곳은 잘 보이지만 움직이는 것이 흐려지는 것과 같습니다.</div>
+    <div><b>소리 작업에서는</b> 말은 짧은 자음과 긴 모음이 섞여 있어서, 20~50ms 사이에서 타협합니다. 3막의 Griffin-Lim은 이 그림에서 거꾸로 소리를 되살립니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>440Hz와 500Hz가 함께 울리고, 중간중간 "딸깍" 소리가 납니다. 조각 길이를 어떻게 정할까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>길게 하면 다 잘 보입니다! 100ms로!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>그럼 딸깍은 어디 갔어? 손잡이를 5ms까지 내려 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>창 길이 손잡이와 스펙트로그램 (두 음은 세로 250~650Hz 확대)</h4>
+    <canvas id="stftCv" width="900" height="360" aria-label="창 길이에 따라 바뀌는 스펙트로그램과 창이 파형 위를 지나며 열이 채워지는 애니메이션"></canvas>
+    <div class="ctl">
+      <button data-sig="tones" class="on">두 음 + 딸깍</button>
+      <button data-sig="saa">'사아'(세로 0~8kHz)</button>
+      <label>창 길이 <input type="range" id="stftN" min="5" max="120" step="1" value="25"><output id="stftNo"></output></label>
+      <button id="stftRun">창이 지나가며 채우기</button>
+      <button id="stftPlay">듣기</button>
+    </div>
+    <div class="out" id="stftOut"></div>
+  </div>
+  <p><b>풀이.</b> 5ms에서는 딸깍이 세로줄로 또렷하지만 두 음은 한 덩어리로 뭉칩니다. 100ms에서는 두 음이 두 줄로 갈리지만 딸깍은 넓게 번집니다. 60Hz 떨어진 두 음을 가르려면 한 창의 봉우리 폭(Δf의 약 두 배)이 60Hz보다 좁아야 하니, 약 35ms 넘게 필요합니다. 정답 하나가 아니라 <b>무엇을 볼지에 따라 고르는 손잡이</b>입니다.</p>
+  <p class="limit">이 단계의 한계: 세로축이 귀의 감각과 다릅니다. 귀는 100Hz와 200Hz의 차이를 크게, 7,000Hz와 7,100Hz의 차이는 거의 못 느낍니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>S = np.abs(librosa.stft(y, n_fft=512, win_length=400, hop_length=160))
+S_db = librosa.amplitude_to_db(S)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">확인 질문. 창을 길게 하면?</div>
+    <div class="opts"><button>주파수는 촘촘, 시간은 흐려진다</button><button>둘 다 촘촘해진다</button><button>시간은 촘촘, 주파수는 흐려진다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Δf = fs / N 이라 N이 커지면 주파수 칸은 좁아지고, 한 조각이 덮는 시간은 길어집니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">단계 7</span><span class="badge">방법: 멜 필터뱅크 + 로그</span><span class="badge">인식·생성의 접점</span>
+  <h2>멜 필터뱅크와 로그 — 귀처럼 묶고 귀처럼 재기</h2>
+  <p>박사가 묻습니다. "스펙트로그램의 세로 257칸을 모두 똑같이 대접해야 할까요?" 귀는 저음 차이에 민감하고 고음 차이에 둔합니다. 그래서 저음은 촘촘히, 고음은 넓게 <b>삼각형 필터 80개</b>로 묶고, 0회차의 로그로 데시벨 감각을 씌웁니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 6단계 그림은 고음 쪽 칸이 너무 많고, 세기 차이가 수천 배라 밝은 곳만 보입니다.</p>
+      <p>해법: ① 멜 척도로 세로축을 구부려 귀가 느끼는 간격으로 다시 나눕니다. ② 칸마다 삼각형 가중치로 힘을 모읍니다. ③ 로그를 씌워 작은 소리도 보이게 합니다.</p>
+      <p><b>쉽게 말하면:</b> 피아노 건반처럼, 낮은 음일수록 같은 Hz 차이가 더 큰 음정 차이로 들립니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">2595는 어디서 나온 숫자예요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 로그함수</p>
+      <div class="eq">mel(f) = 2595 · log<sub>10</sub>(1 + f / 700)</div>
+      <table>
+        <tr><td>f</td><td>주파수(Hz).</td></tr>
+        <tr><td>700</td><td>이보다 낮으면 거의 직선, 높으면 로그처럼 휘게 하는 꺾임점.</td></tr>
+        <tr><td>2595</td><td>1,000Hz가 1,000멜이 되도록 맞춘 숫자.</td></tr>
+        <tr><td>로그 멜</td><td>필터 출력의 힘에 10·log<sub>10</sub>을 씌운 값(dB).</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> mel(1,000) = 2595 × log<sub>10</sub>(2.43) ≈ <b>1,000멜</b>. mel(2,000) ≈ <b>1,521멜</b>.</p>
+        <p>Hz는 두 배가 됐는데 멜은 521만 늘었습니다. 고음일수록 칸이 넓어지는 이유입니다. 힘 0.0001은 10 × log<sub>10</sub>(0.0001) = <b>−40dB</b>로 그림에 보이게 됩니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">귀가 둔한 곳은 크게 묶어서 숫자를 아끼는 거군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 지도를 볼 때 우리 동네는 자세하게, 먼 도시는 점 하나로 그리는 것과 같습니다.</div>
+    <div><b>소리 작업에서는</b> Whisper는 80칸 로그 멜을 <b>읽고</b>, Tacotron은 80칸 로그 멜을 <b>씁니다</b>. HiFi-GAN 같은 보코더는 이 그림에서 파형을 되살립니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>로그를 빼고 그리면 어떻게 보일까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>로그는 숫자만 바꾸니까 그림은 같습니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>'로그 끄기'를 눌러 봐. 'ㅅ'이 남아 있나.</p></div>
+  </div>
+  <div class="panel">
+    <h4>위: 멜 삼각 필터 · 아래: 파형 / 스펙트로그램 / 로그 멜 3단 비교</h4>
+    <canvas id="melCv" width="900" height="560" aria-label="멜 삼각 필터와 파형, 스펙트로그램, 로그 멜 스펙트로그램 비교"></canvas>
+    <div class="ctl">
+      <label>필터 수 <input type="range" id="melN" min="10" max="80" step="1" value="40"><output id="melNo"></output></label>
+      <button id="melLog" class="on">로그 켬</button>
+    </div>
+    <div class="out" id="melOut"></div>
+  </div>
+  <p><b>풀이.</b> 필터는 저음에서 좁고 촘촘하며 고음으로 갈수록 넓어집니다. 로그를 끄면 '아'의 저음 봉우리만 밝고 'ㅅ'은 거의 사라집니다. 로그가 "작은 소리도 같은 그림에 보이게" 해 주는 셈입니다. 257칸이 80칸으로 줄었는데도 '사아'의 모양은 그대로 알아볼 수 있습니다.</p>
+  <p class="limit">이 단계의 한계: 80칸도 고전 모델(HMM)에게는 많고, 이웃 칸끼리 서로 닮아 있습니다. 더 줄인 요약 숫자가 필요합니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>M = librosa.feature.melspectrogram(y=y, sr=16000, n_fft=512, hop_length=160, n_mels=80)
+logM = librosa.power_to_db(M)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">확인 질문. 멜 필터가 고음 쪽에서 넓은 이유는?</div>
+    <div class="opts"><button>고음은 중요하지 않아서</button><button>귀가 고음의 작은 차이를 잘 못 느껴서</button><button>계산 오류</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>귀의 감각에 맞춰 둔한 곳은 넓게 묶습니다. 고음도 버리지 않고 넓은 칸 하나에 담습니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">단계 8</span><span class="badge">방법: MFCC·F0·영교차율·에너지</span><span class="badge">2회차 HMM·6회차 설계표로</span>
+  <h2>고전 특징 — 한 조각을 숫자 몇 개로</h2>
+  <p>박사가 묻습니다. "조각마다 80칸도 많다면, 목소리의 '지문'은 몇 개 숫자면 될까요?" 고전 인식기는 조각마다 ① MFCC 13개 ② 높이 F0 ③ 에너지 ④ 영교차율처럼 <b>사람이 고른 요약 숫자</b>를 씁니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 7단계의 80칸은 이웃끼리 닮아서 정보가 겹칩니다.</p>
+      <p>해법: 로그 멜에 코사인 변환(DCT)을 해서 "전체 모양"을 앞쪽 숫자 13개에 모읍니다(MFCC). 여기에 0회차의 자기상관으로 F0를, 부호가 바뀌는 횟수로 영교차율을 더합니다.</p>
+      <p><b>쉽게 말하면:</b> 얼굴 사진 대신 "눈 사이 거리, 코 길이" 같은 치수 몇 개로 사람을 기억하는 일입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">영교차율은 무엇을 세는 거예요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 경우의 수 세기, 비율</p>
+      <div class="eq">ZCR = (부호가 바뀐 이웃 쌍의 수) / (이웃 쌍의 수)</div>
+      <table>
+        <tr><td>ZCR</td><td>영교차율. 0을 얼마나 자주 가로지르나 = 얼마나 촘촘히 떨리나.</td></tr>
+        <tr><td>F0</td><td>자기상관 첫 봉우리의 역수(0회차 단계 8).</td></tr>
+        <tr><td>MFCC</td><td>로그 멜에 DCT를 하고 앞 13개만 남긴 것. 앞쪽일수록 큰 모양.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> [1, −1, −1, 1, 1]에서 이웃 쌍은 4개, 부호가 바뀐 쌍은 (1,−1)과 (−1,1)의 <b>2개</b>. ZCR = 2/4 = <b>0.5</b>.</p>
+        <p>'아'의 반복 무늬가 72.7칸이면 F0 = 16,000 / 72.7 ≈ <b>220Hz</b>입니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">'ㅅ'은 촘촘히 떨리니 ZCR이 높고, '아'는 F0가 있겠네요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 노래방 음정 막대는 F0를 실시간으로 잰 것입니다.</div>
+    <div><b>소리 작업에서는</b> 2회차의 DTW·HMM이 MFCC를 쓰고, 6회차의 음색 설계표가 F0와 포먼트를 씁니다. 딥러닝은 이 요약을 스스로 배웁니다(3회차).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>F0 그래프에서 'ㅅ' 구간은 몇 Hz일까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>숫자가 나오면 높이가 있는 겁니다! 아마 6,000Hz쯤!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>반복이 없으면 높이도 없다고 0회차에서 봤잖아. 자기상관 봉우리 기준을 올려 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>'사아'의 조각별 특징: 에너지 · 영교차율 · F0 · MFCC 13개</h4>
+    <canvas id="featCv" width="900" height="460" aria-label="조각별 에너지, 영교차율, F0, MFCC 히트맵"></canvas>
+    <div class="ctl">
+      <label>유성음 기준(자기상관 봉우리) <input type="range" id="featV" min="0.1" max="0.9" step="0.05" value="0.5"><output id="featVo"></output></label>
+    </div>
+    <div class="out" id="featOut"></div>
+  </div>
+  <p><b>풀이.</b> 'ㅅ'은 에너지는 중간인데 영교차율이 매우 높고, 반복이 없어 F0가 없습니다. '아'는 영교차율이 낮고 F0가 약 220Hz에서 천천히 내려옵니다. 유성음 기준을 너무 낮추면 'ㅅ'에도 엉뚱한 F0가 찍힙니다. <b>F0는 "반복이 있을 때만" 믿을 수 있는 숫자</b>입니다.</p>
+  <p class="limit">이 단계의 한계: 사람이 고른 숫자는 사람이 놓친 정보를 담지 못합니다. 잡음·억양이 바뀌면 쉽게 흔들립니다. 그래서 학습 데이터를 일부러 흔들어 둡니다(9단계).</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>mfcc = librosa.feature.mfcc(y=y, sr=16000, n_mfcc=13)
+zcr  = librosa.feature.zero_crossing_rate(y)
+f0, voiced, _ = librosa.pyin(y, fmin=80, fmax=400, sr=16000)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">확인 질문. 영교차율이 높고 F0가 없는 조각은 어떤 소리일 가능성이 높나요?</div>
+    <div class="opts"><button>'ㅅ' 같은 바람 소리(무성음)</button><button>'아' 같은 모음</button><button>완전한 침묵</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>촘촘히 떨리지만 반복이 없는 소리, 무성 마찰음입니다. 침묵은 에너지가 거의 0입니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 9 ===== -->
+<section class="step" id="s9">
+  <span class="badge tag">단계 9</span><span class="badge">방법: 잡음 섞기·속도 바꾸기·가리기</span><span class="badge">2막 노이즈의 첫 등장</span>
+  <h2>증강 — 일부러 흔들어서 강하게 만들기</h2>
+  <p>박사가 묻습니다. "조용한 방에서만 녹음한 데이터로 배운 인식기가 지하철에서도 잘 알아들을까요?" 학습 때 일부러 <b>잡음을 섞고, 속도를 바꾸고, 그림 일부를 가려서</b> 흔들림에 익숙하게 만듭니다. 이것이 증강입니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 8단계의 특징은 잡음·말 빠르기가 바뀌면 쉽게 흔들립니다.</p>
+      <p>해법: 같은 녹음에서 조금씩 다른 버전을 많이 만들어 학습에 씁니다. 화이트노이즈를 정해진 비율(SNR)로 섞고, 속도를 0.9~1.1배로 바꾸고, 스펙트로그램의 시간·주파수 띠를 가립니다(SpecAugment).</p>
+      <p><b>쉽게 말하면:</b> 시끄러운 교실에서도 받아쓰기 연습을 해 두는 것과 같습니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">SNR 10dB면 잡음을 얼마나 섞는 거예요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 로그함수, 거듭제곱</p>
+      <div class="eq">SNR = 10 · log<sub>10</sub>(P<sub>신호</sub> / P<sub>잡음</sub>)</div>
+      <table>
+        <tr><td>P</td><td>힘. 숫자 제곱의 평균(0회차의 분산).</td></tr>
+        <tr><td>SNR</td><td>신호가 잡음보다 몇 dB 큰가. 클수록 깨끗합니다.</td></tr>
+        <tr><td>0dB</td><td>신호와 잡음의 힘이 같습니다.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 10dB면 P<sub>신호</sub> / P<sub>잡음</sub> = 10<sup>10/10</sup> = 10배입니다.</p>
+        <p>신호의 힘이 0.1이면 잡음의 힘은 <b>0.01</b>, 잡음의 표준편차는 √0.01 = <b>0.1</b>로 뽑으면 됩니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">0회차의 정규 난수와 데시벨이 여기서 같이 쓰이네요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 사진 인식기를 가르칠 때 사진을 조금 돌리고 밝기를 바꿔 여러 장으로 늘리는 것과 같습니다.</div>
+    <div><b>소리 작업에서는</b> 여기서 화이트노이즈는 <b>방해물</b>입니다. 5회차에서 이 잡음을 직접 만들고, 8회차에서는 잡음이 목소리의 <b>원재료</b>로 뒤집힙니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>SNR을 0dB까지 내리면 '사아'를 알아볼 수 있을까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>잡음과 신호가 같은 크기면 아무것도 안 보입니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>화이트노이즈는 고르게 퍼지고 '아'는 몇 줄에 몰려 있어. 그림에서 직접 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>증강한 '사아'의 로그 멜 스펙트로그램</h4>
+    <canvas id="augCv" width="900" height="300" aria-label="잡음, 속도, 가리기를 적용한 로그 멜 스펙트로그램"></canvas>
+    <div class="ctl">
+      <label>SNR <input type="range" id="augS" min="-5" max="40" step="1" value="40"><output id="augSo"></output></label>
+      <label>속도 <input type="range" id="augR" min="0.8" max="1.2" step="0.05" value="1"><output id="augRo"></output></label>
+      <button id="augMask">가리기(SpecAugment) 끔</button>
+      <button id="augPlay">증강한 소리 듣기</button>
+    </div>
+    <div class="out" id="augOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI 판단 코너 — "정확도 99%"는 어디서 잰 값인가</h4>
+    <p style="margin:0">조용한 녹음으로만 시험하면 증강 없이 배운 모델도 정확도가 높게 나옵니다. 실제로 쓰일 곳(지하철, 회의실, 전화)과 비슷한 잡음을 섞은 시험 자료에서 다시 재 보기 전에는, <b>"어떤 조건에서 잰 99%인가?"</b>를 먼저 물어보세요.</p>
+  </div>
+  <p><b>풀이.</b> 0dB에서도 '아'의 배음 줄은 잡음 위로 드러납니다. 힘이 몇 줄에 몰려 있기 때문입니다. 반대로 'ㅅ'은 넓게 퍼진 소리라 잡음에 먼저 묻힙니다. 속도를 바꾸면(여기서는 간단히 다시 재기) 길이와 함께 높이도 바뀝니다. 높이를 지키며 속도만 바꾸는 방법은 6회차에서 다룹니다.</p>
+  <p class="limit">이 회차의 한계: 숫자로 바꾸는 법은 익혔지만, 이 숫자로 "무슨 말인지" 판단하는 일은 아직 하지 않았습니다. 2회차에서 MFCC와 DTW·HMM으로 첫 인식기를 만듭니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>noise = rng.standard_normal(len(y)) * np.sqrt(np.mean(y**2) / 10**(snr/10))
+y_aug = y + noise                                       # SNR에 맞춰 잡음 섞기
+M[:, t0:t0+20] = M.min()                                 # 시간 띠 가리기</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">확인 질문. SNR 20dB는 신호의 힘이 잡음의 몇 배인가요?</div>
+    <div class="opts"><button>2배</button><button>20배</button><button>100배</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>10^(20/10) = 10² = 100배입니다.</template>
+  </div>
+</section>
+
+<!-- ===== 오늘의 목소리 ===== -->
+<section id="voice">
+  <h2>오늘의 목소리 — 세 캐릭터의 목표 음색을 그림으로</h2>
+  <p>0회차에서 정한 높이에 <b>포먼트 배율</b>을 더해, 세 캐릭터가 '사아'라고 말하는 코드 합성음을 만들었습니다. 같은 전처리(16kHz, 25ms·10ms, 멜 80칸)로 그리면 세 목소리의 차이가 그림에 드러납니다. 가로줄(배음) 간격은 높이를, 밝은 띠(포먼트)의 위치는 음색을 보여 줍니다.</p>
+  <div class="voice-cards" id="voiceCards"></div>
+  <p class="note">값은 모두 <b>가안</b>입니다(<a href="../../voices/voice_design.json">voices/voice_design.json</a>: 하루 220Hz·배율 1.00, 시아 262Hz·1.08, 모아 196Hz·0.94). 포먼트 배율은 '아'의 기준 포먼트(800·1,200·2,500Hz)에 곱하는 값입니다. 캐릭터 설정을 받으면 고칩니다.</p>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="시아"><p><b>시아</b>제 그림은 줄 간격이 넓고 밝은 띠가 위쪽이에요. 목소리가 더 높고 밝다는 뜻이죠?</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="모아"><p><b>모아</b>저는 줄이 촘촘하고 띠가 조금 아래예요. 낮고 둥근 음색이 그림에도 보여요.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>이 그림이 이 시리즈의 목표 그림입니다. 8회차에서 만든 진짜 목소리를 이 그림과 비교하게 됩니다.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>ahnboat.xyz에서 더 읽기</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>오늘의 단계</th><th>이어 읽을 해설</th><th>무엇을 더 볼 수 있나</th></tr>
+    <tr><td>전체</td><td><a href="https://adminmrobo.github.io/data_to_numbers_lab/">모든 데이터는 숫자가 된다</a></td><td>소리·글·그림이 숫자가 되는 큰 그림</td></tr>
+    <tr><td>단계 1·5·6</td><td><a href="https://adminmrobo.github.io/numpy_basic_lab/">보면서 배우는 NumPy</a></td><td>숫자 줄 자르기·겹쳐 자르기·곱하기</td></tr>
+    <tr><td>단계 2·7</td><td><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/">수리 도감 — 인공지능을 위한 수리적 기초</a></td><td>로그함수, 삼각함수, 푸리에의 기초</td></tr>
+    <tr><td>단계 9</td><td><a href="https://adminmrobo.github.io/probability_distribution_dictionary/">확률분포 딕셔너리와 분포표 연구실</a></td><td>정규분포 잡음과 분산</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>정리 — 다음 회차로 가는 다리</h2>
+  <div class="box soft">
+    <p style="margin-top:0">오늘의 질문은 <b>"녹음 파일을 모델이 읽는 그림으로 어떻게 바꾸나?"</b>였습니다.</p>
+    <ol>
+      <li>재기: 파형을 읽고, 같은 빠르기로 맞추고, 높은 소리는 먼저 거른다(단계 1·2)</li>
+      <li>다듬기: 치우침·크기·무음·클리핑을 정리하고, 고음을 미리 키운다(단계 3·4)</li>
+      <li>그리기: 짧게 자르고 창을 씌워 STFT, 멜로 묶고 로그(단계 5·6·7)</li>
+      <li>요약과 대비: MFCC·F0·영교차율, 그리고 증강(단계 8·9)</li>
+    </ol>
+    <p style="margin-bottom:0">2회차 「사람이 짠 규칙으로 듣기」에서는 오늘 만든 MFCC로 DTW와 HMM 인식기를 만들고, F0와 포먼트로 세 목소리를 구분하는 기준을 세웁니다.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p><b>하루</b>녹음 파일 하나가 80줄짜리 그림이 되기까지 아홉 칸을 내려왔네요.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="주판봇"><p><b>주판봇</b>모델만 좋으면 된다고 생각했는데, 그림이 망가지면 모델도 소용없군요….</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="초파리"><p><b>초파리</b>결과가 이상하면 모델보다 표본화 주파수랑 창 길이부터 확인해.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="박사"><p><b>박사</b>오늘 칸 하나하나가 낯설었어도 괜찮습니다. 이 사다리는 남은 회차 내내 다시 오르내립니다.</p></div>
+  </div>
+  <p><a href="../../index.html">← 시리즈 목차로</a> · <a href="../00_math_stats/index.html">← 0회차</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/01_sound_is_numbers.ipynb">1회차 실습 노트북</a></p>
+</section>
+
+<footer>
+  <p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표</p>
+  <p>이 페이지의 소리는 모두 코드로 만들었습니다(<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep01.py">tools/make_audio_ep01.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>, CC0). 실험 패널은 같은 방법으로 페이지 안에서 16kHz '사아'를 다시 만들어 분석합니다. 사람 녹음은 쓰지 않았습니다.</p>
+  <p>참고: Davis, S. &amp; Mermelstein, P. (1980). Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences. <i>IEEE Trans. ASSP</i>, 28(4), 357–366. · Park, D. S. 외 (2019). SpecAugment: A Simple Data Augmentation Method for Automatic Speech Recognition. <i>Interspeech 2019</i>. · Radford, A. 외 (2022). Robust Speech Recognition via Large-Scale Weak Supervision (Whisper).</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="ep01.js"></script>
+</body>
+</html>

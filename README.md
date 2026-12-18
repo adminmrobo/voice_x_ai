@@ -13,7 +13,7 @@
 | 회차 | 제목(가안) | 핵심 자료 | 상태 |
 |---|---|---|---|
 | 0 | [소리를 읽는 수학·통계](episodes/00_math_stats/index.html) | 0막 개념표, ahnboat.xyz ML·DL 해설 | 초안 |
-| 1 | 소리는 숫자다 | 기초 DSP (표본화·STFT·로그 멜) | 준비 중 |
+| 1 | [소리는 숫자다](episodes/01_sound_is_numbers/index.html) | 기초 DSP (표본화·STFT·로그 멜·MFCC) | 초안 |
 | 2 | 사람이 짠 규칙으로 듣기 | Rabiner 1989 (HMM) | 준비 중 |
 | 3 | 데이터로 듣기 | CTC 2006, PANNs 2020 | 준비 중 |
 | 4 | 어떤 소리도 알아듣는 기계 | Whisper 2022 | 준비 중 |
@@ -50,6 +50,7 @@ python3 -m http.server 8000
 ```bash
 pip install -r requirements.txt
 python3 tools/make_audio_ep00.py     # audio/ep00/*.wav
+python3 tools/make_audio_ep01.py     # audio/ep01/*.wav (tools/voice_synth.py 사용)
 ```
 
 ## 저작권 원칙

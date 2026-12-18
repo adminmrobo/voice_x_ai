@@ -19,4 +19,15 @@
 | noise_uniform.wav / noise_gauss.wav | 균등 난수 잡음 / Box-Muller 정규 난수 잡음 |
 | pitch_haru/sia/moa.wav | 하루·시아·모아 높이 가안 (voices/voice_design.json) |
 
+## ep01 (1회차)
+
+`tools/make_audio_ep01.py`가 `tools/voice_synth.py`(소스-필터 합성)로 만든 소리입니다. 사람 녹음이 아닙니다.
+
+| 파일 | 내용 |
+|---|---|
+| saa_22k/16k/8k.wav | 코드 합성 '사아'를 22.05·16·8kHz로 (푸리에 리샘플링) |
+| sweep_22k.wav | 100Hz → 10kHz 스윕 |
+| sweep_7k_alias.wav / sweep_7k_clean.wav | 7.35kHz로 줄이기: 거르지 않음(앨리어싱) / 먼저 거름 |
+| saa_haru/sia/moa.wav | 세 캐릭터 가안(높이 + 포먼트 배율)의 '사아' |
+
 라이선스: 이 폴더의 코드 생성음은 CC0 1.0으로 공개합니다(LICENSE). 외부 음성을 더할 때는 그 파일의 원 라이선스를 따릅니다.
