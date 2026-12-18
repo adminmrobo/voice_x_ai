@@ -82,3 +82,96 @@ def saa(sr=22050, f0=220, scale=1.0, seed=1):
     a = a / np.max(np.abs(a)) * envelope(len(a), sr)
     s = s / np.max(np.abs(s)) * 0.35
     return np.concatenate([sil, s, a, sil])
+
+
+# ---------------------------------------------------------------------------
+# 2회차: 낱말 합성 — 음소마다 포먼트 목표값을 두고 사이를 부드럽게 잇는다.
+# 값은 한국어 모음의 대략적인 평균이며, 설명용으로 단순화했다.
+PHONES = {
+    "a": dict(kind="v", F=(800, 1200, 2500, 3500), amp=1.0),
+    "i": dict(kind="v", F=(300, 2300, 3000, 3700), amp=0.9),
+    "u": dict(kind="v", F=(320, 800, 2300, 3300), amp=0.9),
+    "o": dict(kind="v", F=(450, 800, 2600, 3400), amp=0.95),
+    "r": dict(kind="v", F=(350, 1300, 2600, 3500), amp=0.45),   # ㄹ(혀를 한 번 튕김)
+    "m": dict(kind="n", F=(250, 1100, 2300, 3300), amp=0.3),    # ㅁ(코 울림)
+    "s": dict(kind="s", F=(5500,), amp=0.35),                    # ㅅ
+    "h": dict(kind="h", F=None, amp=0.3),                        # ㅎ(뒤 모음 모양의 숨)
+}
+WORDS = {
+    "haru": [("h", 0.08), ("a", 0.16), ("r", 0.06), ("u", 0.20)],
+    "sia": [("s", 0.14), ("i", 0.14), ("a", 0.22)],
+    "moa": [("m", 0.09), ("o", 0.14), ("a", 0.22)],
+}
+BANDS = (80, 90, 120, 200)
+
+
+def _tv_resonator(x, F, B, sr):
+    """주파수가 시간에 따라 바뀌는 공진 필터."""
+    y = np.zeros_like(x)
+    y1 = y2 = 0.0
+    r = np.exp(-np.pi * B / sr)
+    for n in range(len(x)):
+        c1 = 2 * r * np.cos(2 * np.pi * F[n] / sr)
+        v = (1 - r) * x[n] + c1 * y1 - r * r * y2
+        y[n] = v
+        y2, y1 = y1, v
+    return y
+
+
+def word(name, sr=22050, f0=220.0, f0_range=0.1, scale=1.0, tilt=1.0, breath=0.0, speed=1.0, seed=1):
+    """'하루'·'시아'·'모아'를 코드로 말한다. speed > 1 이면 빠르게."""
+    rng = np.random.default_rng(seed)
+    segs = [(p, d / speed) for p, d in WORDS[name]]
+    lens = [int(sr * d) for _, d in segs]
+    n = sum(lens)
+    # 음소별 목표 포먼트를 이어 붙이고 25ms로 부드럽게
+    Ft = np.zeros((4, n)); amp = np.zeros(n); kind = np.empty(n, dtype=object)
+    pos = 0
+    for i, (p, _) in enumerate(segs):
+        ph = PHONES[p]
+        F = ph["F"]
+        if p == "h":                               # ㅎ는 다음 모음의 입 모양
+            F = PHONES[segs[i + 1][0]]["F"]
+        if F is None or len(F) < 4:
+            F = (500, 1500, 2500, 3500)
+        for k in range(4):
+            Ft[k, pos:pos + lens[i]] = F[k] * scale
+        amp[pos:pos + lens[i]] = ph["amp"]
+        kind[pos:pos + lens[i]] = ph["kind"]
+        pos += lens[i]
+    w = max(1, int(sr * 0.025))
+    ker = np.ones(w) / w
+    for k in range(4):
+        Ft[k] = np.convolve(np.pad(Ft[k], (w, w), mode="edge"), ker, "same")[w:-w]
+    amp = np.convolve(np.pad(amp, (w, w), mode="edge"), ker, "same")[w:-w]
+    # 소스: 높이 곡선(올라갔다 내려옴, 폭 = f0_range)
+    t = np.linspace(0, 1, n)
+    f0c = f0 * (1 + f0_range * np.sin(np.pi * t) - f0_range * 0.6 * t)
+    f0c = f0c * (1 + 0.004 * np.convolve(rng.standard_normal(n), np.ones(200) / 200 * 14, 'same'))  # 아주 작은 떨림
+    ph = np.cumsum(f0c / sr)
+    pulses = np.zeros(n)
+    idx = np.flatnonzero(np.diff(np.floor(ph)) > 0)
+    pulses[idx] = 1.0
+    a = min(0.985, max(0.85, 0.95 + (tilt - 1) * 0.05))
+    src = np.diff(one_pole(one_pole(pulses, a), a), prepend=0.0)
+    src /= np.max(np.abs(src)) + 1e-9
+    noise = rng.standard_normal(n)
+    voiced = np.isin(kind, ["v", "n"])
+    exc = np.where(voiced, src + breath * 0.3 * noise, 0.0)
+    exc = np.where(kind == "h", noise * 0.25, exc)
+    y = exc
+    for k in range(4):
+        y = _tv_resonator(y, Ft[k], BANDS[k], sr)
+    y = y * amp
+    nasal = kind == "n"
+    if nasal.any():
+        y[nasal] = one_pole(y, 0.7)[nasal] * 1.6       # 코 울림은 고음이 약하다
+    # ㅅ은 따로 만든 마찰음을 그 자리에 넣는다
+    s_mask = kind == "s"
+    if s_mask.any():
+        idx = np.flatnonzero(s_mask)
+        fr = fricative_s(len(idx) / sr, sr, rng)[:len(idx)]
+        y[idx[:len(fr)]] = fr / (np.max(np.abs(fr)) + 1e-9) * PHONES["s"]["amp"] * np.max(np.abs(y[~s_mask]) + 1e-9)
+    y = y / (np.max(np.abs(y)) + 1e-9) * envelope(n, sr, 0.015, 0.04)
+    sil = np.zeros(int(sr * 0.15))
+    return np.concatenate([sil, y, sil])

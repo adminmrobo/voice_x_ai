@@ -30,4 +30,13 @@
 | sweep_7k_alias.wav / sweep_7k_clean.wav | 7.35kHz로 줄이기: 거르지 않음(앨리어싱) / 먼저 거름 |
 | saa_haru/sia/moa.wav | 세 캐릭터 가안(높이 + 포먼트 배율)의 '사아' |
 
+## ep02 (2회차)
+
+`python3 tools/make_audio_ep02.py` · 22.05kHz · `tools/voice_synth.py`의 `word()`로 만든 낱말 (voice_design.json v2 값)
+
+| 파일 | 내용 |
+|---|---|
+| {haru,sia,moa}_says_{haru,sia,moa}.wav | 세 캐릭터가 '하루'·'시아'·'모아'를 말하는 소리 (9개) |
+| haru_says_haru_fast.wav / _slow.wav | 하루가 '하루'를 1.4배 빠르게 / 0.7배 느리게 (DTW 길이 맞추기용) |
+
 라이선스: 이 폴더의 코드 생성음은 CC0 1.0으로 공개합니다(LICENSE). 외부 음성을 더할 때는 그 파일의 원 라이선스를 따릅니다.

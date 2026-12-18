@@ -170,6 +170,68 @@
     return { data: out, sr: sr, marks: { s: [sil, sil + ns], a: [sil + ns, sil + ns + na] } };
   };
 
+
+  /* 2회차: 낱말 합성 — tools/voice_synth.py 의 word() 와 같은 방법 */
+  K.PHONES = { a: ["v", [800, 1200, 2500, 3500], 1.0], i: ["v", [300, 2300, 3000, 3700], 0.9], u: ["v", [320, 800, 2300, 3300], 0.9],
+    o: ["v", [450, 800, 2600, 3400], 0.95], r: ["v", [350, 1300, 2600, 3500], 0.45], m: ["n", [250, 1100, 2300, 3300], 0.3], s: ["s", null, 0.35], h: ["h", null, 0.3] };
+  K.WORDS = { haru: [["h", 0.08], ["a", 0.16], ["r", 0.06], ["u", 0.20]], sia: [["s", 0.14], ["i", 0.14], ["a", 0.22]], moa: [["m", 0.09], ["o", 0.14], ["a", 0.22]] };
+  K.WORD_KO = { haru: "하루", sia: "시아", moa: "모아" };
+  K.VOICES = { // voices/voice_design.json 가안 v2
+    haru: { name: "하루", f0: 250, range: 0.25, scale: 1.08, tilt: 0.8, breath: 0, col: "#0f8f84", img: "asst_smile" },
+    sia: { name: "시아", f0: 230, range: 0.10, scale: 1.0, tilt: 1.0, breath: 0, col: "#d6336c", img: "sia_smile" },
+    moa: { name: "모아", f0: 200, range: 0.12, scale: 0.95, tilt: 1.2, breath: 0.25, col: "#5f3dc4", img: "moa_smile" } };
+  function smooth(a, w) { var n = a.length, out = new Float32Array(n), s = 0, i; var get = function (j) { return a[Math.max(0, Math.min(n - 1, j))]; };
+    for (i = -w; i < w; i++) s += get(i); for (i = 0; i < n; i++) { out[i] = s / (2 * w); s += get(i + w) - get(i - w); } return out; }
+  K.word = function (name, sr, who, speed, seed) {
+    var v = typeof who === "string" ? K.VOICES[who] : who; speed = speed || 1;
+    var rnd = K.mulberry(seed || 1), g = function () { return K.gauss(rnd); };
+    var segs = K.WORDS[name].map(function (s) { return [s[0], s[1] / speed]; }), lens = segs.map(function (s) { return Math.floor(sr * s[1]); });
+    var n = lens.reduce(function (a, b) { return a + b; }, 0), F = [0, 1, 2, 3].map(function () { return new Float32Array(n); }), amp = new Float32Array(n), kind = new Array(n), pos = 0;
+    segs.forEach(function (s, i) { var ph = K.PHONES[s[0]], f = ph[1];
+      if (s[0] === "h") f = K.PHONES[segs[i + 1][0]][1]; if (!f) f = [500, 1500, 2500, 3500];
+      for (var j = 0; j < lens[i]; j++) { for (var k = 0; k < 4; k++) F[k][pos + j] = f[k] * v.scale; amp[pos + j] = ph[2]; kind[pos + j] = ph[0]; }
+      pos += lens[i]; });
+    var w = Math.max(1, Math.round(sr * 0.0125)); F = F.map(function (a) { return smooth(a, w); }); amp = smooth(amp, w);
+    var pul = new Float32Array(n), ph0 = 0, i;
+    for (i = 0; i < n; i++) { var t = i / (n - 1), f0 = v.f0 * (1 + v.range * Math.sin(Math.PI * t) - v.range * 0.6 * t); var p1 = ph0 + f0 / sr; if (Math.floor(p1) > Math.floor(ph0)) pul[i] = 1; ph0 = p1; }
+    var a = Math.min(0.985, Math.max(0.85, 0.95 + (v.tilt - 1) * 0.05));
+    var sm = onePole(onePole(pul, a), a), src = new Float32Array(n), prev = 0, mx = 0;
+    for (i = 0; i < n; i++) { src[i] = sm[i] - prev; prev = sm[i]; mx = Math.max(mx, Math.abs(src[i])); }
+    var y = new Float32Array(n);
+    for (i = 0; i < n; i++) { var nz = g(); y[i] = (kind[i] === "v" || kind[i] === "n") ? src[i] / mx + v.breath * 0.3 * nz : kind[i] === "h" ? nz * 0.25 : 0; }
+    var BW = [80, 90, 120, 200];
+    for (var k = 0; k < 4; k++) { var r = Math.exp(-Math.PI * BW[k] / sr), y1 = 0, y2 = 0, out = new Float32Array(n);
+      for (i = 0; i < n; i++) { var c1 = 2 * r * Math.cos(TAU * F[k][i] / sr), val = (1 - r) * y[i] + c1 * y1 - r * r * y2; out[i] = val; y2 = y1; y1 = val; } y = out; }
+    for (i = 0; i < n; i++) y[i] *= amp[i];
+    var lp = onePole(y, 0.7); for (i = 0; i < n; i++) if (kind[i] === "n") y[i] = lp[i] * 1.6;
+    var sIdx = []; for (i = 0; i < n; i++) if (kind[i] === "s") sIdx.push(i);
+    if (sIdx.length) { var other = 0; for (i = 0; i < n; i++) if (kind[i] !== "s") other = Math.max(other, Math.abs(y[i]));
+      var m = sIdx.length, wn = new Float32Array(m), pv = 0; for (i = 0; i < m; i++) { var q = g(); wn[i] = q - pv; pv = q; }
+      var fr = resonator(wn, Math.min(5500, sr * 0.4), 2500, sr), e = env(m, sr, 0.04, 0.03), fm = 0; for (i = 0; i < m; i++) { fr[i] *= e[i]; fm = Math.max(fm, Math.abs(fr[i])); }
+      for (i = 0; i < m; i++) y[sIdx[i]] = fr[i] / fm * 0.35 * other; }
+    K.normalize(y, 1); var ev = env(n, sr, 0.015, 0.04); for (i = 0; i < n; i++) y[i] *= ev[i];
+    var sil = Math.floor(sr * 0.15), outp = new Float32Array(n + 2 * sil); outp.set(y, sil);
+    return outp;
+  };
+  /* MFCC 12개(c1~c12) + 평균 빼기, 앞뒤 무음 조각은 버림 */
+  K.mfccSeq = function (x, sr, nMel) {
+    var n = Math.round(sr * 0.025), hop = Math.round(sr * 0.01), nfft = K.pow2(n), bank = K.melBank(nMel || 40, nfft, sr), win = K.window("hann", n), rows = [], es = [];
+    for (var s = 0; s + n <= x.length; s += hop) { var m = K.magSpec(x, s, n, win, nfft), e = 0; for (var j = 0; j < m.length; j++) e += m[j] * m[j]; es.push(10 * Math.log10(e + 1e-10));
+      rows.push(K.dct(K.applyMel(m, bank).map(function (p) { return 10 * Math.log10(p + 1e-10); }), 13).slice(1)); }
+    var mx = Math.max.apply(null, es), keep = rows.filter(function (r, i) { return es[i] > mx - 35; });
+    var mean = new Array(12).fill(0); keep.forEach(function (r) { r.forEach(function (v, k) { mean[k] += v / keep.length; }); });
+    return keep.map(function (r) { return r.map(function (v, k) { return v - mean[k]; }); });
+  };
+  K.dtw = function (a, b) {
+    var I = a.length, J = b.length, C = [], D = [], i, j;
+    for (i = 0; i < I; i++) { C.push(new Float64Array(J)); for (j = 0; j < J; j++) { var s = 0; for (var k = 0; k < a[i].length; k++) { var d = a[i][k] - b[j][k]; s += d * d; } C[i][j] = Math.sqrt(s); } }
+    for (i = 0; i <= I; i++) { D.push(new Float64Array(J + 1).fill(Infinity)); } D[0][0] = 0;
+    for (i = 1; i <= I; i++) for (j = 1; j <= J; j++) D[i][j] = C[i - 1][j - 1] + Math.min(D[i - 1][j], D[i][j - 1], D[i - 1][j - 1]);
+    var path = [], pi = I, pj = J; while (pi > 0 && pj > 0) { path.push([pi - 1, pj - 1]); var m = Math.min(D[pi - 1][pj - 1], D[pi - 1][pj], D[pi][pj - 1]); if (m === D[pi - 1][pj - 1]) { pi--; pj--; } else if (m === D[pi - 1][pj]) pi--; else pj--; }
+    path.reverse();
+    return { dist: D[I][J] / (I + J), C: C, path: path };
+  };
+
   /* 듣기 클립: <div class="clip" data-src data-label> */
   K.initClip = function (el) {
     var src = el.getAttribute("data-src"), label = el.getAttribute("data-label") || "";
