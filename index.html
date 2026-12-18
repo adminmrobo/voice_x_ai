@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능</title>
+<meta name="description" content="소리를 알아듣는 과정을 거꾸로 돌리면 소리를 만들 수 있다. 규칙 기반에서 딥러닝까지, 음성 인식과 생성을 따라가며 하루·시아·모아의 목소리를 처음부터 만드는 9회차 시리즈.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="소리를 듣는 기계, 소리를 만드는 기계">
+<meta property="og:description" content="음성 인식과 생성을 규칙에서 딥러닝까지. 하루·시아·모아의 목소리를 처음부터 만드는 9회차 시리즈.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/css/voice.css">
+<style>
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.act{border-radius:14px;padding:16px;border:2px solid var(--line)}
+.act h3{margin:0 0 4px}
+.act p{margin:0;font-size:15px;color:var(--muted)}
+.eps{list-style:none;padding:0;margin:0}
+.eps li{display:grid;grid-template-columns:56px 1fr;gap:12px;border-bottom:1px solid var(--line);padding:14px 0}
+.eps .no{font-size:22px;font-weight:700;color:var(--navy);text-align:center}
+.eps .ti{font-weight:600;font-size:17px}
+.eps .ti a{color:var(--navy)}
+.eps .ds{font-size:14.5px;color:var(--muted)}
+.flow{font-family:"Times New Roman",serif;font-size:18px;text-align:center;color:var(--navy);background:var(--soft);border-radius:12px;padding:14px;line-height:2}
+@media(max-width:760px){.acts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="https://adminmrobo.github.io/character_x_ai/">캐릭터 × 인공지능</a>의 소리 편 자매 시리즈</div>
+  <h1>소리를 듣는 기계, 소리를 만드는 기계</h1>
+  <p class="sub">규칙에서 딥러닝까지 — 하루·시아·모아의 목소리를 처음부터 만듭니다</p>
+  <p class="by">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표 · v0.1(2026-12-18) · 회차를 차례로 채우는 중</p>
+</header>
+
+<section>
+  <div class="box key">
+    <h3>처음 오신 분께 — 이 시리즈를 3줄로</h3>
+    <ol class="three">
+      <li><b>무엇을:</b> 기계가 소리를 알아듣는 원리(인식)를 배우고, 그 화살표를 뒤집어 소리를 만드는 원리(생성)까지 갑니다.</li>
+      <li><b>왜 중요한가:</b> 음성 비서, 자막, 낭독 앱, 게임 캐릭터 목소리가 모두 이 두 방향의 계산으로 움직입니다.</li>
+      <li><b>끝에 남는 것:</b> 어느 실존 인물의 목소리도 복제하지 않은, 자유롭게 쓸 수 있는 하루·시아·모아의 가상 목소리 세 개.</li>
+    </ol>
+  </div>
+  <div class="flow">인식: 파형 → 특징 → 기호 (정보를 줄이기)<br>생성: 기호 → 특징 → 파형 (정보를 채우기)</div>
+  <p>두 방향 모두 사람이 규칙을 짜는 <b>규칙 기반(RULE BASE)</b> 해법과, 데이터에서 배우는 <b>딥러닝</b> 해법이 있습니다. 이야기의 다리는 <b>화이트노이즈</b>입니다. 인식에서는 걷어 낼 방해물이지만, 생성에서는 모든 소리의 출발점이 됩니다.</p>
+</section>
+
+<section>
+  <h2>세 막의 흐름</h2>
+  <div class="acts">
+    <div class="act" style="border-color:#1971c2"><h3 style="color:#1971c2">1막 듣는 기계</h3><p>파형을 특징으로, 특징을 글자·소리 이름으로. FFT·MFCC·DTW·HMM → CTC·PANNs·Whisper</p></div>
+    <div class="act" style="border-color:#2f9e44"><h3 style="color:#2f9e44">2막 소리의 원재료</h3><p>모든 주파수가 고르게 섞인 잡음을 만들고 색을 입힌다. Box-Muller·Ziggurat·Kasdin</p></div>
+    <div class="act" style="border-color:#e8590c"><h3 style="color:#e8590c">3막 말하는 기계</h3><p>인식의 화살표를 뒤집는다. 소스-필터·Griffin-Lim → Tacotron·WaveNet·HiFi-GAN·DiffWave</p></div>
+  </div>
+  <p class="note">피날레에서는 3막에서 만든 세 목소리를 1막의 인식기(Whisper)로 다시 알아듣는지 검증합니다. 인식과 생성이 한 고리로 닫히는 장면입니다.</p>
+</section>
+
+<section>
+  <h2>회차</h2>
+  <ul class="eps">
+    <li><div class="no">0</div><div><div class="ti"><a href="episodes/00_math_stats/index.html">소리를 읽는 수학·통계</a> <span class="badge live">공개</span></div><div class="ds">사인파, 데시벨, 복소수, 푸리에, 벡터, 베이즈, 정규분포, 자기상관, 마르코프 체인, 경사하강법 · 오늘의 목소리: 세 캐릭터의 높이 정하기</div></div></li>
+    <li><div class="no">1</div><div><div class="ti">소리는 숫자다 <span class="badge">준비 중</span></div><div class="ds">표본화·전처리·STFT·로그 멜 · 오늘의 목소리: 목표 음색을 스펙트로그램으로</div></div></li>
+    <li><div class="no">2</div><div><div class="ti">사람이 짠 규칙으로 듣기 <span class="badge">준비 중</span></div><div class="ds">MFCC·DTW·HMM (Rabiner 1989) · 오늘의 목소리: F0·포먼트로 세 목소리 구분 기준</div></div></li>
+    <li><div class="no">3</div><div><div class="ti">데이터로 듣기 <span class="badge">준비 중</span></div><div class="ds">CTC (2006), PANNs (2020) · 오늘의 목소리: "하루"를 CTC로 정렬</div></div></li>
+    <li><div class="no">4</div><div><div class="ti">어떤 소리도 알아듣는 기계 <span class="badge">준비 중</span></div><div class="ds">Whisper (2022) · 오늘의 목소리: Whisper 채점자 준비</div></div></li>
+    <li><div class="no">5</div><div><div class="ti">잡음은 소리의 원재료 <span class="badge">준비 중</span></div><div class="ds">Box-Muller, Ziggurat, Kasdin · 오늘의 목소리: 캐릭터별 숨소리 노이즈</div></div></li>
+    <li><div class="no">6</div><div><div class="ti">규칙으로 말하기 <span class="badge">준비 중</span></div><div class="ds">소스-필터, Griffin-Lim, Tacotron (2017) · 오늘의 목소리: 규칙 버전 목소리와 음색 설계표</div></div></li>
+    <li><div class="no">7</div><div><div class="ti">신경망으로 말하기 <span class="badge">준비 중</span></div><div class="ds">WaveNet (2016), HiFi-GAN (2020) · 오늘의 목소리: 화자 임베딩 공간에서 가상 음색 뽑기</div></div></li>
+    <li><div class="no">8</div><div><div class="ti">노이즈에서 목소리로 (피날레) <span class="badge">준비 중</span></div><div class="ds">DiffWave (2020) · 하루·시아·모아 완성, 실존 인물 유사도 검사와 Whisper 검증</div></div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>이 시리즈의 약속</h2>
+  <div class="box soft">
+    <ol>
+      <li><b>가상 음색만:</b> 세 목소리는 처음부터 존재하지 않는 목소리로 만듭니다. 실존 인물을 닮지 않았는지 유사도 검사를 거칩니다.</li>
+      <li><b>자유롭게 쓸 수 있는 재료만:</b> 듣기 자료는 코드로 만든 소리, CC0 공개 음성, 공개에 동의한 직접 녹음만 씁니다. 모델·가중치는 상업 이용이 열린 라이선스만 씁니다.</li>
+      <li><b>눈과 귀로 함께:</b> 회차마다 다이어그램, 직접 움직이는 모델, 차트, 애니메이션, 실제로 듣는 소리를 갖춥니다.</li>
+      <li><b>ML·DL 기초는 연구실로:</b> 신경망·CNN·트랜스포머 같은 일반 개념은 <a href="https://ahnboat.xyz">ahnboat.xyz</a>의 연구실 해설로 이어 읽고, 여기서는 그 개념이 소리에서 어떻게 쓰이는지에 집중합니다.</li>
+    </ol>
+  </div>
+  <p class="note">실습 노트북과 소리를 만드는 코드는 <a href="https://github.com/adminmrobo/voice_x_ai">GitHub 저장소</a>에 있습니다.</p>
+</section>
+
+<footer>
+  <p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표</p>
+  <p>자매 시리즈: <a href="https://adminmrobo.github.io/character_x_ai/">캐릭터 × 인공지능 — 가르는 눈과 그리는 손</a></p>
+</footer>
+</div>
+</body>
+</html>
