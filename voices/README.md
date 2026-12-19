@@ -10,7 +10,7 @@
 | 3 | CTC 강제 정렬로 본 음소 길이(6회차 박자 규칙의 출발점) |
 | 4 | Whisper 채점표(CER·압축률·평균 로그 확률·VAD)와 사전 검사 |
 | 5 | 숨소리 노이즈 색 — voice_design.json v3 (하루 숨 0.08·α 0.6, 시아 0.05·α 1.0, 모아 0.28·α 1.5), audio/ep05/*_aa_breath.wav |
-| 6 | 규칙 버전 목소리, 음색 설계표 |
+| 6 | 규칙 버전 목소리 — voice_design.json v4 (말 빠르기·끝맺음), tools/voice_tts.py, audio/ep06/*_intro.wav |
 | 7 | 화자 임베딩 공간에서 고른 가상 음색 |
 | 8 | 완성 샘플, 실존 인물 유사도 검사 결과, Whisper 검증 결과 |
 

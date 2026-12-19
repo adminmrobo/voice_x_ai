@@ -1,7 +1,7 @@
 {
-  "status": "가안 v3 (5회차에서 숨의 양·색을 정함, 캐릭터 설정 확인 전)",
+  "status": "가안 v4 (6회차에서 말 빠르기·끝맺음을 정함, 캐릭터 설정 확인 전)",
   "updated": "2026-12-19",
-  "note": "f0_hz: 평균 높이, f0_range: 한 낱말 안에서 높이가 오르내리는 폭(비율), formant_scale: 기준 포먼트에 곱하는 배율, tilt: 배음 기울기(작을수록 밝음), breath: 숨소리 섞는 비율, breath_alpha: 숨의 색(1/f^α의 α, Kasdin 필터; 0 흰색·1 분홍·2 갈색). 0·1회차 페이지는 v1 값을 그대로 쓴다(history). 2~4회차 페이지는 v2 값을 그대로 쓴다(history).",
+  "note": "f0_hz: 평균 높이, f0_range: 한 낱말 안에서 높이가 오르내리는 폭(비율), formant_scale: 기준 포먼트에 곱하는 배율, tilt: 배음 기울기(작을수록 밝음), breath: 숨소리 섞는 비율, breath_alpha: 숨의 색(1/f^α의 α, Kasdin 필터; 0 흰색·1 분홍·2 갈색). 0·1회차 페이지는 v1 값을 그대로 쓴다(history). 2~4회차 페이지는 v2 값을 그대로 쓴다(history). speed: 말 빠르기 배율(6회차부터), ending: 문장 끝 높낮이(bright·clear는 내림, soft는 덜 내림).",
   "characters": [
     {
       "id": "haru",
@@ -21,7 +21,10 @@
       "f0_range": 0.25,
       "breath": 0.08,
       "breath_alpha": 0.6,
-      "breath_memo": "숨 적게, 높은 쪽을 조금 남겨 생기 있게"
+      "breath_memo": "숨 적게, 높은 쪽을 조금 남겨 생기 있게",
+      "speed": 1.12,
+      "ending": "bright",
+      "speech_memo": "조금 빠르게, 끝은 또렷이 내림"
     },
     {
       "id": "sia",
@@ -41,7 +44,10 @@
       "f0_range": 0.1,
       "breath": 0.05,
       "breath_alpha": 1.0,
-      "breath_memo": "숨 가장 적게, 또렷하게"
+      "breath_memo": "숨 가장 적게, 또렷하게",
+      "speed": 1.0,
+      "ending": "clear",
+      "speech_memo": "보통 빠르기, 높낮이 폭 좁게, 끝을 분명히 내림"
     },
     {
       "id": "moa",
@@ -61,7 +67,10 @@
       "f0_range": 0.12,
       "breath": 0.28,
       "breath_alpha": 1.5,
-      "breath_memo": "숨 많게, 높은 쪽을 줄여 포근하게"
+      "breath_memo": "숨 많게, 높은 쪽을 줄여 포근하게",
+      "speed": 0.88,
+      "ending": "soft",
+      "speech_memo": "느리게, 끝을 덜 내려 흐리게"
     }
   ],
   "mood_note": "2026-12-18 사용자가 준 참고 영상 5개에서 '분위기'만 말로 뽑은 값(사용자 결정: 분위기 참고). 영상의 소리는 저장·분석·학습에 쓰지 않고, 특정 성우의 목소리를 흉내 내지 않는다. 캐릭터와 분위기의 짝은 가안이며 사용자 확인 전.",
@@ -99,6 +108,21 @@
         },
         "moa": {
           "breath": 0.25
+        }
+      }
+    },
+    {
+      "version": "v3",
+      "episodes": "5회차",
+      "values": {
+        "haru": {
+          "speed": 1.0
+        },
+        "sia": {
+          "speed": 1.0
+        },
+        "moa": {
+          "speed": 1.0
         }
       }
     }

@@ -58,4 +58,12 @@
 |---|---|
 | haru_aa_breath / sia_aa_breath / moa_aa_breath.wav | 세 캐릭터가 숨(Kasdin 1/f^α 잡음)을 섞어 말한 "아" |
 
+## ep06 (6회차)
+
+`python3 tools/make_audio_ep06.py` · 22.05kHz · `tools/voice_tts.py`(규칙 기반 한국어 TTS) · 값은 `voices/voice_design.json` v4
+
+| 파일 | 내용 |
+|---|---|
+| haru_intro / sia_intro / moa_intro.wav | 세 캐릭터의 첫 자기소개 문장 |
+
 라이선스: 이 폴더의 코드 생성음은 CC0 1.0으로 공개합니다(LICENSE). 외부 음성을 더할 때는 그 파일의 원 라이선스를 따릅니다.
