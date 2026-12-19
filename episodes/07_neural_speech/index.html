@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7회차 · 신경망으로 말하기 — 소리를 듣는 기계, 소리를 만드는 기계</title>
+<meta name="description" content="WaveNet의 μ-law와 팽창 합성곱, 표본을 하나씩 만드는 자기회귀 신경망을 브라우저에서 직접 학습시키고, GAN과 HiFi-GAN의 판별자를 실험합니다. 하루·시아·모아를 목소리 공간의 점으로 다룹니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7회차 · 신경망으로 말하기">
+<meta property="og:description" content="표본 하나씩 배우는 WaveNet, 겨루며 배우는 HiFi-GAN, 그리고 세 캐릭터의 목소리 공간.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">소리를 듣는 기계, 소리를 만드는 기계</a> · 7회차 · <a href="../06_rule_based_speech/index.html">← 6회차</a></div>
+  <h1>신경망으로 말하기</h1>
+  <p class="sub">6회차의 규칙 목소리는 또렷했지만 기계 같았습니다. 사람다움을 규칙으로 적는 대신, 소리에서 직접 배우게 하면 어떨까요? 표본을 하나씩 맞히며 배우는 WaveNet과, 진짜·가짜를 겨루며 배우는 HiFi-GAN의 원리를 작은 신경망으로 직접 돌려 봅니다.</p>
+  <p class="by">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표 · v0.1(2026-12-19) · 기준 논문: Atal &amp; Hanauer (1971), van den Oord 외 WaveNet (2016), Goodfellow 외 GAN (2014), Kong 외 HiFi-GAN (2020)</p>
+</header>
+
+<section>
+  <div class="box key">
+    <h3>처음 오신 분께 — 이 페이지를 3줄로</h3>
+    <ol class="three">
+      <li><b>무엇을:</b> "앞의 소리를 보고 다음 표본을 맞히기"를 배우는 신경망을 이 페이지 안에서 몇 초 만에 학습시키고, 그 신경망이 스스로 모음을 만들어 내는 것을 듣습니다. 진짜와 가짜를 겨루게 해서 배우는 GAN도 직접 돌립니다.</li>
+      <li><b>왜 중요한가:</b> 오늘날 자연스러운 TTS의 마지막 단계(스펙트로그램 → 파형, "보코더")는 대부분 이 두 생각(자기회귀, 겨루기) 위에 있습니다.</li>
+      <li><b>실제로는:</b> 신경망은 배운 재료를 닮습니다. 우리는 사람 녹음 대신 6회차의 규칙 목소리로 배우므로 저작권 걱정은 없지만, 재료보다 훨씬 나아지기는 어렵습니다. 그 한계를 숫자로 확인합니다.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">코드와 수식을 몰라도 됩니다. 학습은 이 페이지 안에서 일어나며, 컴퓨터에 따라 몇 초 걸립니다.</p>
+    <details><summary>이 페이지에 나오는 영어 약어 풀이</summary>
+      <p style="margin:0">μ-law(뮤 법칙, 작은 소리를 촘촘히 나누는 눈금) · LPC(선형 예측 부호화) · AR(자기회귀, 앞의 값으로 다음 값을 맞힘) · GAN(생성적 적대 신경망) · MPD(여러 주기 판별자) · MOS(사람이 매긴 자연스러움 점수, 1~5) · RF(수용 영역, 한 출력이 볼 수 있는 입력 범위)</p>
+    </details>
+  </div>
+</section>
+
+<section id="why">
+  <h2>왜 신경망으로 바꿀까요</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>6회차 끝에서 시아가 "박자가 너무 일정하다"고 했지요. 사람 목소리의 미세한 흔들림을 규칙으로 다 적기는 어렵습니다.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_smile.webp" alt="모아"><p><b>모아</b>그럼 신경망한테 "이런 소리를 내" 하고 소리를 잔뜩 들려주면 되나요?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>네. 그런데 무엇을 맞히게 할지가 중요합니다. 오늘은 가장 단순한 질문, "다음 표본은 얼마일까?"에서 시작합니다. 처음에는 낯설 수 있으니 단계마다 천천히 가도 괜찮습니다.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>큰 그림 — 오늘 쌓을 순서</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① 표본을 256칸으로 나누기(μ-law) → ② 다음 표본 맞히기의 원조(선형 예측) → ③ 멀리 보는 눈(팽창 합성곱) → ④ 작은 WaveNet을 직접 학습 → ⑤ 겨루며 배우기(GAN) → ⑥ HiFi-GAN의 판별자 → ⑦ 목소리 공간 → ⑧ 누구 목소리인가(화자 유사도)</p>
+    <p style="margin-bottom:0">1회차의 <b>양자화·dB</b>, 3회차의 <b>신경망 학습·소프트맥스</b>, 5회차의 <b>난수와 표본 뽑기</b>, 6회차의 <b>소스-필터·규칙 TTS</b>가 오늘의 바탕입니다.</p>
+  </div>
+  <nav class="toc box soft" aria-label="단계 목차">
+    <b>오늘의 단계</b>
+    <ol>
+      <li><a href="#s1">표본을 256칸으로 — μ-law</a></li>
+      <li><a href="#s2">다음 표본 맞히기의 원조 — 선형 예측</a></li>
+      <li><a href="#s3">멀리 보는 눈 — 팽창 인과 합성곱</a></li>
+      <li><a href="#s4">작은 WaveNet을 직접 학습하기</a></li>
+      <li><a href="#s5">겨루며 배우기 — GAN</a></li>
+      <li><a href="#s6">HiFi-GAN — 주기를 보는 판별자</a></li>
+      <li><a href="#s7">목소리 공간 — 세 캐릭터는 점 세 개</a></li>
+      <li><a href="#s8">누구 목소리인가 — 화자 유사도</a></li>
+    </ol>
+    <a href="#voice">→ 오늘의 목소리</a> · <a href="#links">→ ahnboat.xyz에서 더 읽기</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">단계 1</span><span class="badge">방법: μ-law 압신(ITU-T G.711)</span><span class="badge">1회차 단계 4와 연결</span>
+  <h2>표본을 256칸으로 — μ-law</h2>
+  <p>박사가 묻습니다. "다음 표본을 맞히라고 하면, 답이 −1과 1 사이 아무 실수입니다. 너무 막막하지 않나요?" WaveNet(2016)은 표본 값을 <b>256칸 중 하나</b>로 바꿔, 3회차처럼 "몇 번 칸일까?"를 고르는 분류 문제로 만들었습니다. 그런데 칸을 고르게 나누면 작은 소리가 뭉개집니다. 그래서 전화망에서 쓰던 <b>μ-law</b> 눈금을 빌렸습니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 눈금을 쓰나</h4>
+      <p>문제: 말소리 표본은 대부분 0 근처의 작은 값입니다. 256칸을 고르게 나누면 작은 값 구간에 칸이 몇 개 없어 잡음이 크게 들립니다(1회차 양자화).</p>
+      <p>해법: 로그 모양으로 눈금을 휘어 0 근처는 촘촘하게, 큰 값은 성기게 나눕니다. 귀도 작은 소리의 차이에 더 민감하므로 같은 8비트로 훨씬 깨끗하게 들립니다.</p>
+      <p><b>쉽게 말하면:</b> 자의 눈금을 0 근처만 밀리미터로, 먼 쪽은 센티미터로 새긴 것입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">0.01 같은 작은 값은 어디로 가요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 로그함수</p>
+      <div class="eq">F(x) = 부호(x) × ln(1 + μ|x|) ÷ ln(1 + μ), &nbsp; μ = 255</div>
+      <table>
+        <tr><td>x</td><td>원래 표본(−1 ~ 1).</td></tr>
+        <tr><td>F(x)</td><td>휘어진 눈금 위의 값(−1 ~ 1). 이것을 256칸으로 고르게 나눔.</td></tr>
+        <tr><td>μ(뮤)</td><td>휘는 정도. 클수록 0 근처가 촘촘함.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> x = 0.01 → ln(1 + 2.55) ÷ ln(256) = 1.267 ÷ 5.545 ≈ <b>0.228</b>. 원래는 전체 폭의 1%인 작은 값이 휘어진 눈금에서는 22.8% 자리로 갑니다.</p>
+        <p>그래서 0 ~ 0.01 사이에 256칸 중 약 0.228 × 128 ≈ <b>29칸</b>이 배정됩니다. 고르게 나누면 1.28칸뿐입니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">작은 소리에 칸을 몰아주는 거군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 유선 전화는 1970년대부터 표본 하나를 8비트 μ-law(유럽은 비슷한 A-law)로 보냈습니다. 그래서 전화 목소리는 거칠지만 작게 말해도 잘 들립니다.</div>
+    <div><b>소리 작업에서는</b> μ-law 8비트는 분류(소프트맥스 256칸)에 딱 맞는 크기입니다. 16비트를 그대로 쓰면 65,536칸이라 신경망 출력이 너무 커집니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>비트 수를 줄여 가며 고른 눈금과 μ-law 눈금을 비교해 들어 보세요. SNR도 함께 봅니다.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>칸 수가 같으니 소리 품질도 같습니다! 256칸은 256칸이죠!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>6비트에서 두 방식을 번갈아 들어 봐. 말이 끝나고 작아지는 부분에 집중해.</p></div>
+  </div>
+  <div class="panel">
+    <h4>눈금(위, 0 근처 확대)과 양자화한 파형(아래)</h4>
+    <canvas id="muCv" width="900" height="280" aria-label="고른 눈금과 뮤 법칙 눈금 비교"></canvas>
+    <div class="slid"><span>비트 수</span><input type="range" id="muB" min="3" max="12" step="1" value="8" aria-label="비트 수"><b id="muBo">8비트</b></div>
+    <div class="ctl"><button id="muOrig">원래 소리</button><button id="muLin">고른 눈금으로 듣기</button><button id="muMu">μ-law로 듣기</button></div>
+    <div class="out" id="muOut"></div>
+  </div>
+  <p><b>풀이.</b> 문장 전체의 SNR은 μ-law가 몇 dB 높은 정도지만, 조용한 구간만 떼어 보면 차이가 30dB 가까이 벌어집니다. 고른 눈금에서는 조용한 부분이 "지글지글" 깨지지만, μ-law는 작은 소리를 지켜 냅니다. 대신 큰 소리 부분에서는 μ-law 칸이 더 성기어 약간 거칠어집니다. 귀에는 이 거래가 이득입니다.</p>
+  <p class="limit">이 단계의 한계: 답을 256칸 고르기로 바꿨을 뿐, 무엇을 보고 맞힐지는 아직 정하지 않았습니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>mu = 255
+f = np.sign(x) * np.log1p(mu * np.abs(x)) / np.log1p(mu)       # 휘기
+q = np.round((f + 1) / 2 * 255).astype(int)                    # 0 ~ 255 칸 번호</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">확인 질문. μ-law가 고른 눈금보다 촘촘하게 나누는 곳은?</div>
+    <div class="opts"><button>큰 소리 쪽</button><button>모든 곳이 같음</button><button>0 근처의 작은 소리 쪽</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>로그 모양으로 휘어 0 근처에 칸을 몰아줍니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">단계 2</span><span class="badge">방법: 선형 예측(LPC, Atal &amp; Hanauer 1971)</span>
+  <h2>다음 표본 맞히기의 원조 — 선형 예측</h2>
+  <p>박사가 묻습니다. "앞의 표본 몇 개에 숫자를 곱해 더하면 다음 표본을 맞힐 수 있을까요?" 이것이 <b>선형 예측</b>입니다. 1971년부터 휴대전화 음성 압축까지 써 온 방법이고, WaveNet의 "앞을 보고 다음을 맞힌다"는 생각의 원조입니다. 놀랍게도 맞히고 남은 오차에서 6회차의 <b>소스</b>(성대 펄스)가 드러납니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 표본 하나하나는 무작위처럼 보이지만, 필터(입 모양)가 만든 소리는 바로 앞 표본들과 강하게 이어져 있습니다.</p>
+      <p>해법: 앞 p개 표본의 가중합으로 다음 표본을 예측하고, 오차가 가장 작아지는 가중치를 구합니다(자기상관 + Levinson-Durbin 계산). 필터가 만든 "예측 가능한 부분"은 가중치가 맡고, 예측 못 한 나머지는 소스(펄스)가 됩니다.</p>
+      <p><b>쉽게 말하면:</b> 메아리 치는 방에서 지금 들리는 소리 대부분은 방금 전 소리의 메아리라서 맞힐 수 있고, 새로 들어온 박수 소리(펄스)만 맞히지 못하는 것과 같습니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">가중합으로 다음 값을 맞힌다는 게 뭐예요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 점화식, 수열</p>
+      <div class="eq">예측(n) = a₁·x(n−1) + a₂·x(n−2) + … + a<sub>p</sub>·x(n−p), &nbsp; 오차(n) = x(n) − 예측(n)</div>
+      <table>
+        <tr><td>a₁ … a<sub>p</sub></td><td>예측 무게. 소리마다 계산으로 구함.</td></tr>
+        <tr><td>p</td><td>몇 개를 거슬러 볼까(차수). 16kHz 말소리는 보통 16~20.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> a₁ = 2, a₂ = −1(직선을 이어 그리는 예측)이고 앞 두 값이 2, 3이면 예측 = 2 × 3 − 1 × 2 = <b>4</b>.</p>
+        <p>실제 값이 4.2면 오차는 <b>0.2</b>. 오차의 힘이 원래 소리 힘의 1/100이면 예측 이득은 10 log₁₀ 100 = 20dB입니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">계차수열로 다음 항 맞히기랑 같네요!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 휴대전화 통화 음성은 오랫동안 이 방식(무게 a와 오차의 요약만 보내기)으로 압축했습니다. 소리 전체 대신 "입 모양 + 성대 박자"만 보내는 셈입니다.</div>
+    <div><b>소리 작업에서는</b> LPC 무게는 곧 포먼트 필터입니다. 녹음에서 LPC를 뽑으면 1회차에서 손으로 찾던 포먼트 봉우리를 계산으로 얻습니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>차수 p를 1부터 올려 가며 예측 이득과 오차 파형을 보세요. 오차만 따로 들어 볼 수도 있습니다.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>오차는 쓰레기니까 버리면 됩니다! 예측만 있으면 소리는 다 있어요!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>p = 16에서 오차 파형을 봐. 일정한 간격으로 솟는 게 뭐야?</p></div>
+  </div>
+  <div class="panel">
+    <h4>시아의 "아"(위)와 선형 예측의 오차(아래) — 30ms 구간</h4>
+    <canvas id="lpCv" width="900" height="280" aria-label="선형 예측 원래 파형과 오차"></canvas>
+    <div class="slid"><span>차수 p</span><input type="range" id="lpP" min="1" max="24" step="1" value="2" aria-label="예측 차수"><b id="lpPo">2</b></div>
+    <div class="ctl"><button id="lpOrig">원래 소리</button><button id="lpRes">오차만 듣기</button></div>
+    <div class="out" id="lpOut"></div>
+  </div>
+  <p><b>풀이.</b> 예측 이득은 p = 1에서 약 9dB, 2에서 약 23dB, 10에서 약 50dB에 닿고 그 뒤로는 늘지 않습니다. p가 6을 넘으면 오차가 거의 평평해지고 성대 펄스 자리(약 70표본 간격)에서만 뾰족하게 솟습니다. 10에서 딱 멈추는 까닭은 우리 합성기가 포먼트 4개(무게 8개)와 펄스를 부드럽게 하는 필터 2개, 합쳐 정확히 10차 필터로 소리를 만들기 때문입니다. 사람 목소리는 이렇게 딱 맞아떨어지지 않아 이득이 훨씬 낮게 나옵니다. 합성한 소리로 실험할 때는 "너무 잘 맞는" 결과를 조심해야 합니다. 오차만 들어 보면 모음 색이 빠진 "부우" 하는 버즈 소리, 즉 6회차의 소스입니다. 버리면 안 되는 정보입니다. 높이와 숨소리가 모두 여기 있습니다.</p>
+  <p class="limit">이 단계의 한계: 선형 예측은 앞 20개 남짓(약 1ms)만 보고, 곱하고 더하기만 합니다. 펄스가 언제 올지(높이), 숨소리가 어떻게 섞일지는 맞히지 못합니다. 더 멀리, 더 유연하게 볼 눈이 필요합니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>a = librosa.lpc(x, order=16)                  # [1, -a1, -a2, ...]
+residual = scipy.signal.lfilter(a, [1], x)      # 예측하고 남은 오차 = 소스</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">확인 질문. 모음 소리를 충분한 차수로 선형 예측하고 남은 오차에 주로 남는 것은?</div>
+    <div class="opts"><button>포먼트(입 모양)</button><button>성대 펄스(높이)와 숨</button><button>아무것도 남지 않는다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>예측 무게가 필터(포먼트)를 맡고, 오차에는 소스(펄스·숨)가 남습니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">단계 3</span><span class="badge">방법: 팽창 인과 합성곱(WaveNet 2016)</span><span class="badge">3회차 CNN과 연결</span>
+  <h2>멀리 보는 눈 — 팽창 인과 합성곱</h2>
+  <p>박사가 묻습니다. "높이 200Hz의 펄스 간격은 16kHz에서 표본 80개입니다. 다음 펄스를 맞히려면 적어도 80개 앞까지 봐야 하지요. 단어의 흐름까지 보려면 수천 개가 필요합니다. 어떻게 멀리 볼까요?" WaveNet은 층마다 보는 간격을 두 배씩 벌린 <b>팽창 합성곱</b>을 쌓았습니다. 그리고 미래 표본은 절대 보지 않도록(<b>인과</b>) 했습니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 구조를 쓰나</h4>
+      <p>문제: 이웃 두 칸만 보는 합성곱을 쌓으면 한 층에 한 칸씩만 시야가 넓어집니다. 3,000칸을 보려면 3,000층이 필요합니다.</p>
+      <p>해법: 층마다 간격(팽창)을 1, 2, 4, 8 …로 두 배씩 벌립니다. 층 10개면 시야가 1,024칸이 됩니다. 이 묶음을 몇 번 되풀이해 쌓습니다.</p>
+      <p><b>쉽게 말하면:</b> 소식을 전할 때 한 사람씩 옆 사람에게 전하는 대신, 1명 → 2명 건너 → 4명 건너로 전하면 훨씬 적은 단계로 멀리 퍼지는 것과 같습니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">WaveNet은 몇 표본 앞까지 봐요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 등비수열의 합</p>
+      <div class="eq">시야(표본) = (필터 폭 − 1) × (팽창의 합) + 1</div>
+      <table>
+        <tr><td>필터 폭</td><td>WaveNet은 2(지금 칸과 한 간격 앞 칸).</td></tr>
+        <tr><td>팽창의 합</td><td>1 + 2 + 4 + … + 512 = 1,023. 이 묶음을 3번 쌓음.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 1 × (3 × 1,023) + 1 = <b>3,070표본</b> → 16kHz에서 3,070 ÷ 16,000 ≈ <b>0.19초</b>.</p>
+        <p>팽창 없이 같은 30층을 쌓으면 시야는 30 + 1 = <b>31표본</b>(약 2ms)뿐입니다. 약 100배 차이입니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">1 + 2 + 4 + … 은 2의 거듭제곱 빼기 1이죠!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 0.19초는 짧은 음절 하나 정도입니다. 높이와 모음은 이어 갈 수 있지만 문장 전체의 억양은 못 봅니다. 그래서 WaveNet은 글자·높이 같은 "조건"을 따로 받습니다.</div>
+    <div><b>소리 작업에서는</b> "인과"는 실시간 생성의 필수 조건입니다. 미래를 봐야 하는 모델은 말을 다 듣기 전에 시작할 수 없습니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>층 수와 팽창 방식을 바꿔 맨 위 출력 한 칸이 보는 입력 범위(색칠된 칸)를 보세요.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>시야가 넓을수록 좋으니 팽창을 계속 두 배로 키우면 되겠죠! 2,048, 4,096 …</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>팽창이 시야보다 커지면 사이 칸은 누가 봐? 색칠이 띄엄띄엄해지는지 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>맨 위 출력(주황) 한 칸이 보는 입력(초록) — 아래가 입력, 위로 갈수록 깊은 층</h4>
+    <canvas id="dcCv" width="900" height="300" aria-label="팽창 인과 합성곱의 수용 영역"></canvas>
+    <div class="ctl"><span>층 수</span><button data-dl="3">3</button><button data-dl="4" class="on">4</button><button data-dl="5">5</button><span>방식</span><button data-dm="dil" class="on">팽창 (1, 2, 4, …)</button><button data-dm="std">팽창 없음 (1, 1, 1, …)</button><button data-dm="gap">건너뛰기만 (2, 4, 8, …)</button></div>
+    <div class="out" id="dcOut"></div>
+  </div>
+  <p><b>풀이.</b> 팽창 방식에서는 층이 하나 늘 때마다 시야가 두 배가 되고, 시야 안의 모든 칸이 빠짐없이 이어집니다. 팽창 없이 쌓으면 시야가 층 수만큼만 늘어납니다. 첫 층부터 간격을 2로 시작하면(건너뛰기만) 시야는 넓지만 홀수 칸을 하나도 못 봅니다. 그래서 팽창은 반드시 1부터 시작해 두 배씩 늘립니다. 오른쪽 끝 너머(미래)는 어느 경우에도 색칠되지 않습니다. 이것이 인과입니다.</p>
+  <p class="limit">이 단계의 한계: 구조는 알았지만, 이 신경망이 정말 소리를 배울 수 있는지는 직접 학습시켜 봐야 압니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>for d in [1, 2, 4, 8, 16, 32, 64, 128, 256, 512] * 3:
+    h = torch.tanh(conv_f(x, dilation=d)) * torch.sigmoid(conv_g(x, dilation=d))   # 문(gate) 달린 활성화
+    x = x + res(h); skip += sk(h)                                                  # 잔차·건너뛰기 연결</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">확인 질문. 필터 폭 2, 팽창 1·2·4·8 네 층의 시야는?</div>
+    <div class="opts"><button>16표본</button><button>5표본</button><button>8표본</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>1 × (1 + 2 + 4 + 8) + 1 = 16표본입니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">단계 4</span><span class="badge">방법: 자기회귀 신경망 학습 · 표본 뽑기</span><span class="badge">3회차 단계 2·5회차 단계 1과 연결</span>
+  <h2>작은 WaveNet을 직접 학습하기</h2>
+  <p>박사가 묻습니다. "앞 표본 40개를 보고 다음 표본의 칸(64칸 중 하나)을 맞히는 신경망을 배우게 한 뒤, 맞힌 값을 다시 입력으로 넣으며 계속 이어 가면 무슨 소리가 날까요?" 이것이 <b>자기회귀 생성</b>입니다. 진짜 WaveNet보다 수만 배 작은 망이지만, 원리는 같습니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이렇게 배우고 만드나</h4>
+      <p>문제: 선형 예측(단계 2)은 곱하고 더하기만 해서 펄스의 시점과 숨소리를 맞히지 못했습니다.</p>
+      <p>해법: ① 학습: 시아의 "아" 1.2초(8kHz, 9,600표본)에서 "앞 40개 → 다음 칸" 짝을 만들어 3회차처럼 교차 엔트로피로 배웁니다. ② 생성: 처음 40개만 주고, 신경망이 낸 확률대로 칸을 하나 뽑아(5회차 난수) 이어 붙이기를 4,000번 되풀이합니다.</p>
+      <p><b>쉽게 말하면:</b> 끝말잇기를 배운 다음, 자기가 한 말에 자기가 이어 말하는 것입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">"온도"를 바꾸면 뭐가 달라져요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 지수함수, 확률</p>
+      <div class="eq">뽑을 확률 ∝ (신경망 확률)<sup>1/온도</sup></div>
+      <table>
+        <tr><td>온도 &lt; 1</td><td>큰 확률은 더 크게: 안전하지만 단조로움.</td></tr>
+        <tr><td>온도 = 1</td><td>배운 확률 그대로.</td></tr>
+        <tr><td>온도 &gt; 1</td><td>확률을 평평하게: 다양하지만 잡음 섞임.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 두 칸의 확률이 0.8, 0.2일 때 온도 0.5 → 0.8², 0.2² = 0.64, 0.04 → 합으로 나누면 <b>0.94, 0.06</b>.</p>
+        <p>온도 2 → √0.8, √0.2 = 0.894, 0.447 → <b>0.67, 0.33</b>. 같은 신경망이 온도에 따라 대담해지거나 조심스러워집니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">4회차 빔 탐색처럼, 고르는 방식이 결과를 바꾸는군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 챗봇의 "창의성" 설정도 같은 온도입니다. 글자 대신 소리 표본을 뽑는다는 것만 다릅니다.</div>
+    <div><b>소리 작업에서는</b> 자기회귀 생성은 표본마다 신경망을 한 번씩 돌려야 해서 느립니다. 16kHz 1초면 16,000번을 차례로 계산합니다. 이 느림이 단계 5·6의 GAN 보코더가 나온 이유입니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>학습 단추를 누르고 손실이 내려가는 것을 보세요. 그다음 온도를 바꿔 생성해 듣고, 원래 "아"와 비교합니다.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>손실이 내려갔으니 생성한 소리도 원래와 똑같을 겁니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>학습 때는 늘 진짜 앞 표본을 봤어. 생성 때는 자기가 만든 걸 봐. 그 차이가 어디서 드러나는지 들어 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>학습 손실(왼쪽)과 생성한 파형(오른쪽, 위: 원래 · 아래: 생성)</h4>
+    <canvas id="arCv" width="900" height="300" aria-label="자기회귀 신경망 학습 곡선과 생성 파형"></canvas>
+    <div class="ctl"><span>배울 목소리</span><button data-arw="sia" class="on">시아</button><button data-arw="haru">하루</button><button data-arw="moa">모아</button><button id="arTrain">학습 (8바퀴)</button></div>
+    <div class="ctl"><span>온도</span><button data-art="0.5">0.5</button><button data-art="1" class="on">1.0</button><button data-art="1.5">1.5</button><button id="arGen">생성해서 듣기 (0.5초)</button><button id="arOrig">원래 "아" 듣기</button></div>
+    <div class="out" id="arOut">학습 단추를 누르세요. 컴퓨터에 따라 2~5초 걸립니다.</div>
+  </div>
+  <p><b>풀이.</b> 학습이 끝나면 생성한 소리도 원래와 같은 높이(자기상관으로 잰 주기)로 이어집니다. 신경망이 펄스 간격을 배운 것입니다. 온도 0.5는 깨끗하지만 조금 단조롭고, 1.5는 숨소리 같은 잡음이 많이 섞입니다. 원래 "아"는 높이가 서서히 내려가는데, 생성한 소리는 대개 한 높이에 머뭅니다. 신경망은 앞 40개(5ms)만 보므로 "지금 소리가 시작한 지 몇 초째인지"를 모릅니다. 멀리 보는 눈(단계 3)과 조건(글자·높이)이 필요한 까닭입니다.</p>
+  <p class="limit">이 단계의 한계: 표본을 하나씩 만드니 느리고, 배운 재료(규칙 목소리의 "아" 하나)보다 나아질 수 없습니다. 한 번에 파형 전체를 만들면서도 진짜 같은 소리를 내게 하는 다른 학습법이 있습니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>logits = net(prev_40)                            # 64칸 점수
+p = softmax(logits / temperature); k = rng.choice(64, p=p)
+history.append(decode(k))                         # 만든 표본을 다시 입력으로</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">확인 질문. 자기회귀 생성이 느린 까닭은?</div>
+    <div class="opts"><button>신경망이 커서</button><button>μ-law 계산이 복잡해서</button><button>앞 표본을 만들어야 다음 표본을 만들 수 있어 차례로 계산해야 해서</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>표본 하나하나가 앞 표본에 기대므로 한꺼번에 계산할 수 없습니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">단계 5</span><span class="badge">방법: 생성적 적대 신경망(GAN, 2014)</span>
+  <h2>겨루며 배우기 — GAN</h2>
+  <p>박사가 묻습니다. "위조지폐범과 감별사가 겨루면 둘 다 점점 실력이 늘지요. 이 겨루기로 소리를 배울 수 있을까요?" GAN은 <b>생성자</b>(잡음을 받아 가짜를 만듦)와 <b>판별자</b>(진짜·가짜를 가림)를 동시에 학습합니다. 생성자는 정답 표본을 하나씩 맞히는 대신 "판별자를 속이기"를 배우므로, 한 번에 전체를 만들 수 있습니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 자기회귀(단계 4)는 느리고, 표본마다 "평균적인 답"을 맞히려다 보니 소리가 흐려지기 쉽습니다.</p>
+      <p>해법: 판별자가 "진짜 같은가"를 점수로 알려 주면, 생성자는 그 점수를 높이는 쪽으로 고칩니다. 평균이 아니라 진짜 분포의 어느 한 점처럼 또렷한 결과를 냅니다. 여기서는 1차원 숫자(하루의 음절 높이)로 원리만 봅니다.</p>
+      <p><b>쉽게 말하면:</b> 선생님이 정답을 알려 주는 대신 "아직 티가 나"라고만 말해 주는데, 그 말을 듣고 계속 고치다 보면 진짜와 구별이 안 되게 되는 것입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">판별자는 무엇을 줄이고, 생성자는 무엇을 줄여요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 로그, 확률</p>
+      <div class="eq">판별자 손실 = −log D(진짜) − log(1 − D(가짜)), &nbsp; 생성자 손실 = −log D(가짜)</div>
+      <table>
+        <tr><td>D(x)</td><td>판별자가 "진짜일 확률"이라고 낸 값(0 ~ 1).</td></tr>
+        <tr><td>판별자</td><td>진짜엔 1, 가짜엔 0을 내고 싶음.</td></tr>
+        <tr><td>생성자</td><td>자기 가짜에 판별자가 1을 내게 하고 싶음.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> D(진짜) = 0.9, D(가짜) = 0.2면 판별자 손실 = −ln 0.9 − ln 0.8 = 0.105 + 0.223 = <b>0.33</b>, 생성자 손실 = −ln 0.2 = <b>1.61</b>.</p>
+        <p>균형점에서는 판별자가 어느 쪽에도 0.5를 냅니다. 그때 판별자 손실은 2 × ln 2 ≈ <b>1.39</b>입니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">둘 다 이기려고 하니 손실이 끝까지 0이 안 되는군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 성대모사 연습을 친구 앞에서 하며 "닮았다·안 닮았다"만 듣고 고치는 것과 같습니다. 친구의 귀도 점점 예민해집니다.</div>
+    <div><b>소리 작업에서는</b> GAN 학습은 불안정하기로 유명합니다. 생성자가 진짜의 일부(한 봉우리)만 흉내 내는 "모드 붕괴"가 대표적입니다. HiFi-GAN은 판별자를 여러 개 두고 다른 손실을 보태 이를 줄였습니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>진짜 데이터는 하루 음절 높이의 분포(봉우리 두 개)입니다. 생성자는 정규 잡음 하나를 받아 높이를 하나 냅니다. 학습을 돌려 막대그래프가 어떻게 바뀌는지 보세요.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>판별자 손실이 0이 되면 학습 성공입니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>판별자 손실이 0이면 판별자가 다 알아챈다는 뜻이야. 그게 생성자한테 좋은 일이야?</p></div>
+  </div>
+  <div class="panel">
+    <h4>진짜 높이 분포(회색)와 생성자가 만든 분포(파랑), 판별자 점수 D(x)(주황 곡선)</h4>
+    <canvas id="gnCv" width="900" height="300" aria-label="1차원 GAN 학습"></canvas>
+    <div class="ctl"><button id="gnRun">학습 3,000걸음</button><button id="gnReset">처음부터</button><button id="gnPlay">생성한 높이로 "아" 여덟 번 듣기</button></div>
+    <div class="out" id="gnOut"></div>
+  </div>
+  <p><b>풀이.</b> 처음에 생성자는 가운데 근처 좁은 범위만 냅니다. 판별자가 그곳을 "가짜"로 찍으면(주황 곡선이 내려감), 생성자는 진짜가 많은 두 봉우리 쪽으로 옮겨 갑니다. 학습이 끝나면 두 봉우리에 거의 반반씩 나눠 서고, 판별자 점수는 0.5 근처로 평평해집니다. 판별자 손실은 0이 아니라 약 1.39(2 ln 2) 근처에 머뭅니다. 겨루기가 균형에 닿았다는 신호입니다. 두 봉우리 사이에 다리처럼 이어진 값이 조금 남는 것은 잡음 하나를 연속으로 휘어 두 덩어리를 만들어야 하기 때문입니다.</p>
+  <p class="limit">이 단계의 한계: 숫자 하나가 아니라 수천 표본짜리 파형을 진짜처럼 만들려면, 판별자가 소리의 어떤 특징을 봐야 할지가 중요해집니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>d_loss = bce(D(real), 1) + bce(D(G(z).detach()), 0); d_opt.step()
+g_loss = bce(D(G(z)), 1); g_opt.step()       # 판별자를 속이는 쪽으로</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">확인 질문. GAN이 균형에 닿았을 때 판별자가 내는 값은?</div>
+    <div class="opts"><button>진짜에 1, 가짜에 0</button><button>어느 쪽에도 0.5 근처</button><button>어느 쪽에도 0</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>진짜와 가짜를 구별할 수 없게 되면 판별자는 반반(0.5)으로 답합니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">단계 6</span><span class="badge">방법: HiFi-GAN(2020) · 여러 주기 판별자</span>
+  <h2>HiFi-GAN — 주기를 보는 판별자</h2>
+  <p>박사가 묻습니다. "목소리는 펄스가 일정한 간격으로 되풀이되는 소리입니다. 판별자가 이 '되풀이'를 잘 보게 하려면?" HiFi-GAN은 파형을 주기 p마다 끊어 <b>2차원 그림으로 접은 뒤</b> 보는 판별자를 p = 2, 3, 5, 7, 11 다섯 개 둡니다(여러 주기 판별자, MPD). 생성자는 멜 스펙트로그램을 받아 256배로 늘려 파형을 한 번에 만듭니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 구조를 쓰나</h4>
+      <p>문제: 그냥 파형을 보는 판별자는 "주기가 정확히 맞는지" 같은 미세한 구조를 놓쳐, 생성 소리에 금속성 잡음이 남습니다.</p>
+      <p>해법: 길이 T인 파형을 (T/p) × p 그림으로 접으면, 같은 열에는 p칸 간격의 표본이 모입니다. 주기가 잘 맞는 소리는 열 방향으로 매끄럽습니다. 서로소인 p를 여럿 써서 여러 간격을 겹치지 않게 봅니다. 여기에 멜 스펙트로그램 차이(L1, 무게 45)와 판별자 중간층 차이(특징 맞추기)를 손실로 보탭니다.</p>
+      <p><b>쉽게 말하면:</b> 긴 천의 무늬를 볼 때, 일정한 폭으로 접어 겹쳐 보면 무늬가 반복되는지 한눈에 보이는 것과 같습니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">멜 한 조각이 표본 몇 개가 돼요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 곱셈, 서로소</p>
+      <div class="eq">늘리는 배수 = 8 × 8 × 2 × 2 = 256 = 멜 조각 간격(표본)</div>
+      <table>
+        <tr><td>8 × 8 × 2 × 2</td><td>HiFi-GAN V1의 네 단계 늘리기(전치 합성곱).</td></tr>
+        <tr><td>2, 3, 5, 7, 11</td><td>MPD의 주기. 서로소라 겹치는 간격이 적음.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 22,050Hz에서 멜 조각 간격 256표본 → 1초에 22,050 ÷ 256 ≈ <b>86조각</b>. 생성자는 조각 하나를 표본 256개로 펼칩니다.</p>
+        <p>주기 2와 4를 함께 쓰면 4칸 간격은 2칸 간격 판별자도 이미 봅니다. 2와 3은 최소공배수가 6이라 겹침이 적습니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">소수를 고른 데 이유가 있었군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 원 논문에서 HiFi-GAN V1은 사람이 매긴 자연스러움 점수(MOS) 4.36을 받았습니다. 같은 실험에서 실제 녹음은 4.45였습니다. 요즘 많은 TTS가 이 계열의 보코더를 씁니다.</div>
+    <div><b>소리 작업에서는</b> GAN 보코더는 표본을 한꺼번에 만들어 자기회귀보다 수백 배 빠릅니다. 대신 학습에 진짜 녹음 수십 시간과 GPU 며칠이 듭니다. 이 페이지에서는 판별자가 보는 "접은 그림"만 직접 봅니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>시아의 "아"를 주기 p로 접어 보세요. p가 펄스 간격과 맞으면 그림이 어떻게 보이나요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>p = 11이 제일 크니까 제일 잘 보일 겁니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>시아의 펄스 간격은 16kHz에서 약 70표본이야. 70으로 접은 그림과 비교해 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>파형을 주기 p로 접은 그림 (가로: 시간(p칸 묶음 번호) · 세로: 묶음 안의 자리 0 ~ p−1)</h4>
+    <canvas id="mpCv" width="900" height="280" aria-label="여러 주기 판별자의 접은 그림"></canvas>
+    <div class="ctl"><span>p</span><button data-mp="2">2</button><button data-mp="3">3</button><button data-mp="5">5</button><button data-mp="7">7</button><button data-mp="11" class="on">11</button><button data-mp="pitch">펄스 간격(약 70)</button><button data-mp="pitch1">펄스 간격 + 3</button></div>
+    <div class="out" id="mpOut"></div>
+  </div>
+  <p><b>풀이.</b> p가 펄스 간격과 정확히 맞으면 같은 열에 "펄스 뒤 같은 자리"의 표본이 모여 가로줄이 곧게 뻗습니다(열 방향으로 매끄러움). 간격에서 3칸만 어긋나도 줄이 비스듬히 기웁니다. 2·3·5·7·11 같은 작은 p는 펄스 간격과 맞지 않지만, p칸 건너 표본끼리의 관계(아주 높은 소리의 구조)를 봅니다. 높이마다 펄스 간격이 다르므로, 판별자는 한 가지 p가 아니라 여러 p로 접은 그림에서 "진짜다운 무늬"를 배웁니다.</p>
+  <p class="limit">이 단계의 한계: 보코더는 "멜 → 파형"만 합니다. 누구의 목소리인지는 앞 단계(멜을 만드는 모델)와 그 모델이 받는 "목소리 정보"가 정합니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>x = wav[: len(wav) // p * p].reshape(-1, p).T        # (p, T/p) 그림으로 접기
+loss_g = adv_loss + 2 * feature_matching + 45 * l1(mel(fake), mel(real))</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">확인 질문. HiFi-GAN V1에서 멜 한 조각은 파형 표본 몇 개로 펼쳐지나?</div>
+    <div class="opts"><button>256개</button><button>80개</button><button>22,050개</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>8 × 8 × 2 × 2 = 256배로 늘립니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">단계 7</span><span class="badge">방법: 목소리 공간(화자 임베딩의 생각)</span>
+  <h2>목소리 공간 — 세 캐릭터는 점 세 개</h2>
+  <p>박사가 묻습니다. "여러 사람의 목소리를 한 모델로 만들 때, 모델에게 '누구'를 어떻게 알려 줄까요?" 다화자 TTS는 사람마다 숫자 줄(<b>화자 임베딩</b>, 보통 수백 칸)을 하나씩 두고, 그 숫자를 바꾸면 목소리가 바뀝니다. 우리 세 캐릭터는 이미 숫자 일곱 개(높이, 높낮이 폭, 포먼트 배율, 밝기, 숨의 양·색, 빠르기)로 정해져 있습니다. 이것을 작은 목소리 공간으로 봅니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 공간으로 보나</h4>
+      <p>문제: "하루와 모아의 중간 목소리", "셋 누구와도 겹치지 않는 넷째 목소리"를 말로 주문하기는 어렵습니다.</p>
+      <p>해법: 목소리를 공간의 점으로 두면 중간은 두 점 사이의 점, 새 목소리는 세 점에서 충분히 먼 점입니다. 신경망 TTS의 화자 임베딩도 같은 방식으로 섞거나 새로 뽑습니다. 다만 그 칸들의 뜻을 사람이 읽을 수 없다는 점이 다릅니다.</p>
+      <p><b>쉽게 말하면:</b> 물감 세 통의 색 번호를 알면, 섞은 색과 아직 없는 색의 번호를 계산할 수 있는 것과 같습니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">하루와 모아의 딱 중간 높이는 225Hz예요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 내분점, 로그, 기하평균</p>
+      <div class="eq">섞은 목소리 = (1 − t) × 하루 + t × 모아 &nbsp; (높이는 로그 눈금에서 섞음)</div>
+      <table>
+        <tr><td>t</td><td>0이면 하루, 1이면 모아, 0.5면 중간.</td></tr>
+        <tr><td>로그 눈금</td><td>귀는 높이를 비율로 들음(1회차 반음).</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 산술 중간 (250 + 200) ÷ 2 = 225Hz, 로그 중간 √(250 × 200) = √50,000 ≈ <b>223.6Hz</b>.</p>
+        <p>반음으로 보면 하루에서 12 × log₂(250/223.6) ≈ <b>1.93반음</b>, 모아까지도 1.93반음으로 똑같습니다. 225Hz는 하루 쪽으로 약간 치우칩니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">귀에게 공평한 중간은 기하평균이군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 게임 캐릭터 만들기에서 "목소리 높이·굵기" 막대를 움직이는 것이 이 공간 위를 걷는 일입니다.</div>
+    <div><b>소리 작업에서는</b> 새 가상 목소리를 뽑을 때는 기존 목소리(특히 실존 인물)와 충분히 떨어져 있는지 거리로 확인합니다. 단계 8에서 그 검사를 합니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>두 캐릭터 사이를 t 손잡이로 걸으며 같은 문장을 들어 보세요. "넷째 목소리 뽑기"도 눌러 보세요.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>무작위로 뽑으면 어떤 목소리든 새 목소리입니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>뽑힌 점이 하루 바로 옆이면 그게 새 목소리야? 거리를 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>목소리 공간 (가로: 높이, 로그 눈금 · 세로: 포먼트 배율(몸집) · 점 크기: 숨의 양)</h4>
+    <canvas id="vsCv" width="900" height="320" aria-label="세 캐릭터의 목소리 공간"></canvas>
+    <div class="ctl"><span>두 캐릭터</span><button data-vp="haru-moa" class="on">하루 – 모아</button><button data-vp="haru-sia">하루 – 시아</button><button data-vp="sia-moa">시아 – 모아</button></div>
+    <div class="slid"><span>t</span><input type="range" id="vsT" min="0" max="1" step="0.1" value="0.5" aria-label="섞는 비율"><b id="vsTo">0.5</b></div>
+    <div class="ctl"><button id="vsPlay">섞은 목소리로 듣기</button><button id="vsNew">넷째 목소리 뽑기</button><button id="vsNewPlay">뽑은 목소리 듣기</button></div>
+    <div class="out" id="vsOut"></div>
+  </div>
+  <p><b>풀이.</b> t를 움직이면 높이, 몸집, 숨, 빠르기가 함께 매끄럽게 바뀌어 두 캐릭터 "사이"의 목소리가 들립니다. 넷째 목소리 뽑기는 사람 목소리로 그럴듯한 범위 안에서 점을 뽑되, 세 캐릭터 모두와 표준화 거리 1.5 이상 떨어진 점만 받아들입니다. 너무 가까우면 다시 뽑습니다. 받아들여지기까지 몇 번 다시 뽑았는지도 보여 줍니다.</p>
+  <p class="limit">이 단계의 한계: 이 공간의 일곱 축은 우리가 정한 합성기 손잡이라 뜻이 분명합니다. 신경망의 화자 임베딩은 축의 뜻을 알 수 없어서, 섞은 결과가 엉뚱한 목소리가 되기도 합니다. 그리고 "이 목소리가 누구와 닮았나"는 손잡이 값이 아니라 실제 소리로 재야 합니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>z = (params - lo) / (hi - lo)                       # 축마다 0~1로 맞춤
+mix = (1 - t) * z_haru + t * z_moa                   # 섞기(높이는 로그로)
+ok = min(np.linalg.norm(new - z_c) / sd for z_c in (z_haru, z_sia, z_moa)) &gt;= 1.5</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">확인 질문. 100Hz와 400Hz의 "귀에 공평한" 중간 높이는?</div>
+    <div class="opts"><button>250Hz</button><button>200Hz</button><button>300Hz</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>√(100 × 400) = 200Hz. 두 높이 모두와 정확히 한 옥타브씩 떨어져 있습니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">단계 8</span><span class="badge">방법: 화자 특징 벡터 · 코사인 유사도</span><span class="badge">0회차 단계 6과 연결</span>
+  <h2>누구 목소리인가 — 화자 유사도</h2>
+  <p>박사가 묻습니다. "다른 문장을 말해도 하루 목소리는 하루 목소리로 들립니다. 이것을 숫자로 잴 수 있을까요?" 소리에서 문장 내용과 상관없이 "목소리 자체"를 담은 숫자 줄(<b>화자 특징 벡터</b>)을 뽑고, 두 벡터의 방향이 얼마나 같은지(코사인 유사도)를 잽니다. 8회차에서 우리 목소리가 실존 인물과 닮지 않았는지 확인할 때 쓰는 도구의 원리입니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 같은 사람이라도 문장마다 소리가 다르고, 다른 사람이라도 같은 문장이면 소리가 비슷합니다.</p>
+      <p>해법: 여기서는 단순하게, 말소리 구간 전체의 MFCC 평균(포먼트·밝기)과 높이의 평균·흔들림, 숨의 정도를 모아 벡터를 만듭니다. 문장 내용은 평균하면서 상당 부분 지워지고 목소리 습관이 남습니다. 실제 화자 인식은 이 역할을 신경망(d-vector, x-vector 등)이 배웁니다.</p>
+      <p><b>쉽게 말하면:</b> 여러 장의 사진을 겹쳐 평균 얼굴을 만들면 표정은 흐려지고 얼굴형만 남는 것과 같습니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">코사인 유사도는 어떻게 계산해요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 벡터의 내적, 삼각함수</p>
+      <div class="eq">유사도 = (a · b) ÷ (|a| × |b|) = cos(두 벡터 사이 각)</div>
+      <table>
+        <tr><td>a · b</td><td>칸끼리 곱해 모두 더한 값(내적).</td></tr>
+        <tr><td>|a|</td><td>벡터의 길이.</td></tr>
+        <tr><td>값</td><td>1이면 같은 방향, 0이면 무관, −1이면 반대.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> a = (1, 2), b = (2, 3): 내적 = 2 + 6 = 8, |a| = √5 ≈ 2.236, |b| = √13 ≈ 3.606 → 8 ÷ 8.062 ≈ <b>0.992</b>.</p>
+        <p>a = (1, 0), b = (0, 1)이면 내적 0 → 유사도 <b>0</b>(직각).</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">길이는 빼고 방향만 비교하는 거군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 은행·통신사의 "목소리로 본인 확인"이 이런 유사도를 기준값과 비교합니다. 최근에는 합성 목소리로 이를 속이려는 시도가 있어, 합성 음성 탐지도 함께 씁니다.</div>
+    <div><b>소리 작업에서는</b> 유사도 기준값은 도구와 특징마다 다릅니다. "0.8이면 같은 사람" 같은 숫자는 그 도구의 실험 결과가 있어야 뜻이 있습니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>세 캐릭터가 각각 다른 문장 세 개를 말한 소리 아홉 개의 유사도 표를 만들어 봅시다. 단계 7의 "섞은 목소리"도 넣어 봅니다.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>유사도 0.9 넘으면 같은 사람이라고 보면 되죠!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>다른 캐릭터끼리도 0.9를 넘는 칸이 있는지 봐. 기준은 표를 보고 정해야 해.</p></div>
+  </div>
+  <div class="panel">
+    <h4>화자 특징 벡터의 코사인 유사도 (밝을수록 비슷함)</h4>
+    <canvas id="svCv" width="900" height="380" aria-label="아홉 개 발화의 화자 유사도 표"></canvas>
+    <div class="ctl"><button id="svRun">아홉 문장 만들고 비교하기</button><button id="svMix">섞은 목소리(하루–모아 0.5) 넣기</button></div>
+    <div class="out" id="svOut">단추를 누르면 두 문장짜리 발화 아홉 개를 합성하고 비교합니다(몇 초).</div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI 판단 코너 — "유사도 0.95, 같은 사람입니다"라는 답을 들었을 때</h4>
+    <p style="margin:0">유사도 숫자 하나로는 판단할 수 없습니다. 물어볼 것: "같은 사람끼리와 다른 사람끼리의 유사도가 각각 어떻게 퍼져 있나?"(이 표의 대각선 덩어리와 나머지), "특징을 어떻게 뽑았나?"(평균 내기 전에 전체 평균을 빼지 않으면 모든 칸이 0.9를 넘기도 합니다), "녹음 환경이 바뀌어도 같은가?" 그리고 우리처럼 합성기 손잡이로 만든 목소리는 같은 합성기의 다른 목소리와 "합성기 냄새"를 공유해 유사도가 높게 나올 수 있습니다.</p>
+  </div>
+  <p><b>풀이.</b> 같은 캐릭터끼리의 칸(대각선 근처 3 × 3 덩어리)이 밝고, 다른 캐릭터끼리는 어둡습니다. 같은 캐릭터끼리의 가장 낮은 칸이 다른 캐릭터끼리의 가장 높은 칸보다 높아, 두 무리가 겹치지 않습니다. 문장이 달라도 목소리 특징이 남는다는 뜻입니다. 문장을 한 문장씩만 쓰면 두 무리가 겹쳤습니다. 그래서 여기서는 두 문장씩(약 4초) 말하게 했습니다. 섞은 목소리는 모아와 가장 비슷하게 나옵니다. 그런데 단계 7의 손잡이 공간에서는 시아와 가장 가까웠습니다(거리 1.10). 손잡이 거리와 소리로 잰 유사도는 서로 다른 잣대입니다. 단, 이 특징은 우리 합성기의 손잡이를 잘 반영하도록 고른 것이라 성적이 좋게 나옵니다. 실제 사람 목소리의 화자 인식은 훨씬 어렵습니다.</p>
+  <p class="limit">이 단계의 한계: 유사도는 "비교할 대상"이 있어야 잴 수 있습니다. 우리 목소리가 실존 인물 누구와도 닮지 않았다는 것을 완전히 증명할 수는 없습니다. 8회차에서는 할 수 있는 확인(만든 과정의 기록, 공개 화자 인식 모델로의 비교 방법)과 그 한계를 함께 적습니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>emb = np.r_[mfcc[voiced].mean(0), np.log(f0[voiced]).mean(), np.log(f0[voiced]).std(), hnr]
+emb = (emb - mean_all) / sd_all                    # 모든 발화의 평균을 빼고 축마다 맞춤
+sim = emb_a @ emb_b / (np.linalg.norm(emb_a) * np.linalg.norm(emb_b))</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">확인 질문. 코사인 유사도가 0이면 두 벡터는?</div>
+    <div class="opts"><button>똑같다</button><button>정반대다</button><button>직각(서로 무관)이다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>cos 90° = 0. 방향이 서로 무관하다는 뜻입니다.</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>오늘의 목소리 — 목소리 공간에 세 점 찍기</h2>
+  <p>세 캐릭터의 일곱 손잡이 값을 목소리 공간의 좌표로 정리해 <a href="../../voices/voice_space.json">voice_space.json</a>에 저장했습니다. 축마다 사람 목소리로 그럴듯한 범위를 정하고 0~1로 맞춘 값입니다. 8회차의 최종 목소리는 이 좌표를 조건으로 받습니다.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>캐릭터</th><th>높이</th><th>높낮이 폭</th><th>몸집(포먼트)</th><th>밝기(기울기)</th><th>숨 양 · 색</th><th>빠르기</th><th>가장 가까운 캐릭터(표준화 거리)</th></tr>
+    <tr><td style="color:#0f8f84"><b>하루</b></td><td>250Hz</td><td>0.25</td><td>1.08</td><td>0.8</td><td>0.08 · 0.6</td><td>1.12</td><td id="vdHaru">시아</td></tr>
+    <tr><td style="color:#d6336c"><b>시아</b></td><td>230Hz</td><td>0.10</td><td>1.00</td><td>1.0</td><td>0.05 · 1.0</td><td>1.00</td><td id="vdSia">하루</td></tr>
+    <tr><td style="color:#5f3dc4"><b>모아</b></td><td>200Hz</td><td>0.12</td><td>0.95</td><td>1.2</td><td>0.28 · 1.5</td><td>0.88</td><td id="vdMoa">시아</td></tr>
+  </table></div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep07/haru_line.wav" data-label="하루: 소리를 듣는 기계, 소리를 만드는 기계."></div>
+    <div class="clip" data-src="../../audio/ep07/sia_line.wav" data-label="시아: 같은 문장"></div>
+    <div class="clip" data-src="../../audio/ep07/moa_line.wav" data-label="모아: 같은 문장"></div>
+    <div class="clip" data-src="../../audio/ep07/mix_haru_moa.wav" data-label="하루–모아 섞은 목소리(t = 0.5)"></div>
+    <div class="clip" data-src="../../audio/ep07/ar_sia_aa.wav" data-label="작은 자기회귀 신경망이 만든 시아의 '아'(8kHz)"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p><b>하루</b>제가 공간에서 제일 높고 몸집이 작은 쪽이에요. 밝은 느낌 그대로네요!</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="시아"><p><b>시아</b>저는 하루와 모아 사이지만 높낮이 폭이 가장 좁아서 또렷해요.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="모아"><p><b>모아</b>신경망이 만든 제 목소리는 언제 들어요?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>8회차입니다. 잡음에서 출발해 목소리를 되찾는 확산 모델로 세 사람의 최종 목소리를 만들고, 오늘 배운 유사도와 4회차 채점표로 함께 검사합니다.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>ahnboat.xyz에서 더 읽기</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>오늘의 단계</th><th>이어 읽을 해설</th><th>무엇을 더 볼 수 있나</th></tr>
+    <tr><td>단계 2</td><td><a href="https://adminmrobo.github.io/timeseries/">시계열 연구실</a></td><td>앞의 값으로 다음 값을 맞히는 자기회귀(AR) 모델</td></tr>
+    <tr><td>단계 3</td><td><a href="https://adminmrobo.github.io/CNN-neural-network-tutorial/">필터를 미끄러뜨리는 망 (CNN)</a></td><td>합성곱이 이웃을 보는 방식</td></tr>
+    <tr><td>단계 4</td><td><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/">신경망은 틀리면서 배운다</a></td><td>손실과 경사 하강법</td></tr>
+    <tr><td>단계 5·6</td><td><a href="https://adminmrobo.github.io/character_x_ai_generate/">생성편 · 그리는 손</a></td><td>그림을 만드는 GAN과 확산 모델</td></tr>
+    <tr><td>단계 8</td><td><a href="https://adminmrobo.github.io/ai_crime_lab/ch03.html">진짜인 듯 가짜인 세상 — 딥페이크의 위협</a></td><td>합성 목소리가 악용될 때와 막는 법</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>정리 — 다음 회차로 가는 다리</h2>
+  <div class="box soft">
+    <p style="margin-top:0">오늘의 질문은 <b>"규칙 대신 소리에서 배우게 하면 무엇이 달라지나?"</b>였습니다.</p>
+    <ol>
+      <li>답을 칸으로: μ-law 256칸(단계 1)</li>
+      <li>다음 표본 맞히기: 선형 예측 → 팽창 합성곱 → 작은 WaveNet(단계 2~4)</li>
+      <li>겨루며 배우기: GAN → HiFi-GAN의 주기 판별자(단계 5·6)</li>
+      <li>누구의 목소리: 목소리 공간과 화자 유사도(단계 7·8)</li>
+    </ol>
+    <p style="margin-bottom:0">8회차 「노이즈에서 목소리로」에서는 5회차에서 앞 과정만 본 확산 모델(DiffWave)을 거꾸로 돌려, 순수한 잡음에서 하루·시아·모아의 목소리를 되찾습니다. 그리고 최종 목소리를 Whisper 채점, 소리 분류, 높이 분포, 화자 유사도로 검사하고 voices/ 폴더에 확정합니다.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p><b>하루</b>표본 하나씩 맞히기, 진짜·가짜 겨루기. 신경망 목소리의 두 기둥이네요!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="주판봇"><p><b>주판봇</b>손실이 내려가도 소리가 원래와 똑같지는 않았습니다…</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="초파리"><p><b>초파리</b>학습 점수는 "배운 재료를 얼마나 따라 했나"야. 듣기 좋은지는 따로 들어 봐야 해.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="박사"><p><b>박사</b>오늘 내용이 많았다면 단계 4만 다시 돌려 보세요. "앞을 보고 다음을 맞히고, 맞힌 것을 다시 넣는다", 이 한 문장이 나머지의 출발점입니다.</p></div>
+  </div>
+  <p><a href="../../index.html">← 시리즈 목차로</a> · <a href="../06_rule_based_speech/index.html">← 6회차</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/07_neural_speech.ipynb">7회차 실습 노트북</a></p>
+</section>
+
+<footer>
+  <p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표</p>
+  <p>이 페이지의 소리는 모두 코드로 만들었습니다(<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep07.py">tools/make_audio_ep07.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_tts.py">tools/voice_tts.py</a>, CC0). 신경망 학습 재료도 코드로 만든 소리뿐이며, 사람 녹음은 쓰지 않았습니다.</p>
+  <p>참고: Atal, B. S. &amp; Hanauer, S. L. (1971). Speech Analysis and Synthesis by Linear Prediction of the Speech Wave. <i>JASA</i>, 50(2B), 637–655. · van den Oord, A. 외 (2016). WaveNet: A Generative Model for Raw Audio. <i>arXiv:1609.03499</i>. · Goodfellow, I. 외 (2014). Generative Adversarial Nets. <i>NeurIPS</i>. · Kong, J., Kim, J. &amp; Bae, J. (2020). HiFi-GAN: Generative Adversarial Networks for Efficient and High Fidelity Speech Synthesis. <i>NeurIPS</i>. · ITU-T G.711 (1972).</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="../../assets/js/voice-ml.js"></script>
+<script src="../../assets/js/voice-tts.js"></script>
+<script src="ep07.js"></script>
+</body>
+</html>

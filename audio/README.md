@@ -66,4 +66,14 @@
 |---|---|
 | haru_intro / sia_intro / moa_intro.wav | 세 캐릭터의 첫 자기소개 문장 |
 
+## ep07 (7회차)
+
+`python3 tools/make_audio_ep07.py` · 22.05kHz(자기회귀 예시는 8kHz) · `tools/neural_toy.py` · 좌표는 `voices/voice_space.json`
+
+| 파일 | 내용 |
+|---|---|
+| haru_line / sia_line / moa_line.wav | 세 캐릭터의 두 문장 발화(화자 유사도 비교용) |
+| mix_haru_moa.wav | 하루와 모아의 손잡이를 반씩 섞은 목소리 |
+| ar_sia_aa.wav | 작은 자기회귀 신경망이 표본을 하나씩 이어 만든 시아의 "아" |
+
 라이선스: 이 폴더의 코드 생성음은 CC0 1.0으로 공개합니다(LICENSE). 외부 음성을 더할 때는 그 파일의 원 라이선스를 따릅니다.
