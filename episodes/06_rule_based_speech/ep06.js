@@ -243,11 +243,13 @@
       var spans = strip(s);
       m.play(s, SR, function (jj) { spans.forEach(function (x, q) { x.classList.toggle("on", q === jj); }); }, endUnit);
     }
+    var FACE = { a: ["a", "아"], e: ["e", "에"], i: ["i", "이"], o: ["o", "오"], u: ["u", "우"], EIY: ["i", "이"], EAA: ["a", "아"], EUW: ["u", "우"] };
+    function face(unit) { var f = FACE[unit], im = $("#moFace img"); if (!f || !im) return; im.src = "../../assets/img/mouth_" + f[0] + ".webp"; im.alt = "하루가 모음 " + f[1] + "를 발음하는 입 모양"; }
     function key(row, unit, label, sub, say) {
       var b = document.createElement("button"); b.type = "button"; var ip = K.IPA[unit];
       b.innerHTML = label + "<small>[" + (ip ? ip[0] : "") + "]</small>"; if (sub) b.title = sub;
       b.addEventListener("click", function () {
-        m.set(unit); K.ctx();
+        m.set(unit); K.ctx(); face(unit);
         if (say.en) K.speakEn(say.en, voice()).then(function (s) { run(s, unit); }); else run(K.speak(say.ko, voice()), unit);
       });
       $(row).appendChild(b);

@@ -8,6 +8,7 @@
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <meta property="og:title" content="소리를 듣는 기계, 소리를 만드는 기계">
 <meta property="og:description" content="음성 인식과 생성을 규칙에서 딥러닝까지. 하루·시아·모아의 목소리를 처음부터 만드는 9회차 시리즈.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_series.webp">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/css/voice.css">
 <style>
@@ -16,11 +17,13 @@
 .act h3{margin:0 0 4px}
 .act p{margin:0;font-size:15px;color:var(--muted)}
 .eps{list-style:none;padding:0;margin:0}
-.eps li{display:grid;grid-template-columns:56px 1fr;gap:12px;border-bottom:1px solid var(--line);padding:14px 0}
+.eps li{display:grid;grid-template-columns:150px 1fr;gap:12px;border-bottom:1px solid var(--line);padding:14px 0}
 .eps .no{font-size:22px;font-weight:700;color:var(--navy);text-align:center}
 .eps .ti{font-weight:600;font-size:17px}
 .eps .ti a{color:var(--navy)}
 .eps .ds{font-size:14.5px;color:var(--muted)}
+.eps .th{display:block;width:140px;height:auto;border-radius:8px;margin-top:6px;border:1px solid var(--line)}
+@media(max-width:520px){.eps li{grid-template-columns:1fr}.eps .no{text-align:left}}
 .grp{margin:22px 0 4px;font-size:18px}
 .flow{font-family:"Times New Roman",serif;font-size:18px;text-align:center;color:var(--navy);background:var(--soft);border-radius:12px;padding:14px;line-height:2}
 @media(max-width:760px){.acts{grid-template-columns:1fr}}
@@ -33,6 +36,7 @@
   <h1>소리를 듣는 기계, 소리를 만드는 기계</h1>
   <p class="sub">규칙에서 딥러닝까지 — 하루·시아·모아의 목소리를 처음부터 만듭니다</p>
   <p class="by">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표 · v0.1(2026-12-18) · 회차를 차례로 채우는 중</p>
+  <img class="hero-img" src="assets/img/cover_series.webp" width="1600" height="900" alt="연구실 식구 열 명이 듣기(왼쪽 큰 귀)와 말하기(오른쪽 스피커)가 소리 물결로 이어진 연구실에 모여 있다">
 </header>
 
 <section>
@@ -78,21 +82,23 @@
   <h2>회차</h2>
   <h3 class="grp">기초 — 청음·발화에 함께 쓰는 수학</h3>
   <ul class="eps">
-    <li><div class="no">0</div><div><div class="ti"><a href="episodes/00_math_stats/index.html">소리를 읽는 수학·통계</a> <span class="badge live">공개</span></div><div class="ds">사인파, 데시벨, 복소수, 푸리에, 벡터, 베이즈, 정규분포, 자기상관, 마르코프 체인, 경사하강법 · 오늘의 목소리: 세 캐릭터의 높이 정하기</div></div></li>
+    <li><div class="no">0<img class="th" src="assets/img/cover_ep00.webp" width="160" height="90" alt="" loading="lazy"></div><div><div class="ti"><a href="episodes/00_math_stats/index.html">소리를 읽는 수학·통계</a> <span class="badge live">공개</span></div><div class="ds">사인파, 데시벨, 복소수, 푸리에, 벡터, 베이즈, 정규분포, 자기상관, 마르코프 체인, 경사하강법 · 오늘의 목소리: 세 캐릭터의 높이 정하기</div></div></li>
   </ul>
   <h3 class="grp" style="color:#0f8f84">청음 — 소리를 듣고 알아듣기 (1~4회차)</h3>
+  <img class="part-img" src="assets/img/banner_listen.webp" width="1200" height="675" alt="헤드폰을 쓰고 소리를 큰 귀로 받아들이는 하루·시아·모아와 X1·X2·X3 — 청음">
   <ul class="eps">
-    <li><div class="no">1</div><div><div class="ti"><a href="episodes/01_sound_is_numbers/index.html">소리는 숫자다</a> <span class="badge live">공개</span></div><div class="ds">파형·표본화·정리·프리엠퍼시스·창 함수·STFT·로그 멜·MFCC·증강 · 오늘의 목소리: 목표 음색을 스펙트로그램으로</div></div></li>
-    <li><div class="no">2</div><div><div class="ti"><a href="episodes/02_rule_based_listening/index.html">사람이 짠 규칙으로 듣기</a> <span class="badge live">공개</span></div><div class="ds">길이 맞추기·DTW·이름 인식기·HMM·Forward·Viterbi·Baum-Welch·잡음 시험 (Rabiner 1989) · 오늘의 목소리: F0로 세 목소리 구분 기준</div></div></li>
-    <li><div class="no">3</div><div><div class="ti"><a href="episodes/03_learning_to_listen/index.html">데이터로 듣기</a> <span class="badge live">공개</span></div><div class="ds">로지스틱 회귀·신경망·CTC 음소 인식기·약한 이름표 소리 분류를 브라우저에서 직접 학습 (CTC 2006, PANNs 2020) · 오늘의 목소리: "하루"를 CTC로 정렬</div></div></li>
-    <li><div class="no">4</div><div><div class="ti"><a href="episodes/04_whisper/index.html">어떤 소리도 알아듣는 기계</a> <span class="badge live">공개</span></div><div class="ds">68만 시간·30초 로그 멜·지시 토큰·어텐션·바이트 BPE·빔 탐색·WER/CER·환각 점검 (Whisper 2022) · 오늘의 목소리: Whisper 채점표와 사전 검사</div></div></li>
+    <li><div class="no">1<img class="th" src="assets/img/cover_ep01.webp" width="160" height="90" alt="" loading="lazy"></div><div><div class="ti"><a href="episodes/01_sound_is_numbers/index.html">소리는 숫자다</a> <span class="badge live">공개</span></div><div class="ds">파형·표본화·정리·프리엠퍼시스·창 함수·STFT·로그 멜·MFCC·증강 · 오늘의 목소리: 목표 음색을 스펙트로그램으로</div></div></li>
+    <li><div class="no">2<img class="th" src="assets/img/cover_ep02.webp" width="160" height="90" alt="" loading="lazy"></div><div><div class="ti"><a href="episodes/02_rule_based_listening/index.html">사람이 짠 규칙으로 듣기</a> <span class="badge live">공개</span></div><div class="ds">길이 맞추기·DTW·이름 인식기·HMM·Forward·Viterbi·Baum-Welch·잡음 시험 (Rabiner 1989) · 오늘의 목소리: F0로 세 목소리 구분 기준</div></div></li>
+    <li><div class="no">3<img class="th" src="assets/img/cover_ep03.webp" width="160" height="90" alt="" loading="lazy"></div><div><div class="ti"><a href="episodes/03_learning_to_listen/index.html">데이터로 듣기</a> <span class="badge live">공개</span></div><div class="ds">로지스틱 회귀·신경망·CTC 음소 인식기·약한 이름표 소리 분류를 브라우저에서 직접 학습 (CTC 2006, PANNs 2020) · 오늘의 목소리: "하루"를 CTC로 정렬</div></div></li>
+    <li><div class="no">4<img class="th" src="assets/img/cover_ep04.webp" width="160" height="90" alt="" loading="lazy"></div><div><div class="ti"><a href="episodes/04_whisper/index.html">어떤 소리도 알아듣는 기계</a> <span class="badge live">공개</span></div><div class="ds">68만 시간·30초 로그 멜·지시 토큰·어텐션·바이트 BPE·빔 탐색·WER/CER·환각 점검 (Whisper 2022) · 오늘의 목소리: Whisper 채점표와 사전 검사</div></div></li>
   </ul>
   <h3 class="grp" style="color:#5f3dc4">발화 — 소리를 만들어 말하기 (5~8회차)</h3>
+  <img class="part-img" src="assets/img/banner_speak.webp" width="1200" height="675" alt="입에서 소리 물결을 내보내는 하루·시아·모아와 믹서·입 모양 카드를 든 X1·X2·X3 — 발화">
   <ul class="eps">
-    <li><div class="no">5</div><div><div class="ti"><a href="episodes/05_noise/index.html">잡음은 소리의 원재료</a> <span class="badge live">공개</span></div><div class="ds">LCG·Box-Muller·Ziggurat로 잡음 만들기, Kasdin 1/f 색 잡음, 숨소리·ㅅ·ㅎ, 확산의 앞 과정 · 오늘의 목소리: 캐릭터별 숨소리 색</div></div></li>
-    <li><div class="no">6</div><div><div class="ti"><a href="episodes/06_rule_based_speech/index.html">규칙으로 말하기</a> <span class="badge live">공개</span></div><div class="ds">소스-필터, 모음 지도, VOT, 한글 발음 규칙(G2P), 운율, 규칙 기반 TTS, Griffin-Lim, Tacotron 정렬 · 오늘의 목소리: 세 캐릭터의 첫 자기소개</div></div></li>
-    <li><div class="no">7</div><div><div class="ti"><a href="episodes/07_neural_speech/index.html">신경망으로 말하기</a> <span class="badge live">공개</span></div><div class="ds">μ-law·LPC로 표본을 예측하고, 팽창 합성곱·자기회귀 신경망·GAN·MPD를 브라우저에서 돌려 본 뒤 하루·시아·모아의 목소리 공간을 만듭니다.</div></div></li>
-    <li><div class="no">8</div><div><div class="ti"><a href="episodes/08_diffusion_voices/index.html">노이즈에서 목소리로</a> <span class="badge live">공개</span></div><div class="ds">확산 모델을 거꾸로 돌려 잡음에서 세 캐릭터의 모음 주기를 되찾고, 걸음 수와 외움 문제를 실험한 뒤, 하루·시아·모아의 최종 목소리를 확정하고 검사합니다.</div></div></li>
+    <li><div class="no">5<img class="th" src="assets/img/cover_ep05.webp" width="160" height="90" alt="" loading="lazy"></div><div><div class="ti"><a href="episodes/05_noise/index.html">잡음은 소리의 원재료</a> <span class="badge live">공개</span></div><div class="ds">LCG·Box-Muller·Ziggurat로 잡음 만들기, Kasdin 1/f 색 잡음, 숨소리·ㅅ·ㅎ, 확산의 앞 과정 · 오늘의 목소리: 캐릭터별 숨소리 색</div></div></li>
+    <li><div class="no">6<img class="th" src="assets/img/cover_ep06.webp" width="160" height="90" alt="" loading="lazy"></div><div><div class="ti"><a href="episodes/06_rule_based_speech/index.html">규칙으로 말하기</a> <span class="badge live">공개</span></div><div class="ds">소스-필터, 모음 지도, VOT, 한글 발음 규칙(G2P), 운율, 규칙 기반 TTS, Griffin-Lim, Tacotron 정렬 · 오늘의 목소리: 세 캐릭터의 첫 자기소개</div></div></li>
+    <li><div class="no">7<img class="th" src="assets/img/cover_ep07.webp" width="160" height="90" alt="" loading="lazy"></div><div><div class="ti"><a href="episodes/07_neural_speech/index.html">신경망으로 말하기</a> <span class="badge live">공개</span></div><div class="ds">μ-law·LPC로 표본을 예측하고, 팽창 합성곱·자기회귀 신경망·GAN·MPD를 브라우저에서 돌려 본 뒤 하루·시아·모아의 목소리 공간을 만듭니다.</div></div></li>
+    <li><div class="no">8<img class="th" src="assets/img/cover_ep08.webp" width="160" height="90" alt="" loading="lazy"></div><div><div class="ti"><a href="episodes/08_diffusion_voices/index.html">노이즈에서 목소리로</a> <span class="badge live">공개</span></div><div class="ds">확산 모델을 거꾸로 돌려 잡음에서 세 캐릭터의 모음 주기를 되찾고, 걸음 수와 외움 문제를 실험한 뒤, 하루·시아·모아의 최종 목소리를 확정하고 검사합니다.</div></div></li>
   </ul>
 </section>
 

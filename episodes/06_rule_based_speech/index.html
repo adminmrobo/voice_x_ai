@@ -8,6 +8,7 @@
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <meta property="og:title" content="6회차 · 규칙으로 말하기">
 <meta property="og:description" content="글자 → 음소 → 길이·높낮이 → 소리. 규칙만으로 만든 한국어 말하기 기계와 Griffin-Lim, Tacotron.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep06.webp">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="../../assets/css/voice.css">
 <style>
@@ -16,6 +17,9 @@
 .txtin{width:100%;max-width:520px;font-size:17px;padding:8px 10px;border:1px solid #dfe4ea;border-radius:8px;font-family:inherit}
 #moText{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
 .mo-wrap{display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:16px;align-items:start}
+.mo-face{margin:8px 0 0;max-width:200px}
+.mo-face img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.mo-face figcaption{font-size:12px;color:var(--muted)}
 .mo-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
 .mo-row > span:first-child{font-size:13px;color:var(--muted);width:78px;flex:none}
 .mo-row button{font-size:15px;padding:5px 10px;min-width:44px}
@@ -34,6 +38,7 @@
   <h1>규칙으로 말하기</h1>
   <p class="sub">5회차까지 모은 재료(펄스, 잡음, 포먼트 필터)를 조립합니다. 한국어 발음 규칙과 높낮이 규칙을 더하면, 녹음 한 조각 없이 하루·시아·모아가 문장을 말합니다. 그리고 그 규칙을 사람이 짜는 대신 기계가 배우는 길(Tacotron)의 첫 생각을 봅니다.</p>
   <p class="by">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표 · v0.1(2026-12-19) · 기준 논문: Fant (1960), Klatt (1980), Griffin &amp; Lim (1984), Wang 외 Tacotron (2017)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep06.webp" width="1600" height="900" alt="입안 단면 모형의 혀를 건반으로 움직이는 하루, 입 모양을 그리는 작화선생, 옆의 X1·X2·X3">
 </header>
 
 <section>
@@ -329,6 +334,7 @@ syl, rules = g2p("국물이 신라면")                  # tools/voice_tts.py</c
 <section class="step" id="mouth">
   <span class="badge tag">더 보기</span><span class="badge">발화: 발음 기호 ↔ 입안 움직임(조음)</span>
   <h2>발음 기호와 혀 — 입안에서는 무슨 일이</h2>
+  <img class="part-img" src="../../assets/img/mouth_cutaway.webp" width="1200" height="675" alt="박사가 입안 단면 모형의 혀를 가리키고, X2가 목청에서 입까지 숨길을 따라 그리고, 하루가 혀 위치를 따라 해 본다" loading="lazy">
   <p>박사가 묻습니다. "[i]와 [u]라는 기호를 보면, 혀는 어디에 가 있어야 할까요?" 발음 기호는 소리의 이름표일 뿐입니다. 그 이름표 뒤에는 혀·입술·턱·여린입천장이 만드는 <b>입안의 모양</b>이 있습니다. 모양이 바뀌면 소리가 울리는 방(성도)이 바뀌고, 그래서 포먼트(F1·F2)가 바뀝니다.</p>
   <div class="pair">
     <div class="why">
@@ -362,7 +368,8 @@ syl, rules = g2p("국물이 신라면")                  # tools/voice_tts.py</c
   <div class="panel">
     <h4>발음 기호를 누르면 입안이 그 소리 모양으로 움직이고 소리가 납니다</h4>
     <div class="mo-wrap">
-      <div id="moBox" class="mo-box"></div>
+      <div><div id="moBox" class="mo-box"></div>
+        <figure class="mo-face" id="moFace"><img src="../../assets/img/mouth_a.webp" width="600" height="600" alt="하루가 모음 아를 발음하는 입 모양" loading="lazy"><figcaption>하루의 입 모양(정면) — 아·에·이·오·우</figcaption></figure></div>
       <div class="mo-keys">
         <div class="mo-row"><span>한국어 모음</span><span id="moV"></span></div>
         <div class="mo-row"><span>한국어 자음</span><span id="moC"></span></div>
