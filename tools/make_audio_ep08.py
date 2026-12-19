@@ -173,7 +173,7 @@ def final_part(V, report):
 
 
 def main():
-    V = load_voices()
+    V = load_voices(version="v5")
     report = {"note": "8회차 최종 목소리 검사표(tools/make_audio_ep08.py). 모든 소리는 코드로 만듦. 실존 인물 목소리와의 비교는 하지 않았다(비교할 녹음을 쓰지 않는다는 원칙). 대신 만든 과정 전체가 이 저장소의 코드와 voice_design.json에 기록되어 있다."}
     diffusion_part(V, report)
     final_part(V, report)
