@@ -177,3 +177,8 @@
   K.withEmotion = function (v, name) { var e = K.EMOTIONS[name] || K.EMOTIONS["기본"], o = {}, key; for (key in v) o[key] = v[key];
     o.f0 = v.f0 * e[0]; o.range = v.range * e[1]; o.speed = (v.speed || 1) * e[2]; o.tilt = v.tilt + e[3]; o.breath = Math.min(0.6, (v.breath || 0) + e[4]); return o; };
 })(window);
+/* v7 (2026-12-19): 새 기준 영상(사용자 직접 생성)의 목소리를 모아에 맞추고(voices/v7_reference.json), 하루는 그보다 나이 든 톤, 시아는 가장 어른스러운 톤. voices/voice_design.json v7와 같은 값 */
+(function (W) {
+  var K = W.VK; K.VOICES7 = {};
+  [["haru", 277, 0.45, 1.39, 0.3, 0.08], ["sia", 233, 0.4, 1.29, 0.55, 0.06], ["moa", 329, 0.78, 1.49, 0.0, 0.055]].forEach(function (r) { var o = {}, b = K.VOICES6[r[0]]; for (var key in b) o[key] = b[key]; o.f0 = r[1]; o.range = r[2]; o.scale = r[3]; o.tilt = r[4]; o.breath = r[5]; K.VOICES7[r[0]] = o; });
+})(window);

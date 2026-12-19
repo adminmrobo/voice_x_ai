@@ -40,7 +40,7 @@ def save(name, x):
 
 
 def main():
-    V = load_voices(); V5 = load_voices(version="v5")
+    V = load_voices(version="v6"); V5 = load_voices(version="v5")
     for c in V:
         save(f"{c}_intro.wav", speak(INTRO[c], V[c], sr=SR, seed=21)[0] * 0.9)
         a = speak("소리를 듣는 기계, 소리를 만드는 기계.", V5[c], sr=SR, seed=12)[0]

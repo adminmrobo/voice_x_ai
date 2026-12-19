@@ -248,7 +248,7 @@
   /* ---------- 맨 위: 목소리 공개 ---------- */
   function initReveal() {
     var EMO = [["기본", "neutral"], ["기쁨", "joy"], ["놀람", "surprise"], ["슬픔", "sad"], ["화남", "angry"], ["속삭임", "whisper"]];
-    $$(".emo").forEach(function (box) { var who = box.getAttribute("data-who"); EMO.forEach(function (e) { var b = document.createElement("button"); b.type = "button"; b.className = "pl"; b.textContent = e[0]; b.setAttribute("data-src", "../../audio/v6/" + who + "_" + e[1] + ".wav"); box.appendChild(b); }); });
+    $$(".emo").forEach(function (box) { var who = box.getAttribute("data-who"), lg = box.getAttribute("data-lang") || "en"; EMO.forEach(function (e) { var b = document.createElement("button"); b.type = "button"; b.className = "pl"; b.textContent = e[0]; b.setAttribute("data-src", "../../audio/v7/" + who + "_" + e[1] + "_" + lg + ".wav"); box.appendChild(b); }); });
     $$("#reveal .pl").forEach(function (b) { var label = b.textContent, au = null;
       b.addEventListener("click", function () {
         if (au && K.audioEl === au && !au.paused) { K.stop(); return; }
@@ -259,7 +259,7 @@
     btnGroup("[data-sw]", function (b) { who = b.getAttribute("data-sw"); });
     btnGroup("[data-se]", function (b) { emo = b.getAttribute("data-se"); });
     btnGroup("[data-sl]", function (b) { lang = b.getAttribute("data-sl"); var box = $("#sayText"); if (lang === "ko" && /^[\x00-\x7F]*$/.test(box.value)) box.value = "안녕하세요! 오늘도 같이 소리를 만들어 봐요."; if (lang === "en" && /[가-힣]/.test(box.value)) box.value = "Hello! Let's make some sounds together."; });
-    $("#sayGo").addEventListener("click", function () { var v = K.withEmotion(K.VOICES6[who], emo), txt = $("#sayText").value || "Hello!", opt = { seed: 1 + Math.floor(Math.random() * 1000) }, btn = $("#sayGo");
+    $("#sayGo").addEventListener("click", function () { var v = K.withEmotion(K.VOICES7[who], emo), txt = $("#sayText").value || "Hello!", opt = { seed: 1 + Math.floor(Math.random() * 1000) }, btn = $("#sayGo");
       K.ctx();
       if (lang === "ko") { K.play(K.speak(txt, v, opt).y, SR); return; }
       btn.textContent = "사전 내려받는 중…"; K.speakEn(txt, v, opt).then(function (s) { btn.textContent = "▶ 말하기"; K.play(s.y, SR); }).catch(function () { btn.textContent = "▶ 말하기"; }); });
