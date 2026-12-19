@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2회차 · 사람이 짠 규칙으로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계</title>
+<meta name="description" content="DTW로 빠르기가 다른 말을 맞추고, HMM의 Forward·Viterbi·Baum-Welch로 확률로 알아듣습니다. 하루·시아·모아의 이름을 알아듣는 작은 인식기를 페이지 안에서 직접 만들어 봅니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="2회차 · 사람이 짠 규칙으로 듣기">
+<meta property="og:description" content="DTW와 HMM으로 하루·시아·모아의 이름을 알아듣는 규칙 기반 인식기를 직접 만들어 봅니다.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.grid-toy{display:inline-grid;gap:3px;margin:8px 0;user-select:none}
+.grid-toy button{width:44px;height:38px;padding:0;font-size:13px;border-radius:6px;border:1px solid var(--line);color:var(--ink);background:#fff}
+.grid-toy button.path{background:var(--teal);color:#fff;border-color:var(--teal)}
+.grid-toy button.best{box-shadow:inset 0 0 0 3px var(--amber)}
+.grid-toy .hd{font-size:12px;color:var(--muted);display:grid;place-items:center}
+@media (max-width:520px){.grid-toy{gap:2px}.grid-toy button{width:32px;height:32px;font-size:12px}}
+.obs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.obs button{min-width:46px}
+table.alpha td,table.alpha th{text-align:center;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">소리를 듣는 기계, 소리를 만드는 기계</a> · 2회차 · <a href="../01_sound_is_numbers/index.html">← 1회차</a></div>
+  <h1>사람이 짠 규칙으로 듣기</h1>
+  <p class="sub">빠르기가 다른 말을 맞추는 DTW, 확률로 알아듣는 HMM. 하루·시아·모아의 이름을 알아듣는 작은 인식기를 직접 만듭니다.</p>
+  <p class="by">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표 · v0.1(2026-12-18) · 기준 논문: Rabiner (1989)</p>
+</header>
+
+<section>
+  <div class="box key">
+    <h3>처음 오신 분께 — 이 페이지를 3줄로</h3>
+    <ol class="three">
+      <li><b>무엇을:</b> 1회차에서 만든 MFCC 숫자로 "이 소리가 무슨 말인가"를 판단하는 두 가지 규칙 기반 방법(DTW, HMM)을 직접 돌려 봅니다.</li>
+      <li><b>왜 중요한가:</b> 1970~2000년대 음성 인식은 거의 모두 이 방법이었고, 지금의 딥러닝 인식기(CTC·Whisper)도 이 문제 정의를 그대로 물려받았습니다.</li>
+      <li><b>실제로는:</b> 깨끗한 소리에서는 잘 맞히지만 잡음에 약합니다. 그 약점을 숫자로 확인하는 것이 오늘의 마지막 실험입니다.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">코드와 수식을 몰라도 됩니다. 이 페이지의 "하루"·"시아"·"모아"는 모두 코드로 만든 소리이고, 세 캐릭터의 목소리 가안(v2)으로 말합니다.</p>
+    <details><summary>이 페이지에 나오는 영어 약어 풀이</summary>
+      <p style="margin:0">DTW(동적 시간 정합, 빠르기가 다른 두 줄을 맞추기) · HMM(은닉 마르코프 모델) · MFCC(멜 주파수 켑스트럼 계수) · CMN(특징의 평균 빼기) · SNR(신호 대 잡음비) · F0(기본 주파수, 목소리 높이) · EM(기댓값 최대화, 숨은 값을 짐작하며 배우기)</p>
+    </details>
+  </div>
+</section>
+
+<section id="why">
+  <h2>왜 규칙부터 볼까요</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>1회차에서 소리를 MFCC 숫자 줄로 바꿨지요. 오늘은 그 숫자 줄을 보고 "하루", "시아", "모아" 중 무엇인지 맞혀 봅니다.</p></div>
+    <div class="line"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p><b>하루</b>제 이름을 기계가 알아듣는다고요? 제가 빨리 말하면요?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>바로 그게 첫 번째 문제예요. 사람이 그 문제를 어떤 규칙으로 풀었는지 차례로 보겠습니다. 규칙의 한계를 알아야 3회차의 딥러닝이 왜 필요한지 보입니다.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>큰 그림 — 오늘 쌓을 순서</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① 같은 말도 길이가 다르다 → ② 프레임끼리 거리를 잰다 → ③ <b>DTW</b>로 늘이고 줄여 맞춘다 → ④ 이름 인식기를 만든다 → ⑤ 말을 <b>숨은 상태</b>의 사슬로 본다(HMM) → ⑥ 이 소리가 나올 확률(Forward) → ⑦ 가장 그럴듯한 상태 순서(Viterbi) → ⑧ 데이터로 확률을 배운다(Baum-Welch) → ⑨ 규칙의 한계</p>
+    <p style="margin-bottom:0">0회차의 <b>벡터와 거리</b>(단계 5)가 ①~④를, <b>베이즈·마르코프 체인·최대우도</b>(단계 6·9·10)가 ⑤~⑧을 받칩니다. Rabiner(1989)는 HMM의 세 문제를 평가·해독·학습으로 정리했고, 이 페이지의 ⑥⑦⑧이 그 세 문제입니다.</p>
+  </div>
+  <nav class="toc box soft" aria-label="단계 목차">
+    <b>오늘의 단계</b>
+    <ol>
+      <li><a href="#s1">같은 말, 다른 길이</a></li>
+      <li><a href="#s2">프레임 사이 거리표</a></li>
+      <li><a href="#s3">DTW — 늘이고 줄여 맞추기</a></li>
+      <li><a href="#s4">DTW 이름 인식기</a></li>
+      <li><a href="#s5">HMM — 숨은 상태의 사슬</a></li>
+      <li><a href="#s6">평가: Forward 알고리즘</a></li>
+      <li><a href="#s7">해독: Viterbi 알고리즘</a></li>
+      <li><a href="#s8">학습: Baum-Welch 알고리즘</a></li>
+      <li><a href="#s9">규칙 기반의 한계 — 잡음</a></li>
+    </ol>
+    <a href="#voice">→ 오늘의 목소리</a> · <a href="#links">→ ahnboat.xyz에서 더 읽기</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">단계 1</span><span class="badge">문제: 말의 빠르기</span>
+  <h2>같은 말, 다른 길이</h2>
+  <p>박사가 묻습니다. "하루가 '하루'를 빠르게 한 번, 느리게 한 번 말했습니다. 두 MFCC 줄을 한 칸씩 짝지어 비교하면 될까요?" 빠르게 말하면 조각 수가 줄고, 느리게 말하면 늘어납니다. <b>칸 수가 다르면 짝을 지을 수 없습니다.</b></p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이것이 문제인가</h4>
+      <p>문제: 사람은 같은 말을 매번 다른 빠르기로, 그것도 부분마다 다르게 늘였다 줄였다 합니다. 모음은 늘어나고 자음은 거의 그대로입니다.</p>
+      <p>순진한 해법: 짧은 쪽을 고르게 늘려 길이를 맞춥니다. 하지만 늘어난 부분이 모음뿐이라면 자음 자리가 어긋납니다.</p>
+      <p><b>쉽게 말하면:</b> 같은 노래를 다른 박자로 부른 두 녹음을 앞에서부터 1초씩 맞대면 가사가 어긋나는 것과 같습니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">조각이 몇 개씩 차이 나요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 비례식</p>
+      <div class="eq">조각 수 ≈ 말소리 길이 / 10ms</div>
+      <table>
+        <tr><td>10ms</td><td>1회차의 조각 이동 간격.</td></tr>
+        <tr><td>빠르기</td><td>1.4배 빠르면 길이는 1/1.4, 0.7배면 1/0.7.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 보통 빠르기 "하루"의 말소리는 0.5초, 조각 약 <b>50개</b>입니다.</p>
+        <p>1.4배 빠르면 0.5 / 1.4 ≈ 0.36초 → 약 <b>36개</b>, 0.7배면 0.5 / 0.7 ≈ 0.71초 → 약 <b>71개</b>. 36개와 71개는 한 칸씩 짝지을 수 없습니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">두 배 가까이 차이가 나네요. 그냥 겹치면 안 되겠어요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 천천히 쓴 서명과 빨리 쓴 서명은 모양이 같아도 획마다 걸린 시간이 다릅니다.</div>
+    <div><b>소리 작업에서는</b> 3막의 합성기도 같은 문제를 거꾸로 풉니다. 글자 하나에 소리 조각을 몇 개 줄지(길이 예측)가 합성의 핵심 문제입니다.</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep02/haru_says_haru_fast.wav" data-label="하루가 '하루' (1.4배 빠르게)"></div>
+    <div class="clip" data-src="../../audio/ep02/haru_says_haru.wav" data-label="하루가 '하루' (보통)"></div>
+    <div class="clip" data-src="../../audio/ep02/haru_says_haru_slow.wav" data-label="하루가 '하루' (0.7배 느리게)"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>짧은 쪽을 고르게 늘려서 맞대면 어떨까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>고르게 늘이면 완벽히 맞습니다! 같은 말이니까요!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>아래 그림에서 'ㄹ' 자리를 봐. 고르게 늘인 줄과 정말 같은 곳에 있어?</p></div>
+  </div>
+  <div class="panel">
+    <h4>빠른 "하루"(위)와 느린 "하루"(아래)의 MFCC 줄 — 회색 점선: 고르게 늘인 짝, 주황 선: 소리를 보고 맞춘 짝(3단계의 DTW)</h4>
+    <canvas id="lenCv" width="900" height="320" aria-label="빠른 하루와 느린 하루의 MFCC 히트맵과 고르게 늘인 짝"></canvas>
+    <div class="out" id="lenOut"></div>
+  </div>
+  <p><b>풀이.</b> 주황 선(소리를 보고 맞춘 짝)이 회색 점선(고르게 늘인 짝)과 조금씩 어긋납니다. 이 합성기는 모든 음소를 같은 비율로 줄였는데도, 앞뒤 무음 자르기와 경계를 부드럽게 잇는 부분 때문에 어긋남이 생깁니다. 실제 사람은 빠르게 말할 때 모음을 주로 줄이고 자음은 덜 줄이니 어긋남이 더 큽니다. 어디를 얼마나 늘일지는 <b>소리를 보고 정해야</b> 합니다.</p>
+  <p class="limit">이 단계의 한계: 짝을 어떻게 지을지 정하려면 먼저 "두 조각이 얼마나 닮았나"를 숫자로 알아야 합니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>a = mfcc(fast); b = mfcc(slow)       # (조각 수, 12)
+print(len(a), len(b))                # 서로 다른 길이</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">확인 질문. 같은 말을 두 배 느리게 하면 MFCC 조각 수는 대략?</div>
+    <div class="opts"><button>그대로</button><button>두 배로 는다</button><button>절반으로 준다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>조각은 10ms마다 하나씩이라, 길이가 두 배면 조각도 약 두 배입니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">단계 2</span><span class="badge">방법: 프레임 사이 거리</span><span class="badge">0회차 단계 5와 연결</span>
+  <h2>프레임 사이 거리표 — 모든 짝을 한 번에 재기</h2>
+  <p>박사가 묻습니다. "어느 조각끼리 짝을 지을지 모르면, 어떻게 할까요?" 답은 <b>가능한 모든 짝의 거리를 표로 만드는 것</b>입니다. 가로는 한 녹음의 조각, 세로는 다른 녹음의 조각, 칸의 값은 두 조각의 MFCC 거리입니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 1단계처럼 미리 짝을 정하면 틀릴 수 있습니다.</p>
+      <p>해법: 짝을 정하기 전에 모든 조합의 거리를 재 둡니다. 닮은 짝은 밝은 칸이 되고, 같은 말이면 밝은 칸이 왼쪽 아래에서 오른쪽 위로 이어진 띠를 이룹니다.</p>
+      <p><b>쉽게 말하면:</b> 두 도시의 모든 동네 쌍 사이 거리를 적은 표를 먼저 만들어 두는 일입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">숫자가 12개인 조각끼리 거리는 어떻게 재요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 피타고라스 정리의 확장</p>
+      <div class="eq">c(i, j) = √( Σ<sub>k</sub> (a<sub>i,k</sub> − b<sub>j,k</sub>)² )</div>
+      <table>
+        <tr><td>a<sub>i</sub></td><td>첫 녹음의 i번째 조각(MFCC 12개).</td></tr>
+        <tr><td>b<sub>j</sub></td><td>둘째 녹음의 j번째 조각.</td></tr>
+        <tr><td>k</td><td>MFCC 번호(1~12). 차이를 제곱해 모두 더합니다.</td></tr>
+        <tr><td>c(i, j)</td><td>거리표의 한 칸. 작을수록 닮았습니다.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 두 조각이 (1, 2)와 (4, 6)이면 √((4−1)² + (6−2)²) = √(9 + 16) = <b>5</b>.</p>
+        <p>숫자가 12개여도 같습니다. 12개 차이를 제곱해 더하고 제곱근을 씌웁니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">0회차의 목소리 지도에서 쓴 거리와 똑같네요. 축이 12개일 뿐이고요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 두 사람의 하루 일정을 시간대별로 모두 비교해 "같은 일을 한 시간대"를 찾는 표입니다.</div>
+    <div><b>소리 작업에서는</b> 1회차에서 녹음의 평균을 뺐듯, MFCC도 녹음마다 평균을 빼고(CMN) 거리를 잽니다. 마이크 차이가 줄어듭니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>"하루"와 "하루"의 거리표, "하루"와 "모아"의 거리표는 어떻게 다를까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>둘 다 숫자로 가득한 표니까 똑같아 보일 겁니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>밝은 칸이 한 줄로 이어지는지 봐. 비교 대상을 바꿔 가며.</p></div>
+  </div>
+  <div class="panel">
+    <h4>거리표: 가로 = 느린 "하루", 세로 = 비교할 말 (밝을수록 닮음)</h4>
+    <canvas id="costCv" width="900" height="440" aria-label="두 녹음의 프레임 사이 거리표와 최적 경로"></canvas>
+    <div class="ctl">
+      <button data-cmp="haru" class="on">빠른 "하루"</button>
+      <button data-cmp="sia">"시아"</button>
+      <button data-cmp="moa">"모아"</button>
+      <button id="costPath">DTW 경로 겹쳐 보기</button>
+    </div>
+    <div class="out" id="costOut"></div>
+  </div>
+  <p><b>풀이.</b> 같은 말끼리는 밝은 띠가 왼쪽 아래에서 오른쪽 위로 이어집니다. 기울기가 1이 아닌 것은 빠르기가 다르기 때문입니다. 다른 말이면 띠가 끊기거나 흐릿합니다. 이제 남은 일은 <b>띠를 따라 걷는 길</b>을 찾는 것입니다.</p>
+  <p class="limit">이 단계의 한계: 표는 만들었지만 어느 칸을 이어 걸을지는 아직 정하지 않았습니다. 칸이 수천 개라 모든 길을 다 해 볼 수는 없습니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>C = np.linalg.norm(a[:, None] - b[None], axis=2)   # 모든 짝의 거리</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">확인 질문. 같은 말을 같은 빠르기로 말했다면 밝은 띠는 어떤 모양일까요?</div>
+    <div class="opts"><button>대각선(기울기 1)</button><button>가로줄</button><button>띠가 없다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>i번째 조각이 j = i번째 조각과 닮았으니 대각선이 됩니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">단계 3</span><span class="badge">방법: DTW (동적 시간 정합)</span>
+  <h2>DTW — 늘이고 줄여 맞추기</h2>
+  <p>박사가 묻습니다. "거리표의 왼쪽 아래에서 오른쪽 위까지, 지나는 칸의 거리 합이 가장 작은 길은?" 길은 오른쪽·위·대각선으로만 갈 수 있습니다(시간은 거꾸로 가지 않으니까요). <b>모든 칸에 "여기까지 오는 가장 싼 값"을 적어 가면</b> 한 번에 답이 나옵니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 가능한 길은 칸 수에 따라 어마어마하게 많습니다(2단계의 한계).</p>
+      <p>해법: 어떤 칸에 오는 가장 싼 길은 "왼쪽·아래·왼쪽아래 칸 중 가장 싼 곳 + 이 칸의 거리"입니다. 왼쪽 아래부터 차례로 채우면 각 칸을 한 번씩만 계산합니다(동적 계획법).</p>
+      <p><b>쉽게 말하면:</b> 지하철 노선도에서 역마다 "여기까지 가장 빨리 오는 시간"을 적어 가며 목적지까지의 최단 시간을 구하는 일입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">D 안에 또 D가 있어요. 이게 계산이 돼요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 점화식(앞 항으로 다음 항 구하기)</p>
+      <div class="eq">D(i, j) = c(i, j) + min{ D(i−1, j), D(i, j−1), D(i−1, j−1) }</div>
+      <table>
+        <tr><td>c(i, j)</td><td>2단계 거리표의 칸 값.</td></tr>
+        <tr><td>D(i, j)</td><td>출발점에서 이 칸까지 오는 가장 싼 길의 합.</td></tr>
+        <tr><td>min</td><td>세 이웃 중 가장 작은 값.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> a = [1, 3, 4], b = [1, 1, 3, 4], 거리는 |aᵢ − bⱼ|.</p>
+        <p>첫 줄 D: 0, 0, 2, 5. 둘째 줄: 2, 2, <b>0</b>, 1. 셋째 줄: 5, 5, 1, <b>0</b>.</p>
+        <p>끝 칸이 <b>0</b>이므로 두 줄은 "빠르기만 다른 같은 모양"입니다. 길은 (1,1) → (1,2) → (2,3) → (3,4): a의 첫 값을 두 번 늘여 맞췄습니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">D가 앞에서 이미 구한 D를 쓰니까 계산이 되는 거군요!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 내비게이션의 최단 경로 찾기가 같은 원리(동적 계획법)입니다.</div>
+    <div><b>소리 작업에서는</b> 노래방 채점의 박자 맞추기, 두 낭독 녹음의 자막 시간 맞추기에도 DTW를 씁니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>아래 작은 표에서 직접 길을 그려 볼까요? 왼쪽 아래 칸부터 눌러 오른쪽 위까지.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>대각선으로 쭉 가면 최단입니다! 거리가 가장 짧은 선이니까요!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>짧은 선 말고 칸 값의 합이 작아야 해. 대각선으로 한 번, 밝은 띠를 따라 한 번 그려서 합을 비교해 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>DTW 길 손으로 그리기 — 칸 숫자는 두 줄의 거리 |aᵢ − bⱼ|</h4>
+    <div class="scroll"><div id="toyGrid" class="grid-toy" aria-label="DTW 손으로 그리기 격자"></div></div>
+    <div class="ctl">
+      <button id="toyUndo">한 칸 되돌리기</button>
+      <button id="toyReset">처음부터</button>
+      <button id="toyBest">정답 길 보기</button>
+    </div>
+    <div class="out" id="toyOut"></div>
+  </div>
+  <p><b>풀이.</b> 대각선으로만 가면 끝에 닿지 못하거나 비싼 칸을 지납니다. 가장 싼 길은 한 줄을 여러 칸 머물며(늘이기) 다른 줄을 따라잡습니다. 정답 길의 합이 작을수록 "빠르기만 다른 같은 모양"에 가깝습니다. DTW는 이 합(길이로 나눈 값)을 두 녹음의 <b>거리</b>로 씁니다.</p>
+  <p class="limit">이 단계의 한계: 두 녹음을 맞추는 법은 생겼습니다. 이제 "무슨 말인가"를 판단하려면 기준 녹음(본보기)과 비교해야 합니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>D = np.full((I+1, J+1), np.inf); D[0, 0] = 0
+for i in range(1, I+1):
+    for j in range(1, J+1):
+        D[i, j] = C[i-1, j-1] + min(D[i-1, j], D[i, j-1], D[i-1, j-1])</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">확인 질문. DTW의 길이 왼쪽으로(시간을 거꾸로) 갈 수 없는 이유는?</div>
+    <div class="opts"><button>계산이 느려져서</button><button>칸 값이 음수라서</button><button>말소리의 순서는 뒤바뀌지 않으니까</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>"하루"를 빠르게 말해도 "루하"가 되지는 않습니다. 순서를 지키며 늘이고 줄이기만 합니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">단계 4</span><span class="badge">방법: 본보기 비교(템플릿 매칭)</span>
+  <h2>DTW 이름 인식기 — 하루·시아·모아 알아듣기</h2>
+  <p>박사가 묻습니다. "본보기 녹음 세 개를 두고, 새 녹음과 DTW 거리가 가장 가까운 본보기를 고르면 인식기가 될까요?" 이것이 단어 몇 개짜리 초기 음성 인식기의 원리입니다. 본보기는 <b>하루가 보통 빠르기로 말한</b> 세 이름입니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 3단계는 두 녹음의 거리만 줍니다.</p>
+      <p>해법: 낱말마다 본보기를 하나씩 두고, 새 녹음과 모든 본보기의 DTW 거리를 재서 가장 가까운 낱말을 답합니다(최근접 이웃).</p>
+      <p><b>쉽게 말하면:</b> 처음 듣는 사람의 말을, 내가 아는 발음 몇 개와 하나씩 대어 보고 가장 비슷한 것을 고르는 일입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">argmin은 뭐예요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 최솟값 찾기</p>
+      <div class="eq">답 = argmin<sub>w</sub> DTW(새 녹음, 본보기<sub>w</sub>)</div>
+      <table>
+        <tr><td>w</td><td>후보 낱말(하루·시아·모아).</td></tr>
+        <tr><td>argmin</td><td>"값을 가장 작게 만드는 후보"를 고르라는 표시. 값이 아니라 후보 이름을 돌려줍니다.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 거리가 하루 3.1, 시아 7.4, 모아 6.2라면 min은 3.1이고 argmin은 <b>"하루"</b>입니다.</p>
+        <p>두 번째로 가까운 모아와의 차이(6.2 − 3.1 = 3.1)가 클수록 자신 있는 답입니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">min은 "얼마", argmin은 "누구"군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 옛 휴대폰의 "음성 다이얼"이 이름마다 녹음 한 번을 받아 두고 이렇게 비교했습니다.</div>
+    <div><b>소리 작업에서는</b> 8회차에서 완성한 세 목소리를 인식기로 다시 알아듣는지 검증합니다. 오늘이 그 검증기의 가장 단순한 판입니다.</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep02/haru_says_haru.wav" data-label="본보기: 하루가 '하루'"></div>
+    <div class="clip" data-src="../../audio/ep02/haru_says_sia.wav" data-label="본보기: 하루가 '시아'"></div>
+    <div class="clip" data-src="../../audio/ep02/haru_says_moa.wav" data-label="본보기: 하루가 '모아'"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>본보기는 하루 목소리뿐입니다. 모아가 느리게 말한 "시아"도 맞힐까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>목소리가 다르니 무조건 틀립니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>MFCC에서 평균을 뺐잖아. 말하는 사람과 빠르기를 바꿔 가며 직접 시험해 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>이름 인식기 — 시험할 녹음을 고르세요</h4>
+    <div class="ctl">
+      <span>말하는 사람</span><button data-who="haru" class="on">하루</button><button data-who="sia">시아</button><button data-who="moa">모아</button>
+    </div>
+    <div class="ctl">
+      <span>낱말</span><button data-wd="haru">하루</button><button data-wd="sia" class="on">시아</button><button data-wd="moa">모아</button>
+      <label>빠르기 <input type="range" id="recSp" min="0.6" max="1.6" step="0.1" value="1"><output id="recSpo"></output></label>
+    </div>
+    <canvas id="recCv" width="900" height="220" aria-label="세 본보기와의 DTW 거리 막대"></canvas>
+    <div class="ctl">
+      <button id="recPlay">시험 녹음 듣기</button>
+      <button id="recAll">27가지 모두 시험(사람 3 × 낱말 3 × 빠르기 0.7·1.0·1.4)</button>
+    </div>
+    <div class="out" id="recOut"></div>
+  </div>
+  <p><b>풀이.</b> 본보기가 하루 목소리 하나뿐인데도, 깨끗한 녹음에서는 다른 사람·다른 빠르기의 이름을 대부분 맞힙니다. MFCC가 높이(F0)보다 입 모양(포먼트)을 담고, 평균 빼기가 목소리 차이를 줄이고, DTW가 빠르기 차이를 흡수하기 때문입니다.</p>
+  <p class="limit">이 단계의 한계: 낱말마다 본보기를 따로 녹음해야 하고, 낱말이 수만 개가 되면 비교할 본보기도 수만 개가 됩니다. "하루"와 "하루야"처럼 비슷한 낱말을 나누는 기준도 없습니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>scores = {w: dtw(query, tpl[w]) for w in tpl}
+answer = min(scores, key=scores.get)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">확인 질문. DTW 인식기에서 낱말을 하나 더 알아듣게 하려면?</div>
+    <div class="opts"><button>DTW 식을 고친다</button><button>그 낱말의 본보기 녹음을 더한다</button><button>MFCC를 13개에서 14개로 늘린다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>본보기 비교 방식이라, 새 낱말마다 본보기가 필요합니다. 이 점이 큰 어휘에서 한계가 됩니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">단계 5</span><span class="badge">방법: HMM (은닉 마르코프 모델)</span><span class="badge">0회차 단계 6·9와 연결</span>
+  <h2>HMM — 숨은 상태의 사슬</h2>
+  <p>박사가 묻습니다. "본보기 녹음 하나 대신, '하루'라는 말이 <b>어떻게 생겼는지</b>를 확률로 적어 두면 어떨까요?" HMM은 말을 "보이지 않는 상태(음소)가 차례로 바뀌며, 상태마다 특징 숫자를 확률적으로 내놓는 과정"으로 봅니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 4단계의 본보기는 녹음 하나에 기대서, 그 녹음의 우연한 버릇까지 따라 합니다.</p>
+      <p>해법: 여러 녹음에서 "ㅏ 상태에서는 이런 MFCC가 자주 나온다", "ㅏ 다음에는 ㄹ이 온다"를 확률로 배워 둡니다. 세 가지 숫자 묶음이면 됩니다. ① 처음 상태 확률 π ② 상태 사이를 옮겨 갈 확률 A(전이) ③ 상태가 특징을 내놓을 확률 B(방출).</p>
+      <p><b>쉽게 말하면:</b> 창밖을 못 보는 방에서, 들어오는 사람의 우산(관측)만 보고 바깥 날씨(숨은 상태)를 짐작하는 일입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">λ = (π, A, B)라는 글자 묶음이 나왔어요.</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 조건부 확률, 독립시행의 곱</p>
+      <div class="eq">P(상태 길, 관측) = π<sub>s₁</sub>·b<sub>s₁</sub>(o₁) · a<sub>s₁s₂</sub>·b<sub>s₂</sub>(o₂) · …</div>
+      <table>
+        <tr><td>λ</td><td>"람다". 모델 하나(π, A, B 묶음)를 부르는 이름.</td></tr>
+        <tr><td>π<sub>s</sub></td><td>첫 상태가 s일 확률.</td></tr>
+        <tr><td>a<sub>ij</sub></td><td>상태 i 다음에 j가 올 확률(0회차의 전이 확률).</td></tr>
+        <tr><td>b<sub>j</sub>(o)</td><td>상태 j가 관측 o를 내놓을 확률.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 아래 장난감 모델(모음 V·자음 C, 관측은 영교차율 높음 H·낮음 L)에서, 상태 길 C → V, 관측 H, L의 확률은?</p>
+        <p>π<sub>C</sub> 0.6 × b<sub>C</sub>(H) 0.8 × a<sub>CV</sub> 0.6 × b<sub>V</sub>(L) 0.9 = <b>0.2592</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">한 칸씩 "옮겨 갈 확률 × 내놓을 확률"을 곱하는 거네요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 휴대폰이 걸음 수로 "걷는 중/뛰는 중/앉은 중"을 짐작하는 것도 같은 구조입니다.</div>
+    <div><b>소리 작업에서는</b> 실제 인식기는 음소마다 왼쪽→오른쪽 상태 3개, 방출은 MFCC에 대한 가우시안 혼합(GMM)을 씁니다. 오늘은 원리를 보려고 상태 2개, 관측 2종으로 줄였습니다.</div>
+  </div>
+  <div class="panel">
+    <h4>"하루"의 왼쪽→오른쪽 HMM(위)과 오늘 계산에 쓸 장난감 HMM(아래)</h4>
+    <svg id="hmmSvg" class="chart" viewBox="0 0 900 430" role="img" aria-label="하루 낱말 HMM 상태 전이도와 모음·자음 두 상태 장난감 HMM"></svg>
+    <p class="note" style="margin:8px 0 0">위: 상태마다 자기 자신으로 돌아오는 고리(머무르기)가 있어 빠르기 차이를 흡수합니다. DTW의 "늘이기"를 확률로 바꾼 셈입니다. 숫자는 설명용 예시입니다.</p>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>"ㅏ" 상태에 머무를 확률이 0.8이면, 평균 몇 조각 동안 "ㅏ"일까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>0.8이니까 0.8조각입니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>0회차 단계 9에서 구했잖아. 1 / (1 − 0.8).</p></div>
+  </div>
+  <p><b>풀이.</b> 머무를 확률 0.8이면 평균 1 / 0.2 = 5조각(50ms) 동안 그 상태에 있습니다. 상태 길이는 정해져 있지 않고 확률로 늘었다 줄었다 하니, 빠르기가 달라도 같은 모델이 설명할 수 있습니다.</p>
+  <p class="limit">이 단계의 한계: 모델은 그렸지만, 관측된 소리가 이 모델에서 나왔을 확률을 계산하려면 가능한 모든 상태 길을 더해야 합니다. 길은 조각 수에 따라 폭발적으로 늘어납니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>pi = np.array([0.4, 0.6])                  # V, C
+A  = np.array([[0.7, 0.3], [0.6, 0.4]])    # 전이
+B  = np.array([[0.9, 0.1], [0.2, 0.8]])    # 방출: (L, H)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">확인 질문. HMM에서 "숨은" 것은 무엇인가요?</div>
+    <div class="opts"><button>MFCC 숫자</button><button>녹음 파일</button><button>지금 어떤 음소(상태)인지</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>우리가 보는 것은 특징 숫자(관측)이고, 그 뒤의 음소 상태는 직접 보이지 않습니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">단계 6</span><span class="badge">HMM 문제 1: 평가</span><span class="badge">방법: Forward 알고리즘</span>
+  <h2>평가 — 이 소리가 이 모델에서 나올 확률</h2>
+  <p>박사가 묻습니다. "'하루' 모델, '시아' 모델, '모아' 모델이 있을 때, 새 소리를 가장 잘 설명하는 모델은?" 모델마다 <b>P(관측 | 모델)</b>을 구해 가장 큰 것을 고르면 됩니다. 문제는 모든 상태 길을 더해야 한다는 것인데, DTW처럼 표를 채워 가면 빠르게 됩니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 상태 2개, 조각 100개면 길이 2¹⁰⁰개입니다(5단계의 한계).</p>
+      <p>해법: 시각 t에 상태 j에 있을 "앞쪽 확률" α<sub>t</sub>(j)를 적어 둡니다. 다음 칸은 이전 칸들의 α에 전이 확률을 곱해 더하고, 방출 확률을 곱하면 됩니다. 길을 하나하나 세지 않고 칸마다 합쳐 갑니다.</p>
+      <p><b>쉽게 말하면:</b> 갈림길마다 "여기까지 올 수 있는 모든 경우의 수"를 적어 가는 계산입니다. DTW는 가장 싼 길만(min), Forward는 모든 길을 더합니다(Σ).</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">α에 첨자가 두 개나 붙었어요.</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 점화식, 확률의 덧셈·곱셈 정리</p>
+      <div class="eq">α<sub>t+1</sub>(j) = [ Σ<sub>i</sub> α<sub>t</sub>(i) · a<sub>ij</sub> ] · b<sub>j</sub>(o<sub>t+1</sub>)</div>
+      <table>
+        <tr><td>α<sub>t</sub>(i)</td><td>처음부터 t번째 관측까지 보고, t에 상태 i에 있을 확률.</td></tr>
+        <tr><td>Σ<sub>i</sub></td><td>직전 상태 i를 모두 더함.</td></tr>
+        <tr><td>P(O | λ)</td><td>마지막 시각의 α를 모두 더한 값.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 관측 H, L, L.</p>
+        <p>t=1: α(V) = 0.4 × 0.1 = 0.04, α(C) = 0.6 × 0.8 = 0.48.</p>
+        <p>t=2: α(V) = (0.04 × 0.7 + 0.48 × 0.6) × 0.9 = <b>0.2844</b>, α(C) = (0.04 × 0.3 + 0.48 × 0.4) × 0.2 = <b>0.0408</b>.</p>
+        <p>t=3: α(V) = 0.201204, α(C) = 0.020328 → P = <b>0.221532</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">8가지 길을 다 세지 않고 칸 6개만 계산했네요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 날씨 앱이 "오늘 오후에 비가 왔을 가능성"을 여러 시나리오를 합쳐 계산하는 것과 같습니다.</div>
+    <div><b>소리 작업에서는</b> 낱말 모델마다 P(관측 | 모델)을 구하고, 0회차의 베이즈 정리로 낱말의 사전 확률을 곱해 가장 큰 낱말을 답합니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>관측을 하나 더 붙이면 확률은 커질까요, 작아질까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>정보가 늘었으니 확률도 커집니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>1보다 작은 수를 계속 곱하는데? 관측을 늘려 가며 끝 칸 값을 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Forward 표 — 관측을 눌러 바꾸고, + / −로 길이를 조절하세요</h4>
+    <div class="obs" id="fwObs"></div>
+    <div class="ctl"><button id="fwAdd">+ 관측 더하기</button><button id="fwDel">− 관측 빼기</button></div>
+    <div class="scroll"><table class="t alpha" id="fwTable"></table></div>
+    <div class="out" id="fwOut"></div>
+  </div>
+  <p><b>풀이.</b> 관측이 늘수록 P(O | λ)는 계속 작아집니다. 1보다 작은 확률을 곱해 가기 때문입니다. 수백 조각이면 컴퓨터가 0으로 처리할 만큼 작아져서, 실제로는 로그를 씌워 더하기로 바꾸거나 칸마다 크기를 다시 맞춥니다. 모델끼리 <b>같은 관측에 대해</b> 비교하는 값이라는 점이 중요합니다.</p>
+  <p class="limit">이 단계의 한계: P(O | λ)는 "얼마나 그럴듯한가"만 알려 줍니다. 어느 조각이 어느 음소였는지(정렬)는 알려 주지 않습니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>alpha = pi * B[:, o[0]]
+for t in range(1, T):
+    alpha = (alpha @ A) * B[:, o[t]]
+P = alpha.sum()</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">확인 질문. Forward와 DTW의 가장 큰 차이는?</div>
+    <div class="opts"><button>Forward는 모든 길의 확률을 더하고, DTW는 가장 싼 길 하나만 고른다</button><button>Forward는 거리를, DTW는 확률을 쓴다</button><button>둘은 완전히 같다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>표를 채우는 방식은 닮았지만, Forward는 Σ(합), DTW는 min(최솟값)을 씁니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">단계 7</span><span class="badge">HMM 문제 2: 해독</span><span class="badge">방법: Viterbi 알고리즘</span>
+  <h2>해독 — 가장 그럴듯한 상태 순서</h2>
+  <p>박사가 묻습니다. "관측 H, L, L 뒤에 숨은 상태 순서는 무엇이었을까요?" Forward의 Σ를 <b>max</b>로 바꾸고, 칸마다 "어디서 왔는지"를 적어 두었다가 끝에서 거꾸로 따라가면 됩니다. 이것이 Viterbi 알고리즘이고, 인식 결과(음소 순서)를 내는 단계입니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 6단계는 확률 합만 주고, 어느 조각이 어느 음소인지 알려 주지 않습니다.</p>
+      <p>해법: 칸마다 "여기로 오는 가장 그럴듯한 길 하나"의 확률 δ와 그 직전 상태를 적습니다. 끝에서 가장 큰 칸부터 화살표를 거꾸로 따라가면 최선의 상태 순서가 나옵니다.</p>
+      <p><b>쉽게 말하면:</b> 발자국을 보고 "가장 그럴듯한 이동 경로 하나"를 되짚는 탐정의 추리입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">Forward 식에서 무엇이 바뀐 거예요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 최댓값, 점화식</p>
+      <div class="eq">δ<sub>t+1</sub>(j) = max<sub>i</sub> [ δ<sub>t</sub>(i) · a<sub>ij</sub> ] · b<sub>j</sub>(o<sub>t+1</sub>)</div>
+      <table>
+        <tr><td>δ<sub>t</sub>(j)</td><td>"델타". t에 상태 j로 끝나는 가장 그럴듯한 길 하나의 확률.</td></tr>
+        <tr><td>max<sub>i</sub></td><td>Σ 대신 가장 큰 것 하나.</td></tr>
+        <tr><td>되짚기</td><td>max를 준 i를 적어 두었다가 끝에서 거꾸로 따라감.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 관측 H, L, L.</p>
+        <p>t=1: δ(V) 0.04, δ(C) 0.48. t=2: δ(V) = max(0.04×0.7, <b>0.48×0.6</b>) × 0.9 = 0.2592 (C에서 옴), δ(C) = 0.0384.</p>
+        <p>t=3: δ(V) = max(<b>0.2592×0.7</b>, 0.0384×0.6) × 0.9 = <b>0.163296</b> (V에서 옴). 되짚으면 <b>C → V → V</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">"자음 하나 뒤에 모음이 길게", 그러니까 'ㅅ' 뒤에 '아' 같은 모양이네요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 휴대폰 자판이 오타를 고칠 때 "가장 그럴듯한 낱말 순서"를 찾는 계산에도 Viterbi가 쓰입니다.</div>
+    <div><b>소리 작업에서는</b> 합성 데이터를 만들 때도 Viterbi로 글자와 소리 조각을 맞춥니다(강제 정렬). 1회차에서 말한 "문장과 소리 구간 맞추기"가 이것입니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>각 시각에서 확률이 큰 상태만 골라 이으면 Viterbi와 같을까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>매 순간 최고를 고르면 전체도 최고입니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>그 길이 실제로 이어질 수 있는지 봐야지. 6단계의 관측을 바꿔 가며 격자 애니메이션을 돌려 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Viterbi 격자 — 6단계와 같은 관측을 씁니다</h4>
+    <canvas id="vitCv" width="900" height="300" aria-label="Viterbi 격자와 되짚은 최선의 상태 길"></canvas>
+    <div class="ctl"><button id="vitRun">격자 채우기 애니메이션</button></div>
+    <div class="out" id="vitOut"></div>
+  </div>
+  <p><b>풀이.</b> 칸마다 굵은 화살표 하나만 남기고, 끝에서 거꾸로 따라간 길이 답입니다. 매 순간 따로 고른 상태(그 시각 α가 가장 큰 상태)와 Viterbi 길이 다를 때가 있습니다. 따로 고르면 실제로는 일어나기 어려운 전이가 섞일 수 있기 때문입니다.</p>
+  <p class="limit">이 단계의 한계: π, A, B를 사람이 정했습니다. 실제 녹음에 맞는 숫자는 데이터에서 배워야 합니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>delta = pi * B[:, o[0]]; back = []
+for t in range(1, T):
+    s = delta[:, None] * A; back.append(s.argmax(0))
+    delta = s.max(0) * B[:, o[t]]</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">확인 질문. Viterbi가 칸마다 "어디서 왔는지"를 적어 두는 이유는?</div>
+    <div class="opts"><button>확률을 더하려고</button><button>끝에서 거꾸로 따라가 최선의 길 전체를 되찾으려고</button><button>계산을 두 번 하려고</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>끝 칸의 값만으로는 길을 모릅니다. 적어 둔 화살표를 되짚어야 상태 순서가 나옵니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">단계 8</span><span class="badge">HMM 문제 3: 학습</span><span class="badge">방법: Baum-Welch (EM)</span><span class="badge">0회차 단계 10과 연결</span>
+  <h2>학습 — 데이터로 확률을 맞추기</h2>
+  <p>박사가 묻습니다. "녹음은 많은데 어느 조각이 어느 음소인지 적힌 표는 없습니다. 그래도 π, A, B를 배울 수 있을까요?" Baum-Welch는 <b>지금 모델로 숨은 상태를 짐작하고</b>(기댓값), <b>그 짐작으로 숫자를 다시 센다</b>(최대화)를 되풀이합니다. 되풀이할 때마다 데이터의 우도가 줄지 않습니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 상태에 이름표가 없으니 "모음→자음이 몇 번" 같은 횟수를 직접 셀 수 없습니다(7단계의 한계).</p>
+      <p>해법: Forward(앞에서)와 Backward(뒤에서) 확률로 "t에 상태 i였을 확률"을 구하고, 그 확률을 0.7번, 0.3번처럼 <b>소수 횟수</b>로 세어 다시 비율을 냅니다.</p>
+      <p><b>쉽게 말하면:</b> 답안지 없이 시험지를 채점하는 일입니다. 지금 실력으로 답을 짐작하고, 그 짐작으로 공부하고, 다시 짐작합니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">ξ랑 γ는 처음 보는 글자예요.</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 비율, 가중평균</p>
+      <div class="eq">새 a<sub>ij</sub> = Σ<sub>t</sub> ξ<sub>t</sub>(i, j) / Σ<sub>t</sub> γ<sub>t</sub>(i),&nbsp;&nbsp; 새 μ<sub>j</sub> = Σ<sub>t</sub> γ<sub>t</sub>(j)·o<sub>t</sub> / Σ<sub>t</sub> γ<sub>t</sub>(j)</div>
+      <table>
+        <tr><td>γ<sub>t</sub>(i)</td><td>"감마". t에 상태 i였을 확률(소수 횟수 1번 분).</td></tr>
+        <tr><td>ξ<sub>t</sub>(i, j)</td><td>"크시". t에 i, t+1에 j였을 확률.</td></tr>
+        <tr><td>μ<sub>j</sub></td><td>"뮤". 상태 j가 내놓는 특징의 평균.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 짐작한 소수 횟수를 더해 보니 모음에서 떠난 횟수가 10번, 그중 모음으로 간 것이 7번이었다면 새 a<sub>VV</sub> = 7 / 10 = <b>0.7</b>.</p>
+        <p>특징값 0.1, 0.2, 0.6에 모음일 확률 1, 1, 0.5가 붙었다면 새 μ<sub>V</sub> = (0.1 + 0.2 + 0.3) / 2.5 = <b>0.24</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">확신이 없는 조각은 반만 세는 거군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 손님 영수증만 보고 "단골/뜨내기"를 나누는 가게 주인이, 나눈 결과로 기준을 고치고 다시 나누는 일과 같습니다.</div>
+    <div><b>소리 작업에서는</b> 1막 B의 딥러닝도 "숨은 정렬을 짐작하며 배우기"를 이어받습니다. 3회차의 CTC가 바로 Forward·Backward를 신경망 학습에 넣은 방법입니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>시아가 말한 "시아"의 영교차율 줄로 두 상태 HMM을 배워 봅시다. 처음 숫자는 엉터리로 줍니다.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>처음이 엉터리면 끝까지 엉터리입니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>"한 번 더 배우기"를 몇 번 눌러 보고, 우도 곡선이 어디로 가는지 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>"시아"의 영교차율(점)과 배운 상태(색) · 오른쪽: 되풀이마다 로그 우도</h4>
+    <canvas id="bwCv" width="900" height="320" aria-label="Baum-Welch 학습으로 바뀌는 상태 구분과 로그 우도 곡선"></canvas>
+    <div class="ctl"><button id="bwStep">한 번 더 배우기</button><button id="bwAuto">10번 배우기</button><button id="bwReset">처음 숫자로</button></div>
+    <div class="out" id="bwOut"></div>
+  </div>
+  <p><b>풀이.</b> 처음에는 두 상태의 평균이 거의 같아 구분이 흐릿하지만, 몇 번 되풀이하면 한 상태는 영교차율이 높은 'ㅅ', 다른 상태는 낮은 모음 쪽으로 갈라집니다. 로그 우도는 되풀이마다 올라가다 멈춥니다. 다만 Baum-Welch는 <b>가까운 봉우리</b>에서 멈출 수 있어서, 처음 숫자를 잘 주는 것도 실력입니다.</p>
+  <p class="limit">이 단계의 한계: 모델 구조(상태 수, 방출 분포 모양)와 특징(MFCC)은 여전히 사람이 정합니다. 배우는 것은 그 안의 숫자뿐입니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>from hmmlearn import hmm
+m = hmm.GaussianHMM(n_components=2, n_iter=20).fit(zcr.reshape(-1, 1))</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">확인 질문. Baum-Welch를 되풀이하면 데이터의 우도는?</div>
+    <div class="opts"><button>무조건 가장 좋은 값에 닿는다</button><button>오르내리며 흔들린다</button><button>줄지 않고 오르다가 어딘가에서 멈춘다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>EM은 우도를 줄이지 않지만, 가장 높은 봉우리가 아닌 가까운 봉우리에서 멈출 수 있습니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 9 ===== -->
+<section class="step" id="s9">
+  <span class="badge tag">단계 9</span><span class="badge">시험: 잡음 속 인식률</span><span class="badge">1회차 단계 9와 연결</span>
+  <h2>규칙 기반의 한계 — 잡음이 섞이면</h2>
+  <p>박사가 묻습니다. "4단계의 이름 인식기는 깨끗한 녹음에서 거의 다 맞혔습니다. 지하철에서도 그럴까요?" 1회차의 증강처럼 화이트노이즈를 SNR에 맞춰 섞고 27가지를 다시 시험합니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 시험을 하나</h4>
+      <p>문제: 본보기와 MFCC는 깨끗한 소리를 기준으로 만들었습니다.</p>
+      <p>확인: 잡음은 고음 쪽 멜 칸을 고르게 채워 MFCC 모양을 바꿉니다. 'ㅅ'처럼 넓게 퍼진 소리가 먼저 묻힙니다. 그 결과를 인식률로 잽니다.</p>
+      <p><b>쉽게 말하면:</b> 조용한 교실에서만 받아쓰기를 연습한 학생이 시끄러운 식당에서 시험을 보는 셈입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">인식률은 그냥 맞힌 개수예요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 비율, 백분율</p>
+      <div class="eq">인식률 = 맞힌 수 / 시험한 수 × 100%</div>
+      <table>
+        <tr><td>27</td><td>사람 3 × 낱말 3 × 빠르기 3가지.</td></tr>
+        <tr><td>우연</td><td>셋 중 하나를 마구 고르면 약 33%.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 27개 중 18개를 맞히면 18 / 27 = <b>66.7%</b>. 마구 고르는 33.3%의 두 배지만, 세 번에 한 번은 틀립니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">"우연보다 얼마나 나은가"도 같이 봐야겠네요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 음성 비서가 조용한 집에서는 잘 알아듣다가 차 안에서 자꾸 되묻는 것과 같습니다.</div>
+    <div><b>소리 작업에서는</b> 4회차의 Whisper는 68만 시간의 잡음 섞인 데이터로 이 약점을 넘었습니다. 8회차의 검증도 깨끗한 소리와 잡음 섞인 소리 양쪽에서 합니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>SNR을 40dB에서 0dB까지 내리며 인식률을 그려 봅시다.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>깨끗할 때 100%였으니 잡음이 있어도 90%는 넘습니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>단추 눌러서 막대를 직접 봐. 어떤 이름이 무엇으로 틀리는지도.</p></div>
+  </div>
+  <div class="panel">
+    <h4>잡음 세기별 DTW 이름 인식률 (27가지씩)</h4>
+    <canvas id="noiseCv" width="900" height="280" aria-label="SNR별 인식률 막대그래프"></canvas>
+    <div class="ctl"><button id="noiseRun">40·20·10·5·0dB 시험하기</button></div>
+    <div class="out" id="noiseOut">단추를 누르면 135번의 DTW 비교를 이 페이지에서 계산합니다(몇 초 걸립니다).</div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI 판단 코너 — "인식률 100%" 발표를 들었을 때</h4>
+    <p style="margin:0">같은 인식기가 깨끗한 소리에서는 100%, 10dB 잡음에서는 70% 아래로 내려갑니다. 인식률 숫자를 볼 때는 <b>"시험 소리가 실제로 쓰일 곳과 비슷한가?"</b>, <b>"우연(33%)보다 얼마나 나은가?"</b>, <b>"본보기를 만든 사람이 시험에도 들어갔나?"</b>를 함께 물어보세요. 이 시험에서도 하루 목소리는 본보기와 같은 사람이라 유리합니다.</p>
+  </div>
+  <p><b>풀이.</b> 잡음이 세질수록 "시아"가 다른 이름으로 틀리는 일이 먼저 생깁니다. 'ㅅ'은 잡음과 닮은 넓은 소리라 가장 먼저 묻히기 때문입니다. 규칙 기반 인식기는 사람이 고른 특징(MFCC)과 사람이 정한 구조(본보기, 상태 수)에 묶여 있어서, 잡음·억양·화자가 바뀌면 쉽게 깨집니다. <b>이 한계가 3회차의 딥러닝으로 넘어가는 이유</b>입니다.</p>
+  <p class="limit">이 회차의 한계: 오늘의 인식기는 낱말 세 개만 압니다. 문장 받아쓰기, 다양한 잡음, 수많은 화자는 3·4회차에서 다룹니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>for snr in [40, 20, 10, 5, 0]:
+    acc = np.mean([recognize(add_noise(x, snr)) == w for x, w in tests])</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">확인 질문. 세 낱말 인식기의 인식률이 35%라면?</div>
+    <div class="opts"><button>마구 고르는 것(약 33%)과 거의 같다</button><button>꽤 쓸 만하다</button><button>절반은 맞힌다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>후보가 셋이면 아무렇게나 골라도 33%입니다. 우연의 기준과 함께 봐야 합니다.</template>
+  </div>
+</section>
+
+<!-- ===== 오늘의 목소리 ===== -->
+<section id="voice">
+  <h2>오늘의 목소리 — F0로 세 목소리 구분 기준 정하기</h2>
+  <p>참고 영상에서 뽑은 분위기(하루 밝고 활기차게, 시아 차분하고 또렷하게, 모아 부드럽고 수줍게)에 맞춰 목소리 가안을 <b>v2</b>로 고쳤습니다. 오늘 만든 낱말 9개(세 사람 × 세 이름)에서 조각마다 F0를 재고, 사람별 분포를 상자그림으로 그립니다. 상자가 겹치지 않으면 F0만으로 세 목소리를 가를 수 있습니다.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>캐릭터</th><th>분위기</th><th>평균 높이</th><th>높이 폭</th><th>포먼트 배율</th><th>밝기·숨소리</th></tr>
+    <tr><td style="color:#0f8f84"><b>하루</b></td><td>밝음 · 활기 · 장난기</td><td>250Hz (v1 220)</td><td>±25% (넓게)</td><td>×1.08</td><td>밝게</td></tr>
+    <tr><td style="color:#d6336c"><b>시아</b></td><td>차분함 · 또렷함 · 당참</td><td>230Hz (v1 262)</td><td>±10% (좁게)</td><td>×1.00</td><td>보통</td></tr>
+    <tr><td style="color:#5f3dc4"><b>모아</b></td><td>부드러움 · 수줍음 · 따뜻함</td><td>200Hz (v1 196)</td><td>±12%</td><td>×0.95</td><td>어둡게, 숨소리 조금</td></tr>
+  </table></div>
+  <div class="clips" id="voiceClips"></div>
+  <div class="panel">
+    <h4>사람별 F0 분포 상자그림과 구분 기준선</h4>
+    <canvas id="boxCv" width="900" height="300" aria-label="하루, 시아, 모아의 F0 분포 상자그림"></canvas>
+    <div class="out" id="boxOut"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p><b>하루</b>제 상자가 가장 길어요. 높낮이를 크게 쓰는 밝은 말투라서요.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="시아"><p><b>시아</b>저는 상자가 짧고 가운데에 있어요. 차분하게 말하니까요.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="모아"><p><b>모아</b>저는 가장 아래예요. 그런데 상자 끝이 시아랑 조금 겹치네요?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>그래서 높이 하나로는 부족하고, 포먼트와 숨소리를 함께 봅니다. 6회차의 음색 설계표가 그 세 손잡이를 정리합니다.</p></div>
+  </div>
+  <p class="note">값은 모두 <b>가안</b>이며 캐릭터 설정 확인 전입니다(<a href="../../voices/voice_design.json">voices/voice_design.json</a>, <a href="../../voices/README.md">분위기 가안</a>). 참고 영상은 분위기를 말로 정리하는 데만 썼고, 영상의 소리는 저장·분석·학습에 쓰지 않았습니다.</p>
+</section>
+
+<section id="links">
+  <h2>ahnboat.xyz에서 더 읽기</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>오늘의 단계</th><th>이어 읽을 해설</th><th>무엇을 더 볼 수 있나</th></tr>
+    <tr><td>단계 5·6·7</td><td><a href="https://adminmrobo.github.io/statistics_note/">우연의 과학통계학</a></td><td>조건부 확률, 확률의 곱셈 정리</td></tr>
+    <tr><td>단계 8</td><td><a href="https://adminmrobo.github.io/likelihood_vs_probability/">확률 vs 가능도(우도)</a></td><td>우도와 최대우도, 왜 우도를 키우나</td></tr>
+    <tr><td>단계 9 이후</td><td><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/">신경망은 틀리면서 배운다</a></td><td>3회차 딥러닝 인식으로 가기 전 준비</td></tr>
+    <tr><td>단계 2·4</td><td><a href="https://adminmrobo.github.io/data_to_numbers_lab/">모든 데이터는 숫자가 된다</a></td><td>벡터 사이 거리와 가장 가까운 이웃</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>정리 — 다음 회차로 가는 다리</h2>
+  <div class="box soft">
+    <p style="margin-top:0">오늘의 질문은 <b>"사람이 정한 규칙만으로 말을 알아들을 수 있나?"</b>였습니다.</p>
+    <ol>
+      <li>맞추기: 거리표와 DTW로 빠르기 차이를 흡수하고, 본보기 비교로 이름을 맞혔다(단계 1~4)</li>
+      <li>확률로 보기: HMM의 평가(Forward)·해독(Viterbi)·학습(Baum-Welch)(단계 5~8)</li>
+      <li>한계: 잡음 속에서 인식률이 크게 떨어진다(단계 9)</li>
+    </ol>
+    <p style="margin-bottom:0">3회차 「데이터로 듣기」에서는 사람이 고르던 특징과 정렬 규칙을 신경망이 배웁니다. CTC는 오늘의 Forward·Backward를 신경망 학습에 넣은 방법이고, PANNs는 스펙트로그램을 사진처럼 읽어 소리 이름을 맞힙니다.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p><b>하루</b>제 이름을 기계가 알아들었어요. 잡음만 없으면요.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="주판봇"><p><b>주판봇</b>깨끗한 시험만 보고 100%라고 외칠 뻔했습니다….</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="초파리"><p><b>초파리</b>인식률 옆에는 늘 "어떤 소리로 시험했나"를 붙여 둬.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="박사"><p><b>박사</b>Forward와 Viterbi 표가 낯설었다면, 6·7단계를 관측 두세 개로 다시 눌러 보세요. 표를 채우는 방식만 익히면 나머지는 같은 모양의 되풀이입니다.</p></div>
+  </div>
+  <p><a href="../../index.html">← 시리즈 목차로</a> · <a href="../01_sound_is_numbers/index.html">← 1회차</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/02_rule_based_listening.ipynb">2회차 실습 노트북</a> · <a href="../03_learning_to_listen/index.html">3회차 →</a></p>
+</section>
+
+<footer>
+  <p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표</p>
+  <p>이 페이지의 소리는 모두 코드로 만들었습니다(<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep02.py">tools/make_audio_ep02.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>, CC0). 실험 패널은 같은 방법으로 페이지 안에서 16kHz 낱말을 다시 만들어 분석합니다. 사람 녹음은 쓰지 않았습니다.</p>
+  <p>참고: Rabiner, L. R. (1989). A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition. <i>Proceedings of the IEEE</i>, 77(2), 257–286. · Sakoe, H. &amp; Chiba, S. (1978). Dynamic programming algorithm optimization for spoken word recognition. <i>IEEE Trans. ASSP</i>, 26(1), 43–49.</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="ep02.js"></script>
+</body>
+</html>

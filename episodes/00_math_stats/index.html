@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0회차 · 소리를 읽는 수학·통계 — 소리를 듣는 기계, 소리를 만드는 기계</title>
+<meta name="description" content="사인파, 데시벨, 복소수, 푸리에, 벡터, 베이즈, 정규분포, 자기상관, 마르코프 체인, 경사하강법. 소리를 다룰 때 계속 나오는 수학·통계 열 가지를 직접 듣고 움직이며 익힙니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="0회차 · 소리를 읽는 수학·통계">
+<meta property="og:description" content="수학·통계 열 가지를 소리로 듣고, 그림으로 보고, 손으로 움직여 봅니다. 하루·시아·모아 목소리 만들기의 첫걸음.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">소리를 듣는 기계, 소리를 만드는 기계</a> · 0회차</div>
+  <h1>소리를 읽는 수학·통계</h1>
+  <p class="sub">사인파 하나에서 경사하강법까지, 소리를 다룰 때 계속 나오는 개념 열 가지를 듣고 움직이며 익힙니다.</p>
+  <p class="by">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표 · v0.1(2026-12-18)</p>
+</header>
+
+<section id="intro">
+  <div class="box key">
+    <h3>처음 오신 분께 — 이 페이지를 3줄로</h3>
+    <ol class="three">
+      <li><b>무엇을:</b> 소리를 숫자로 다룰 때 꼭 나오는 수학·통계 열 가지를, 공식보다 소리와 그림으로 먼저 만납니다.</li>
+      <li><b>왜 중요한가:</b> 음성 인식도, 음성 합성도 결국 이 열 가지를 조합한 계산입니다. 여기서 한 번 만나 두면 1~8회차가 훨씬 가볍습니다.</li>
+      <li><b>실제로는:</b> 하루·시아·모아의 목소리를 만들 때, 높이(사인파), 크기(데시벨), 음색(푸리에·벡터), 숨소리(정규분포)를 그대로 손잡이로 씁니다.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">코드와 수식을 몰라도 됩니다. 소리는 이어폰으로 들으면 가장 잘 들립니다. 처음에는 소리를 작게 해 주세요.</p>
+    <details><summary>이 페이지에 나오는 영어 약어 풀이</summary>
+      <p style="margin:0">Hz(헤르츠, 1초에 몇 번 떨리나) · dB(데시벨, 크기를 로그로 잰 값) · FFT(빠른 푸리에 변환) · DFT(이산 푸리에 변환, 끊어진 숫자 줄에 쓰는 푸리에 변환) · F0(기본 주파수, 목소리의 높이) · PSD(전력 스펙트럼 밀도, 주파수별 힘의 분포) · HMM(은닉 마르코프 모델) · MFCC(멜 주파수 켑스트럼 계수, 소리의 요약 숫자)</p>
+    </details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>등장인물</h2>
+  <div class="cast">
+    <div class="who"><img src="../../assets/chars/doc_front.webp" alt="박사"><b>박사</b>연구실 책임자. 오늘은 수학 선생님 역할도 맡습니다.</div>
+    <div class="who"><img src="../../assets/chars/asst_smile.webp" alt="하루"><b>하루</b>조수. 수식이 나오면 독자 대신 묻습니다. 첫 번째 목소리의 주인.</div>
+    <div class="who"><img src="../../assets/chars/sia_smile.webp" alt="시아"><b>시아</b>인턴. 두 번째 목소리의 주인.</div>
+    <div class="who"><img src="../../assets/chars/moa_smile.webp" alt="모아"><b>모아</b>인턴. 세 번째 목소리의 주인.</div>
+    <div class="who"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><b>주판봇</b>계산은 빠르지만 결론을 성급하게 내립니다. AI가 낸 결과 역할.</div>
+    <div class="who"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><b>초파리</b>늘 의심하고 "이걸 눌러 봐"라고 말합니다.</div>
+  </div>
+</section>
+
+<section id="why">
+  <h2>왜 수학·통계부터 할까요</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>이 시리즈의 끝에서 우리는 하루·시아·모아의 목소리를 직접 만듭니다. 그런데 컴퓨터에게 목소리는 숫자 줄일 뿐이에요.</p></div>
+    <div class="line"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p><b>하루</b>숫자 줄이요? 제 목소리가요? 그럼 수학을 잘해야 하는 거예요?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>계산은 컴퓨터가 1초 만에 해요. 우리가 할 일은 "이 숫자가 무슨 뜻인지"를 알아보는 거예요. 그래서 오늘은 공식보다 소리를 먼저 들어 봅니다.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>큰 그림 — 열 가지 개념이 어디에 쓰이나</h2>
+  <p>이 시리즈는 세 막으로 흐릅니다. 1막에서 소리를 <b>알아듣고</b>, 2막에서 소리의 원재료인 <b>잡음</b>을 만들고, 3막에서 소리를 <b>만듭니다</b>. 왼쪽 개념을 누르면 그 개념이 쓰이는 막이 밝아지고, 한 번 더 누르면 그 단계로 갑니다.</p>
+  <div class="panel">
+    <svg id="mapSvg" class="chart" viewBox="0 0 900 470" role="img" aria-label="수학·통계 개념 열 가지와 1막 인식, 2막 노이즈, 3막 생성의 연결 지도"></svg>
+    <p class="note" id="mapNote" style="margin:8px 0 0">개념 상자를 눌러 보세요.</p>
+  </div>
+  <nav class="toc box soft" aria-label="단계 목차">
+    <b>오늘의 단계</b>
+    <ol>
+      <li><a href="#s1">사인파 — 소리의 벽돌</a></li>
+      <li><a href="#s2">로그와 데시벨 — 크기를 재는 자</a></li>
+      <li><a href="#s3">복소수와 오일러 공식 — 도는 화살표</a></li>
+      <li><a href="#s4">푸리에 변환 — 섞인 소리 나누기</a></li>
+      <li><a href="#s5">벡터와 거리 — 목소리의 좌표</a></li>
+      <li><a href="#s6">조건부 확률과 베이즈 — 알아듣기의 계산</a></li>
+      <li><a href="#s7">균등분포와 정규분포 — 잡음의 재료</a></li>
+      <li><a href="#s8">자기상관 — 반복을 찾는 눈</a></li>
+      <li><a href="#s9">마르코프 체인 — 다음 소리 고르기</a></li>
+      <li><a href="#s10">최대우도와 경사하강법 — 틀리면서 맞추기</a></li>
+    </ol>
+    <a href="#voice">→ 오늘의 목소리</a> · <a href="#links">→ ahnboat.xyz에서 더 읽기</a>
+  </nav>
+</section>
+
+<!-- ============ 단계 1 ============ -->
+<section class="step" id="s1">
+  <span class="badge tag">단계 1</span><span class="badge">방법: 사인파 더하기</span><span class="badge">쓰이는 곳: 1막</span>
+  <h2>사인파 — 소리의 벽돌 (주기·진동수·위상)</h2>
+  <p>박사가 묻습니다. "피아노의 '라'와 하루가 말하는 '아'는 왜 같은 높이여도 다르게 들릴까요?" 답은 소리가 <b>여러 개의 사인파를 더한 것</b>이기 때문입니다. 어떤 사인파를 얼마나 섞었는지가 음색이 됩니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 실제 소리 파형은 울퉁불퉁해서 한눈에 읽기 어렵습니다.</p>
+      <p>해법: 가장 매끈한 떨림인 사인파를 벽돌로 삼고, 소리를 "어떤 벽돌이 몇 개"로 설명합니다. 사인파 하나는 세 숫자(진동수, 진폭, 위상)로 다 적을 수 있습니다.</p>
+      <p><b>쉽게 말하면:</b> 소리는 그네를 여러 개 동시에 미는 것과 같습니다. 그네마다 빠르기와 높이가 다릅니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">sin 뒤에 괄호가 길어요. 하나씩만 알려 주세요!</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 삼각함수의 그래프(주기와 진폭)</p>
+      <div class="eq">y(t) = A · sin(2π f t + φ)</div>
+      <table>
+        <tr><td>t</td><td>시간(초). 지금이 몇 초째인지.</td></tr>
+        <tr><td>A</td><td>진폭. 그네가 얼마나 높이 가나 = 소리 크기.</td></tr>
+        <tr><td>f</td><td>진동수(Hz). 1초에 몇 번 왕복하나 = 소리 높이.</td></tr>
+        <tr><td>φ</td><td>"파이"라고 읽는 위상. 출발을 얼마나 앞당겼나.</td></tr>
+        <tr><td>2π</td><td>한 바퀴(360°). 한 번 왕복이 한 바퀴라는 뜻.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> A = 1, f = 440, φ = 0일 때 t = 1/1760초(한 주기의 1/4)에서는?</p>
+        <p>2π × 440 × 1/1760 = 2π × 0.25 = π/2, 그리고 sin(π/2) = 1. 그네가 맨 꼭대기에 있습니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">아, f가 높을수록 그 꼭대기에 더 빨리 가는 거군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 기타 줄을 짧게 잡으면 빨리 떨려서(f가 커져서) 높은 소리가 납니다.</div>
+    <div><b>소리 작업에서는</b> 목소리 높이(F0)를 정하는 것이 곧 가장 낮은 사인파의 f를 정하는 일입니다.</div>
+  </div>
+  <h3>먼저 들어 보기</h3>
+  <p>220Hz, 440Hz, 880Hz는 진동수가 두 배씩입니다. 음악에서는 이것을 한 옥타브라고 부릅니다. 그림의 무늬가 두 배씩 촘촘해지는지 보며 들어 보세요.</p>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep00/sine_220.wav" data-label="순음 220Hz (라3)"></div>
+    <div class="clip" data-src="../../audio/ep00/sine_440.wav" data-label="순음 440Hz (라4)"></div>
+    <div class="clip" data-src="../../audio/ep00/sine_880.wav" data-label="순음 880Hz (라5)"></div>
+    <div class="clip" data-src="../../audio/ep00/sum_220_440_880.wav" data-label="세 사인파의 합"></div>
+    <div class="clip" data-src="../../audio/ep00/chord_a_major.wav" data-label="라장조 화음"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>사인파 세 개를 더하면 어떤 소리가 날까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>계산 끝! 세 개를 더했으니 소리 세 개가 따로따로 들립니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>정말? 진동수를 220·440·880으로 맞추고 "합 재생"을 눌러 봐. 화음이랑 비교해 보고.</p></div>
+  </div>
+  <div class="panel">
+    <h4>사인파 합성기 — 세 그네를 직접 밀어 보기</h4>
+    <canvas id="synthCv" width="900" height="300" aria-label="세 사인파와 그 합의 파형"></canvas>
+    <div class="ctl" id="synthCtl"></div>
+    <div class="ctl">
+      <button id="synthPlay">합 재생</button>
+      <button id="synthStop">멈춤</button>
+      <button id="synthAnim">겹쳐지는 과정 보기</button>
+      <button data-preset="oct">배음(220·440·880)</button>
+      <button data-preset="chord">화음(220·277·330)</button>
+      <button data-preset="beat">맥놀이(220·223)</button>
+    </div>
+    <div class="out" id="synthOut"></div>
+  </div>
+  <p><b>풀이.</b> 진동수가 정수배(220·440·880)이면 세 사인파가 한 덩어리로 녹아 "더 풍부한 220Hz 하나"로 들립니다. 이런 정수배 성분을 <b>배음</b>이라고 합니다. 정수배가 아니면(화음) 따로 들리고, 거의 같으면(220·223) 크기가 1초에 3번 출렁이는 <b>맥놀이</b>가 생깁니다. 주판봇의 결론은 절반만 맞았습니다.</p>
+  <p class="limit">이 단계의 한계: 실제 목소리는 사인파가 수십 개이고, 그 크기도 시시각각 바뀝니다. 그래서 4단계에서 "섞인 소리를 거꾸로 나누는" 방법이 필요해집니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>y = np.sin(2*np.pi*440*t)   # 440Hz 사인파 한 개
+y = s1 + 0.5*s2 + 0.25*s3    # 진폭을 달리해 세 개 더하기</code></pre>
+    <p class="note" style="margin:0">첫 줄은 위 수식을 그대로 옮긴 것, 둘째 줄은 "벽돌을 정해진 양만큼 더한다"는 뜻입니다.</p>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">확인 질문. 진동수를 440Hz에서 880Hz로 바꾸면 무엇이 바뀌나요?</div>
+    <div class="opts"><button>소리가 두 배 커진다</button><button>소리가 한 옥타브 높아진다</button><button>음색만 바뀐다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>진동수(f)는 높이를 정합니다. 두 배가 되면 한 옥타브 높아집니다. 크기는 진폭(A)이 정합니다.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 2 ============ -->
+<section class="step" id="s2">
+  <span class="badge tag">단계 2</span><span class="badge">방법: 로그로 재기</span><span class="badge">쓰이는 곳: 1막</span>
+  <h2>로그와 데시벨 — 크기를 재는 자</h2>
+  <p>박사가 묻습니다. "속삭임과 비행기 소리는 힘이 100억 배쯤 차이 납니다. 이걸 한 눈금자에 어떻게 올릴까요?" 1단계가 높이를 다뤘다면, 이번에는 <b>크기</b>입니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 귀는 소리의 힘이 두 배가 되어도 "두 배 크다"고 느끼지 않습니다. 곱해질 때마다 한 칸씩 커진다고 느낍니다.</p>
+      <p>해법: "몇 배인가"를 "몇 칸인가"로 바꾸는 계산이 로그입니다. 데시벨(dB)은 로그로 잰 크기입니다.</p>
+      <p><b>쉽게 말하면:</b> 계단을 오를 때 몇 층인지 세듯, 소리도 배수를 층수로 셉니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">log가 나오면 머리가 하얘져요. 이건 무슨 뜻이에요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 로그함수 (10을 몇 번 곱했나)</p>
+      <div class="eq">dB = 20 · log<sub>10</sub>(A / A<sub>0</sub>)</div>
+      <table>
+        <tr><td>A</td><td>지금 소리의 진폭.</td></tr>
+        <tr><td>A<sub>0</sub></td><td>기준 진폭. 디지털 소리에서는 보통 최대치 1.</td></tr>
+        <tr><td>log<sub>10</sub></td><td>"10을 몇 번 곱하면 이 값이 되나"를 묻는 계산.</td></tr>
+        <tr><td>20</td><td>진폭을 힘(제곱)으로 바꾸는 2와 데시(1/10 단위)의 10을 곱한 값.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 진폭을 절반(A/A<sub>0</sub> = 0.5)으로 줄이면?</p>
+        <p>log<sub>10</sub>0.5 ≈ −0.301, 여기에 20을 곱하면 약 <b>−6.0dB</b>입니다. 절반으로 줄일 때마다 6dB씩 내려갑니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">곱하기가 빼기로 바뀌니까 눈금이 고르게 되는 거군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 휴대폰 음량 막대 한 칸은 "몇 배 더"에 가깝습니다. 그래서 낮은 칸에서도 차이가 잘 들립니다.</div>
+    <div><b>소리 작업에서는</b> 1회차의 로그 멜 스펙트로그램이 바로 이 로그를 씁니다. Whisper도 Tacotron도 이 눈금으로 소리를 봅니다.</div>
+  </div>
+  <div class="clips"><div class="clip" data-src="../../audio/ep00/db_steps_440.wav" data-label="440Hz를 0 → −6 → −12 → −18dB로"></div></div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>방금 소리는 진폭이 절반씩 줄었어요. 몇 단계쯤에서 거의 안 들리나요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>진폭이 0.125면 처음의 8분의 1! 거의 안 들려야 합니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>귀는 배수가 아니라 칸으로 듣는다며? 아래 손잡이로 직접 줄여 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>진폭 손잡이와 데시벨 눈금</h4>
+    <canvas id="dbCv" width="900" height="260" aria-label="진폭과 데시벨의 관계 곡선"></canvas>
+    <div class="ctl">
+      <label>진폭 A <input type="range" id="dbA" min="0.001" max="1" step="0.001" value="0.5"><output id="dbAo"></output></label>
+      <button id="dbPlay">이 크기로 듣기</button>
+    </div>
+    <div class="out" id="dbOut"></div>
+  </div>
+  <p><b>풀이.</b> 진폭 0.125는 −18dB로, 작지만 또렷이 들립니다. 귀가 느끼는 크기는 곱셈이 아니라 칸 수(로그)에 가깝기 때문입니다. 이 실험의 결과는 "이 숫자는 귀에 이렇게 들린다"는 해석 문장으로 정리할 수 있습니다. <b>진폭이 반이 되면 6dB 작게 들린다.</b></p>
+  <p class="limit">이 단계의 한계: 데시벨은 전체 크기 하나만 알려 줍니다. 어떤 높이의 소리가 큰지는 알 수 없어서, 주파수별로 나누는 4단계가 필요합니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>db = 20 * np.log10(np.abs(y).max())   # 최대 진폭을 dB로</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">확인 질문. 진폭을 1/4로 줄이면 몇 dB가 되나요?</div>
+    <div class="opts"><button>−4dB</button><button>−25dB</button><button>약 −12dB</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>절반이 두 번이니 −6dB가 두 번, 약 −12dB입니다. (20 × log₁₀0.25 ≈ −12.04)</template>
+  </div>
+</section>
+
+<!-- ============ 단계 3 ============ -->
+<section class="step" id="s3">
+  <span class="badge tag">단계 3</span><span class="badge">방법: 도는 화살표</span><span class="badge">쓰이는 곳: 1막, 3막</span>
+  <h2>복소수와 오일러 공식 — 도는 화살표</h2>
+  <p>박사가 묻습니다. "1단계의 위상 φ는 '출발을 앞당긴 정도'였죠. 그런데 이걸 계산하기 편하게 쥐는 방법이 없을까요?" 답은 사인파를 <b>원 위를 도는 화살표의 그림자</b>로 보는 것입니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 사인파를 더하거나 늦출 때 삼각함수 공식이 길어집니다.</p>
+      <p>해법: 화살표의 길이(크기)와 각도(위상)를 한 숫자에 담는 복소수를 씁니다. 늦추기는 "돌리기", 키우기는 "늘리기"가 됩니다.</p>
+      <p><b>쉽게 말하면:</b> 시계 바늘 끝을 옆에서 손전등으로 비추면, 벽에 비친 그림자가 위아래로 사인파처럼 움직입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">i는 제곱하면 −1이라던데, 그런 숫자가 진짜 있어요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 복소수, 삼각함수와 단위원</p>
+      <div class="eq">e<sup>iθ</sup> = cos θ + i · sin θ</div>
+      <table>
+        <tr><td>θ</td><td>"세타"라고 읽는 각도. 화살표가 돈 정도.</td></tr>
+        <tr><td>i</td><td>"옆 방향"을 가리키는 표시. 가로 축이 실수, 세로 축이 i.</td></tr>
+        <tr><td>cos θ</td><td>화살표 끝의 가로 위치.</td></tr>
+        <tr><td>sin θ</td><td>화살표 끝의 세로 위치 = 사인파.</td></tr>
+        <tr><td>e<sup>iθ</sup></td><td>길이 1, 각도 θ인 화살표를 한 글자로 적은 것.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> θ = π/2(90°)이면?</p>
+        <p>cos(π/2) = 0, sin(π/2) = 1이므로 e<sup>iπ/2</sup> = 0 + i·1 = <b>i</b>. 화살표가 위를 똑바로 가리킵니다. i는 "90° 돌린 방향"이라는 뜻입니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">i는 이상한 숫자가 아니라 "옆으로 90도"라는 방향 표시였군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 관람차 한 칸의 높이를 시간에 따라 그리면 사인파가 됩니다.</div>
+    <div><b>소리 작업에서는</b> 4단계 푸리에 변환의 결과가 이 화살표들입니다. 3막의 Griffin-Lim은 버려진 화살표 각도(위상)를 되찾는 계산입니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>화살표가 두 배 빨리 돌면 그림자는 어떻게 될까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>그림자가 두 배 커집니다! 빨라졌으니까요!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>빠르기와 길이는 다른 손잡이야. 둘을 따로 움직여 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>도는 화살표와 그 그림자</h4>
+    <canvas id="phCv" width="900" height="300" aria-label="원 위를 도는 화살표와 그 세로 그림자가 그리는 사인파 애니메이션"></canvas>
+    <div class="ctl">
+      <label>도는 빠르기 <input type="range" id="phF" min="0.25" max="3" step="0.25" value="1"><output id="phFo"></output></label>
+      <label>화살표 길이 <input type="range" id="phA" min="0.2" max="1" step="0.05" value="0.8"><output id="phAo"></output></label>
+      <label>출발 각도 φ <input type="range" id="phP" min="0" max="360" step="15" value="0"><output id="phPo"></output></label>
+      <button id="phRun">멈춤</button>
+    </div>
+  </div>
+  <p><b>풀이.</b> 빠르기를 두 배로 하면 그림자의 물결이 두 배 촘촘해지고(진동수), 길이를 바꿔야 물결 높이(진폭)가 바뀝니다. 출발 각도를 90°로 하면 물결이 1/4 주기 앞당겨집니다(위상). 화살표 하나가 사인파의 세 숫자를 모두 쥐고 있습니다.</p>
+  <p class="limit">이 단계의 한계: 화살표 하나는 사인파 하나입니다. 섞인 소리에서 화살표들을 꺼내는 방법은 다음 단계에서 다룹니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>z = A * np.exp(1j * (2*np.pi*f*t + phi))   # 도는 화살표
+y = z.imag                                   # 세로 그림자 = 사인파</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">확인 질문. 화살표의 "각도"는 사인파의 무엇에 해당하나요?</div>
+    <div class="opts"><button>위상(출발 시점)</button><button>진폭(크기)</button><button>표본화 주파수</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>각도는 위상입니다. 길이가 진폭, 도는 빠르기가 진동수입니다.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 4 ============ -->
+<section class="step" id="s4">
+  <span class="badge tag">단계 4</span><span class="badge">방법: 푸리에 변환</span><span class="badge">쓰이는 곳: 1막</span>
+  <h2>푸리에 변환 — 섞인 소리 나누기</h2>
+  <p>박사가 묻습니다. "주스를 마시고 어떤 과일이 들어갔는지 맞힐 수 있나요?" 1단계에서는 사인파를 <b>더했고</b>, 이번에는 섞인 소리에서 사인파를 <b>꺼냅니다</b>. 이것이 모든 소리 인식의 첫걸음입니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 파형만 보면 어떤 높이의 소리가 얼마나 섞였는지 알 수 없습니다(2단계의 한계).</p>
+      <p>해법: 후보 진동수마다 "이 진동수로 도는 화살표와 얼마나 박자가 맞나"를 재서 점수를 매깁니다. 박자가 맞는 진동수만 큰 점수가 나옵니다.</p>
+      <p><b>쉽게 말하면:</b> 여러 빠르기의 메트로놈을 차례로 켜 보고, 소리와 딱 맞는 메트로놈을 찾는 일입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">Σ(시그마)에 e에 i까지 한꺼번에 나와요!</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 수열의 합 Σ, 3단계의 도는 화살표</p>
+      <div class="eq">X[k] = Σ<sub>n</sub> x[n] · e<sup>−i2πkn/N</sup></div>
+      <table>
+        <tr><td>x[n]</td><td>소리를 잰 n번째 숫자.</td></tr>
+        <tr><td>N</td><td>잰 숫자의 개수.</td></tr>
+        <tr><td>k</td><td>후보 진동수 번호. "N개 동안 k바퀴 도는 화살표".</td></tr>
+        <tr><td>e<sup>−i2πkn/N</sup></td><td>k번 후보 화살표가 n번째 순간에 가리키는 방향.</td></tr>
+        <tr><td>Σ</td><td>"시그마". 곱한 값을 모두 더하라는 표시.</td></tr>
+        <tr><td>|X[k]|</td><td>결과 화살표의 길이 = k번 진동수가 섞인 양.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> x = [1, 0, −1, 0] (N = 4, 4칸에 한 바퀴 도는 소리)일 때 k = 1은?</p>
+        <p>k = 1 화살표 방향: 1, −i, −1, i. 곱해서 더하면 1·1 + 0 + (−1)(−1) + 0 = <b>2</b>. k = 0이면 1 + 0 − 1 + 0 = <b>0</b>. 한 바퀴짜리 성분만 있다는 뜻입니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">박자가 맞으면 계속 같은 쪽으로 쌓이고, 안 맞으면 서로 지워지는 거네요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 음악 앱의 이퀄라이저 막대가 바로 푸리에 변환 결과입니다.</div>
+    <div><b>소리 작업에서는</b> 짧은 조각마다 푸리에 변환을 해서 이어 붙이면 스펙트로그램이 됩니다(1회차). FFT는 이 계산을 빠르게 하는 방법입니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>1단계 합성기의 소리를 푸리에 변환하면 막대가 몇 개 설까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>파형이 저렇게 복잡하니 막대도 수십 개일 겁니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>재료는 세 개였잖아. 아래 단추로 바꿔 가며 세어 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>파형(위)과 스펙트럼(아래) — 1단계 합성기와 연결되어 있습니다</h4>
+    <canvas id="specCv" width="900" height="340" aria-label="합성기 소리의 파형과 푸리에 변환 막대그래프"></canvas>
+    <div class="ctl">
+      <button data-preset="oct">배음(220·440·880)</button>
+      <button data-preset="chord">화음(220·277·330)</button>
+      <button data-preset="beat">맥놀이(220·223)</button>
+      <button id="specNoise">잡음 조금 섞기</button>
+      <button id="specPlay">듣기</button>
+    </div>
+    <div class="out" id="specOut"></div>
+  </div>
+  <p><b>풀이.</b> 복잡해 보이는 파형도 막대는 세 개뿐입니다. 파형의 모양이 아니라 재료의 개수가 막대 수를 정합니다. 맥놀이(220·223Hz)는 막대 두 개가 거의 붙어 보이는데, 이렇게 가까운 두 소리를 떼어 보려면 더 오래 들어야 합니다. 이 맞바꿈은 1회차의 "창 길이" 실험으로 이어집니다.</p>
+  <p class="limit">이 단계의 한계: 푸리에 변환은 "무엇이 섞였나"는 알려 주지만 "그게 누구 목소리인가"는 알려 주지 않습니다. 비교하려면 숫자 묶음 사이의 거리가 필요합니다(5단계).</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>X = np.fft.rfft(y)            # 빠른 푸리에 변환
+mag = np.abs(X)               # 화살표 길이 = 섞인 양</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">확인 질문. 스펙트럼에 막대가 세 개 섰습니다. 무엇을 뜻하나요?</div>
+    <div class="opts"><button>소리가 3초 길이다</button><button>사인파 세 개가 섞였다</button><button>소리 크기가 3이다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>막대 하나가 사인파 하나입니다. 가로 위치가 진동수, 높이가 섞인 양입니다.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 5 ============ -->
+<section class="step" id="s5">
+  <span class="badge tag">단계 5</span><span class="badge">방법: 거리 재기</span><span class="badge">쓰이는 곳: 1막, 3막</span>
+  <h2>벡터와 거리 — 목소리의 좌표</h2>
+  <p>박사가 묻습니다. "녹음 하나를 들려주고 '이건 하루 목소리야'라고 맞히려면 무엇을 비교해야 할까요?" 소리를 숫자 몇 개(벡터)로 요약하면, 목소리 사이의 <b>거리</b>를 잴 수 있습니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 같은 사람도 매번 파형이 다릅니다. 파형끼리 직접 비교하면 거의 늘 "다르다"가 나옵니다.</p>
+      <p>해법: 높이(F0), 밝기 같은 특징 숫자로 요약해 좌표 위의 점으로 만들고, 가장 가까운 점을 찾습니다.</p>
+      <p><b>쉽게 말하면:</b> 지도에서 내 위치와 가장 가까운 지하철역을 찾는 일입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">벡터라는 말이 어려워요. 화살표예요, 숫자예요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 피타고라스 정리(두 점 사이 거리)</p>
+      <div class="eq">d = √((x₁ − x₂)² + (y₁ − y₂)²)</div>
+      <table>
+        <tr><td>(x, y)</td><td>벡터. 순서를 정한 숫자 묶음 = 지도 위의 점.</td></tr>
+        <tr><td>x₁ − x₂</td><td>가로로 떨어진 정도.</td></tr>
+        <tr><td>²</td><td>제곱. 음수를 없애고 큰 차이를 더 크게.</td></tr>
+        <tr><td>√</td><td>제곱근. 제곱했던 단위를 원래대로.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 점 (0, 0)과 (3, 4) 사이는?</p>
+        <p>√(3² + 4²) = √(9 + 16) = √25 = <b>5</b>. 직각삼각형의 빗변 길이와 같습니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">벡터는 "숫자 묶음"이고, 그걸 점으로 찍으면 거리를 잴 수 있군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 쇼핑몰의 "비슷한 상품"은 상품을 숫자 묶음으로 만들어 가까운 것을 고른 결과입니다.</div>
+    <div><b>소리 작업에서는</b> 1막의 MFCC는 13개짜리 벡터이고, 7회차의 화자 임베딩은 수백 개짜리 벡터입니다. 거리 계산은 같습니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>지도에 정체 모를 목소리를 찍었어요. 누구와 가장 가까운가요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>거리 계산 완료! 높이 숫자가 비슷하면 무조건 같은 사람입니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>가로는 Hz, 세로는 밝기야. 단위가 다른데 그대로 더해도 될까? "눈금 맞추기"를 켜고 꺼 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>목소리 지도 — 빈 곳을 눌러 정체 모를 목소리를 놓아 보세요</h4>
+    <canvas id="vecCv" width="900" height="380" aria-label="높이와 밝기 두 축 위의 하루, 시아, 모아 점과 정체 모를 목소리 점"></canvas>
+    <div class="ctl">
+      <button id="vecScale">눈금 맞추기: 끔</button>
+      <span class="note">가로: 높이 F0(Hz) · 세로: 밝기(높은 배음이 얼마나 살아 있나, 0~1)</span>
+    </div>
+    <div class="out" id="vecOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI 판단 코너 — 주판봇의 답을 믿어도 될까?</h4>
+    <p style="margin:0">주판봇은 눈금을 맞추지 않고 거리를 쟀습니다. 가로는 수십 Hz씩 차이 나고 세로는 0.1~0.3씩 차이 나니, 거리가 거의 <b>높이 하나로만</b> 정해집니다. 눈금 맞추기(각 축을 "보통 퍼진 정도"로 나누기)를 켜면 밝기도 제 몫을 합니다. AI가 낸 "가장 가까운 목소리"를 볼 때는 <b>축마다 단위가 같은가</b>를 먼저 물어보세요.</p>
+  </div>
+  <p><b>풀이.</b> 같은 점이라도 눈금을 맞추면 가장 가까운 캐릭터가 바뀔 수 있습니다. 거리는 계산보다 <b>무엇을 어떤 단위로 쟀나</b>가 결과를 정합니다. 여기서는 점 위치를 설명용으로 단순하게 정했습니다.</p>
+  <p class="limit">이 단계의 한계: 거리는 "가깝다"만 말하고 "얼마나 확신하나"는 말하지 않습니다. 확신을 숫자로 다루려면 확률이 필요합니다(6단계).</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>d = np.linalg.norm(a - b)          # 두 벡터 사이 거리
+z = (x - x.mean()) / x.std()       # 눈금 맞추기(표준화)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">확인 질문. 축의 단위가 서로 다를 때 거리를 재기 전에 할 일은?</div>
+    <div class="opts"><button>그냥 잰다</button><button>큰 축을 지운다</button><button>축마다 눈금을 맞춘다(표준화)</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>축마다 평균을 빼고 퍼진 정도로 나누면 모든 축이 같은 무게로 거리에 들어갑니다.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 6 ============ -->
+<section class="step" id="s6">
+  <span class="badge tag">단계 6</span><span class="badge">방법: 베이즈 정리</span><span class="badge">쓰이는 곳: 1막</span>
+  <h2>조건부 확률과 베이즈 정리 — 알아듣기의 계산</h2>
+  <p>박사가 묻습니다. "'ㅅ' 소리는 바람 새는 잡음 무늬를 냅니다. 그럼 잡음 무늬가 보이면 'ㅅ'일까요?" 소리 인식은 결국 <b>"이 소리를 들었을 때 어떤 말일 확률이 가장 높은가"</b>를 계산하는 일입니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 우리가 아는 것은 "ㅅ이면 잡음 무늬가 나올 확률"인데, 알고 싶은 것은 거꾸로 "잡음 무늬면 ㅅ일 확률"입니다.</p>
+      <p>해법: 베이즈 정리로 방향을 뒤집습니다. 이때 "원래 ㅅ이 얼마나 자주 나오나(사전 확률)"를 꼭 함께 씁니다.</p>
+      <p><b>쉽게 말하면:</b> 화재경보가 울렸다고 늘 불이 난 건 아닙니다. 불은 드물고, 토스트 연기는 흔하니까요.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">P(A|B)의 세로 막대는 뭐예요? 나누기예요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 조건부 확률</p>
+      <div class="eq">P(ㅅ | 잡음) = P(잡음 | ㅅ) · P(ㅅ) / P(잡음)</div>
+      <table>
+        <tr><td>P(ㅅ)</td><td>사전 확률. 소리 조각 중 원래 ㅅ의 비율.</td></tr>
+        <tr><td>P(잡음 | ㅅ)</td><td>"ㅅ일 때 잡음 무늬가 나올 확률". 세로 막대는 "~일 때".</td></tr>
+        <tr><td>P(잡음)</td><td>무엇이든 잡음 무늬가 나올 전체 확률.</td></tr>
+        <tr><td>P(ㅅ | 잡음)</td><td>사후 확률. 잡음 무늬를 봤을 때 ㅅ일 확률.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> P(ㅅ) = 0.1, P(잡음|ㅅ) = 0.9, ㅅ이 아닐 때 잡음 무늬가 나올 확률 = 0.2.</p>
+        <p>P(잡음) = 0.9 × 0.1 + 0.2 × 0.9 = 0.09 + 0.18 = 0.27.</p>
+        <p>P(ㅅ|잡음) = 0.09 / 0.27 ≈ <b>0.33</b>. 잡음 무늬를 봐도 ㅅ일 확률은 3분의 1입니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">ㅅ이 원래 드물어서, 무늬만 보고 믿으면 안 되는 거군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 스팸 필터는 "이 단어가 있을 때 스팸일 확률"을 베이즈 정리로 계산합니다.</div>
+    <div><b>소리 작업에서는</b> 2회차의 HMM 인식기가 바로 이 계산을 문장 전체로 넓힌 것입니다. "가장 그럴듯한 문장 찾기"가 인식입니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>잡음 무늬가 보였습니다. ㅅ일 확률은 얼마일까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>ㅅ이면 90% 잡음 무늬! 그러니 90% ㅅ입니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>방향이 거꾸로잖아. 소리 조각 1,000개로 직접 세어 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>소리 조각 1,000개로 세어 보는 베이즈</h4>
+    <canvas id="bayesCv" width="900" height="250" aria-label="소리 조각 1000개를 ㅅ과 나머지, 잡음 무늬 여부로 나눈 그림"></canvas>
+    <div class="ctl">
+      <label>원래 ㅅ의 비율 <input type="range" id="bP" min="0.01" max="0.5" step="0.01" value="0.1"><output id="bPo"></output></label>
+      <label>ㅅ일 때 잡음 무늬 <input type="range" id="bS" min="0.5" max="1" step="0.01" value="0.9"><output id="bSo"></output></label>
+      <label>ㅅ이 아닐 때 잡음 무늬 <input type="range" id="bF" min="0" max="0.5" step="0.01" value="0.2"><output id="bFo"></output></label>
+    </div>
+    <div class="out" id="bayesOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI 판단 코너 — "90%"는 어디서 왔나</h4>
+    <p style="margin:0">주판봇은 "ㅅ일 때 잡음 무늬일 확률"을 "잡음 무늬일 때 ㅅ일 확률"로 바꿔 말했습니다. AI가 낸 확률을 볼 때는 <b>"무엇일 때의 확률인가?"</b>와 <b>"원래 얼마나 흔한가?"</b>를 꼭 물어보세요. 'ㅎ', 숨소리, 바람 소리도 잡음 무늬를 냅니다.</p>
+  </div>
+  <p><b>풀이.</b> 잡음 무늬가 나온 조각 270개 중 ㅅ은 90개뿐이라 약 33%입니다. 원래 비율을 0.3으로 올리면 약 66%로 뛰어오릅니다. 같은 증거라도 <b>사전 확률</b>에 따라 결론이 크게 바뀝니다.</p>
+  <p class="limit">이 단계의 한계: 실제 소리에서 "잡음 무늬"는 예/아니오가 아니라 연속된 숫자입니다. 연속된 값의 확률을 다루려면 분포가 필요합니다(7단계).</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>post = sens*prior / (sens*prior + fa*(1-prior))   # 베이즈 정리</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">확인 질문. 다른 조건은 같고 ㅅ이 원래 더 드물어지면, 잡음 무늬를 봤을 때 ㅅ일 확률은?</div>
+    <div class="opts"><button>낮아진다</button><button>높아진다</button><button>변하지 않는다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>사전 확률이 작아지면 사후 확률도 작아집니다. 위 손잡이로 확인해 보세요.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 7 ============ -->
+<section class="step" id="s7">
+  <span class="badge tag">단계 7</span><span class="badge">방법: 난수 뽑기</span><span class="badge">쓰이는 곳: 2막</span>
+  <h2>균등분포와 정규분포, 기댓값과 분산 — 잡음의 재료</h2>
+  <p>박사가 묻습니다. "'쉬—' 하는 소리를 컴퓨터로 만들려면 무엇이 필요할까요?" 답은 <b>아무렇게나 뽑은 숫자(난수)</b>입니다. 난수를 소리로 내면 화이트노이즈가 되고, 숨소리·속삭임·'ㅅ'의 재료가 됩니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 6단계의 확률은 예/아니오만 다뤘습니다. 잡음은 연속된 값이라 "어떤 값이 얼마나 자주 나오나"를 그려야 합니다.</p>
+      <p>해법: 값이 나오는 모양을 분포로 그립니다. 0~1에서 고르게 나오면 균등분포, 가운데가 볼록한 종 모양이면 정규분포입니다. Box-Muller 방법은 균등 난수 두 개를 정규 난수 두 개로 바꿉니다.</p>
+      <p><b>쉽게 말하면:</b> 주사위 하나는 균등분포, 주사위 여러 개를 던져 합하면 종 모양에 가까워집니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">기댓값과 분산은 평균이랑 다른 거예요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 확률분포의 평균과 분산</p>
+      <div class="eq">E[X] = 평균,&nbsp;&nbsp; Var[X] = E[(X − E[X])²]</div>
+      <table>
+        <tr><td>E[X]</td><td>기댓값. 아주 많이 뽑았을 때의 평균.</td></tr>
+        <tr><td>Var[X]</td><td>분산. 평균에서 얼마나 퍼졌나(거리 제곱의 평균).</td></tr>
+        <tr><td>σ</td><td>"시그마". 분산의 제곱근 = 표준편차.</td></tr>
+        <tr><td>U</td><td>0~1 균등 난수.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 값 2, 4, 6의 평균과 분산은?</p>
+        <p>평균 = (2 + 4 + 6) / 3 = 4. 분산 = ((2−4)² + 0² + (6−4)²) / 3 = 8 / 3 ≈ <b>2.67</b>.</p>
+        <p>0~1 균등 난수는 평균 0.5, 분산 1/12 ≈ 0.083입니다. 아래 실험의 숫자와 비교해 보세요.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">평균은 가운데, 분산은 퍼짐이군요. 소리로 치면 분산이 잡음의 세기겠네요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 키나 시험 점수는 대개 종 모양으로 퍼집니다. 작은 우연이 많이 더해지면 종 모양이 됩니다.</div>
+    <div><b>소리 작업에서는</b> 5회차에서 Box-Muller로 화이트노이즈를 만들고, 8회차 DiffWave는 정규분포 잡음에서 목소리를 빚어냅니다.</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep00/noise_uniform.wav" data-label="균등 난수 잡음"></div>
+    <div class="clip" data-src="../../audio/ep00/noise_gauss.wav" data-label="정규 난수 잡음 (Box-Muller)"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>균등 잡음과 정규 잡음, 귀로 구별이 되나요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>분포 모양이 완전히 다르니, 소리도 완전히 다를 겁니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>들어 보면 둘 다 "쉬—"야. 모양은 막대그래프로, 소리는 귀로 따로 확인해 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>난수 뽑기 기계 — 막대그래프가 쌓이는 모습</h4>
+    <canvas id="histCv" width="900" height="280" aria-label="뽑은 난수의 막대그래프"></canvas>
+    <div class="ctl">
+      <button data-dist="uni" class="on">균등 난수</button>
+      <button data-dist="sum">균등 난수 12개의 합</button>
+      <button data-dist="bm">Box-Muller 정규 난수</button>
+      <button id="histRun">2,000개 뽑기</button>
+      <button id="histPlay">뽑은 숫자를 소리로</button>
+    </div>
+    <div class="out" id="histOut"></div>
+  </div>
+  <p><b>풀이.</b> 균등 난수는 막대가 평평하고, 12개를 더하거나 Box-Muller로 바꾸면 종 모양이 됩니다. 그런데 소리로 들으면 둘 다 비슷한 "쉬—"입니다. 귀는 값의 분포보다 <b>주파수마다 힘이 고른가</b>에 반응하기 때문입니다. 그 성질은 다음 단계의 자기상관과 이어집니다.</p>
+  <p class="limit">이 단계의 한계: 분포는 값 하나하나가 어떻게 퍼지는지만 말합니다. 이웃한 값끼리 닮았는지는 알려 주지 않습니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>r = np.sqrt(-2*np.log(u1)); z = r*np.cos(2*np.pi*u2)   # Box-Muller
+x.mean(), x.var()                                     # 기댓값·분산 추정</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">확인 질문. 분산이 커지면 잡음 소리는 어떻게 되나요?</div>
+    <div class="opts"><button>더 높아진다</button><button>더 커진다(세진다)</button><button>사라진다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>분산은 퍼짐, 곧 진폭의 크기입니다. 분산이 크면 잡음이 세집니다. 높이와는 관계가 없습니다.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 8 ============ -->
+<section class="step" id="s8">
+  <span class="badge tag">단계 8</span><span class="badge">방법: 자기 자신과 비교</span><span class="badge">쓰이는 곳: 2막, 2회차 F0 찾기</span>
+  <h2>자기상관과 전력 스펙트럼 밀도 — 반복을 찾는 눈</h2>
+  <p>박사가 묻습니다. "모음 '아'에는 반복 무늬가 있고, 'ㅅ'에는 없습니다. 반복이 있는지 숫자로 어떻게 알까요?" 신호를 조금 밀어서 <b>자기 자신과 겹쳐 보는</b> 방법이 자기상관입니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 7단계의 분포는 이웃한 값끼리 닮았는지 알려 주지 않습니다.</p>
+      <p>해법: 신호를 k칸 밀어 원래 신호와 곱해 더합니다. 반복 주기만큼 밀면 다시 딱 겹쳐 큰 값이 나옵니다. 그 주기가 곧 목소리 높이(F0)입니다.</p>
+      <p><b>쉽게 말하면:</b> 벽지 두 장을 겹쳐 밀다 보면 무늬가 딱 맞는 자리가 있습니다. 그 간격이 무늬의 반복 주기입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">자기 자신이랑 비교한다는 게 무슨 뜻이에요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 수열의 합, 두 수열 곱의 합</p>
+      <div class="eq">r[k] = Σ<sub>n</sub> x[n] · x[n + k]</div>
+      <table>
+        <tr><td>k</td><td>민 칸 수(시간 지연).</td></tr>
+        <tr><td>x[n]·x[n+k]</td><td>지금 값과 k칸 뒤 값의 곱. 같은 부호면 +.</td></tr>
+        <tr><td>r[k]</td><td>k칸 밀었을 때 얼마나 닮았나.</td></tr>
+        <tr><td>PSD</td><td>r[k]를 푸리에 변환한 것 = 주파수별 힘. 둘은 짝입니다.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> x = [1, −1, 1, −1]에서 r[0]과 r[1]은?</p>
+        <p>r[0] = 1+1+1+1 = 4. r[1] = (1)(−1) + (−1)(1) + (1)(−1) = <b>−3</b>. 한 칸 밀면 반대가 되고, 두 칸 밀면 다시 맞습니다. 주기는 2칸입니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">다시 크게 맞는 자리까지의 칸 수가 주기군요!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 심박계가 맥박 간격을 재는 원리와 같습니다.</div>
+    <div><b>소리 작업에서는</b> 2회차에서 자기상관으로 하루·시아·모아의 F0를 찾고, 5회차에서 화이트·핑크·브라운 노이즈를 PSD 기울기로 구별합니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>화이트노이즈를 한 칸 밀면 얼마나 닮았을까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>한 칸이면 거의 그대로니까 99% 닮았습니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>화이트노이즈는 매번 새로 뽑은 숫자야. 아래에서 신호를 바꿔 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>신호(위)와 자기상관(아래)</h4>
+    <canvas id="acCv" width="900" height="340" aria-label="신호 파형과 그 자기상관 그래프"></canvas>
+    <div class="ctl">
+      <button data-ac="sine" class="on">사인파 220Hz</button>
+      <button data-ac="voice">배음 목소리 220Hz</button>
+      <button data-ac="noise">화이트노이즈</button>
+      <button data-ac="mix">목소리 + 잡음</button>
+    </div>
+    <div class="out" id="acOut"></div>
+  </div>
+  <p><b>풀이.</b> 사인파와 배음 목소리는 약 4.5ms(1/220초)마다 봉우리가 다시 솟습니다. 화이트노이즈는 0칸에서만 크고 1칸만 밀어도 거의 0입니다. 이웃끼리 닮지 않았다는 뜻이고, 이것이 "모든 주파수에 힘이 고르다(PSD가 평평하다)"와 같은 말입니다. 잡음이 섞여도 봉우리는 남아서, 시끄러운 곳에서도 높이를 찾을 수 있습니다.</p>
+  <p class="limit">이 단계의 한계: 자기상관은 반복을 찾지만 "다음에 무슨 소리가 올지"는 말하지 않습니다. 순서를 다루는 도구가 9단계입니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>r = np.correlate(x, x, mode="full")[len(x)-1:]   # 자기상관
+f0 = sr / (r[40:].argmax() + 40)                # 첫 봉우리로 높이 추정</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">확인 질문. 자기상관 봉우리가 5ms마다 솟았습니다. 이 소리의 높이는?</div>
+    <div class="opts"><button>5Hz</button><button>50Hz</button><button>200Hz</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>주기 0.005초의 역수, 1 / 0.005 = 200Hz입니다.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 9 ============ -->
+<section class="step" id="s9">
+  <span class="badge tag">단계 9</span><span class="badge">방법: 상태 바꾸기</span><span class="badge">쓰이는 곳: 1막, 3막</span>
+  <h2>마르코프 체인 — 다음 소리 고르기</h2>
+  <p>박사가 묻습니다. "말소리에서 침묵 다음에는 무엇이 자주 올까요?" 말은 침묵·모음·자음이 <b>규칙적인 순서로 바뀌는</b> 흐름입니다. 지금 상태만 보고 다음 상태의 확률을 정하는 모델이 마르코프 체인입니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 8단계까지는 한 순간의 소리만 봤습니다. 말은 순서가 있어서 앞 소리가 다음 소리를 제약합니다.</p>
+      <p>해법: "지금이 모음이면 다음은 모음 70%, 자음 20%, 침묵 10%" 같은 표(전이 확률) 하나로 순서를 다룹니다. 바로 앞만 본다고 가정해 계산이 간단합니다.</p>
+      <p><b>쉽게 말하면:</b> 오늘 날씨만 보고 내일 날씨를 점치는 것과 같습니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">s 아래 t, t+1, t−1이 붙어서 헷갈려요.</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 점화식, 독립시행과 확률의 곱</p>
+      <div class="eq">P(s<sub>t+1</sub> | s<sub>t</sub>, s<sub>t−1</sub>, …) = P(s<sub>t+1</sub> | s<sub>t</sub>)</div>
+      <table>
+        <tr><td>s<sub>t</sub></td><td>t번째 순간의 상태(침묵·모음·자음).</td></tr>
+        <tr><td>s<sub>t+1</sub></td><td>바로 다음 순간의 상태.</td></tr>
+        <tr><td>= 오른쪽</td><td>"먼 과거는 잊고 지금만 보면 된다"는 가정.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 지금 모음. 모음→모음 0.7, 모음→자음 0.2일 때 "모음, 모음, 자음"이 될 확률은?</p>
+        <p>0.7 × 0.2 = <b>0.14</b>. 순서 확률은 한 칸씩의 확률을 곱합니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">표 한 장이면 끝없이 이어지는 순서를 만들 수 있네요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 휴대폰 자판의 다음 단어 추천은 "지금 단어 다음에 자주 오는 단어"를 고릅니다.</div>
+    <div><b>소리 작업에서는</b> 2회차의 HMM은 이 사슬에 "보이지 않는 상태"를 더한 것이고, 7회차의 WaveNet도 다음 표본을 앞 표본으로 예측합니다(자기회귀).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>모음에 머무를 확률을 0.95로 올리면 어떻게 들릴까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>모음만 끝없이 나옵니다! 자음은 사라져요!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>5%는 0이 아니야. 사슬을 몇 번 뽑아서 소리로 들어 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>침묵·모음·자음 사슬 — 뽑아서 소리로 듣기</h4>
+    <canvas id="mkCv" width="900" height="200" aria-label="마르코프 체인으로 뽑은 40칸의 상태 띠"></canvas>
+    <div class="ctl">
+      <label>모음에 머무를 확률 <input type="range" id="mkV" min="0.3" max="0.95" step="0.05" value="0.7"><output id="mkVo"></output></label>
+      <button id="mkRun">새로 뽑기</button>
+      <button id="mkPlay">소리로 듣기</button>
+    </div>
+    <div class="out" id="mkOut"></div>
+  </div>
+  <p><b>풀이.</b> 머무를 확률이 p이면 그 상태에 평균 1 / (1 − p)칸 머뭅니다. 0.7이면 약 3.3칸, 0.95이면 20칸입니다. 자음은 줄지만 사라지지 않고, 모음이 길게 늘어진 "말 같은 리듬"이 바뀝니다. 소리는 모음 = 220Hz 배음, 자음 = 잡음, 침묵 = 무음으로 단순하게 냈습니다.</p>
+  <p class="limit">이 단계의 한계: 전이 확률을 사람이 정했습니다. 실제 데이터에서 확률을 맞추려면 "데이터를 가장 잘 설명하는 값 찾기"가 필요합니다(10단계).</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>s = rng.choice(3, p=P[s])    # 지금 상태의 줄에서 다음 상태 뽑기</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">확인 질문. 머무를 확률이 0.8이면 평균 몇 칸 머무나요?</div>
+    <div class="opts"><button>0.8칸</button><button>5칸</button><button>8칸</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>1 / (1 − 0.8) = 1 / 0.2 = 5칸입니다.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 10 ============ -->
+<section class="step" id="s10">
+  <span class="badge tag">단계 10</span><span class="badge">방법: 경사하강법</span><span class="badge">쓰이는 곳: 1막, 3막 전반</span>
+  <h2>최대우도와 미분·경사하강법 — 틀리면서 맞추기</h2>
+  <p>박사가 묻습니다. "녹음된 소리의 진폭을 모른다고 해 봅시다. 어떻게 알아낼까요?" 값을 하나 짐작하고, 얼마나 틀렸는지 재고, <b>덜 틀리는 쪽으로 조금씩</b> 고칩니다. 1막부터 3막까지 모든 학습이 이 방법입니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 9단계의 전이 확률처럼, 모델의 숫자를 사람이 정하면 데이터와 어긋납니다.</p>
+      <p>해법: "이 숫자라면 지금 데이터가 나올 가능성(우도)이 얼마인가"를 재고, 가장 높은 숫자를 고릅니다(최대우도). 잡음이 정규분포라면 이는 "틀린 정도의 제곱 합을 가장 작게"와 같습니다. 가장 작은 곳은 기울기(미분)를 따라 내려가 찾습니다.</p>
+      <p><b>쉽게 말하면:</b> 안개 낀 산에서 발밑이 내려가는 쪽으로 한 걸음씩 걸으면 골짜기에 닿습니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">a 위에 화살표가 있고 η는 처음 봐요.</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 미분(접선의 기울기), 이차함수의 꼭짓점</p>
+      <div class="eq">a ← a − η · dL/da</div>
+      <table>
+        <tr><td>a</td><td>찾고 싶은 숫자(여기서는 진폭).</td></tr>
+        <tr><td>L(a)</td><td>손실. 지금 a가 데이터와 얼마나 틀렸나.</td></tr>
+        <tr><td>dL/da</td><td>미분 = 기울기. a를 조금 늘리면 L이 얼마나 변하나.</td></tr>
+        <tr><td>η</td><td>"에타"라고 읽는 학습률. 한 걸음의 크기.</td></tr>
+        <tr><td>←</td><td>"오른쪽 값으로 바꿔 넣는다".</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> L(a) = (a − 3)², 기울기 2(a − 3), η = 0.25, 처음 a = 1.</p>
+        <p>1걸음: 기울기 2(1 − 3) = −4, a = 1 − 0.25 × (−4) = <b>2</b>.</p>
+        <p>2걸음: 기울기 2(2 − 3) = −2, a = 2 − 0.25 × (−2) = <b>2.5</b>. 정답 3에 절반씩 다가갑니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">기울기가 음수면 오른쪽으로, 양수면 왼쪽으로 가는 거군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 샤워 물 온도를 조금씩 돌려 맞추는 것과 같습니다. 너무 크게 돌리면 뜨거웠다 차가웠다 합니다.</div>
+    <div><b>소리 작업에서는</b> 2회차 HMM의 Baum-Welch는 최대우도를, 3회차부터의 신경망은 경사하강법을 씁니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>학습률 η를 크게 하면 빨리 맞출 수 있을까요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>걸음이 크면 무조건 빨리 도착합니다! 최대로 올리세요!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>골짜기를 건너뛸 수도 있잖아. 1.1로 올리고 한 걸음씩 눌러 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>잡음 섞인 소리의 진폭 맞히기 — 왼쪽: 데이터와 맞춘 사인파, 오른쪽: 손실 곡선과 걸음</h4>
+    <canvas id="gdCv" width="900" height="300" aria-label="잡음 섞인 데이터에 사인파 진폭을 맞추는 그림과 손실 곡선 위의 경사하강 걸음"></canvas>
+    <div class="ctl">
+      <label>학습률 η <input type="range" id="gdLr" min="0.05" max="1.2" step="0.05" value="0.3"><output id="gdLro"></output></label>
+      <button id="gdStep">한 걸음</button>
+      <button id="gdAuto">10걸음</button>
+      <button id="gdReset">처음부터</button>
+    </div>
+    <div class="out" id="gdOut"></div>
+  </div>
+  <p><b>풀이.</b> 학습률이 작으면 천천히 확실하게 다가가고, 0.5면 거의 한 걸음에 도착합니다. 0.5와 1 사이는 골짜기 양쪽을 오가며 다가가고, 1을 넘기면 오갈 때마다 오히려 멀어집니다. 걸음 크기는 "빠름"과 "안정" 사이의 맞바꿈입니다. 이 실험의 손실은 진폭 하나에 대한 이차함수라서 경계(0.5와 1)가 또렷하게 보입니다. 신경망에서는 이렇게 깔끔하지 않습니다.</p>
+  <p class="limit">이 단계의 한계: 진폭 하나는 쉽지만 신경망은 숫자 수백만 개를 동시에 맞춥니다. 그 이야기는 ahnboat.xyz의 「신경망은 틀리면서 배운다」에서 이어집니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>grad = -2*np.mean((y - a*s) * s)   # 손실의 기울기
+a = a - lr*grad                    # 한 걸음</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">확인 질문. 기울기 dL/da가 +3이면 a를 어느 쪽으로 옮기나요?</div>
+    <div class="opts"><button>줄인다</button><button>늘린다</button><button>그대로 둔다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>기울기가 양수면 a를 늘릴수록 손실이 커지므로, 반대인 줄이는 쪽으로 갑니다.</template>
+  </div>
+</section>
+
+<!-- ============ 오늘의 목소리 ============ -->
+<section id="voice">
+  <h2>오늘의 목소리 — 하루·시아·모아의 높이 정해 보기</h2>
+  <p>오늘 배운 1단계(사인파)와 4단계(배음)만으로 세 목소리의 <b>높이</b>를 정해 봅니다. 아직 말은 못 하고 "음—" 하는 소리지만, 이 숫자들이 8회차 완성 목소리의 출발점이 됩니다. 손잡이로 높이(F0)와 밝기를 바꿔 들어 보세요.</p>
+  <div class="voice-cards" id="voiceCards"></div>
+  <p class="note">지금 값은 캐릭터 설정을 받기 전의 <b>가안</b>입니다(<a href="../../voices/voice_design.json">voices/voice_design.json</a>). 미리 만든 소리 파일도 같은 값으로 코드에서 만들었습니다. 2회차에서 포먼트, 5회차에서 숨소리 잡음, 6회차에서 음색 설계표를 더합니다.</p>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p><b>하루</b>제 높이는 220Hz부터 시작이네요. 모아가 조금 낮고, 시아가 조금 높고요.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="모아"><p><b>모아</b>저는 밝기를 낮춰서 부드럽게 했어요. 높은 배음이 덜 살아 있어요.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>이 숫자는 "목소리의 뼈대"입니다. 오늘 정한 높이가 어떻게 들리는지가 다음 회차들의 기준선이 됩니다.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>ahnboat.xyz에서 더 읽기</h2>
+  <p>머신러닝·딥러닝과 수학의 일반 개념은 연구실의 다른 해설로 이어 읽습니다. 이 시리즈는 그 개념이 <b>소리에서</b> 어떻게 쓰이는지에 집중합니다.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>오늘의 단계</th><th>이어 읽을 해설</th><th>무엇을 더 볼 수 있나</th></tr>
+    <tr><td>전체</td><td><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/">수리 도감 — 인공지능을 위한 수리적 기초</a></td><td>함수, 벡터·행렬, 확률, 미분을 한 권으로</td></tr>
+    <tr><td>전체</td><td><a href="https://adminmrobo.github.io/math_for_ai_lab/">인공지능을 위한 수학 기초</a></td><td>수식 읽는 법과 기초 연습</td></tr>
+    <tr><td>단계 1·4·8</td><td><a href="https://adminmrobo.github.io/numpy_basic_lab/">보면서 배우는 NumPy</a></td><td>실습 노트북의 숫자 묶음 다루기</td></tr>
+    <tr><td>단계 5</td><td><a href="https://adminmrobo.github.io/data_to_numbers_lab/">모든 데이터는 숫자가 된다</a></td><td>소리·글·그림이 벡터가 되는 큰 그림</td></tr>
+    <tr><td>단계 6·10</td><td><a href="https://adminmrobo.github.io/likelihood_vs_probability/">확률 vs 가능도(우도)</a></td><td>확률과 우도의 차이, 최대우도</td></tr>
+    <tr><td>단계 6·7</td><td><a href="https://adminmrobo.github.io/statistics_note/">우연의 과학통계학</a></td><td>조건부 확률, 기댓값과 분산</td></tr>
+    <tr><td>단계 7</td><td><a href="https://adminmrobo.github.io/probability_distribution_dictionary/">확률분포 딕셔너리와 분포표 연구실</a></td><td>균등·정규분포와 여러 분포의 모양</td></tr>
+    <tr><td>단계 9</td><td><a href="https://adminmrobo.github.io/timeseries-trilogy/">시계열 3부작 · ARIMA와 LSTM</a></td><td>자기회귀, 앞 값으로 다음 값 예측</td></tr>
+    <tr><td>단계 10</td><td><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/">신경망은 틀리면서 배운다</a></td><td>경사하강법이 신경망 전체로 넓어지는 과정</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>정리 — 다음 회차로 가는 다리</h2>
+  <div class="box soft">
+    <p style="margin-top:0">오늘의 열 단계는 하나로 잇는 질문 하나에 답합니다. <b>"소리를 숫자로 바꾸면, 그 숫자에서 무엇을 읽을 수 있나?"</b></p>
+    <ol>
+      <li>높이와 크기: 사인파의 f와 A, 그리고 데시벨(단계 1·2)</li>
+      <li>섞인 재료: 도는 화살표와 푸리에 변환(단계 3·4)</li>
+      <li>누구 목소리인가: 벡터와 거리, 베이즈(단계 5·6)</li>
+      <li>잡음과 반복: 분포와 자기상관(단계 7·8)</li>
+      <li>순서와 학습: 마르코프 체인과 경사하강법(단계 9·10)</li>
+    </ol>
+    <p style="margin-bottom:0">1회차 「소리는 숫자다」에서는 실제 녹음을 표본화하고, 짧게 잘라 푸리에 변환을 이어 붙여 스펙트로그램을 그립니다. 오늘의 단계 1·2·4가 그대로 쓰입니다.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="시아"><p><b>시아</b>공식은 다 못 외웠지만, 각 숫자가 소리에서 무슨 뜻인지는 들어 봤어요.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="주판봇"><p><b>주판봇</b>오늘 저는 열 번 성급했습니다…. 다음엔 초파리처럼 먼저 눌러 보겠습니다.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="초파리"><p><b>초파리</b>계산은 맡기고, "무엇일 때의 값인가"만 계속 물으면 돼.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="박사"><p><b>박사</b>막혔던 곳이 있어도 괜찮아요. 다음 회차에서 같은 개념을 실제 소리로 다시 만납니다.</p></div>
+  </div>
+  <p><a href="../../index.html">← 시리즈 목차로</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/00_math_stats.ipynb">0회차 실습 노트북</a> · <a href="../01_sound_is_numbers/index.html">1회차 「소리는 숫자다」 →</a></p>
+</section>
+
+<footer>
+  <p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표</p>
+  <p>이 페이지의 소리는 모두 코드로 만들었습니다(<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep00.py">tools/make_audio_ep00.py</a>, CC0). 녹음된 사람 목소리는 쓰지 않았습니다. 그래프와 애니메이션은 외부 라이브러리 없이 이 페이지에서 계산합니다.</p>
+  <p>참고: Box, G. E. P. &amp; Muller, M. E. (1958). A Note on the Generation of Random Normal Deviates. <i>Annals of Mathematical Statistics</i>, 29(2), 610–611. · Rabiner, L. R. (1989). A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition. <i>Proceedings of the IEEE</i>, 77(2), 257–286.</p>
+</footer>
+</div>
+<script src="ep00.js"></script>
+</body>
+</html>

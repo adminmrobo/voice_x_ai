@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4회차 · 어떤 소리도 알아듣는 기계 — 소리를 듣는 기계, 소리를 만드는 기계</title>
+<meta name="description" content="Whisper(2022)가 68만 시간의 느슨한 자막으로 배운 방법. 30초 로그 멜, 인코더-디코더와 어텐션, 바이트 BPE 토큰, 빔 탐색, 낱말·글자 오류율, 환각을 걸러 내는 규칙을 페이지 안에서 직접 움직여 봅니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="4회차 · 어떤 소리도 알아듣는 기계">
+<meta property="og:description" content="Whisper의 구조와 채점법을 작은 실험으로 직접 확인하고, 8회차 목소리 검사용 채점자를 준비합니다.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.tok{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.tok span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:3px 8px;border-radius:6px;background:var(--soft);border:1px solid var(--line)}
+.tok span.sp{background:#e7f5ff;border-color:#a5d8ff;color:#1864ab}
+.tok span.ts{background:#fff4e6;border-color:#ffd8a8;color:#d9480f}
+.tok span.tx{background:#e6fcf5;border-color:#96f2d7;color:#087f5b}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+input.txt,textarea.txt{font-size:15px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:100%;max-width:520px;font-family:inherit}
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:560px}
+.ops span{display:inline-block;padding:2px 6px;margin:2px;border-radius:5px;font-size:15px}
+.ops .eq{background:#e6fcf5}.ops .S{background:#fff3bf}.ops .D{background:#ffe3e3;text-decoration:line-through}.ops .I{background:#e7f5ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">소리를 듣는 기계, 소리를 만드는 기계</a> · 4회차 · <a href="../03_learning_to_listen/index.html">← 3회차</a></div>
+  <h1>어떤 소리도 알아듣는 기계</h1>
+  <p class="sub">3회차의 신경망은 학습에 없던 잡음 앞에서 무너졌습니다. Whisper는 이 약점을 "아주 많고 다양한 소리"로 풀었습니다. 그 구조와 채점법을 작은 실험으로 하나씩 확인합니다.</p>
+  <p class="by">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표 · v0.1(2026-12-19) · 기준 논문: Radford 외 (2022) Whisper</p>
+</header>
+
+<section>
+  <div class="box key">
+    <h3>처음 오신 분께 — 이 페이지를 3줄로</h3>
+    <ol class="three">
+      <li><b>무엇을:</b> 오픈AI가 공개한 음성 인식기 Whisper가 어떻게 배웠고(68만 시간), 소리를 어떻게 읽고(30초 로그 멜, 어텐션), 글자를 어떻게 쓰는지(토큰, 빔 탐색) 봅니다.</li>
+      <li><b>왜 중요한가:</b> Whisper는 따로 맞춰 가르치지 않아도 여러 언어·잡음·말투에서 쓸 만한 첫 공개 모델이었습니다. 이 시리즈 8회차에서 우리 목소리가 "알아들을 만한가"를 검사하는 채점자로 씁니다.</li>
+      <li><b>실제로는:</b> 아주 강하지만, 무음이나 음악 구간에 없는 문장을 써 넣는 <b>환각</b>이 있습니다. 결과를 거르는 규칙까지 함께 익힙니다.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">코드와 수식을 몰라도 됩니다. Whisper 자체는 이 페이지에서 돌리지 않습니다(모델이 수백 MB~3GB). 대신 Whisper가 쓰는 각 부품을 작게 만들어 움직여 보고, 실제 Whisper를 돌리는 코드는 실습 노트북에 둡니다.</p>
+    <details><summary>이 페이지에 나오는 영어 약어 풀이</summary>
+      <p style="margin:0">ASR(자동 음성 인식) · BPE(바이트 쌍 합치기, 자주 붙어 나오는 조각을 하나의 토큰으로) · WER(낱말 오류율) · CER(글자 오류율) · VAD(말소리 구간 찾기) · Transformer(어텐션으로 이루어진 신경망) · log-mel(로그 멜 스펙트로그램)</p>
+    </details>
+  </div>
+</section>
+
+<section id="why">
+  <h2>왜 Whisper를 볼까요</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>3회차 단계 7에서 우리 인식기는 10dB 잡음에서 27개 중 0개를 맞혔지요. 이유는 "잡음을 배운 적이 없어서"였습니다.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_smile.webp" alt="모아"><p><b>모아</b>그럼 세상의 온갖 소리를 다 들려주면 되잖아요?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>Whisper가 한 일이 정확히 그겁니다. 문제는 "온갖 소리"에 정답 자막을 누가 다느냐였고, Whisper는 인터넷에 이미 있는 자막을 그대로 썼습니다. 조금 틀린 자막도 많지만, 양이 그 흠을 덮었습니다.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>큰 그림 — 오늘 쌓을 순서</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① 데이터의 양과 다양성 → ② 30초 로그 멜 한 장으로 읽기 → ③ 인코더-디코더와 특수 토큰(할 일을 글자로 알려 주기) → ④ 어텐션: 글자마다 소리의 어디를 보나 → ⑤ 토큰: 한국어 한 글자는 몇 조각인가 → ⑥ 빔 탐색: 한 글자씩 고를 때 생기는 실수 → ⑦ 채점: 낱말·글자 오류율 → ⑧ 환각을 거르는 규칙</p>
+    <p style="margin-bottom:0">1회차의 <b>로그 멜</b>, 2회차의 <b>Viterbi(여러 길 중 가장 그럴듯한 길)</b>, 3회차의 <b>소프트맥스·편집 거리</b>가 그대로 다시 나옵니다. 새 부품은 어텐션과 토큰뿐입니다.</p>
+  </div>
+  <nav class="toc box soft" aria-label="단계 목차">
+    <b>오늘의 단계</b>
+    <ol>
+      <li><a href="#s1">68만 시간 — 양이 정답 자막의 흠을 덮는다</a></li>
+      <li><a href="#s2">30초 로그 멜 한 장</a></li>
+      <li><a href="#s3">할 일을 토큰으로 알려 주기</a></li>
+      <li><a href="#s4">어텐션 — 글자마다 소리의 어디를 보나</a></li>
+      <li><a href="#s5">토큰 — 한국어 한 글자는 몇 조각?</a></li>
+      <li><a href="#s6">탐욕 대 빔 탐색</a></li>
+      <li><a href="#s7">채점 — 낱말 오류율과 글자 오류율</a></li>
+      <li><a href="#s8">환각을 거르는 규칙</a></li>
+    </ol>
+    <a href="#voice">→ 오늘의 목소리</a> · <a href="#links">→ ahnboat.xyz에서 더 읽기</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">단계 1</span><span class="badge">방법: 약한 지도 학습(weak supervision)</span>
+  <h2>68만 시간 — 양이 정답 자막의 흠을 덮는다</h2>
+  <p>박사가 묻습니다. "꼼꼼히 받아 적은 1천 시간과, 인터넷 자막을 모은 68만 시간. 어느 쪽으로 배운 인식기가 처음 듣는 소리에 강할까요?" Whisper 논문은 뒤쪽을 택했고, 그 데이터로 배운 모델이 다른 데이터셋에서도 따로 맞춰 가르치지 않고 잘 작동함을 보였습니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 사람이 공들여 받아 적은 음성 데이터는 비싸서 수천 시간을 넘기 어렵고, 낭독처럼 깨끗한 소리에 치우칩니다.</p>
+      <p>앞 방법의 한계: 3회차에서 본 것처럼, 좁은 데이터로 배운 모델은 그 범위 밖에서 무너집니다.</p>
+      <p>해법: 조금 틀리거나 느슨한 자막(약한 정답)이라도 아주 많이 모읍니다. 기계가 만든 자막처럼 해로운 것은 규칙으로 걸러 냅니다.</p>
+      <p><b>쉽게 말하면:</b> 교과서 한 권을 완벽히 외운 사람보다, 온갖 방송을 자막과 함께 수만 시간 본 사람이 낯선 말투를 더 잘 알아듣습니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">68만 시간이면 얼마나 긴 거예요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 단위 환산, 로그 눈금</p>
+      <div class="eq">년 = 시간 / (24 × 365)</div>
+      <table>
+        <tr><td>680,000시간</td><td>Whisper 학습 데이터 전체.</td></tr>
+        <tr><td>117,000시간</td><td>그중 영어가 아닌 96개 언어의 받아쓰기.</td></tr>
+        <tr><td>125,000시간</td><td>다른 언어 소리 → 영어 글자로 옮기기(번역).</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 24 × 365 = 8,760시간이 1년. 680,000 / 8,760 ≈ <b>77.6년</b>.</p>
+        <p>쉬지 않고 들어도 77년이 넘습니다. 흔히 쓰던 영어 낭독 데이터(LibriSpeech, 960시간)의 약 <b>708배</b>입니다(680,000 / 960 ≈ 708).</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">평생 들어도 다 못 듣는 양이네요. 막대를 그리면 다른 데이터는 안 보이겠어요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 맞춤법 검사기를 국어사전 한 권 대신 인터넷 글 수십억 줄로 가르치는 것과 같습니다. 틀린 글도 섞여 있지만 양이 많으면 바른 쪽이 이깁니다.</div>
+    <div><b>소리 작업에서는</b> 같은 생각이 7·8회차의 생성 모델에도 쓰입니다. 대신 우리는 저작권 때문에 남의 녹음을 쓰지 않으니, "양"을 코드로 만든 소리와 공개(CC0) 자료로 채워야 합니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>세 데이터의 크기를 막대로 그려 봅시다. 보통 눈금과 로그 눈금을 바꿔 보세요.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>보통 눈금이 정직하죠! 로그 눈금은 눈속임입니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>보통 눈금에서 작은 데이터 막대가 보이기는 해? 둘 다 보고 무엇을 비교할 때 어느 눈금이 맞는지 정해.</p></div>
+  </div>
+  <div class="panel">
+    <h4>음성 인식 학습 데이터의 크기 (시간)</h4>
+    <canvas id="scaleCv" width="900" height="300" aria-label="데이터셋 크기 막대그래프"></canvas>
+    <div class="ctl"><button data-scale="lin" class="on">보통 눈금</button><button data-scale="log">로그 눈금</button></div>
+    <div class="out" id="scaleOut"></div>
+  </div>
+  <p><b>풀이.</b> 보통 눈금에서는 Whisper 막대만 보이고 나머지는 바닥에 붙습니다. "얼마나 더 큰가"(배수)를 비교할 때는 로그 눈금이 정직합니다. 한 칸이 10배를 뜻하므로 TIMIT(약 5시간)에서 Whisper까지 다섯 칸이 넘는 차이, 곧 10만 배가 넘는 차이가 한눈에 보입니다. 다만 숫자 하나는 기억해 두세요. 이 68만 시간에서 한국어는 일부일 뿐입니다. 언어마다 데이터 양이 달라 정확도도 다릅니다.</p>
+  <p class="limit">이 단계의 한계: 데이터가 많아도 소리를 읽는 방법이 같으면 소용없습니다. 68만 시간을 어떤 모양으로 넣는지가 다음 문제입니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>hours = {"TIMIT": 5.4, "LibriSpeech": 960, "Whisper": 680_000}
+plt.bar(hours.keys(), hours.values()); plt.yscale("log")</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">확인 질문. 로그 눈금에서 한 칸 위로 올라가면 값은?</div>
+    <div class="opts"><button>1만큼 커진다</button><button>10배가 된다</button><button>두 배가 된다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>밑이 10인 로그 눈금에서 한 칸은 10배입니다. 0회차의 데시벨과 같은 생각입니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">단계 2</span><span class="badge">입력: 30초 · 80칸 로그 멜</span><span class="badge">1회차 단계 7과 연결</span>
+  <h2>30초 로그 멜 한 장</h2>
+  <p>박사가 묻습니다. "녹음 길이가 3초일 때도 있고 3시간일 때도 있습니다. 신경망에는 어떤 모양으로 넣을까요?" Whisper는 소리를 16kHz로 바꾸고 <b>30초씩</b> 자릅니다. 짧으면 뒤를 0으로 채웁니다. 그리고 1회차에서 만든 것과 같은 로그 멜(25ms 창, 10ms 이동, 멜 80칸)을 만듭니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이렇게 하나</h4>
+      <p>문제: 길이가 제각각이면 한꺼번에 묶어 계산(일괄 처리)하기 어렵습니다.</p>
+      <p>해법: 모든 입력을 같은 크기(80 × 3,000)의 그림 한 장으로 맞춥니다. 긴 녹음은 30초 창을 밀어 가며 여러 번 읽습니다.</p>
+      <p><b>쉽게 말하면:</b> 사진 크기가 제각각인 앨범을 모두 같은 크기 액자에 넣는 것입니다. 작은 사진 주변은 여백(0)으로 둡니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">그림 한 장이 몇 칸이에요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 나눗셈, 곱셈</p>
+      <div class="eq">조각 수 = 30초 / 10ms, &nbsp; 칸 수 = 멜 칸 × 조각 수</div>
+      <table>
+        <tr><td>3,000</td><td>30 / 0.01 = 조각 3,000개.</td></tr>
+        <tr><td>80</td><td>멜 칸 수(large-v3부터는 128칸).</td></tr>
+        <tr><td>1,500</td><td>인코더 앞의 합성곱이 한 칸씩 건너뛰어(보폭 2) 조각을 절반으로 줄입니다.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 80 × 3,000 = <b>240,000칸</b>. 3초 녹음이면 앞의 300조각만 소리이고 나머지 2,700조각(90%)은 채운 여백입니다.</p>
+        <p>인코더는 3,000조각을 1,500개로 줄여 읽습니다. 한 조각이 20ms가 되는 셈이라, 시각 토큰도 20ms 단위입니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">짧은 녹음은 대부분 빈 액자네요. 계산이 아깝긴 해도 모양은 늘 같군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 회의 녹음을 30초짜리 카드로 잘라 한 장씩 받아 적고, 카드 경계에 걸린 말은 다음 카드에서 이어 적는 방식입니다.</div>
+    <div><b>소리 작업에서는</b> 8회차에서 우리 목소리를 검사할 때 문장 하나가 30초를 넘지 않게 자르고, 앞뒤 무음을 너무 길게 두지 않습니다. 긴 무음은 환각의 원인이 됩니다(단계 8).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>하루·시아·모아가 차례로 이름을 말한 2초 남짓한 소리를 Whisper 모양으로 만들어 봅시다.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>30초 그림이니까 소리가 그림을 가득 채울 겁니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>"30초 액자" 버튼을 눌러 소리가 차지한 폭을 재 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>세 이름을 이어 말한 소리의 로그 멜(80칸)</h4>
+    <canvas id="melCv" width="900" height="260" aria-label="로그 멜 스펙트로그램과 30초 채움"></canvas>
+    <div class="ctl"><button data-pad="0" class="on">소리 길이만</button><button data-pad="1">30초 액자에 넣기</button><button id="melPlay">듣기</button></div>
+    <div class="out" id="melOut"></div>
+  </div>
+  <p><b>풀이.</b> 30초 액자에 넣으면 소리는 왼쪽 끝 좁은 띠에 불과하고, 나머지는 채운 여백입니다. Whisper는 이 여백도 "읽고" 지나갑니다. 실제 Whisper는 로그 멜 값을 −1~1 정도로 맞추는 정규화를 하는데, 이 그림에서는 색으로만 보였습니다.</p>
+  <p class="limit">이 단계의 한계: 그림 한 장을 넣었으니, 이제 신경망이 무엇을 써야 하는지(받아쓰기? 번역? 몇 초에?) 알려 줘야 합니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>import whisper
+audio = whisper.pad_or_trim(whisper.load_audio("haru.wav"))   # 16kHz, 30초
+mel = whisper.log_mel_spectrogram(audio)                        # (80, 3000)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">확인 질문. 6초 녹음을 30초 액자에 넣으면 여백(채운 조각)은 몇 %일까요?</div>
+    <div class="opts"><button>20%</button><button>50%</button><button>80%</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>(30 − 6) / 30 = 0.8, 곧 80%가 여백입니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">단계 3</span><span class="badge">구조: 인코더-디코더 · 특수 토큰</span>
+  <h2>할 일을 토큰으로 알려 주기</h2>
+  <p>박사가 묻습니다. "받아쓰기, 번역, 언어 알아맞히기, 시각 찍기. 일마다 다른 모델을 만들어야 할까요?" Whisper는 모델 하나로 이 일을 모두 합니다. <b>인코더</b>가 로그 멜 한 장을 읽어 두면, <b>디코더</b>가 글자 조각(토큰)을 하나씩 써 내려갑니다. 무슨 일을 할지는 맨 앞의 <b>특수 토큰</b> 몇 개로 알려 줍니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 구조를 쓰나</h4>
+      <p>문제: 3회차의 CTC는 조각마다 글자를 내므로, 글자가 소리 순서대로만 나와야 합니다. 번역처럼 순서가 바뀌는 일은 못 합니다.</p>
+      <p>해법: 디코더가 "지금까지 쓴 토큰"과 "인코더가 읽은 소리 전체"를 보고 다음 토큰을 하나 고릅니다. 일의 종류도 토큰으로 넣으니, 같은 모델이 지시에 따라 다른 일을 합니다.</p>
+      <p><b>쉽게 말하면:</b> 녹음을 다 들은 속기사에게 "한국어로, 받아 적어, 시각은 빼고"라고 쪽지를 건네면, 그 쪽지대로 써 내려가는 것과 같습니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">하나씩 쓴다는 건 식으로 어떻게 돼요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 조건부 확률의 곱셈 정리</p>
+      <div class="eq">P(y₁, y₂, …, y<sub>n</sub> | 소리) = Π<sub>i</sub> P(y<sub>i</sub> | y₁…y<sub>i−1</sub>, 소리)</div>
+      <table>
+        <tr><td>y<sub>i</sub></td><td>i번째 토큰(글자 조각, 특수 토큰 포함).</td></tr>
+        <tr><td>y₁…y<sub>i−1</sub></td><td>이미 쓴 토큰들. 다음 토큰을 고르는 데 씁니다.</td></tr>
+        <tr><td>시각 토큰</td><td>0.00초, 0.02초, …처럼 20ms 단위로 시각을 나타내는 토큰.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> "하루"를 두 토큰 "하", "루"로 쓴다고 하고, P(하 | 소리) = 0.9, P(루 | 하, 소리) = 0.8이면</p>
+        <p>P(하루 | 소리) = 0.9 × 0.8 = <b>0.72</b>. 끝 토큰 P(끝 | 하루, 소리) = 0.95까지 곱하면 0.684입니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">0회차의 조건부 확률 곱셈이 문장 쓰기가 되었네요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 같은 통역사에게 "받아 적기만", "영어로 옮겨서", "몇 분 몇 초에 무슨 말이 나왔는지 표시해서"를 쪽지로 바꿔 부탁하는 것입니다.</div>
+    <div><b>소리 작업에서는</b> 8회차 채점에서는 언어를 한국어로 못 박고(언어 토큰), 시각 토큰을 켜서 말이 나온 위치가 실제 소리 위치와 맞는지도 봅니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>할 일을 바꿔 가며 디코더가 쓰는 토큰 줄을 보세요. 앞쪽 파란 토큰은 지시, 초록은 내용, 주황은 시각입니다.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>번역도 받아쓰기도 결국 같은 소리니까 토큰 줄도 똑같겠죠!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>"언어만 알아맞히기"를 누르면 디코더가 몇 개를 쓰고 멈추는지 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>디코더가 쓰는 토큰 줄 — 소리: 하루·시아·모아가 차례로 자기 이름을 말함 (토큰 줄은 Whisper 형식을 따른 예시)</h4>
+    <div class="scroll"><svg id="encSvg" viewBox="0 0 900 165" width="100%" style="min-width:640px" role="img" aria-label="인코더-디코더 구조 그림"></svg></div>
+    <div class="ctl"><button data-task="tr" class="on">받아쓰기</button><button data-task="ts">받아쓰기 + 시각</button><button data-task="en">영어로 옮기기</button><button data-task="lid">언어만 알아맞히기</button></div>
+    <div class="tok" id="tokRow"></div>
+    <div class="out" id="tokOut"></div>
+  </div>
+  <p><b>풀이.</b> 같은 소리라도 앞의 지시 토큰이 바뀌면 뒤의 토큰 줄이 달라집니다. "언어만 알아맞히기"는 맨 앞 지시 다음에 언어 토큰 하나만 고르고 멈춥니다. 디코더가 처음 고르는 언어 토큰의 확률이 곧 언어 판별 결과입니다. 이 그림의 토큰 줄은 Whisper의 형식을 따라 손으로 적은 예시이고, 실제 모델이 낸 출력이 아닙니다.</p>
+  <p class="limit">이 단계의 한계: 디코더가 소리의 "어디"를 보고 다음 토큰을 고르는지 아직 모릅니다. 그 연결 고리가 어텐션입니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>model = whisper.load_model("small")
+result = model.transcribe("haru.wav", language="ko", task="transcribe", word_timestamps=True)
+print(result["text"])</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">확인 질문. Whisper에게 "영어로 옮겨라"를 알려 주는 방법은?</div>
+    <div class="opts"><button>디코더 앞에 특수 토큰을 넣는다</button><button>영어 전용 모델을 따로 쓴다</button><button>소리를 영어 발음으로 바꾼다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>&lt;|translate|&gt; 같은 특수 토큰으로 할 일을 지시합니다. 모델은 하나입니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">단계 4</span><span class="badge">방법: 어텐션(교차 어텐션)</span>
+  <h2>어텐션 — 글자마다 소리의 어디를 보나</h2>
+  <p>박사가 묻습니다. "디코더가 'ㄹ'을 쓸 차례라면, 소리 1,500조각을 모두 똑같이 봐야 할까요?" 어텐션은 디코더의 지금 상태(질문)와 소리 조각마다의 요약(열쇠)을 비교해 <b>닮은 조각에 무게를 더 주는</b> 방법입니다. 무게는 소프트맥스로 만들어 합이 1입니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 디코더는 한 번에 토큰 하나를 쓰는데, 그 토큰과 관계있는 소리는 일부 구간뿐입니다.</p>
+      <p>앞 방법의 한계: 2회차의 DTW·HMM은 정렬을 한 길로 딱 정했습니다. 틀리면 되돌릴 수 없습니다.</p>
+      <p>해법: 정렬을 "어느 조각을 얼마나 볼지"의 무게로 부드럽게 표현합니다. 무게는 학습으로 정해지고, 틀려도 조금씩 고쳐집니다.</p>
+      <p><b>쉽게 말하면:</b> 받아 적는 사람이 지금 쓸 글자에 맞춰 녹음의 해당 부분을 다시 귀 기울여 듣는 것입니다. 다른 부분은 흐릿하게 들립니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">"닮았다"를 어떻게 숫자로 바꿔요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 벡터의 내적, 지수함수</p>
+      <div class="eq">무게<sub>t</sub> = e<sup>s<sub>t</sub></sup> / Σ<sub>u</sub> e<sup>s<sub>u</sub></sup>, &nbsp; s<sub>t</sub> = (질문 · 열쇠<sub>t</sub>) / √d</div>
+      <table>
+        <tr><td>질문 · 열쇠</td><td>두 벡터의 내적. 방향이 비슷할수록 큽니다.</td></tr>
+        <tr><td>√d</td><td>벡터 길이 d가 클수록 내적이 커지는 것을 막는 나눗수. 이 페이지에서는 "선명도" 손잡이로 바꿔 봅니다.</td></tr>
+        <tr><td>무게</td><td>조각마다 0~1, 모두 더하면 1.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 조각 세 개의 점수가 s = (2, 0, −1)이면 e² = 7.389, e⁰ = 1, e⁻¹ = 0.368, 합 8.757.</p>
+        <p>무게 = (<b>0.844</b>, <b>0.114</b>, <b>0.042</b>). 점수를 모두 절반으로 줄이면(선명도↓) (0.629, 0.231, 0.140)으로 퍼집니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">3회차 소프트맥스를 이번엔 "어디를 볼지"에 쓰는 거군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 회의록을 쓰다 "예산" 이야기를 적을 차례면 녹음에서 예산이 나온 부분만 되감아 듣는 것과 같습니다.</div>
+    <div><b>소리 작업에서는</b> 7회차의 Tacotron도 거꾸로 "글자마다 어느 소리 조각을 만들지"를 어텐션으로 정합니다. 그 어텐션이 대각선으로 반듯하면 학습이 잘 된 것입니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>여기서는 학습된 Whisper 대신, 음소마다 "평균 MFCC"를 질문으로 삼아 "하루" 소리 조각과 비교해 봅니다. 선명도 손잡이를 움직여 보세요.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>선명도는 클수록 좋습니다! 한 조각만 딱 보면 되니까요!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>선명도를 최대로 올렸을 때 "ㄹ" 줄이 정말 ㄹ 자리 한 조각만 보는지, 엉뚱한 곳을 보는지 확인해.</p></div>
+  </div>
+  <div class="panel">
+    <h4>어텐션 무게 지도 — 가로: "하루" 소리 조각, 세로: 쓸 음소, 밝을수록 무게가 큼(모든 조각을 똑같이 보면 어두운 남색)</h4>
+    <canvas id="attCv" width="900" height="330" aria-label="음소별 어텐션 무게 히트맵"></canvas>
+    <div class="slid"><span>선명도(1/√d 대신)</span><input type="range" id="attT" min="0.1" max="3" step="0.1" value="1" aria-label="어텐션 선명도"><b id="attTo">1.0</b></div>
+    <div class="out" id="attOut"></div>
+  </div>
+  <p><b>풀이.</b> 선명도가 낮으면 무게가 소리 전체로 퍼져 "어디를 보는지" 흐릿합니다. 높이면 줄마다 한 구간에 몰리고, 대체로 ㅎ → 아 → ㄹ → 우 순서의 대각선이 나타납니다. 이 예에서는 네 음소 모두 제자리를 가장 세게 보지만, 길게 이어지는 "아"와 "우"는 닮은 조각이 많아 무게가 여러 조각에 나뉘고 최댓값이 작습니다. 질문(모아 목소리)과 열쇠(하루 목소리)의 목소리가 달라도 자리를 찾는다는 점이 중요합니다. Whisper는 이 비교에 쓰는 질문·열쇠를 직접 배우고, 머리(head) 여러 개가 서로 다른 관점으로 봅니다. 이 그림은 학습 없이 평균 MFCC로 흉내 낸 것입니다.</p>
+  <p class="limit">이 단계의 한계: 디코더가 쓰는 "토큰"이 무엇인지, 한국어는 어떻게 쪼개지는지 아직 보지 않았습니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>scores = Q @ K.T / np.sqrt(d)        # (토큰 수, 조각 수)
+weights = softmax(scores, axis=1)    # 줄마다 합 1
+context = weights @ V                # 토큰마다 "들은 내용"</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">확인 질문. 어텐션 무게 한 줄(토큰 하나)을 모두 더하면?</div>
+    <div class="opts"><button>조각 수</button><button>1</button><button>점수의 합</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>소프트맥스로 만든 무게라 한 줄의 합은 1입니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">단계 5</span><span class="badge">방법: 바이트 BPE 토큰</span>
+  <h2>토큰 — 한국어 한 글자는 몇 조각?</h2>
+  <p>박사가 묻습니다. "디코더가 고르는 토큰은 글자일까요, 낱말일까요?" Whisper는 GPT-2와 같은 <b>바이트 단위 BPE</b>를 씁니다. 모든 글자를 컴퓨터 바이트(UTF-8)로 바꾼 뒤, 자주 붙어 나오는 바이트 쌍을 하나로 합치는 일을 수만 번 되풀이해 토큰 사전을 만듭니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 낱말 단위 사전은 처음 보는 낱말(이름, 신조어)을 못 씁니다. 글자 단위는 줄이 너무 길어집니다.</p>
+      <p>해법: 바이트에서 시작하면 어떤 글자도 쓸 수 있고, 자주 나오는 조합은 한 토큰으로 줄어 줄이 짧아집니다.</p>
+      <p>대가: 한글 한 글자는 UTF-8로 <b>3바이트</b>입니다. 학습 데이터에 한국어가 적으면 합치기가 덜 되어, 같은 내용이 영어보다 토큰을 더 많이 씁니다.</p>
+      <p><b>쉽게 말하면:</b> 자주 쓰는 말은 단축키로 등록하고, 드문 말은 자판으로 한 자씩 치는 것과 같습니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">합치기 한 번이면 토큰이 얼마나 줄어요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 경우의 수(쌍 세기)</p>
+      <div class="eq">합친 뒤 토큰 수 = 합치기 전 − (그 쌍이 나온 횟수)</div>
+      <table>
+        <tr><td>쌍</td><td>바로 이웃한 두 토큰.</td></tr>
+        <tr><td>합치기 규칙</td><td>가장 자주 나온 쌍을 새 토큰으로 등록.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> "하루하루"는 4글자 × 3바이트 = <b>12토큰</b>에서 시작합니다.</p>
+        <p>"하"의 3바이트가 2번, "루"의 3바이트가 2번 나옵니다. 바이트 쌍을 합쳐 "하"와 "루"를 각각 한 토큰으로 만들면 4토큰, "하루"를 한 토큰으로 만들면 <b>2토큰</b>이 됩니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">제 이름이 자주 나오면 제 이름 전용 토큰이 생기겠네요!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 문자 메시지 요금을 글자 수로 받는데, 한글은 한 글자가 영어 세 글자 값인 셈입니다. 그래서 모델 사용료도 언어마다 다르게 느껴집니다.</div>
+    <div><b>소리 작업에서는</b> 6·7회차의 합성기는 반대로 글자를 입력으로 받습니다. 한국어 합성은 흔히 음절을 자모(초성·중성·종성)나 발음 기호로 풀어 넣습니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>아래 문장으로 바이트 BPE를 직접 배워 봅시다. 합치기를 한 번씩 할 때 토큰 수가 어떻게 줄어드나요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>처음에는 한 글자가 한 토큰이죠! 바이트는 컴퓨터 속 이야기일 뿐이에요!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>합치기 0번일 때 토큰 수를 글자 수와 비교해 봐. 그리고 영어 문장으로 바꿔서도.</p></div>
+  </div>
+  <div class="panel">
+    <h4>작은 바이트 BPE 배우기</h4>
+    <textarea id="bpeIn" class="txt" rows="3" aria-label="BPE 학습 문장">하루 시아 모아 하루는 시아와 모아를 만났다 하루하루 소리를 만든다 시아는 소리를 듣고 모아는 소리를 만든다</textarea>
+    <div class="ctl"><button id="bpeStep">합치기 1번</button><button id="bpe10">10번</button><button id="bpeReset">처음으로</button><button id="bpeEn">영어 문장으로</button></div>
+    <canvas id="bpeCv" width="900" height="200" aria-label="합치기 횟수에 따른 토큰 수"></canvas>
+    <div class="tok" id="bpeTok"></div>
+    <div class="out" id="bpeOut"></div>
+  </div>
+  <p><b>풀이.</b> 합치기 0번에서 한글 문장의 토큰 수는 글자 수의 2.5배 안팎입니다(한글은 3바이트, 공백은 1바이트). 처음 몇 번의 합치기는 한글 한 글자를 이루는 바이트 세 개를 하나로 묶는 데 쓰이고, 그 뒤에야 "하루", "소리를" 같은 자주 나오는 덩어리가 생깁니다. 영어 문장은 처음부터 한 글자가 1바이트라 토큰이 빨리 줄어듭니다. Whisper의 다국어 사전은 약 5만 개 토큰을 갖고 있지만, 한국어 덩어리는 그중 일부입니다.</p>
+  <p class="limit">이 단계의 한계: 토큰 사전이 정해졌어도, 디코더가 매번 가장 확률 높은 토큰 하나만 고르면 문장 전체로는 실수할 수 있습니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>tok = whisper.tokenizer.get_tokenizer(multilingual=True)
+ids = tok.encode("하루 시아 모아"); print(len(ids), [tok.decode([i]) for i in ids])</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">확인 질문. 합치기를 하나도 하지 않은 바이트 BPE에서 "모아"는 몇 토큰일까요?</div>
+    <div class="opts"><button>1</button><button>2</button><button>6</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>한글 두 글자 × 3바이트 = 6토큰입니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">단계 6</span><span class="badge">방법: 빔 탐색</span><span class="badge">2회차 Viterbi와 비교</span>
+  <h2>탐욕 대 빔 탐색 — 한 글자씩 고를 때 생기는 실수</h2>
+  <p>박사가 묻습니다. "첫 토큰으로 '아'가 0.5, '하'가 0.4라면 '아'를 고르는 게 맞을까요?" 매번 가장 높은 토큰만 고르는 <b>탐욕 해독</b>은 첫 선택에 발목을 잡힙니다. <b>빔 탐색</b>은 후보 문장을 몇 개(빔 폭) 함께 들고 가다가 전체 확률이 가장 높은 것을 고릅니다. Whisper는 빔 폭 5를 씁니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 문장의 확률은 토큰 확률의 곱입니다(단계 3). 앞에서 조금 높은 토큰이 뒤에서 아주 낮은 토큰을 부를 수 있습니다.</p>
+      <p>앞 방법의 한계: 2회차의 Viterbi는 상태 수가 적어 모든 길을 표로 계산할 수 있었지만, 토큰은 5만 가지라 모든 문장을 다 볼 수 없습니다.</p>
+      <p>해법: 매 단계 상위 몇 개만 남기는 타협. 빔 폭이 클수록 좋은 문장을 놓칠 위험이 줄지만 계산이 늘어납니다.</p>
+      <p><b>쉽게 말하면:</b> 길 찾기에서 첫 갈림길에서 가까워 보이는 길 하나만 따라가지 않고, 유망한 길 몇 개를 함께 따라가 보는 것입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">탐욕이 틀리는 경우를 숫자로 보여 주세요.</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 확률의 곱셈, 수형도</p>
+      <div class="eq">문장 점수 = Π 토큰 확률 &nbsp; (실제로는 로그를 더함)</div>
+      <table>
+        <tr><td>탐욕</td><td>각 단계 최댓값만 따라감.</td></tr>
+        <tr><td>빔 폭 B</td><td>각 단계 문장 점수 상위 B개를 남김.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 첫 토큰: 아 0.5, 하 0.4, 가 0.1. "아" 다음: 르 0.4, 루 0.35, 로 0.25. "하" 다음: 루 0.9, 로 0.1.</p>
+        <p>탐욕: 아 → 르 = 0.5 × 0.4 = <b>0.20</b> ("아르"). 빔 폭 2: 아(0.5)·하(0.4)를 남김 → 하루 = 0.4 × 0.9 = <b>0.36</b>이 가장 높아 "하루"를 고릅니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">첫 글자 0.1 차이 때문에 제 이름이 "아르"가 될 뻔했어요!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 자동 완성 키보드가 첫 글자만 보고 엉뚱한 낱말을 밀어붙이는 것이 탐욕 해독입니다.</div>
+    <div><b>소리 작업에서는</b> 받아쓰기 결과가 이상할 때 빔 폭이나 온도를 바꿔 다시 돌려 보는 것이 첫 점검입니다. Whisper도 실패하면 온도를 올려 다시 시도합니다(단계 8).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>빔 폭을 1(탐욕), 2, 3으로 바꿔 수형도에서 어떤 가지가 남는지 보세요.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>빔 폭은 1이면 충분합니다! 매번 최고를 고르면 전체도 최고죠!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>빔 폭 1과 2의 최종 문장 점수를 나란히 적어 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>토큰 수형도 — 굵은 선: 빔에 남은 가지, 빨간 테두리: 최종 선택</h4>
+    <div class="scroll"><svg id="beamSvg" viewBox="0 0 900 300" width="100%" style="min-width:640px" role="img" aria-label="빔 탐색 수형도"></svg></div>
+    <div class="ctl"><span>빔 폭</span><button data-beam="1" class="on">1 (탐욕)</button><button data-beam="2">2</button><button data-beam="3">3</button></div>
+    <div class="out" id="beamOut"></div>
+  </div>
+  <p><b>풀이.</b> 빔 폭 1은 "아르"(0.20)에서 멈춥니다. 빔 폭 2부터는 첫 단계에서 "하"를 버리지 않으므로, 다음 단계에서 "하루"(0.36)가 모든 후보를 이깁니다. 빔을 넓힌다고 늘 좋아지는 것은 아닙니다. 긴 문장에서는 빔이 넓을수록 짧고 무난한 문장을 고르는 버릇이 생겨, 문장 점수를 길이로 나누어 보정합니다.</p>
+  <p class="limit">이 단계의 한계: 좋은 문장을 골랐는지 아닌지는 정답과 비교해 봐야 압니다. 비교하는 셈법이 필요합니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>result = model.transcribe("haru.wav", language="ko", beam_size=5, best_of=5,
+                          temperature=(0.0, 0.2, 0.4, 0.6, 0.8, 1.0))</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">확인 질문. 빔 폭을 1로 하면 무엇과 같아질까요?</div>
+    <div class="opts"><button>탐욕 해독</button><button>Viterbi</button><button>무작위 고르기</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>후보를 하나만 남기니 매 단계 최댓값만 따라가는 탐욕 해독과 같습니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">단계 7</span><span class="badge">채점: WER · CER</span><span class="badge">3회차 단계 7과 연결</span>
+  <h2>채점 — 낱말 오류율과 글자 오류율</h2>
+  <p>박사가 묻습니다. "정답이 '하루 시아 모아'인데 '하루 시아모아'라고 적었습니다. 몇 % 틀렸을까요?" 3회차의 음소 오류율과 같은 셈법(바꾸기·지우기·넣기)을 낱말 단위로 하면 <b>WER</b>, 글자 단위로 하면 <b>CER</b>입니다. 띄어쓰기가 흔들리는 한국어는 CER을 함께 봐야 합니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 두 가지를 보나</h4>
+      <p>문제: 영어는 낱말 경계가 분명하지만, 한국어는 띄어쓰기가 사람마다 다르고 조사가 붙습니다. 띄어쓰기 하나로 낱말 두 개가 통째로 틀린 것이 됩니다.</p>
+      <p>해법: 공백을 뺀 글자 단위 오류율(CER)로 내용을 보고, WER로 띄어쓰기까지 봅니다.</p>
+      <p><b>쉽게 말하면:</b> 받아쓰기 시험에서 띄어쓰기를 틀린 것과 글자를 틀린 것을 따로 채점하는 것입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">띄어쓰기 하나로 몇 %나 달라져요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 비율</p>
+      <div class="eq">오류율 = (S + D + I) / N</div>
+      <table>
+        <tr><td>S, D, I</td><td>바꾸기, 지우기, 넣기 횟수(가장 적게 드는 방법으로 셈).</td></tr>
+        <tr><td>N</td><td>정답의 낱말(또는 글자) 수.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 정답 "하루 시아 모아"(3낱말), 받아쓰기 "하루 시아모아"(2낱말).</p>
+        <p>WER: "시아"→"시아모아" 바꾸기 1, "모아" 지우기 1 → 2 / 3 ≈ <b>66.7%</b>. CER(공백 빼고): "하루시아모아" = "하루시아모아" → <b>0%</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">내용은 다 맞았는데 WER로는 3분의 2가 틀린 거네요. 한국어는 CER부터 봐야겠어요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 회의록 자동 작성 서비스의 "정확도 95%"가 낱말 기준인지 글자 기준인지에 따라 실제 품질이 크게 다릅니다.</div>
+    <div><b>소리 작업에서는</b> 8회차에서 "Whisper가 우리 목소리를 받아 적은 CER"을 목소리 품질 점수 하나로 씁니다. 사람이 알아듣기 쉬운 목소리일수록 CER이 낮습니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>정답과 받아쓰기를 직접 고쳐 가며 두 오류율을 비교해 보세요.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>오류율은 100%를 넘을 수 없습니다! 퍼센트니까요!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>받아쓰기에 없는 말을 잔뜩 넣어 봐. 넣기도 오류로 세잖아.</p></div>
+  </div>
+  <div class="panel">
+    <h4>WER · CER 계산기</h4>
+    <p style="margin:0 0 6px">정답: <input id="werRef" class="txt" value="하루 시아 모아" aria-label="정답 문장"></p>
+    <p style="margin:0 0 6px">받아쓰기: <input id="werHyp" class="txt" value="하루 시아모아" aria-label="받아쓰기 결과"></p>
+    <div class="ctl"><button data-wex="하루 시아모아">띄어쓰기만 다름</button><button data-wex="하로 시아 모아">한 글자 틀림</button><button data-wex="하루 시아 모아 시청해 주셔서 감사합니다 감사합니다">없는 말 덧붙임</button></div>
+    <div class="out" id="werOut"></div>
+  </div>
+  <p><b>풀이.</b> 띄어쓰기만 다르면 CER은 0%인데 WER은 크게 오릅니다. 없는 말을 덧붙이면 넣기 횟수가 정답 낱말 수보다 커질 수 있어 WER이 100%를 넘습니다. 오류율은 "정답 대비 고칠 횟수"라서 위로 막혀 있지 않습니다. 마지막 예시의 "시청해 주셔서 감사합니다"는 실제로 Whisper가 무음 구간에 써 넣는 일이 보고된 문장 유형입니다. 영상 자막 끝 인사를 많이 배웠기 때문으로 짐작됩니다.</p>
+  <p class="limit">이 단계의 한계: 오류율은 정답이 있을 때만 잴 수 있습니다. 정답 없이 쓰는 실제 상황에서는 "이 결과를 믿어도 되나"를 따로 판단해야 합니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>import jiwer
+print(jiwer.wer("하루 시아 모아", "하루 시아모아"))            # 0.667
+print(jiwer.cer("하루시아모아", "하루시아모아"))              # 0.0</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">확인 질문. 정답 2낱말에 받아쓰기가 5낱말(정답 2개 + 없는 말 3개)이면 WER은?</div>
+    <div class="opts"><button>60%</button><button>150%</button><button>100%를 넘을 수 없다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>넣기 3번 / 정답 2낱말 = 150%. 오류율은 100%를 넘을 수 있습니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">단계 8</span><span class="badge">점검: 압축률 · 평균 로그 확률 · 무음 확률</span>
+  <h2>환각을 거르는 규칙</h2>
+  <p>박사가 묻습니다. "정답이 없을 때, 받아쓰기가 이상하다는 걸 어떻게 알까요?" Whisper의 받아쓰기 코드는 세 가지 숫자로 결과를 점검합니다. ① 글이 같은 말을 되풀이하는지(<b>gzip 압축률</b>이 2.4보다 큰지), ② 토큰들의 <b>평균 로그 확률</b>이 −1보다 낮은지, ③ 무음일 확률이 0.6보다 높은지. 문제가 보이면 온도를 올려 다시 쓰거나, 그 구간을 무음으로 처리합니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 규칙을 쓰나</h4>
+      <p>문제: 디코더는 언제나 무언가를 씁니다. 소리가 없거나 알아들을 수 없을 때도, 배운 문장 중 그럴듯한 것을 지어내거나 같은 말을 되풀이하는 고리에 빠집니다.</p>
+      <p>해법: 되풀이는 압축이 잘 된다는 점을 이용합니다. 같은 말이 반복된 글은 아주 작게 압축됩니다. 자신 없는 출력은 평균 로그 확률이 낮습니다.</p>
+      <p><b>쉽게 말하면:</b> 받아 적은 글이 "감사합니다 감사합니다 감사합니다…"라면 듣지 않고도 이상하다는 걸 압니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">압축률은 어떻게 재요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 비율, 로그의 평균</p>
+      <div class="eq">압축률 = 글의 바이트 수 / 압축한 바이트 수, &nbsp; 평균 로그 확률 = (Σ ln p<sub>i</sub>) / n</div>
+      <table>
+        <tr><td>2.4</td><td>Whisper가 쓰는 압축률 기준. 넘으면 되풀이를 의심.</td></tr>
+        <tr><td>−1</td><td>평균 로그 확률 기준. 토큰 확률의 기하평균이 e<sup>−1</sup> ≈ 0.37보다 낮다는 뜻.</td></tr>
+        <tr><td>0.6</td><td>무음 확률 기준. 평균 로그 확률도 −1보다 낮을 때만 무음으로 처리.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 120바이트 글이 30바이트로 압축되면 120 / 30 = <b>4.0</b> &gt; 2.4 → 다시 시도.</p>
+        <p>토큰 확률이 0.5, 0.4, 0.2이면 (ln 0.5 + ln 0.4 + ln 0.2) / 3 = (−0.693 − 0.916 − 1.609) / 3 ≈ <b>−1.07</b> &lt; −1 → 자신 없음.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">되풀이를 압축으로 잡는다니, 1회차 무손실 압축 이야기가 여기서 쓰이네요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 신입 사원 보고서가 같은 문장을 되풀이하거나 "아마도"투성이면, 내용을 읽기 전에 다시 써 오라고 하는 것과 같습니다.</div>
+    <div><b>소리 작업에서는</b> 8회차 채점에서 이 세 숫자를 CER과 함께 기록합니다. 우리 목소리가 "또렷하지 않아서" 평균 로그 확률이 낮게 나오는지도 품질 신호가 됩니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>받아쓰기 글을 바꾸고, 평균 로그 확률과 무음 확률 손잡이를 움직여 Whisper의 판정이 어떻게 바뀌는지 보세요.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>압축률만 낮으면 무조건 믿어도 됩니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>되풀이 없는 그럴듯한 한 문장이 무음 구간에 써졌다면? 압축률로 잡힐까?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Whisper식 결과 점검기</h4>
+    <p style="margin:0 0 6px">받아쓰기 글: <textarea id="halTxt" class="txt" rows="2" aria-label="받아쓰기 글">하루와 시아와 모아가 연구실에서 소리를 만들었습니다.</textarea></p>
+    <div class="ctl"><button data-hal="하루와 시아와 모아가 연구실에서 소리를 만들었습니다.">보통 문장</button><button data-hal="감사합니다 감사합니다 감사합니다 감사합니다 감사합니다 감사합니다 감사합니다 감사합니다">되풀이</button><button data-hal="시청해 주셔서 감사합니다.">그럴듯한 한 문장</button></div>
+    <div class="slid">
+      <span>평균 로그 확률</span><input type="range" id="halLp" min="-3" max="0" step="0.05" value="-0.3" aria-label="평균 로그 확률"><b id="halLpo">−0.30</b>
+      <span>무음 확률</span><input type="range" id="halNs" min="0" max="1" step="0.05" value="0.1" aria-label="무음 확률"><b id="halNso">0.10</b>
+    </div>
+    <canvas id="halCv" width="900" height="150" aria-label="세 점검 값과 기준선"></canvas>
+    <div class="out" id="halOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI 판단 코너 — "받아쓰기 결과가 깔끔하니 믿어도 된다"는 말을 들었을 때</h4>
+    <p style="margin:0">"시청해 주셔서 감사합니다." 한 문장은 압축률도 낮고, 모델이 자신 있게 썼다면 평균 로그 확률도 높습니다. 세 규칙을 모두 통과합니다. 그러니 규칙 통과는 "되풀이·자신 없음이 없다"는 뜻일 뿐 "맞다"는 뜻이 아닙니다. 물어볼 것: "그 시간에 실제로 말소리가 있었나?"(1회차의 VAD로 확인), "시각 토큰이 소리 위치와 맞나?", "같은 구간을 다른 설정으로 다시 돌려도 같은 글이 나오나?"</p>
+  </div>
+  <p><b>풀이.</b> 되풀이 글은 압축률이 2.4를 훌쩍 넘어 바로 걸립니다. 평균 로그 확률을 −1 아래로 내리면 "온도를 올려 다시 시도"로 바뀝니다. 무음 확률을 0.6 위로 올리고 평균 로그 확률도 −1 아래면 그 구간은 아예 비웁니다. 무음 확률만 높고 모델이 자신 있으면(평균 로그 확률이 −1 위) 글을 남깁니다. 그래서 그럴듯한 한 문장 환각은 이 규칙만으로는 못 잡습니다. 8회차에서는 VAD 검사를 함께 씁니다.</p>
+  <p class="limit">이 단계의 한계: 이 점검은 Whisper 출력의 겉모양만 봅니다. 우리 목소리가 "사람처럼 들리는지", "누군가의 목소리를 닮았는지"는 8회차에서 다른 방법으로 봅니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>import zlib
+text = "감사합니다 " * 8
+ratio = len(text.encode()) / len(zlib.compress(text.encode()))
+needs_retry = ratio > 2.4 or avg_logprob < -1.0
+is_silence = no_speech_prob > 0.6 and avg_logprob < -1.0</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">확인 질문. 압축률 1.3, 평균 로그 확률 −0.2, 무음 확률 0.9인 결과는?</div>
+    <div class="opts"><button>무음으로 처리</button><button>다시 시도</button><button>글을 남긴다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>무음 처리는 무음 확률 &gt; 0.6 그리고 평균 로그 확률 &lt; −1일 때만입니다. 여기서는 자신 있게 썼으므로 글을 남깁니다. 그래서 VAD로 따로 확인해야 합니다.</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>오늘의 목소리 — Whisper 채점자 준비</h2>
+  <p>8회차에서 하루·시아·모아의 완성 목소리를 Whisper로 받아 적게 하고, 오늘 배운 숫자로 채점합니다. 오늘은 채점표를 정하고, Whisper 없이도 할 수 있는 <b>사전 검사</b>(말소리 구간, 앞뒤 무음 길이, 최대 크기, 잘림)를 2회차의 세 이름 소리에 돌려 봅니다.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>채점 항목</th><th>도구</th><th>통과 기준(가안)</th><th>이유</th></tr>
+    <tr><td>알아듣기 쉬움</td><td>Whisper CER</td><td>문장마다 10% 이하</td><td>사람이 알아듣는 목소리인지의 대리 지표</td></tr>
+    <tr><td>되풀이·자신 없음</td><td>압축률 · 평균 로그 확률</td><td>2.4 이하 · −1 이상</td><td>단계 8의 Whisper 기준 그대로</td></tr>
+    <tr><td>무음 환각</td><td>VAD + 시각 토큰</td><td>말소리 없는 구간에 글 0개</td><td>단계 8의 AI 판단 코너</td></tr>
+    <tr><td>입력 모양</td><td>사전 검사</td><td>앞뒤 무음 0.5초 이하, 잘림 0</td><td>긴 무음은 환각의 원인(단계 2)</td></tr>
+  </table></div>
+  <div class="panel">
+    <h4>사전 검사 — 2회차 세 이름 소리 9개</h4>
+    <div class="ctl"><button id="preRun">사전 검사 돌리기</button></div>
+    <div class="out" id="preOut">버튼을 누르면 audio/ep02의 소리 9개를 불러와 검사합니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p><b>하루</b>제 목소리가 Whisper한테 "하루"로 들리면 합격이에요!</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="시아"><p><b>시아</b>채점자가 강하다는 건, 우리 목소리가 조금 흐려도 알아듣는다는 뜻이기도 해요. 너무 너그러운 채점자일 수도 있어요.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="모아"><p><b>모아</b>그럼 CER 말고 다른 검사도 같이 해야겠네요.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>맞습니다. 8회차에서는 3회차의 소리 분류기와 2회차의 F0 상자그림도 함께 씁니다. Whisper는 코드와 모델 가중치가 MIT 허가서로 공개되어 있어 채점자로 쓰는 데 문제가 없습니다.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>ahnboat.xyz에서 더 읽기</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>오늘의 단계</th><th>이어 읽을 해설</th><th>무엇을 더 볼 수 있나</th></tr>
+    <tr><td>단계 3·4</td><td><a href="https://adminmrobo.github.io/inference_engineering_study/week_02_article_01/">2장 논문 · 트랜스포머</a></td><td>어텐션과 인코더-디코더의 원래 논문</td></tr>
+    <tr><td>단계 3·4</td><td><a href="https://adminmrobo.github.io/neural_network_atlas/">신경망 구조 도감</a></td><td>트랜스포머가 다른 신경망과 어떻게 다른지</td></tr>
+    <tr><td>단계 5</td><td><a href="https://adminmrobo.github.io/LLM_summary_note/">하루에 다 끝내는 자연어 분석 서머리 노트</a></td><td>토큰과 언어 모델</td></tr>
+    <tr><td>단계 7·8</td><td><a href="https://adminmrobo.github.io/LLM_evaluation/">AI 점수는 무엇을 잰 것일까</a></td><td>점수 하나를 믿기 전에 물어볼 것</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>정리 — 다음 회차로 가는 다리</h2>
+  <div class="box soft">
+    <p style="margin-top:0">오늘의 질문은 <b>"어떤 소리도 알아듣는 기계는 어떻게 만들었나?"</b>였습니다.</p>
+    <ol>
+      <li>양과 다양성: 느슨한 자막 68만 시간(단계 1)</li>
+      <li>읽는 법: 30초 로그 멜 한 장, 인코더-디코더, 지시 토큰, 어텐션(단계 2~4)</li>
+      <li>쓰는 법: 바이트 BPE 토큰, 빔 탐색(단계 5·6)</li>
+      <li>믿는 법: WER·CER, 압축률·로그 확률·무음 확률, 그래도 남는 환각(단계 7·8)</li>
+    </ol>
+    <p style="margin-bottom:0">1막(알아듣기)은 여기까지입니다. 5회차부터 화살표를 뒤집어 <b>소리를 만듭니다</b>. 첫 재료는 뜻밖에도 잡음입니다. 3회차까지 "없애야 할 것"이던 잡음이 목소리의 숨소리, "ㅅ"의 바람 소리, 8회차 확산 모델의 출발점이 됩니다.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p><b>하루</b>Whisper는 제 이름도, 영어 번역도, 시각도 한 모델로 해요!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="주판봇"><p><b>주판봇</b>깔끔한 한 문장도 지어낸 것일 수 있다니… 깔끔함을 너무 믿었습니다.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="초파리"><p><b>초파리</b>받아쓰기 옆에는 늘 "그 시간에 소리가 있었나"를 붙여.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="박사"><p><b>박사</b>어텐션이 낯설었다면 "소프트맥스로 만든 무게로 평균 내기" 한 줄만 기억하세요. 7회차의 합성기도 같은 부품을 씁니다.</p></div>
+  </div>
+  <p><a href="../../index.html">← 시리즈 목차로</a> · <a href="../03_learning_to_listen/index.html">← 3회차</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/04_whisper.ipynb">4회차 실습 노트북</a> · <a href="../05_noise/index.html">5회차 →</a></p>
+</section>
+
+<footer>
+  <p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표</p>
+  <p>이 페이지의 소리는 모두 코드로 만들었습니다(<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>, CC0). Whisper 모델은 이 페이지에서 돌리지 않으며, 단계 3의 토큰 줄과 단계 6의 확률은 설명용 예시입니다. 실제 Whisper(MIT 허가서)를 돌리는 코드는 실습 노트북에 있습니다.</p>
+  <p>참고: Radford, A., Kim, J. W., Xu, T., Brockman, G., McLeavey, C. &amp; Sutskever, I. (2022). Robust Speech Recognition via Large-Scale Weak Supervision. arXiv:2212.04356. · Sennrich, R., Haddow, B. &amp; Birch, A. (2016). Neural Machine Translation of Rare Words with Subword Units. <i>ACL</i>. · Panayotov, V. 외 (2015). LibriSpeech. <i>ICASSP</i>.</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="../../assets/js/voice-ml.js"></script>
+<script src="ep04.js"></script>
+</body>
+</html>

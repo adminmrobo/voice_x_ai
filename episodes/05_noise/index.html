@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계</title>
+<meta name="description" content="없애야 할 잡음이 목소리의 재료가 됩니다. 컴퓨터 난수, Box-Muller와 Ziggurat로 만드는 정규 난수, Kasdin 필터로 만드는 색 있는 잡음, 숨소리와 ㅅ 소리, 확산 모델의 첫걸음까지 직접 듣고 움직여 봅니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="5회차 · 잡음은 소리의 원재료">
+<meta property="og:description" content="Box-Muller·Ziggurat·Kasdin으로 잡음을 만들고, 하루·시아·모아의 숨소리 색을 정합니다.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">소리를 듣는 기계, 소리를 만드는 기계</a> · 5회차 · <a href="../04_whisper/index.html">← 4회차</a></div>
+  <h1>잡음은 소리의 원재료</h1>
+  <p class="sub">1막에서 잡음은 인식을 방해하는 적이었습니다. 2막부터는 화살표를 뒤집어 소리를 만듭니다. 그 첫 재료가 잡음입니다. 숨소리, "ㅅ"의 바람 소리, 8회차 확산 모델의 출발점이 모두 잡음입니다.</p>
+  <p class="by">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표 · v0.1(2026-12-19) · 기준 논문: Box &amp; Muller (1958), Marsaglia &amp; Tsang (2000), Kasdin (1995)</p>
+</header>
+
+<section>
+  <div class="box key">
+    <h3>처음 오신 분께 — 이 페이지를 3줄로</h3>
+    <ol class="three">
+      <li><b>무엇을:</b> 컴퓨터가 난수를 만드는 법, 고른 난수를 종 모양(정규분포) 난수로 바꾸는 두 방법, 잡음에 "색"을 입히는 법을 직접 듣고 봅니다.</li>
+      <li><b>왜 중요한가:</b> 목소리의 숨소리와 "ㅅ·ㅎ" 같은 소리는 잡음을 다듬어 만듭니다. 8회차의 확산 모델은 아예 순수한 잡음에서 출발해 목소리를 만듭니다.</li>
+      <li><b>실제로는:</b> 잡음의 "모양"(분포)과 "색"(주파수별 세기)을 잘못 고르면 목소리가 거칠거나 탁해집니다. 오늘 하루·시아·모아의 숨소리 색을 정합니다.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">코드와 수식을 몰라도 됩니다. 모든 잡음은 이 페이지가 그 자리에서 만들어 들려줍니다. 처음엔 소리를 작게 해 주세요.</p>
+    <details><summary>이 페이지에 나오는 영어 약어 풀이</summary>
+      <p style="margin:0">PRNG(유사 난수 발생기) · LCG(선형 합동 생성기) · HNR(배음 대 잡음비) · SNR(신호 대 잡음비) · 1/f(주파수에 반비례하는 세기) · dB/oct(한 옥타브마다 줄어드는 데시벨)</p>
+    </details>
+  </div>
+</section>
+
+<section id="why">
+  <h2>왜 잡음부터 만들까요</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>모아의 목소리에는 숨소리가 조금 섞여 있지요. 2회차부터 넣어 둔 값입니다. 그 숨소리가 무엇으로 만들어졌을까요?</p></div>
+    <div class="line"><img src="../../assets/chars/moa_smile.webp" alt="모아"><p><b>모아</b>음… 진짜 숨을 녹음한 건 아니죠? 우리는 녹음을 안 쓰니까요.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>맞아요. 컴퓨터가 만든 난수입니다. 그런데 컴퓨터는 정해진 계산만 하는 기계인데 어떻게 "아무렇게나"를 만들까요? 거기서 시작합니다.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>큰 그림 — 오늘 쌓을 순서</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① 컴퓨터의 고른 난수 → ② Box-Muller: 고른 난수를 종 모양으로 → ③ Ziggurat: 더 빠르게 → ④ 잡음의 색(흰색·분홍·갈색) → ⑤ Kasdin 필터로 색 입히기 → ⑥ 숨소리 = 다듬은 잡음 → ⑦ "ㅅ"·"ㅎ" = 다듬은 잡음 → ⑧ 소리에 잡음을 조금씩 더하면(확산의 첫걸음)</p>
+    <p style="margin-bottom:0">0회차의 <b>Box-Muller·정규분포</b>(단계 7)와 <b>데시벨·푸리에</b>(단계 2·3)가 이 회차 전체를 받칩니다. 1회차의 증강(단계 9)에서 쓴 화이트노이즈가 여기서는 재료가 됩니다.</p>
+  </div>
+  <nav class="toc box soft" aria-label="단계 목차">
+    <b>오늘의 단계</b>
+    <ol>
+      <li><a href="#s1">컴퓨터의 "아무렇게나"</a></li>
+      <li><a href="#s2">Box-Muller — 고른 난수를 종 모양으로</a></li>
+      <li><a href="#s3">Ziggurat — 계단을 쌓아 더 빠르게</a></li>
+      <li><a href="#s4">잡음의 색</a></li>
+      <li><a href="#s5">Kasdin 필터 — 원하는 색 입히기</a></li>
+      <li><a href="#s6">숨소리는 다듬은 잡음</a></li>
+      <li><a href="#s7">"ㅅ"과 "ㅎ"도 다듬은 잡음</a></li>
+      <li><a href="#s8">소리에 잡음을 조금씩 — 확산의 첫걸음</a></li>
+    </ol>
+    <a href="#voice">→ 오늘의 목소리</a> · <a href="#links">→ ahnboat.xyz에서 더 읽기</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">단계 1</span><span class="badge">방법: 유사 난수 발생기</span>
+  <h2>컴퓨터의 "아무렇게나"</h2>
+  <p>박사가 묻습니다. "주사위를 던지지 않고 계산만으로 난수를 만들 수 있을까요?" 컴퓨터의 난수는 정해진 식을 되풀이해 만든 <b>유사 난수</b>입니다. 같은 씨앗(시작값)을 넣으면 언제나 같은 줄이 나옵니다. 그래서 이 시리즈의 소리는 누가 언제 만들어도 똑같습니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 진짜 무작위(전기 잡음, 방사능)는 느리고, 같은 결과를 다시 만들 수 없습니다.</p>
+      <p>해법: 앞 숫자로 다음 숫자를 계산하되, 결과가 고르게 퍼지고 규칙이 눈에 띄지 않는 식을 씁니다. 씨앗만 기록하면 실험을 그대로 되풀이할 수 있습니다.</p>
+      <p><b>쉽게 말하면:</b> 아주 긴 난수표 책을 한 권 갖고, 씨앗은 "몇 쪽부터 읽을지"를 정하는 것입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">가장 간단한 난수 식은 어떻게 생겼어요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 나머지 연산, 점화식</p>
+      <div class="eq">x<sub>n+1</sub> = (a · x<sub>n</sub> + c) mod m, &nbsp; u<sub>n</sub> = x<sub>n</sub> / m</div>
+      <table>
+        <tr><td>mod m</td><td>m으로 나눈 나머지. 결과는 늘 0 ~ m−1.</td></tr>
+        <tr><td>a, c</td><td>곱하는 수와 더하는 수. 잘 골라야 고르게 퍼집니다.</td></tr>
+        <tr><td>u</td><td>0 이상 1 미만의 고른 난수.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> a = 5, c = 3, m = 16, 씨앗 x₀ = 7.</p>
+        <p>5×7+3 = 38 → 38 mod 16 = <b>6</b>, 5×6+3 = 33 → <b>1</b>, 5×1+3 = <b>8</b>, 5×8+3 = 43 → <b>11</b>, 5×11+3 = 58 → <b>10</b>. u = 6/16, 1/16, 8/16 … = 0.375, 0.0625, 0.5, 0.6875, 0.625. m = 16이면 16개마다 같은 줄이 되풀이됩니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">m을 아주 크게 하면 되풀이가 거의 안 보이겠네요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 게임의 "맵 씨앗 번호"를 친구에게 알려 주면 친구도 똑같은 지도를 얻는 것과 같습니다.</div>
+    <div><b>소리 작업에서는</b> 생성 모델은 씨앗이 달라지면 같은 문장도 조금씩 다른 목소리로 읽습니다. 마음에 든 결과는 씨앗을 기록해 두어야 다시 만들 수 있습니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>m이 16인 작은 식과, 이 시리즈가 쓰는 32비트 난수 발생기를 비교해 봅시다. 막대그래프와 소리를 함께 보세요.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>둘 다 계산으로 만든 난수니까 들어 보면 똑같을 겁니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>m = 16짜리를 들어 봐. "쉬이" 소리가 아니라 삐 소리가 나면 그건 되풀이 때문이야.</p></div>
+  </div>
+  <div class="panel">
+    <h4>고른 난수 1만 개의 막대그래프(위)와 처음 200개의 줄(아래)</h4>
+    <canvas id="rngCv" width="900" height="300" aria-label="균등 난수 막대그래프와 수열"></canvas>
+    <div class="ctl"><button data-rng="lcg" class="on">작은 식 (m = 16)</button><button data-rng="mul">32비트 발생기</button><button data-seed="1">씨앗 1</button><button data-seed="2">씨앗 2</button><button id="rngPlay">1초 듣기</button></div>
+    <div class="out" id="rngOut"></div>
+  </div>
+  <p><b>풀이.</b> 작은 식(m = 16)은 막대가 16칸에만 서고, 줄은 16개마다 똑같이 되풀이됩니다. 들어 보면 1초에 1,000번(16,000 / 16) 되풀이되는 삐 소리가 섞입니다. 32비트 발생기는 막대가 고르고 줄에 규칙이 보이지 않습니다. 씨앗을 바꾸면 줄 전체가 바뀌지만, 같은 씨앗으로 돌아가면 처음 줄이 그대로 다시 나옵니다.</p>
+  <p class="limit">이 단계의 한계: 고른 난수는 모든 값이 같은 확률입니다. 자연의 잡음은 대부분 가운데 값이 많은 종 모양(정규분포)입니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>rng = np.random.default_rng(seed=1)   # 씨앗을 기록해 두면 다시 만들 수 있음
+u = rng.random(16000)                  # 0~1 고른 난수 1초 분량</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">확인 질문. 같은 씨앗으로 난수 발생기를 두 번 돌리면?</div>
+    <div class="opts"><button>매번 다른 줄</button><button>절반만 같은 줄</button><button>똑같은 줄</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>정해진 식을 되풀이하므로 씨앗이 같으면 줄도 똑같습니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">단계 2</span><span class="badge">방법: Box-Muller 변환</span><span class="badge">0회차 단계 7과 연결</span>
+  <h2>Box-Muller — 고른 난수를 종 모양으로</h2>
+  <p>박사가 묻습니다. "0~1 사이 고른 난수 두 개로 정규분포 난수를 만들 수 있을까요?" Box와 Muller(1958)는 고른 난수 두 개를 <b>반지름과 각도</b>로 보고, 좌표로 바꾸면 정규분포 난수 두 개가 나온다는 것을 보였습니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 정규분포의 누적분포를 거꾸로 푸는 식은 간단한 공식으로 쓸 수 없습니다.</p>
+      <p>해법: 정규분포 두 개를 평면에 찍으면 모든 방향이 똑같습니다(각도는 고름). 원점에서의 거리 제곱은 지수분포를 따릅니다. 그래서 각도는 고른 난수로, 거리는 로그로 만들면 됩니다.</p>
+      <p><b>쉽게 말하면:</b> 과녁에 다트를 던지는 일을 "어느 방향으로(각도)", "얼마나 멀리(반지름)"로 나눠 따로 정하는 것입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">식 하나만 보여 주세요. 숫자로 따라 해 볼게요.</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 로그함수, 삼각함수</p>
+      <div class="eq">R = √(−2 ln u₁), &nbsp; θ = 2π u₂, &nbsp; z₀ = R cos θ, &nbsp; z₁ = R sin θ</div>
+      <table>
+        <tr><td>u₁, u₂</td><td>고른 난수 두 개(0 초과 1 이하).</td></tr>
+        <tr><td>R</td><td>반지름. u₁이 작을수록 멀리 나갑니다.</td></tr>
+        <tr><td>z₀, z₁</td><td>평균 0, 표준편차 1인 정규 난수 두 개.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> u₁ = 0.5, u₂ = 0.25.</p>
+        <p>R = √(−2 × ln 0.5) = √1.386 ≈ <b>1.177</b>, θ = 2π × 0.25 = π/2(90°). z₀ = 1.177 × cos 90° = <b>0</b>, z₁ = 1.177 × sin 90° = <b>1.177</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">고른 난수 둘이 정규 난수 둘이 되네요. 하나도 버리지 않고요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 사람 키나 시험 점수처럼 작은 요인이 많이 더해진 값은 종 모양이 됩니다. 마이크의 전기 잡음도 그렇습니다.</div>
+    <div><b>소리 작업에서는</b> 확산 모델(8회차)이 매 단계 더하고 빼는 잡음이 바로 이 정규 난수입니다. 하루 목소리 1초를 만드는 데 수백만 개가 쓰이기도 합니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>왼쪽 네모 안의 고른 점들이 오른쪽에서 어떻게 퍼지는지 애니메이션으로 보세요.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>고르게 뿌린 점이니까 오른쪽도 네모로 고르게 퍼지겠죠!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>오른쪽 막대그래프를 종 모양 곡선과 겹쳐 봐. 그리고 고른 잡음과 정규 잡음을 번갈아 들어 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>(u₁, u₂) 고른 점 → (z₀, z₁) 정규 점, 아래: z의 막대그래프와 정규분포 곡선</h4>
+    <canvas id="bmCv" width="900" height="420" aria-label="Box-Muller 변환 애니메이션과 막대그래프"></canvas>
+    <div class="ctl"><button id="bmGo">점 2,000개 옮기기</button><button id="bmPlayU">고른 잡음 듣기</button><button id="bmPlayN">정규 잡음 듣기</button></div>
+    <div class="out" id="bmOut"></div>
+  </div>
+  <p><b>풀이.</b> 네모 안에 고르게 있던 점이 원점 둘레의 둥근 구름으로 바뀝니다. 가운데가 빽빽하고 바깥으로 갈수록 드뭅니다. 막대그래프는 종 모양 곡선과 겹칩니다. 소리로는 두 잡음의 크기(표준편차)를 맞추면 귀로 구별하기 어렵습니다. 하지만 정규 잡음에는 가끔 아주 큰 값이 섞입니다. 그 차이가 확률 계산(8회차)에서는 중요합니다.</p>
+  <p class="limit">이 단계의 한계: 난수 하나마다 로그·제곱근·삼각함수를 계산합니다. 수백만 개가 필요하면 느립니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>u1, u2 = 1 - rng.random(n), rng.random(n)
+R = np.sqrt(-2 * np.log(u1)); z0, z1 = R * np.cos(2*np.pi*u2), R * np.sin(2*np.pi*u2)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">확인 질문. u₁ = 1이면 R은?</div>
+    <div class="opts"><button>0</button><button>1</button><button>무한대</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>ln 1 = 0이므로 R = 0. 점이 원점에 놓입니다. 반대로 u₁이 0에 가까우면 R이 아주 커지므로 u₁ = 0은 피합니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">단계 3</span><span class="badge">방법: Ziggurat 거절 표본추출</span>
+  <h2>Ziggurat — 계단을 쌓아 더 빠르게</h2>
+  <p>박사가 묻습니다. "종 모양 곡선 아래에 점을 고르게 찍으면, 그 점의 가로 좌표가 정규 난수입니다. 곡선 아래를 빨리 맞히려면 어떻게 할까요?" Marsaglia와 Tsang(2000)은 곡선을 <b>넓이가 같은 계단(층)</b>으로 덮었습니다. 대부분의 점은 곡선 안쪽 네모에 떨어져, 곱셈 한 번과 비교 한 번으로 끝납니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: Box-Muller는 매번 로그·제곱근·삼각함수가 필요합니다.</p>
+      <p>해법: 층을 하나 고르고(정수 난수), 그 층 안에서 가로 위치를 고릅니다. 위 층의 폭보다 안쪽이면 곡선 아래가 확실하므로 바로 받아들입니다. 가장자리에 떨어진 드문 경우에만 곡선 값을 계산해 받을지 버릴지(거절) 정합니다.</p>
+      <p><b>쉽게 말하면:</b> 계단식 피라미드(지구라트)를 쌓아 산 모양을 덮고, 대부분은 "확실히 산 안"인 계단 안쪽만 보고 판정하는 것입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">바로 받아들이는 비율은 어떻게 계산해요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 넓이의 비, 확률</p>
+      <div class="eq">빠른 길 비율 = (1/N) Σ<sub>i</sub> x<sub>i+1</sub> / x<sub>i</sub></div>
+      <table>
+        <tr><td>N</td><td>층 수. 실제로는 128이나 256.</td></tr>
+        <tr><td>x<sub>i</sub></td><td>층 i의 오른쪽 끝(폭). 층마다 넓이가 같도록 정합니다.</td></tr>
+        <tr><td>x<sub>i+1</sub> / x<sub>i</sub></td><td>층 i에서 "확실히 곡선 안"인 부분의 비율.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 층 하나의 폭이 x<sub>i</sub> = 1.0이고 바로 위 층의 폭이 x<sub>i+1</sub> = 0.9이면, 이 층에 떨어진 점의 90%는 계산 없이 받아들입니다.</p>
+        <p>이 페이지가 계산한 표로는 층이 4개면 빠른 길 약 <b>56%</b>, 128개면 약 <b>97%</b>입니다. 층이 많을수록 계단이 곡선에 바짝 붙습니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">100번 중 97번은 비교 한 번으로 끝나는 거네요!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 공항 보안 검색에서 대부분은 문형 탐지기만 통과하고, 소리가 난 몇 사람만 정밀 검사를 받는 방식입니다.</div>
+    <div><b>소리 작업에서는</b> NumPy의 정규 난수(<span class="mono">default_rng().standard_normal</span>)가 Ziggurat 계열을 씁니다. 우리가 2회차부터 써 온 난수도 그 덕에 빠릅니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>층 수를 바꿔 가며 초록 점(빠른 길)과 주황 점(정밀 검사)의 비율을 보세요. 그리고 두 방법의 속도 경주도 해 봅시다.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>Ziggurat가 무조건 몇 배 빠를 겁니다! 논문이 그렇게 말하니까요!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>논문의 속도는 C 언어 이야기야. 이 브라우저에서 직접 재 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Ziggurat 층과 표본 점 (오른쪽 절반만 그림, 왼쪽은 부호를 바꿔 씀)</h4>
+    <canvas id="zigCv" width="900" height="360" aria-label="Ziggurat 층과 표본 점"></canvas>
+    <div class="ctl"><span>층 수</span><button data-zn="4" class="on">4</button><button data-zn="8">8</button><button data-zn="16">16</button><button data-zn="128">128</button><button id="zigRace">속도 경주 (각 200만 개)</button></div>
+    <div class="out" id="zigOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI 판단 코너 — "이 방법이 몇 배 빠릅니다"라는 답을 들었을 때</h4>
+    <p style="margin:0">주판봇은 논문의 숫자를 그대로 옮겼습니다. 속도는 언어, 컴퓨터, 난수를 몇 개 만드는지, 표를 미리 만들어 두었는지에 따라 달라집니다. 물어볼 것: "어떤 환경에서 쟀나?", "같은 개수로 비교했나?", "결과의 분포(평균 0, 표준편차 1)까지 맞는지 확인했나?" 빠르지만 틀린 난수는 쓸모가 없습니다. 이 페이지는 속도와 함께 표준편차도 보여 줍니다.</p>
+  </div>
+  <p><b>풀이.</b> 층이 4개일 때는 주황 점(정밀 검사)이 많지만, 128개가 되면 거의 모든 점이 초록입니다. 속도 경주 결과는 브라우저와 컴퓨터에 따라 다릅니다. 자바스크립트는 로그·삼각함수가 이미 빠르고 표를 읽는 비용이 상대적으로 커서, 차이가 작거나 뒤집히기도 합니다. "빠르다"는 말에는 늘 "어디서 쟀나"를 붙여야 합니다.</p>
+  <p class="limit">이 단계의 한계: 이제 정규 잡음을 빠르게 만들 수 있지만, 그 잡음은 모든 높이(주파수)가 같은 세기인 "흰" 잡음입니다. 자연의 소리는 높이마다 세기가 다릅니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>i = rng.integers(N); x = rng.random() * X[i]
+if x &lt; X[i+1]: return x                 # 빠른 길(대부분)
+y = f(X[i]) + rng.random() * (f(X[i+1]) - f(X[i]))
+if y &lt; np.exp(-x*x/2): return x          # 정밀 검사 통과</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">확인 질문. 층 수를 늘리면 빠른 길 비율은?</div>
+    <div class="opts"><button>줄어든다</button><button>늘어난다</button><button>그대로</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>층이 촘촘할수록 계단이 곡선에 붙어, 정밀 검사가 필요한 가장자리가 줄어듭니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">단계 4</span><span class="badge">개념: 잡음의 색(스펙트럼 기울기)</span><span class="badge">0회차 단계 3과 연결</span>
+  <h2>잡음의 색 — 흰색·분홍·갈색</h2>
+  <p>박사가 묻습니다. "빗소리, 폭포 소리, 텔레비전 지직거림은 모두 잡음인데 왜 다르게 들릴까요?" 잡음을 푸리에 변환하면 높이(주파수)마다 세기가 보입니다. 모든 높이가 같으면 <b>흰 잡음</b>, 높이가 두 배 될 때마다 힘이 절반이면 <b>분홍 잡음</b>(1/f), 4분의 1이면 <b>갈색 잡음</b>(1/f²)이라 부릅니다. 빛의 색에 빗댄 이름입니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 구분이 필요한가</h4>
+      <p>문제: 흰 잡음은 높은 소리가 강해 "쉬이" 하고 날카롭습니다. 숨소리나 먼 바람 소리처럼 부드러운 잡음은 낮은 쪽이 강합니다.</p>
+      <p>해법: 잡음의 세기를 주파수에 따라 기울입니다. 기울기 α(알파)가 0이면 흰색, 1이면 분홍, 2면 갈색입니다.</p>
+      <p><b>쉽게 말하면:</b> 같은 모래알 소리라도 고운 모래(높은 소리)와 굵은 자갈(낮은 소리) 중 무엇이 많은지에 따라 느낌이 바뀝니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">"높이가 두 배면 절반"을 데시벨로 하면요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 거듭제곱, 로그</p>
+      <div class="eq">힘 P(f) ∝ 1 / f<sup>α</sup>, &nbsp; 한 옥타브마다 변화 = −10 log₁₀(2<sup>α</sup>) dB</div>
+      <table>
+        <tr><td>α = 0</td><td>흰 잡음: 기울기 0dB/옥타브.</td></tr>
+        <tr><td>α = 1</td><td>분홍 잡음: −3dB/옥타브.</td></tr>
+        <tr><td>α = 2</td><td>갈색 잡음: −6dB/옥타브(무작위 걷기와 같음).</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> α = 1이면 높이가 두 배일 때 힘이 2<sup>−1</sup> = 1/2 → 10 log₁₀ 0.5 = <b>−3.01dB</b>.</p>
+        <p>α = 2면 1/4 → <b>−6.02dB</b>. 1000Hz에서 4000Hz(두 옥타브)로 가면 분홍은 −6dB, 갈색은 −12dB입니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">0회차의 데시벨이 잡음의 "색"을 재는 자가 되었네요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 잠잘 때 듣는 "백색 소음" 앱 중 상당수는 사실 분홍이나 갈색 잡음입니다. 흰 잡음은 귀에 거슬리기 때문입니다.</div>
+    <div><b>소리 작업에서는</b> 오디오 장비의 주파수 응답을 잴 때 분홍 잡음을 씁니다. 옥타브마다 힘이 같아서 사람 귀의 느낌과 비슷하기 때문입니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>세 가지 잡음을 듣고, 스펙트럼의 기울기를 비교해 보세요.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>흰 잡음이 가장 "고른" 잡음이니까 가장 편안하게 들릴 겁니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>세 개를 같은 크기로 맞춰 놨어. 어느 게 귀에 가장 거슬리는지 직접 들어 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>세 잡음의 평균 스펙트럼(가로: 로그 주파수, 세로: dB)과 기울기</h4>
+    <canvas id="colCv" width="900" height="300" aria-label="흰색 분홍 갈색 잡음 스펙트럼"></canvas>
+    <div class="ctl"><button data-col="0">흰 잡음 듣기</button><button data-col="1">분홍 잡음 듣기</button><button data-col="2">갈색 잡음 듣기</button></div>
+    <div class="out" id="colOut"></div>
+  </div>
+  <p><b>풀이.</b> 로그 주파수 축에서 세 잡음의 스펙트럼은 거의 곧은 선이고, 기울기가 각각 약 0, −3, −6dB/옥타브입니다. 흰 잡음은 "쉬이", 분홍은 "솨아", 갈색은 "우웅"에 가깝게 들립니다. 세 잡음의 전체 크기(RMS)를 맞췄는데도 흰 잡음이 가장 날카롭게 들리는 것은, 귀가 2~5kHz에 특히 민감하기 때문입니다.</p>
+  <p class="limit">이 단계의 한계: 0, 1, 2 말고 그 사이의 색(예: α = 1.3)이나 원하는 색을 정확히 만들려면 방법이 필요합니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>f, P = scipy.signal.welch(noise, fs=16000, nperseg=1024)
+slope = np.polyfit(np.log2(f[1:]), 10*np.log10(P[1:]), 1)[0]   # dB/옥타브</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">확인 질문. 분홍 잡음에서 500Hz와 2000Hz의 힘 차이는?</div>
+    <div class="opts"><button>0dB</button><button>−3dB</button><button>−6dB</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>500 → 2000Hz는 두 옥타브이므로 −3dB × 2 = −6dB입니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">단계 5</span><span class="badge">방법: Kasdin 분수 차분 필터</span><span class="badge">Kasdin (1995)</span>
+  <h2>Kasdin 필터 — 원하는 색 입히기</h2>
+  <p>박사가 묻습니다. "흰 잡음에 필터를 걸어 α = 1.3 같은 중간 색을 만들 수 있을까요?" Kasdin(1995)은 1/f<sup>α</sup> 잡음을 만드는 필터의 계수를 간단한 점화식으로 정리했습니다. 흰 잡음을 이 계수로 <b>가중 평균</b>(합성곱)하면 원하는 색이 됩니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 갈색 잡음(α = 2)은 흰 잡음을 계속 더하면(무작위 걷기) 되지만, α = 1이나 1.3은 그렇게 간단히 안 됩니다.</p>
+      <p>해법: "흰 잡음을 α/2번 더한다"는 분수 횟수의 더하기를 계수 줄로 바꿉니다. 과거 값에 점점 작아지는 무게를 주어 더하면, 무게가 천천히 줄수록 낮은 소리가 강해집니다.</p>
+      <p><b>쉽게 말하면:</b> 오늘의 기분이 어제·그제·지난주 기분을 조금씩 물려받는다면, 얼마나 오래 물려받느냐가 잡음의 색을 정합니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">계수는 어떻게 구해요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 점화식, 수열의 곱</p>
+      <div class="eq">h₀ = 1, &nbsp; h<sub>k</sub> = h<sub>k−1</sub> × (k − 1 + α/2) / k, &nbsp; y<sub>n</sub> = Σ<sub>k</sub> h<sub>k</sub> w<sub>n−k</sub></div>
+      <table>
+        <tr><td>w</td><td>흰 정규 잡음(단계 2·3).</td></tr>
+        <tr><td>h<sub>k</sub></td><td>k칸 전 잡음에 주는 무게.</td></tr>
+        <tr><td>y</td><td>색이 입혀진 잡음.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> α = 1(분홍): h₁ = 1 × (0 + 0.5) / 1 = <b>0.5</b>, h₂ = 0.5 × 1.5 / 2 = <b>0.375</b>, h₃ = 0.375 × 2.5 / 3 = <b>0.3125</b>.</p>
+        <p>α = 2(갈색): h<sub>k</sub> = h<sub>k−1</sub> × k / k = 1 → 모든 무게가 1, 곧 지난 잡음을 전부 더하는 무작위 걷기입니다. α = 0이면 h₁부터 0, 흰 잡음 그대로입니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">α 하나로 흰색부터 갈색까지 이어지네요!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 강물의 수위, 주가, 심장 박동 간격처럼 "과거를 오래 기억하는" 자료가 1/f에 가까운 성질을 보입니다.</div>
+    <div><b>소리 작업에서는</b> 이 필터로 목소리의 숨소리 색, 목소리 높이의 아주 작은 흔들림(지터)의 색을 정할 수 있습니다. 오늘의 목소리에서 씁니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>α 손잡이를 움직여 무게 막대와 스펙트럼 기울기가 함께 바뀌는지 보세요.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>α = 1.5면 기울기는 정확히 −4.5dB/옥타브가 나올 겁니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>무게를 512개에서 자르니까 아주 낮은 쪽에서는 어긋날걸. 측정값과 목표값을 같이 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Kasdin 무게 h<sub>k</sub>(위, 처음 40개)와 만든 잡음의 스펙트럼(아래)</h4>
+    <canvas id="kasCv" width="900" height="380" aria-label="Kasdin 필터 계수와 스펙트럼"></canvas>
+    <div class="slid"><span>색 α</span><input type="range" id="kasA" min="0" max="2" step="0.1" value="1" aria-label="잡음 색 알파"><b id="kasAo">1.0</b></div>
+    <div class="ctl"><button id="kasPlay">이 색 듣기</button></div>
+    <div class="out" id="kasOut"></div>
+  </div>
+  <p><b>풀이.</b> α가 클수록 무게가 천천히 줄어(과거를 오래 기억해) 낮은 소리가 강해지고, 스펙트럼 기울기가 가팔라집니다. 측정한 기울기는 목표값(−3α dB/옥타브)에 가깝지만 정확히 같지는 않습니다. 무게를 512개에서 잘라 아주 낮은 주파수(약 30Hz 아래)를 충분히 키우지 못하고, 평균한 조각 수가 유한해 흔들림이 있기 때문입니다.</p>
+  <p class="limit">이 단계의 한계: 색을 정했어도 잡음은 아직 "그냥 잡음"입니다. 목소리처럼 들리려면 목소리의 모양(포먼트)과 시간 흐름을 입혀야 합니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>h = np.ones(512)
+for k in range(1, 512): h[k] = h[k-1] * (k - 1 + alpha/2) / k
+colored = np.convolve(rng.standard_normal(n), h)[:n]</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">확인 질문. α = 0이면 Kasdin 필터의 무게는?</div>
+    <div class="opts"><button>h₀ = 1, 나머지 0</button><button>모두 1</button><button>모두 0.5</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>h₁ = 1 × (0 + 0) / 1 = 0이고 그 뒤도 0입니다. 잡음을 그대로 통과시키니 흰 잡음입니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">단계 6</span><span class="badge">방법: 숨소리 섞기 · HNR</span>
+  <h2>숨소리는 다듬은 잡음</h2>
+  <p>박사가 묻습니다. "속삭이는 목소리에는 성대 떨림이 없습니다. 그런데도 '아'로 들리는 까닭은?" 속삭임은 성대 대신 <b>숨(잡음)</b>이 입 모양(포먼트)을 지나며 나는 소리입니다. 보통 목소리에도 숨이 조금 섞이고, 그 양이 목소리의 부드러움·거칢을 정합니다. 배음과 잡음의 힘 비율(HNR)로 잽니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <p>문제: 1회차부터 써 온 합성 목소리는 성대 펄스만으로 만들어 너무 맑고 기계적입니다.</p>
+      <p>해법: 펄스(배음)에 색 있는 잡음(숨)을 섞어 같은 포먼트 필터에 통과시킵니다. 숨의 양을 늘리면 부드럽고 속삭이는 느낌, 줄이면 또렷한 느낌이 됩니다.</p>
+      <p><b>쉽게 말하면:</b> 피리 소리에 바람 새는 소리를 얼마나 섞느냐로 악기의 성격이 바뀌는 것과 같습니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">HNR은 몇이면 맑은 목소리예요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 로그, 비율</p>
+      <div class="eq">HNR = 10 log₁₀(배음의 힘 / 잡음의 힘) dB</div>
+      <table>
+        <tr><td>배음</td><td>성대 펄스에서 나온 규칙적인 부분.</td></tr>
+        <tr><td>잡음</td><td>숨에서 나온 불규칙한 부분.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 배음의 힘이 잡음의 100배면 10 log₁₀ 100 = <b>20dB</b>, 10배면 <b>10dB</b>, 같으면 0dB.</p>
+        <p>건강한 성인의 지속 모음은 대략 20dB 안팎으로 알려져 있고, 숨이 많은 목소리는 더 낮게 나옵니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">SNR과 같은 셈법인데, 여기서는 잡음이 목소리의 일부네요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 감기에 걸려 목이 쉬면 숨소리가 섞여 HNR이 떨어집니다. 라디오 진행자의 또렷한 목소리는 HNR이 높습니다.</div>
+    <div><b>소리 작업에서는</b> 숨의 양은 캐릭터의 성격 표현에 직접 쓰입니다. 분위기 가안의 "모아: 부드러움·수줍음 → 숨소리 조금"이 이 손잡이입니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>모음 "아"에 숨의 양과 색을 바꿔 섞어 봅시다. HNR이 어떻게 바뀌나요?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>숨은 잡음이니까 0이 최고입니다! 깨끗할수록 좋은 목소리죠!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>숨 0과 0.1을 번갈아 들어 봐. 어느 쪽이 사람 같아?</p></div>
+  </div>
+  <div class="panel">
+    <h4>모음 "아"의 스펙트로그램 — 숨의 양과 색</h4>
+    <canvas id="brCv" width="900" height="280" aria-label="숨소리를 섞은 모음 아의 스펙트로그램"></canvas>
+    <div class="slid">
+      <span>숨의 양</span><input type="range" id="brAmt" min="0" max="1" step="0.05" value="0.1" aria-label="숨의 양"><b id="brAmto">0.10</b>
+      <span>숨의 색 α</span><input type="range" id="brAl" min="0" max="2" step="0.1" value="1" aria-label="숨의 색"><b id="brAlo">1.0</b>
+    </div>
+    <div class="ctl"><button id="brPlay">듣기</button><button id="brWhisper">속삭임(펄스 없이 숨만)</button></div>
+    <div class="out" id="brOut"></div>
+  </div>
+  <p><b>풀이.</b> 숨을 늘리면 가로줄(배음) 사이가 잡음으로 메워지고 HNR이 내려갑니다. 숨이 0이면 맑지만 기계음 같고, 0.05~0.3 사이(HNR 약 10~25dB)에서 사람 목소리에 가깝게 들립니다. 1에 가까우면 HNR이 0dB 근처까지 내려가 쉰 목소리가 됩니다. 숨의 색 α를 키우면 높은 쪽 "쉬" 소리가 줄어 부드러워집니다. 속삭임 버튼은 펄스를 끄고 숨만 포먼트에 통과시킵니다. 높이(F0)가 사라졌는데도 "아"로 들립니다. 모음을 정하는 것이 포먼트라는 증거입니다.</p>
+  <p class="limit">이 단계의 한계: 모음에 섞는 숨은 다뤘지만, 자음 중에는 잡음이 주인공인 소리("ㅅ", "ㅎ")가 있습니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>exc = pulses + breath * kasdin_noise(len(pulses), alpha)   # 펄스 + 색 있는 숨
+y = formant_filter(exc, F=(800, 1200, 2500, 3500))</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">확인 질문. 배음의 힘이 잡음의 1,000배면 HNR은?</div>
+    <div class="opts"><button>3dB</button><button>30dB</button><button>1,000dB</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>10 log₁₀ 1000 = 30dB입니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">단계 7</span><span class="badge">방법: 띠 통과 잡음</span>
+  <h2>"ㅅ"과 "ㅎ"도 다듬은 잡음</h2>
+  <p>박사가 묻습니다. "'사'의 'ㅅ'과 '하'의 'ㅎ'은 둘 다 바람 소리인데 왜 다르게 들릴까요?" "ㅅ"은 혀끝과 잇몸 사이의 좁은 틈에서 나는 바람이라 <b>아주 높은 띠</b>(약 4~8kHz)에 힘이 몰립니다. "ㅎ"은 목에서 나온 숨이 <b>다음 모음의 입 모양</b>을 그대로 지나가, 모음과 같은 포먼트를 띤 잡음이 됩니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이렇게 만드나</h4>
+      <p>문제: 같은 흰 잡음이라도 어느 띠를 남기느냐에 따라 "ㅅ", "ㅆ", "ㅎ", "ㅍ" 바람 소리가 됩니다.</p>
+      <p>해법: 흰 잡음에 띠 통과 필터를 걸어 가운데 주파수와 폭을 정합니다. "ㅎ"은 띠 대신 다음 모음의 포먼트 필터를 씁니다(2회차 합성기에서 이미 그렇게 했습니다).</p>
+      <p><b>쉽게 말하면:</b> 같은 바람이라도 좁은 틈으로 불면 "쓰" 소리, 입을 벌리고 내쉬면 "하" 소리가 나는 것과 같습니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">띠의 폭은 어떻게 나타내요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 비율</p>
+      <div class="eq">Q = 가운데 주파수 / 띠 폭</div>
+      <table>
+        <tr><td>가운데 주파수</td><td>잡음이 가장 센 높이.</td></tr>
+        <tr><td>띠 폭</td><td>힘이 절반(−3dB)이 되는 두 점 사이 간격.</td></tr>
+        <tr><td>Q</td><td>클수록 좁고 뾰족한 띠(휘파람에 가까움).</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 가운데 5,500Hz, 폭 2,500Hz → Q = 5500 / 2500 = <b>2.2</b>. 이 시리즈의 "ㅅ" 설정입니다.</p>
+        <p>폭을 250Hz로 줄이면 Q = 22. 잡음이 거의 한 높이에 몰려 "휘이" 하는 휘파람처럼 들립니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">Q가 크면 잡음도 음높이가 생기는 거군요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 전화로 "사"와 "파"를 헷갈리는 것은 전화기가 3.4kHz 위를 잘라 "ㅅ"의 높은 띠가 사라지기 때문입니다.</div>
+    <div><b>소리 작업에서는</b> 1회차에서 16kHz(나이퀴스트 8kHz)를 쓰는 까닭 중 하나가 이 "ㅅ" 띠를 살리기 위해서입니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>가운데 주파수와 폭을 움직여 "ㅅ"이 "ㅎ"이나 휘파람으로 바뀌는 지점을 찾아보세요.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>가운데 주파수만 정하면 됩니다! 폭은 상관없어요!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>가운데 5,500Hz에 두고 폭만 줄여 봐. 아직도 "ㅅ"으로 들려?</p></div>
+  </div>
+  <div class="panel">
+    <h4>띠 통과 잡음의 스펙트럼과 "ㅅ+아"</h4>
+    <canvas id="frCv" width="900" height="260" aria-label="띠 통과 잡음 스펙트럼"></canvas>
+    <div class="slid">
+      <span>가운데 주파수</span><input type="range" id="frF" min="500" max="7500" step="100" value="5500" aria-label="가운데 주파수"><b id="frFo">5500Hz</b>
+      <span>띠 폭</span><input type="range" id="frB" min="100" max="4000" step="100" value="2500" aria-label="띠 폭"><b id="frBo">2500Hz</b>
+    </div>
+    <div class="ctl"><button id="frPlay">잡음만 듣기</button><button id="frSa">잡음 + "아" 듣기</button><button id="frHa">비교: "하"(숨이 "아"의 포먼트를 지남)</button></div>
+    <div class="out" id="frOut"></div>
+  </div>
+  <p><b>풀이.</b> 가운데 주파수를 4kHz 위에 두고 폭을 넓게 하면 "ㅅ"처럼 들립니다. 2kHz 아래로 내리면 "ㅎ"이나 "ㅍ" 쪽으로 흐려지고, 폭을 아주 좁히면(Q가 크면) 음높이가 생겨 휘파람처럼 됩니다. "하" 비교 버튼은 같은 잡음을 "아"의 포먼트에 통과시킨 것이라, 바람 소리 안에서 이미 "아"의 빛깔이 들립니다.</p>
+  <p class="limit">이 단계의 한계: 지금까지는 잡음을 다듬어 소리의 일부로 썼습니다. 8회차에서는 거꾸로, 잡음만으로 시작해 소리 전체를 되찾습니다.</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>s = resonator(rng.standard_normal(n), freq=5500, bw=2500, sr=16000)   # 'ㅅ'
+h = formant_filter(rng.standard_normal(n), F=(800, 1200, 2500, 3500))  # 'ㅎ' (뒤 모음 '아')</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">확인 질문. 전화기(3.4kHz 위를 자름)에서 가장 알아듣기 어려워지는 소리는?</div>
+    <div class="opts"><button>"아"</button><button>"ㅁ"</button><button>"ㅅ"</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>"ㅅ"은 힘이 4kHz 위에 몰려 있어 잘려 나갑니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">단계 8</span><span class="badge">미리 보기: 확산의 앞 과정</span><span class="badge">8회차로 이어짐</span>
+  <h2>소리에 잡음을 조금씩 — 확산의 첫걸음</h2>
+  <p>박사가 묻습니다. "하루 목소리에 잡음을 아주 조금씩, 수십 번 더하면 마지막엔 무엇이 남을까요?" 결국 순수한 잡음만 남습니다. 확산 모델(DiffWave, 8회차)은 이 과정을 <b>거꾸로</b> 배웁니다. 오늘은 앞쪽(더하기) 과정만 봅니다. 신호를 조금 줄이고 잡음을 조금 더하는 식 하나면 됩니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 이렇게 더하나</h4>
+      <p>문제: 잡음을 그냥 계속 더하면 소리 전체가 점점 커집니다.</p>
+      <p>해법: 매 단계 신호를 √ᾱ배로 줄이고 잡음을 √(1−ᾱ)배로 더해 전체 크기(분산)를 1로 유지합니다. ᾱ(알파 바)가 1이면 원래 소리, 0이면 순수한 잡음입니다.</p>
+      <p><b>쉽게 말하면:</b> 물감 한 컵에서 조금 덜어 내고 그만큼 맑은 물을 붓기를 되풀이하는 것입니다. 컵의 양은 그대로이고 색만 옅어집니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">ᾱ = 0.64면 소리가 얼마나 남아요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 제곱근, 분산의 합</p>
+      <div class="eq">x<sub>t</sub> = √ᾱ<sub>t</sub> · x₀ + √(1 − ᾱ<sub>t</sub>) · ε</div>
+      <table>
+        <tr><td>x₀</td><td>원래 소리(크기를 맞춘 것).</td></tr>
+        <tr><td>ε(엡실론)</td><td>정규 잡음(단계 2·3).</td></tr>
+        <tr><td>ᾱ<sub>t</sub></td><td>t단계까지 남은 신호의 몫. 단계가 갈수록 작아짐.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> ᾱ = 0.64 → x = √0.64 · x₀ + √0.36 · ε = <b>0.8 x₀ + 0.6 ε</b>.</p>
+        <p>신호 대 잡음 힘 비율 = 0.64 / 0.36 ≈ 1.78 → 10 log₁₀ 1.78 ≈ <b>2.5dB</b>. 0.8² + 0.6² = 1이라 전체 크기는 그대로입니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">1회차의 SNR 증강과 같은데, 크기를 유지하는 게 다르네요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>일상으로 치면</b> 사진을 복사기로 수십 번 다시 복사하면 결국 회색 얼룩만 남는 것과 같습니다. 확산 모델은 얼룩에서 사진을 되찾는 법을 배웁니다.</div>
+    <div><b>소리 작업에서는</b> DiffWave는 이런 단계를 50번(학습) 거치고, 되돌릴 때는 6번 만에 하는 빠른 방법도 씁니다. 8회차에서 직접 봅니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>단계 손잡이를 0에서 50까지 움직이며 하루의 "하루"가 잡음에 묻히는 과정을 듣고 보세요.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>50단계까지 가면 소리가 완전히 사라지겠죠! 25단계면 이미 절반은 없어졌을 거고요.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>ᾱ는 일정하게 줄지 않아. 25단계와 50단계의 √ᾱ를 직접 읽어 봐.</p></div>
+  </div>
+  <div class="panel">
+    <h4>앞 과정: 하루 목소리의 "하루"에 잡음을 단계별로 섞기 (DiffWave 기본 일정, 50단계)</h4>
+    <canvas id="difCv" width="900" height="300" aria-label="확산 앞 과정의 파형과 신호 몫 곡선"></canvas>
+    <div class="slid"><span>단계 t</span><input type="range" id="difT" min="0" max="50" step="1" value="10" aria-label="확산 단계"><b id="difTo">10</b></div>
+    <div class="ctl"><button id="difPlay">이 단계 듣기</button><button id="difAnim">0 → 50 애니메이션</button></div>
+    <div class="out" id="difOut"></div>
+  </div>
+  <p><b>풀이.</b> DiffWave의 기본 일정(β가 0.0001에서 0.05까지 고르게 늘어남)에서는 처음 10단계 동안 소리가 거의 그대로입니다(신호 몫 √ᾱ ≈ 0.98). 절반인 25단계에서도 √ᾱ ≈ 0.86, SNR ≈ +4dB로 "하루"가 또렷이 들립니다. 소리가 잡음보다 약해지는 것은 40단계 즈음(SNR ≈ −1dB)이고, 50단계에서도 √ᾱ ≈ 0.53(SNR ≈ −4dB)이라 아주 순수한 잡음은 아닙니다. 그래도 DiffWave는 생성할 때 완전한 잡음에서 출발합니다. 마지막 단계와 순수 잡음의 차이가 작아서 신경망이 메워 줄 수 있기 때문입니다. 여기서는 단순하게 봤지만, 그림용 확산 모델은 1,000단계로 ᾱ를 0.0001 아래까지 내립니다.</p>
+  <p class="limit">이 단계의 한계: 앞 과정은 식 하나로 되지만, 거꾸로 가려면 "이 잡음 속 소리가 무엇이었을지"를 짐작하는 신경망이 필요합니다(7·8회차).</p>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre><code>beta = np.linspace(1e-4, 0.05, 50); alpha_bar = np.cumprod(1 - beta)
+x_t = np.sqrt(alpha_bar[t]) * x0 + np.sqrt(1 - alpha_bar[t]) * rng.standard_normal(len(x0))</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">확인 질문. ᾱ = 0.36이면 신호와 잡음에 곱하는 수는?</div>
+    <div class="opts"><button>0.6과 0.8</button><button>0.36과 0.64</button><button>0.5와 0.5</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>√0.36 = 0.6, √(1 − 0.36) = √0.64 = 0.8입니다.</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>오늘의 목소리 — 캐릭터별 숨소리 색</h2>
+  <p>분위기 가안(하루: 밝음·활기, 시아: 차분함·또렷함, 모아: 부드러움·수줍음)에 맞춰 세 캐릭터의 <b>숨의 양</b>과 <b>숨의 색 α</b>를 정합니다. 오늘 정한 값은 <a href="../../voices/voice_design.json">voice_design.json</a>에 v3으로 저장했고, 6회차부터의 합성기가 이 값을 씁니다.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>캐릭터</th><th>숨의 양</th><th>숨의 색 α</th><th>까닭</th></tr>
+    <tr><td style="color:#0f8f84"><b>하루</b></td><td>0.08</td><td>0.6 (흰색과 분홍 사이)</td><td>밝고 활기찬 느낌: 숨은 적게, 높은 쪽을 조금 남겨 생기 있게</td></tr>
+    <tr><td style="color:#d6336c"><b>시아</b></td><td>0.05</td><td>1.0 (분홍)</td><td>차분하고 또렷하게: 숨을 가장 적게</td></tr>
+    <tr><td style="color:#5f3dc4"><b>모아</b></td><td>0.28</td><td>1.5 (분홍과 갈색 사이)</td><td>부드럽고 수줍게: 숨을 많이, 높은 쪽을 줄여 포근하게</td></tr>
+  </table></div>
+  <div class="panel">
+    <h4>세 캐릭터의 "아" — 숨 없음(2회차 값)과 오늘의 숨 비교</h4>
+    <div class="ctl"><button data-vw="haru" class="on">하루</button><button data-vw="sia">시아</button><button data-vw="moa">모아</button><button id="vwOld">2회차 값으로 듣기</button><button id="vwNew">오늘 값으로 듣기</button></div>
+    <canvas id="vwCv" width="900" height="240" aria-label="캐릭터별 숨소리 비교 스펙트로그램"></canvas>
+    <div class="out" id="vwOut"></div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep05/haru_aa_breath.wav" data-label="하루 '아' (오늘의 숨)"></div>
+    <div class="clip" data-src="../../audio/ep05/sia_aa_breath.wav" data-label="시아 '아' (오늘의 숨)"></div>
+    <div class="clip" data-src="../../audio/ep05/moa_aa_breath.wav" data-label="모아 '아' (오늘의 숨)"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p><b>하루</b>저는 숨이 적은데 높은 쪽 "쉬"가 살짝 있어서 반짝이는 느낌이에요.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="시아"><p><b>시아</b>저는 HNR이 가장 높아요. 또렷하게 들려야 하니까요.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="모아"><p><b>모아</b>제 숨은 갈색 쪽이라 "후" 하고 포근해요. 2회차보다 훨씬 사람 같아요!</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>이 값도 가안입니다. 6회차에서 문장을 말하게 해 보고 다시 다듬겠습니다.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>ahnboat.xyz에서 더 읽기</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>오늘의 단계</th><th>이어 읽을 해설</th><th>무엇을 더 볼 수 있나</th></tr>
+    <tr><td>단계 1·2</td><td><a href="https://adminmrobo.github.io/probability_distribution_dictionary/">확률분포 사전</a></td><td>균등분포·정규분포·지수분포의 모양</td></tr>
+    <tr><td>단계 2·3</td><td><a href="https://adminmrobo.github.io/statistics_note/">우연의 과학통계학</a></td><td>정규분포가 자연에 흔한 까닭</td></tr>
+    <tr><td>단계 4·5</td><td><a href="https://adminmrobo.github.io/timeseries/">시계열 연구실</a></td><td>과거를 오래 기억하는 자료, 자기상관</td></tr>
+    <tr><td>단계 8</td><td><a href="https://adminmrobo.github.io/character_x_ai_generate/">생성편 · 그리는 손</a></td><td>그림을 만드는 확산 모델(소리와 같은 원리)</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>정리 — 다음 회차로 가는 다리</h2>
+  <div class="box soft">
+    <p style="margin-top:0">오늘의 질문은 <b>"잡음을 어떻게 만들고, 어떻게 목소리의 재료로 쓰나?"</b>였습니다.</p>
+    <ol>
+      <li>만들기: 유사 난수 → Box-Muller·Ziggurat로 정규 잡음(단계 1~3)</li>
+      <li>색 입히기: 1/f<sup>α</sup>, Kasdin 필터(단계 4·5)</li>
+      <li>쓰기: 숨소리, "ㅅ"·"ㅎ"(단계 6·7)</li>
+      <li>미리 보기: 소리를 잡음으로 녹이는 확산의 앞 과정(단계 8)</li>
+    </ol>
+    <p style="margin-bottom:0">6회차 「규칙으로 말하기」에서는 펄스와 잡음, 포먼트 필터를 모아 하루·시아·모아가 <b>문장</b>을 말하게 합니다. 그리고 스펙트로그램만 있을 때 소리를 되찾는 Griffin-Lim, 글자에서 스펙트로그램을 만드는 Tacotron의 생각을 봅니다.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p><b>하루</b>잡음이 적이 아니라 재료였다니!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="주판봇"><p><b>주판봇</b>숨 0이 최고라고 했는데… 사람 목소리에는 숨이 필요했군요.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="초파리"><p><b>초파리</b>"빠르다"는 말엔 어디서 쟀는지, "깨끗하다"는 말엔 그게 좋은 건지를 물어.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="박사"><p><b>박사</b>Kasdin의 점화식이 어렵게 느껴졌다면 α = 0, 1, 2 세 경우만 손으로 계산해 보세요. 나머지는 그 사이를 잇는 것입니다.</p></div>
+  </div>
+  <p><a href="../../index.html">← 시리즈 목차로</a> · <a href="../04_whisper/index.html">← 4회차</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/05_noise.ipynb">5회차 실습 노트북</a> · <a href="../06_rule_based_speech/index.html">6회차 →</a></p>
+</section>
+
+<footer>
+  <p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표</p>
+  <p>이 페이지의 소리는 모두 코드로 만들었습니다(<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep05.py">tools/make_audio_ep05.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>, CC0). 사람 녹음은 쓰지 않았습니다.</p>
+  <p>참고: Box, G. E. P. &amp; Muller, M. E. (1958). A Note on the Generation of Random Normal Deviates. <i>Ann. Math. Statist.</i>, 29(2), 610–611. · Marsaglia, G. &amp; Tsang, W. W. (2000). The Ziggurat Method for Generating Random Variables. <i>J. Statistical Software</i>, 5(8). · Kasdin, N. J. (1995). Discrete Simulation of Colored Noise and Stochastic Processes and 1/f<sup>α</sup> Power Law Noise Generation. <i>Proc. IEEE</i>, 83(5), 802–827. · Kong, Z. 외 (2021). DiffWave. <i>ICLR</i>.</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="ep05.js"></script>
+</body>
+</html>
