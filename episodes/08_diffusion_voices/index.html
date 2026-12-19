@@ -12,6 +12,21 @@
 <link rel="stylesheet" href="../../assets/css/voice.css">
 <style>
 .slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
+.reveal{background:linear-gradient(135deg,#f3fbfa,#fbf5ff);border:2px solid var(--line);border-radius:18px;padding:22px 22px 18px;margin:8px 0 28px}
+.reveal h2{margin-top:0}
+.vc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+.vc{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.vc .top{display:flex;gap:10px;align-items:center}
+.vc img{width:64px;height:64px;object-fit:contain;border-radius:12px;background:#f4f6f9}
+.vc .nm{font-size:20px;font-weight:700}
+.vc .md{font-size:13px;color:var(--muted)}
+.vc .big{font-size:16px;padding:10px 12px;font-weight:700}
+.emo{display:flex;flex-wrap:wrap;gap:6px}
+.emo button{font-size:13px;padding:5px 9px}
+.trio{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.trio button{font-size:17px;padding:12px 16px;font-weight:700}
+#sayText{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+@media(max-width:860px){.vc-grid{grid-template-columns:1fr}}
 #fvText{width:100%;max-width:620px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
 </style>
 </head>
@@ -24,6 +39,42 @@
   <p class="sub">5회차에서는 목소리에 잡음을 조금씩 섞어 결국 "쉬익" 소리만 남기는 앞 과정을 봤습니다. 오늘은 그 과정을 거꾸로 돌립니다. 잡음에서 한 걸음씩 잡음을 걷어 내면 하루·시아·모아의 목소리가 나타날까요? 그리고 이 시리즈의 마지막 일, 세 캐릭터의 최종 목소리를 확정하고 검사합니다.</p>
   <p class="by">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표 · v0.1(2026-12-19) · 기준 논문: Ho 외 DDPM (2020), Kong 외 DiffWave (2021), Song 외 DDIM (2021), Carlini 외 (2023)</p>
 </header>
+
+
+<section class="reveal" id="reveal" aria-label="세 캐릭터의 목소리 공개">
+  <h2>목소리 공개 — 하루·시아·모아</h2>
+  <p style="margin-top:0">0회차의 사인파 하나에서 시작한 목소리가 여기까지 왔습니다. 하루는 하루 영상에서 잰 높이와 울림에 맞췄고, 시아와 모아는 그 하루 목소리에서 높이와 몸집을 옮겨 만들었습니다. 먼저 들어 보세요.</p>
+  <div class="trio">
+    <button type="button" class="pl" data-src="../../audio/v6/trio_hello_en.wav">▶ 세 사람의 영어 인사 (Hello!)</button>
+    <button type="button" class="pl" data-src="../../audio/v6/trio_hello.wav">▶ 세 사람의 한국어 인사</button>
+  </div>
+  <div class="vc-grid">
+    <div class="vc" style="border-color:#0f8f84">
+      <div class="top"><img src="../../assets/chars/asst_smile.webp" alt="하루"><div><div class="nm" style="color:#0f8f84">하루</div><div class="md">조수 · 밝음·활기 · 284Hz</div></div></div>
+      <button type="button" class="pl big" data-src="../../audio/v6/haru_hello_en.wav">▶ "Hello! I'm Haru."</button>
+      <button type="button" class="pl" data-src="../../audio/v6/haru_intro.wav">▶ 한국어 자기소개</button>
+      <div class="emo" data-who="haru"></div>
+    </div>
+    <div class="vc" style="border-color:#d6336c">
+      <div class="top"><img src="../../assets/chars/sia_smile.webp" alt="시아"><div><div class="nm" style="color:#d6336c">시아</div><div class="md">인턴 · 차분·또렷 · 261Hz (하루 −1.4반음)</div></div></div>
+      <button type="button" class="pl big" data-src="../../audio/v6/sia_hello_en.wav">▶ "Hello. I'm Sia."</button>
+      <button type="button" class="pl" data-src="../../audio/v6/sia_intro.wav">▶ 한국어 자기소개</button>
+      <div class="emo" data-who="sia"></div>
+    </div>
+    <div class="vc" style="border-color:#5f3dc4">
+      <div class="top"><img src="../../assets/chars/moa_smile.webp" alt="모아"><div><div class="nm" style="color:#5f3dc4">모아</div><div class="md">인턴 · 부드러움·수줍음 · 227Hz (하루 −3.9반음)</div></div></div>
+      <button type="button" class="pl big" data-src="../../audio/v6/moa_hello_en.wav">▶ "Hello... I'm Moa."</button>
+      <button type="button" class="pl" data-src="../../audio/v6/moa_intro.wav">▶ 한국어 자기소개</button>
+      <div class="emo" data-who="moa"></div>
+    </div>
+  </div>
+  <h3 style="margin-bottom:6px">직접 말 시키기</h3>
+  <input id="sayText" type="text" value="헬로우! 오늘도 같이 소리를 만들어 봐요." aria-label="세 캐릭터에게 시킬 문장">
+  <div class="ctl"><span>누가</span><button data-sw="haru" class="on">하루</button><button data-sw="sia">시아</button><button data-sw="moa">모아</button>
+    <span>감정</span><button data-se="기본" class="on">기본</button><button data-se="기쁨">기쁨</button><button data-se="놀람">놀람</button><button data-se="슬픔">슬픔</button><button data-se="화남">화남</button><button data-se="속삭임">속삭임</button>
+    <button id="sayGo" style="font-weight:700">▶ 말하기</button></div>
+  <p class="note" style="margin:10px 0 0">우리 합성기는 한국어 규칙으로 말합니다. 영어는 발음을 한글로 적어 말하게 했으므로("헬로우! 아임 하루") 한국어 억양이 섞입니다. 감정 6가지는 정해 둔 가안이며, 감정별로 측정한 값이 아닙니다. 아이폰에서 소리가 작거나 안 나면 무음 스위치와 음량을 확인해 주세요.</p>
+</section>
 
 <section>
   <div class="box key">
@@ -536,18 +587,21 @@ json.load(open("voices/final_check.json"))          # 저장소 검사표</code>
 
 <section id="voice">
   <h2>세 캐릭터의 최종 목소리</h2>
-  <p>최종 값은 <a href="../../voices/voice_design.json">voice_design.json</a> v5에, 검사 결과는 <a href="../../voices/final_check.json">final_check.json</a>에 있습니다. 브라우저에서는 <code>VK.speak("문장", VK.VOICES5.haru)</code>, 파이썬에서는 <code>speak("문장", load_voices()["haru"])</code>로 누구나 같은 목소리를 만들 수 있습니다(<a href="../../voices/README.md">사용법</a>). 소리와 값은 모두 CC0입니다.</p>
+  <p>단계 7·8에서 확정한 v5 목소리를, 그 뒤 사용자가 직접 만든 하루 영상의 측정값에 맞춰 <b>v6</b>로 다듬었습니다(<a href="../../voices/haru_reference.json">haru_reference.json</a>). 영상의 소리는 저장소에 넣지 않고 숫자만 옮겼습니다. 값은 <a href="../../voices/voice_design.json">voice_design.json</a>에 있고, 브라우저에서는 <code>VK.speak("문장", VK.VOICES6.haru)</code>, 파이썬에서는 <code>speak("문장", load_voices()["haru"])</code>로 같은 목소리를 만들 수 있습니다(<a href="../../voices/README.md">사용법</a>). 소리와 값은 모두 CC0입니다.</p>
   <div class="scroll"><table class="t">
-    <tr><th>캐릭터</th><th>분위기</th><th>높이 · 폭</th><th>몸집 · 밝기</th><th>숨 양 · 색</th><th>빠르기 · 끝맺음</th><th>지터 · 시머 · 느린 흔들림</th></tr>
-    <tr><td style="color:#0f8f84"><b>하루</b></td><td>밝음·활기</td><td>250Hz · 0.25</td><td>1.08 · 0.8</td><td>0.08 · 0.6</td><td>1.12 · 또렷이 내림</td><td>0.6% · 2.8% · 1.5%</td></tr>
-    <tr><td style="color:#d6336c"><b>시아</b></td><td>차분·또렷</td><td>230Hz · 0.10</td><td>1.00 · 1.0</td><td>0.05 · 1.0</td><td>1.00 · 분명히 내림</td><td>0.4% · 2.2% · 1.0%</td></tr>
-    <tr><td style="color:#5f3dc4"><b>모아</b></td><td>부드러움·수줍음</td><td>200Hz · 0.12</td><td>0.95 · 1.2</td><td>0.28 · 1.5</td><td>0.88 · 흐리게</td><td>0.7% · 3.2% · 1.2%</td></tr>
+    <tr><th>캐릭터</th><th>분위기</th><th>높이 · 폭</th><th>몸집 · 밝기</th><th>숨 양 · 색</th><th>빠르기 · 끝맺음</th><th>하루와의 관계</th></tr>
+    <tr><td style="color:#0f8f84"><b>하루</b></td><td>밝음·활기</td><td>284Hz · 0.60</td><td>1.29 · 0.61</td><td>0.105 · 0.6</td><td>1.12 · 또렷이 내림</td><td>영상 측정 기준(가운데값 286Hz)</td></tr>
+    <tr><td style="color:#d6336c"><b>시아</b></td><td>차분·또렷</td><td>261Hz · 0.24</td><td>1.19 · 0.81</td><td>0.063 · 1.0</td><td>1.00 · 분명히 내림</td><td>높이 ×0.92, 폭 ×0.4, 몸집 ×0.93</td></tr>
+    <tr><td style="color:#5f3dc4"><b>모아</b></td><td>부드러움·수줍음</td><td>227Hz · 0.29</td><td>1.14 · 1.01</td><td>0.28 · 1.5</td><td>0.88 · 흐리게</td><td>높이 ×0.80, 폭 ×0.48, 몸집 ×0.88</td></tr>
   </table></div>
+  <p class="note">v6 검사(문장 5개씩): 높이 가운데값 291 · 262 · 229Hz, 낱말 알아듣기 30/30, 화자 유사도 같은 캐릭터 최소 0.28 &gt; 다른 캐릭터 최대 0.11. 아래 v5 소리는 단계 7·8 당시의 기록입니다.</p>
   <div class="clips">
-    <div class="clip" data-src="../../audio/ep08/trio_hello.wav" data-label="세 사람의 인사(하루 → 시아 → 모아 → 하루)"></div>
-    <div class="clip" data-src="../../audio/ep08/haru_final.wav" data-label="하루: 안녕하세요! 저는 연구실 조수 하루예요."></div>
-    <div class="clip" data-src="../../audio/ep08/sia_final.wav" data-label="시아: 안녕하세요. 저는 인턴 시아입니다."></div>
-    <div class="clip" data-src="../../audio/ep08/moa_final.wav" data-label="모아: 안녕하세요… 저는 인턴 모아예요."></div>
+    <div class="clip" data-src="../../audio/v6/trio_hello.wav" data-label="v6 세 사람의 인사(하루 → 시아 → 모아 → 하루)"></div>
+    <div class="clip" data-src="../../audio/v6/haru_emotions.wav" data-label="v6 하루의 감정 6가지(기본 → 기쁨 → 놀람 → 슬픔 → 화남 → 속삭임)"></div>
+    <div class="clip" data-src="../../audio/ep08/trio_hello.wav" data-label="v5 세 사람의 인사(단계 7·8 당시)"></div>
+    <div class="clip" data-src="../../audio/ep08/haru_final.wav" data-label="v5 하루: 안녕하세요! 저는 연구실 조수 하루예요."></div>
+    <div class="clip" data-src="../../audio/ep08/sia_final.wav" data-label="v5 시아: 안녕하세요. 저는 인턴 시아입니다."></div>
+    <div class="clip" data-src="../../audio/ep08/moa_final.wav" data-label="v5 모아: 안녕하세요… 저는 인턴 모아예요."></div>
     <div class="clip" data-src="../../audio/ep08/haru_v4_vs_v5.wav" data-label="하루 v4 → v5(같은 문장, 사람다움 손잡이 전후)"></div>
     <div class="clip" data-src="../../audio/ep08/sia_v4_vs_v5.wav" data-label="시아 v4 → v5"></div>
     <div class="clip" data-src="../../audio/ep08/moa_v4_vs_v5.wav" data-label="모아 v4 → v5"></div>
