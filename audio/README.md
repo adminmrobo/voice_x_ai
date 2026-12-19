@@ -88,7 +88,19 @@
 | haru_diff_aa / sia_diff_aa / moa_diff_aa.wav | 작은 확산 모델이 잡음에서 되찾은 주기를 이어 붙인 "아" |
 | sia_reverse.wav | 같은 잡음에서 t = 50, 40, 30, 20, 10, 0으로 가는 시아의 "아" |
 
-## v6 (하루 측정 기준 목소리)
+## v7 (지금 목소리: 모아 = 기준 영상 톤, 하루 = 나이 든 톤, 시아 = 가장 어른스러운 톤)
+
+`python3 tools/make_audio_v7.py` · 22.05kHz · 값은 `voices/voice_design.json` v7 (영상 소리는 쓰지 않고 숫자만). 말은 한국어(`_ko`)와 영어(`_en`) 두 가지만 씁니다.
+
+| 파일 | 내용 |
+|---|---|
+| trio_hello_ko.wav · trio_hello_en.wav | 세 사람의 인사 |
+| {haru,sia,moa}_hello_ko.wav · _hello_en.wav | 자기소개 |
+| {haru,sia,moa}_{neutral,joy,surprise,sad,angry,whisper}_{ko,en}.wav | 감정 하나씩(기본·기쁨·놀람·슬픔·화남·속삭임) |
+| {haru,sia,moa}_emotions_{ko,en}.wav | 감정 6가지를 차례로 |
+| {haru,sia,moa}_v6_vs_v7.wav | 같은 한국어 문장을 v6 → v7 순서로 |
+
+## v6 (하루 측정 기준 목소리, 기록)
 
 `python3 tools/make_audio_v6.py` · 22.05kHz · 값은 `voices/voice_design.json` v6 (영상 소리는 쓰지 않고 숫자만)
 

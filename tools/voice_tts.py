@@ -257,12 +257,12 @@ def speak(text, v, sr=22050, seed=1, flat=False):
 
 def load_voices(path=None, v4=False, version=None):
     """voices/voice_design.json 의 캐릭터 값을 이름별 사전으로.
-    version=None: 지금 값(v6, 하루 측정 기준). version="v5": 8회차 값. v4=True: 6·7회차 값(v5에서 사람다움 손잡이를 뺌)."""
+    version=None: 지금 값(v7, 새 기준 영상 측정: 모아=영상 톤, 하루·시아는 나이 든 톤). version="v6": 8회차 목소리 공개 첫 값(하루 측정 기준). version="v5": 8회차 값. v4=True: 6·7회차 값(v5에서 사람다움 손잡이를 뺌)."""
     path = Path(path) if path else Path(__file__).resolve().parent.parent / "voices" / "voice_design.json"
     d = json.loads(path.read_text(encoding="utf-8"))
     out = {c["id"]: dict(c) for c in d["characters"]}
-    if v4 or version in ("v4", "v5"):
-        h = next(x for x in d.get("history", []) if x["version"] == "v5")
+    if v4 or version in ("v4", "v5", "v6"):
+        h = next(x for x in d.get("history", []) if x["version"] == ("v6" if version == "v6" else "v5"))
         for cid, vals in h["values"].items():
             out[cid].update(vals)
     if v4 or version == "v4":

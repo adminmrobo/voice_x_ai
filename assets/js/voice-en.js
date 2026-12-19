@@ -95,7 +95,7 @@
     return { keys: keys, total: total };
   };
   /* 사전이 이미 있으면 바로, 없으면 Promise로 */
-  K.speakEnSync = function (text, v, opt) { opt = opt || {}; if (typeof v === "string") v = (K.VOICES6 || K.VOICES5)[v];
+  K.speakEnSync = function (text, v, opt) { opt = opt || {}; if (typeof v === "string") v = (K.VOICES7 || K.VOICES6 || K.VOICES5)[v];
     var w = K.g2pEn(text), u = K.unitsEn(w), pr = K.prosodyEn(w, u.us, u.acc, v.ending), s = K.synthUnits(u.us, pr.keys, v, opt.sr || 16000, opt); s.words = w; return s; };
   K.speakEn = function (text, v, opt) { return K.loadEnDict().then(function () { return K.speakEnSync(text, v, opt); }); };
 })(window);

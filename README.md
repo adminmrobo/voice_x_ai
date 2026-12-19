@@ -58,6 +58,7 @@ python3 tools/make_audio_ep06.py     # audio/ep06/*.wav (세 캐릭터의 자기
 python3 tools/make_audio_ep07.py     # audio/ep07/*.wav + voices/voice_space.json (신경망 장난감 tools/neural_toy.py)
 python3 tools/make_audio_ep08.py     # audio/ep08/*.wav + 확산 모델 무게 + voices/final_check.json (최종 목소리 v5)
 python3 tools/make_audio_v6.py       # audio/v6/*.wav (하루 영상 측정값에 맞춘 v6 목소리, 영어 인사·감정 6가지는 tools/voice_en.py)
+python3 tools/make_audio_v7.py       # audio/v7/*.wav (지금 목소리 v7: 모아 = 기준 영상 톤, 하루·시아는 나이 든 톤, 한국어 _ko · 영어 _en)
 ```
 
 ## 저작권 원칙
