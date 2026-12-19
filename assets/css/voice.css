@@ -107,3 +107,16 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:20px 0 40px;font
 @media(max-width:860px){.pair,.daily{grid-template-columns:1fr}}
 @media(max-width:640px){h1{font-size:24px}section.step{margin:64px 0}nav.toc ol{columns:1}.voice-cards{grid-template-columns:1fr}.ctl input[type=range]{width:120px}}
 pre{overflow-x:auto;background:var(--soft);padding:10px;border-radius:8px;font-size:13px}
+
+/* 청음·발화 나눠 보기 */
+.lp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 6px}
+.lp .side{border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.lp .side.listen{border-color:#0f8f84;background:#f3fbfa}
+.lp .side.speak{border-color:#5f3dc4;background:#f8f5ff}
+.lp .side h4{margin:0 0 6px;font-size:16px}
+.lp .who2{display:flex;gap:10px;align-items:flex-start}
+.lp .who2 img{width:56px;height:56px;object-fit:contain;flex:none}
+.lp .who2 p{margin:0}
+.lp-link{display:flex;gap:10px;align-items:center;margin-top:8px}
+.lp-link img{width:48px;height:48px;object-fit:contain}
+@media(max-width:860px){.lp{grid-template-columns:1fr}}
