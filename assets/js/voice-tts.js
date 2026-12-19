@@ -125,8 +125,12 @@
     for (i = 0; i < n; i++) { while (ki < kt.length - 2 && kt[ki + 1][0] < i) ki++; var a0 = kt[ki], a1 = kt[Math.min(ki + 1, kt.length - 1)], r = a1[0] > a0[0] ? Math.max(0, Math.min(1, (i - a0[0]) / (a1[0] - a0[0]))) : 0;
       var mult = a0[1] + (a1[1] - a0[1]) * r; f0[i] = v.f0 * Math.max(0.72, Math.min(1.45, 1 + (mult - 1) * (v.range / 0.2))); }
     f0 = smooth(f0, Math.round(sr * 0.02));
-    var pul = new Float32Array(n), ph0 = 0;
-    for (i = 0; i < n; i++) { var p1 = ph0 + f0[i] * (1 + 0.003 * g()) / sr; if (Math.floor(p1) > Math.floor(ph0)) pul[i] = 1; ph0 = p1; }
+    /* 8회차 사람다움 손잡이(v5): drift 느린 높이 흔들림(흰 잡음을 0.2초 폭으로 두 번 고르게 한 것), jitter 주기마다 길이 흔들림, shimmer 주기마다 세기 흔들림. 없으면 예전과 같은 소리 */
+    var jit = v.jitter || 0, shim = v.shimmer || 0, drift = v.drift || 0, r2 = K.mulberry((opt.seed || 1) + 31337), g2 = function () { return K.gauss(r2); };
+    if (drift > 0) { var rd = K.mulberry((opt.seed || 1) + 4241), dw = new Float32Array(n), dm = 0, ds = 0; for (i = 0; i < n; i++) dw[i] = K.gauss(rd); dw = smooth(smooth(dw, Math.round(sr * 0.1)), Math.round(sr * 0.1)); for (i = 0; i < n; i++) dm += dw[i] / n; for (i = 0; i < n; i++) ds += (dw[i] - dm) * (dw[i] - dm) / n; ds = Math.sqrt(ds) || 1;
+      for (i = 0; i < n; i++) f0[i] *= 1 + drift * (dw[i] - dm) / ds; }
+    var pul = new Float32Array(n), ph0 = 0, jf = 1;
+    for (i = 0; i < n; i++) { var p1 = ph0 + f0[i] * jf * (1 + 0.003 * g()) / sr; if (Math.floor(p1) > Math.floor(ph0)) { pul[i] = shim > 0 ? Math.max(0.2, 1 + shim * g2()) : 1; if (jit > 0) jf = 1 / Math.max(0.8, 1 + jit * g2()); } ph0 = p1; }
     var at = Math.min(0.985, Math.max(0.85, 0.95 + (v.tilt - 1) * 0.05)), sm = K.onePole(K.onePole(pul, at), at), src = new Float32Array(n), prev = 0, mx = 0;
     for (i = 0; i < n; i++) { src[i] = sm[i] - prev; prev = sm[i]; mx = Math.max(mx, Math.abs(src[i])); }
     var bn = v.breath > 0 ? (v.breathAlpha != null ? K.kasdin(n, v.breathAlpha, K.mulberry((opt.seed || 1) + 7919)) : null) : null, y = new Float32Array(n);
@@ -158,4 +162,9 @@
   /* 6회차 목소리(v4): v3 숨 + 말 빠르기·끝맺음 */
   K.VOICES4 = {};
   [["haru", 1.12, "bright"], ["sia", 1.0, "clear"], ["moa", 0.88, "soft"]].forEach(function (r) { var o = {}, b = K.VOICES3[r[0]]; for (var key in b) o[key] = b[key]; o.speed = r[1]; o.ending = r[2]; K.VOICES4[r[0]] = o; });
+})(window);
+/* 8회차 최종 목소리(v5): v4 + 사람다움 손잡이(jitter·shimmer·drift). voices/voice_design.json v5와 같은 값 */
+(function (W) {
+  var K = W.VK; K.VOICES5 = {};
+  [["haru", 0.006, 0.028, 0.015], ["sia", 0.004, 0.022, 0.010], ["moa", 0.007, 0.032, 0.012]].forEach(function (r) { var o = {}, b = K.VOICES4[r[0]]; for (var key in b) o[key] = b[key]; o.jitter = r[1]; o.shimmer = r[2]; o.drift = r[3]; K.VOICES5[r[0]] = o; });
 })(window);

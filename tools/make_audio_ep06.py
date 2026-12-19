@@ -32,7 +32,7 @@ def save(name, x):
 
 
 def main():
-    voices = load_voices()
+    voices = load_voices(v4=True)
     for cid, text in INTRO.items():
         y, info = speak(text, voices[cid], sr=SR, seed=11)
         save(f"{cid}_intro.wav", y * 0.9)

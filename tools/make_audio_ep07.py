@@ -33,7 +33,7 @@ def save(name, x, sr=SR):
 
 
 def main():
-    V = load_voices()
+    V = load_voices(v4=True)
     for cid in ("haru", "sia", "moa"):
         y, _ = speak(LINE, V[cid], sr=SR, seed=12)
         save(f"{cid}_line.wav", y * 0.9)

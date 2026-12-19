@@ -1,7 +1,7 @@
 {
-  "status": "가안 v4 (6회차에서 말 빠르기·끝맺음을 정함, 캐릭터 설정 확인 전)",
+  "status": "최종 v5 (8회차에서 사람다움 손잡이 jitter·shimmer·drift를 더해 확정. 캐릭터 설정이 오면 다시 맞출 수 있음)",
   "updated": "2026-12-19",
-  "note": "f0_hz: 평균 높이, f0_range: 한 낱말 안에서 높이가 오르내리는 폭(비율), formant_scale: 기준 포먼트에 곱하는 배율, tilt: 배음 기울기(작을수록 밝음), breath: 숨소리 섞는 비율, breath_alpha: 숨의 색(1/f^α의 α, Kasdin 필터; 0 흰색·1 분홍·2 갈색). 0·1회차 페이지는 v1 값을 그대로 쓴다(history). 2~4회차 페이지는 v2 값을 그대로 쓴다(history). speed: 말 빠르기 배율(6회차부터), ending: 문장 끝 높낮이(bright·clear는 내림, soft는 덜 내림).",
+  "note": "f0_hz: 평균 높이, f0_range: 한 낱말 안에서 높이가 오르내리는 폭(비율), formant_scale: 기준 포먼트에 곱하는 배율, tilt: 배음 기울기(작을수록 밝음), breath: 숨소리 섞는 비율, breath_alpha: 숨의 색(1/f^α의 α, Kasdin 필터; 0 흰색·1 분홍·2 갈색). 0·1회차 페이지는 v1 값을 그대로 쓴다(history). 2~4회차 페이지는 v2 값을 그대로 쓴다(history). speed: 말 빠르기 배율(6회차부터), ending: 문장 끝 높낮이(bright·clear는 내림, soft는 덜 내림). jitter: 주기마다 길이 흔들림(표준편차 비율), shimmer: 주기마다 세기 흔들림(표준편차 비율), drift: 0.2초 폭으로 고르게 한 느린 높이 흔들림(표준편차 비율). 셋 다 8회차부터(v5). 6·7회차 페이지는 v4 값(세 손잡이 없음)을 그대로 쓴다.",
   "characters": [
     {
       "id": "haru",
@@ -24,7 +24,11 @@
       "breath_memo": "숨 적게, 높은 쪽을 조금 남겨 생기 있게",
       "speed": 1.12,
       "ending": "bright",
-      "speech_memo": "조금 빠르게, 끝은 또렷이 내림"
+      "speech_memo": "조금 빠르게, 끝은 또렷이 내림",
+      "jitter": 0.006,
+      "shimmer": 0.028,
+      "drift": 0.015,
+      "human_memo": "주기 흔들림 조금, 높이 흔들림은 셋 중 가장 크게(활기)"
     },
     {
       "id": "sia",
@@ -47,7 +51,11 @@
       "breath_memo": "숨 가장 적게, 또렷하게",
       "speed": 1.0,
       "ending": "clear",
-      "speech_memo": "보통 빠르기, 높낮이 폭 좁게, 끝을 분명히 내림"
+      "speech_memo": "보통 빠르기, 높낮이 폭 좁게, 끝을 분명히 내림",
+      "jitter": 0.004,
+      "shimmer": 0.022,
+      "drift": 0.01,
+      "human_memo": "흔들림 가장 적게(또렷함)"
     },
     {
       "id": "moa",
@@ -70,7 +78,11 @@
       "breath_memo": "숨 많게, 높은 쪽을 줄여 포근하게",
       "speed": 0.88,
       "ending": "soft",
-      "speech_memo": "느리게, 끝을 덜 내려 흐리게"
+      "speech_memo": "느리게, 끝을 덜 내려 흐리게",
+      "jitter": 0.007,
+      "shimmer": 0.032,
+      "drift": 0.012,
+      "human_memo": "세기 흔들림을 조금 더(부드럽고 수줍게)"
     }
   ],
   "mood_note": "2026-12-18 사용자가 준 참고 영상 5개에서 '분위기'만 말로 뽑은 값(사용자 결정: 분위기 참고). 영상의 소리는 저장·분석·학습에 쓰지 않고, 특정 성우의 목소리를 흉내 내지 않는다. 캐릭터와 분위기의 짝은 가안이며 사용자 확인 전.",
@@ -125,6 +137,28 @@
           "speed": 1.0
         }
       }
+    },
+    {
+      "version": "v4",
+      "episodes": "6·7회차",
+      "values": {
+        "haru": {
+          "jitter": 0,
+          "shimmer": 0,
+          "drift": 0
+        },
+        "sia": {
+          "jitter": 0,
+          "shimmer": 0,
+          "drift": 0
+        },
+        "moa": {
+          "jitter": 0,
+          "shimmer": 0,
+          "drift": 0
+        }
+      }
     }
-  ]
+  ],
+  "final_note": "최종 목소리 = 6회차 규칙 TTS(tools/voice_tts.py, assets/js/voice-tts.js) + 이 파일의 v5 값. 국소 지터·시머가 Praat가 병적 음성 기준으로 드는 값(1.04%, 3.81%)보다 작도록 정함(독립 흔들림의 국소값 ≈ 1.13 × 표준편차 비율). 확산 모델(8회차)은 원리 실험이며 최종 목소리의 합성 경로에는 들어가지 않는다."
 }

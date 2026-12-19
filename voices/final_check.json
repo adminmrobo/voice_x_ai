@@ -1,0 +1,158 @@
+{
+  "note": "8회차 최종 목소리 검사표(tools/make_audio_ep08.py). 모든 소리는 코드로 만듦. 실존 인물 목소리와의 비교는 하지 않았다(비교할 녹음을 쓰지 않는다는 원칙). 대신 만든 과정 전체가 이 저장소의 코드와 voice_design.json에 기록되어 있다.",
+  "diffusion": {
+    "periods": 3282,
+    "length": 48,
+    "steps": 50,
+    "beta": [
+      0.0001,
+      0.2
+    ],
+    "abar_T": 0.0046,
+    "hidden": 256,
+    "epochs": 250,
+    "loss_first": 0.525,
+    "loss_last": 0.085,
+    "char_match": 0.797,
+    "vowel_match": 0.98,
+    "nn_generated_to_subset": 0.198,
+    "nn_subset_subset": 0.08,
+    "by_steps": {
+      "50": {
+        "match": 0.823,
+        "nn": 0.193
+      },
+      "25": {
+        "match": 0.76,
+        "nn": 0.277
+      },
+      "10": {
+        "match": 0.767,
+        "nn": 0.276
+      },
+      "5": {
+        "match": 0.773,
+        "nn": 0.307
+      },
+      "2": {
+        "match": 0.453,
+        "nn": 1.831
+      }
+    },
+    "ideal_nn_to_15": 0.0
+  },
+  "final": {
+    "voices": {
+      "haru": {
+        "f0_hz": 250,
+        "f0_range": 0.25,
+        "formant_scale": 1.08,
+        "tilt": 0.8,
+        "breath": 0.08,
+        "breath_alpha": 0.6,
+        "speed": 1.12,
+        "ending": "bright",
+        "jitter": 0.006,
+        "shimmer": 0.028,
+        "drift": 0.015
+      },
+      "sia": {
+        "f0_hz": 230,
+        "f0_range": 0.1,
+        "formant_scale": 1.0,
+        "tilt": 1.0,
+        "breath": 0.05,
+        "breath_alpha": 1.0,
+        "speed": 1.0,
+        "ending": "clear",
+        "jitter": 0.004,
+        "shimmer": 0.022,
+        "drift": 0.01
+      },
+      "moa": {
+        "f0_hz": 200,
+        "f0_range": 0.12,
+        "formant_scale": 0.95,
+        "tilt": 1.2,
+        "breath": 0.28,
+        "breath_alpha": 1.5,
+        "speed": 0.88,
+        "ending": "soft",
+        "jitter": 0.007,
+        "shimmer": 0.032,
+        "drift": 0.012
+      }
+    },
+    "local_jitter_pct_expected": {
+      "haru": 0.68,
+      "sia": 0.45,
+      "moa": 0.79
+    },
+    "local_shimmer_pct_expected": {
+      "haru": 3.16,
+      "sia": 2.48,
+      "moa": 3.61
+    },
+    "f0": {
+      "haru": {
+        "p5": 222.2,
+        "q1": 238.8,
+        "median": 254.0,
+        "q3": 266.7,
+        "p95": 285.7,
+        "frames": 1296
+      },
+      "sia": {
+        "p5": 219.2,
+        "q1": 225.4,
+        "median": 231.9,
+        "q3": 235.3,
+        "p95": 242.4,
+        "frames": 1495
+      },
+      "moa": {
+        "p5": 188.2,
+        "q1": 195.1,
+        "median": 200.0,
+        "q3": 205.1,
+        "p95": 213.3,
+        "frames": 1657
+      }
+    },
+    "speaker_similarity": {
+      "same_mean": 0.736,
+      "same_min": 0.199,
+      "diff_mean": -0.372,
+      "diff_max": 0.359,
+      "utterances": 15
+    },
+    "word_recognition": {
+      "words": [
+        "하루",
+        "시아",
+        "모아",
+        "소리",
+        "노래",
+        "바람",
+        "하늘",
+        "기계",
+        "숫자",
+        "파형"
+      ],
+      "accuracy": {
+        "haru": 1.0,
+        "sia": 1.0,
+        "moa": 1.0
+      },
+      "mistakes": [],
+      "method": "MFCC + DTW, 본보기는 다른 두 캐릭터가 말한 같은 낱말"
+    },
+    "check_sentences": [
+      "오늘은 날씨가 맑아요. 바람이 불어서 시원하네요.",
+      "소리를 숫자로 바꿔 볼까요? 파형을 그리고 주파수를 봐요.",
+      "모두 함께 노래해요. 높은 음도 낮은 음도 괜찮아요.",
+      "연구실 창문을 열면 새소리가 들려요.",
+      "커피 한 잔 마시고 다시 시작할까요?"
+    ]
+  }
+}

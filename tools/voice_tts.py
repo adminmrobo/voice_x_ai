@@ -193,8 +193,26 @@ def synth_units(us, keys, v, sr=22050, seed=1, speed=None):
     mult = np.interp(np.arange(n), kt[:, 0], kt[:, 1])
     f0 = v["f0_hz"] * np.clip(1 + (mult - 1) * (v["f0_range"] / 0.2), 0.72, 1.45)
     f0 = _smooth(f0, round(sr * 0.02))
-    ph = np.cumsum(f0 * (1 + 0.003 * rng.standard_normal(n)) / sr)
-    pul = np.zeros(n); pul[np.flatnonzero(np.diff(np.floor(ph), prepend=0) > 0)] = 1
+    # 8회차 사람다움 손잡이(v5): drift 느린 높이 흔들림(흰 잡음을 0.2초 폭으로 두 번 고르게 한 것), jitter 주기 길이 흔들림, shimmer 주기 세기 흔들림. 없으면 예전과 같은 소리
+    jit, shim, drift = v.get("jitter", 0.0), v.get("shimmer", 0.0), v.get("drift", 0.0)
+    if drift > 0:
+        w = round(sr * 0.1)
+        dw = _smooth(_smooth(np.random.default_rng(seed + 4241).standard_normal(n), w), w)
+        f0 = f0 * (1 + drift * (dw - dw.mean()) / (dw.std() + 1e-12))
+    if jit > 0 or shim > 0:
+        r2 = np.random.default_rng(seed + 31337)
+        jn = rng.standard_normal(n)
+        pul = np.zeros(n); ph0 = 0.0; jf = 1.0
+        for i in range(n):
+            p1 = ph0 + f0[i] * jf * (1 + 0.003 * jn[i]) / sr
+            if np.floor(p1) > np.floor(ph0):
+                pul[i] = max(0.2, 1 + shim * r2.standard_normal()) if shim > 0 else 1.0
+                if jit > 0:
+                    jf = 1 / max(0.8, 1 + jit * r2.standard_normal())
+            ph0 = p1
+    else:
+        ph = np.cumsum(f0 * (1 + 0.003 * rng.standard_normal(n)) / sr)
+        pul = np.zeros(n); pul[np.flatnonzero(np.diff(np.floor(ph), prepend=0) > 0)] = 1
     a = min(0.985, max(0.85, 0.95 + (v["tilt"] - 1) * 0.05))
     src = np.diff(one_pole(one_pole(pul, a), a), prepend=0.0); src /= np.max(np.abs(src)) + 1e-9
     noise = rng.standard_normal(n)
@@ -237,8 +255,9 @@ def speak(text, v, sr=22050, seed=1, flat=False):
     return y, info
 
 
-def load_voices(path=None):
-    """voices/voice_design.json 의 캐릭터 값을 이름별 사전으로."""
+def load_voices(path=None, v4=False):
+    """voices/voice_design.json 의 캐릭터 값을 이름별 사전으로. v4=True면 8회차 사람다움 손잡이(jitter·shimmer·drift)를 뺀 6·7회차 값."""
     path = Path(path) if path else Path(__file__).resolve().parent.parent / "voices" / "voice_design.json"
     d = json.loads(path.read_text(encoding="utf-8"))
-    return {c["id"]: c for c in d["characters"]}
+    drop = ("jitter", "shimmer", "drift") if v4 else ()
+    return {c["id"]: {k: x for k, x in c.items() if k not in drop} for c in d["characters"]}

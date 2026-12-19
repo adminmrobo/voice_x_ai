@@ -20,7 +20,7 @@
 | 5 | [잡음은 소리의 원재료](episodes/05_noise/index.html) | Box-Muller 1958, Ziggurat 2000, Kasdin 1995, DiffWave 2021 | 초안 |
 | 6 | [규칙으로 말하기](episodes/06_rule_based_speech/index.html) | Fant 1960, Klatt 1980, Griffin-Lim 1984, Tacotron 2017 | 초안 |
 | 7 | [신경망으로 말하기](episodes/07_neural_speech/index.html) | WaveNet 2016, GAN 2014, HiFi-GAN 2020 | 초안 |
-| 8 | 노이즈에서 목소리로 (피날레) | DiffWave 2020 | 준비 중 |
+| 8 | [노이즈에서 목소리로](episodes/08_diffusion_voices/index.html) | DDPM 2020, DiffWave 2021, DDIM 2021, Carlini 외 2023 | 초안 |
 
 회차마다 **다이어그램 · 직접 움직이는 모델 · 차트 · 애니메이션 · 실제로 듣는 소리** 다섯 가지를 갖춥니다.
 
@@ -56,6 +56,7 @@ python3 tools/make_audio_ep03.py     # audio/ep03/*.wav (박수·휘파람·빗�
 python3 tools/make_audio_ep05.py     # audio/ep05/*.wav (세 캐릭터의 숨 섞인 '아', voice_design.json v3)
 python3 tools/make_audio_ep06.py     # audio/ep06/*.wav (세 캐릭터의 자기소개, 규칙 기반 TTS tools/voice_tts.py)
 python3 tools/make_audio_ep07.py     # audio/ep07/*.wav + voices/voice_space.json (신경망 장난감 tools/neural_toy.py)
+python3 tools/make_audio_ep08.py     # audio/ep08/*.wav + 확산 모델 무게 + voices/final_check.json (최종 목소리 v5)
 ```
 
 ## 저작권 원칙

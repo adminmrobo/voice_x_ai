@@ -549,7 +549,7 @@ sim = emb_a @ emb_b / (np.linalg.norm(emb_a) * np.linalg.norm(emb_b))</code></pr
     <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p><b>하루</b>제가 공간에서 제일 높고 몸집이 작은 쪽이에요. 밝은 느낌 그대로네요!</p></div>
     <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="시아"><p><b>시아</b>저는 하루와 모아 사이지만 높낮이 폭이 가장 좁아서 또렷해요.</p></div>
     <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="모아"><p><b>모아</b>신경망이 만든 제 목소리는 언제 들어요?</p></div>
-    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>8회차입니다. 잡음에서 출발해 목소리를 되찾는 확산 모델로 세 사람의 최종 목소리를 만들고, 오늘 배운 유사도와 4회차 채점표로 함께 검사합니다.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>8회차입니다. 잡음에서 출발해 목소리를 되찾는 확산 모델로 세 사람의 최종 목소리를 만들고, 오늘 배운 유사도와 2회차 DTW로 함께 검사합니다.</p></div>
   </div>
 </section>
 
@@ -575,7 +575,7 @@ sim = emb_a @ emb_b / (np.linalg.norm(emb_a) * np.linalg.norm(emb_b))</code></pr
       <li>겨루며 배우기: GAN → HiFi-GAN의 주기 판별자(단계 5·6)</li>
       <li>누구의 목소리: 목소리 공간과 화자 유사도(단계 7·8)</li>
     </ol>
-    <p style="margin-bottom:0">8회차 「노이즈에서 목소리로」에서는 5회차에서 앞 과정만 본 확산 모델(DiffWave)을 거꾸로 돌려, 순수한 잡음에서 하루·시아·모아의 목소리를 되찾습니다. 그리고 최종 목소리를 Whisper 채점, 소리 분류, 높이 분포, 화자 유사도로 검사하고 voices/ 폴더에 확정합니다.</p>
+    <p style="margin-bottom:0">8회차 「노이즈에서 목소리로」에서는 5회차에서 앞 과정만 본 확산 모델(DiffWave)을 거꾸로 돌려, 순수한 잡음에서 하루·시아·모아의 목소리를 되찾습니다. 그리고 최종 목소리를 높이 분포, 낱말 알아듣기(2회차 DTW), 화자 유사도로 검사하고 voices/ 폴더에 확정합니다.</p>
   </div>
   <div class="talk">
     <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p><b>하루</b>표본 하나씩 맞히기, 진짜·가짜 겨루기. 신경망 목소리의 두 기둥이네요!</p></div>
@@ -583,7 +583,7 @@ sim = emb_a @ emb_b / (np.linalg.norm(emb_a) * np.linalg.norm(emb_b))</code></pr
     <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="초파리"><p><b>초파리</b>학습 점수는 "배운 재료를 얼마나 따라 했나"야. 듣기 좋은지는 따로 들어 봐야 해.</p></div>
     <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="박사"><p><b>박사</b>오늘 내용이 많았다면 단계 4만 다시 돌려 보세요. "앞을 보고 다음을 맞히고, 맞힌 것을 다시 넣는다", 이 한 문장이 나머지의 출발점입니다.</p></div>
   </div>
-  <p><a href="../../index.html">← 시리즈 목차로</a> · <a href="../06_rule_based_speech/index.html">← 6회차</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/07_neural_speech.ipynb">7회차 실습 노트북</a></p>
+  <p><a href="../../index.html">← 시리즈 목차로</a> · <a href="../06_rule_based_speech/index.html">← 6회차</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/07_neural_speech.ipynb">7회차 실습 노트북</a> · <a href="../08_diffusion_voices/index.html">8회차 →</a></p>
 </section>
 
 <footer>

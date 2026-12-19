@@ -76,4 +76,16 @@
 | mix_haru_moa.wav | 하루와 모아의 손잡이를 반씩 섞은 목소리 |
 | ar_sia_aa.wav | 작은 자기회귀 신경망이 표본을 하나씩 이어 만든 시아의 "아" |
 
+## ep08 (8회차)
+
+`python3 tools/make_audio_ep08.py` · 22.05kHz(확산 모델 소리는 16kHz) · `tools/diffusion_toy.py`, `tools/voice_check.py` · 값은 `voices/voice_design.json` v5
+
+| 파일 | 내용 |
+|---|---|
+| trio_hello.wav | 최종 목소리 세 사람의 인사 |
+| haru_final / sia_final / moa_final.wav | 최종 목소리(v5) 자기소개 |
+| haru_v4_vs_v5 / sia_v4_vs_v5 / moa_v4_vs_v5.wav | 같은 문장을 v4(손잡이 없음) → v5(사람다움 손잡이) 순서로 |
+| haru_diff_aa / sia_diff_aa / moa_diff_aa.wav | 작은 확산 모델이 잡음에서 되찾은 주기를 이어 붙인 "아" |
+| sia_reverse.wav | 같은 잡음에서 t = 50, 40, 30, 20, 10, 0으로 가는 시아의 "아" |
+
 라이선스: 이 폴더의 코드 생성음은 CC0 1.0으로 공개합니다(LICENSE). 외부 음성을 더할 때는 그 파일의 원 라이선스를 따릅니다.
