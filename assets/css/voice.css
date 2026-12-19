@@ -120,3 +120,7 @@ pre{overflow-x:auto;background:var(--soft);padding:10px;border-radius:8px;font-s
 .lp-link{display:flex;gap:10px;align-items:center;margin-top:8px}
 .lp-link img{width:48px;height:48px;object-fit:contain}
 @media(max-width:860px){.lp{grid-template-columns:1fr}}
+
+/* 표지 그림 */
+.hero-img{display:block;width:100%;height:auto;border-radius:16px;margin:18px 0 6px;border:1px solid var(--line)}
+.part-img{display:block;width:100%;max-width:760px;height:auto;border-radius:14px;margin:6px 0 4px;border:1px solid var(--line)}
