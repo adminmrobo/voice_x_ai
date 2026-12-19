@@ -255,10 +255,14 @@
         K.stop(); if (!au) { au = new Audio(b.getAttribute("data-src")); au.setAttribute("playsinline", ""); au.addEventListener("ended", function () { b.classList.remove("on"); if (K.audioEl === au) K.audioEl = null; }); au.addEventListener("pause", function () { b.classList.remove("on"); }); }
         $$("#reveal .pl.on").forEach(function (x) { x.classList.remove("on"); });
         K.audioEl = au; try { au.currentTime = 0; } catch (e) {} var pr = au.play(); if (pr && pr.catch) pr.catch(function () { b.classList.remove("on"); }); b.classList.add("on"); }); });
-    var who = "haru", emo = "기본";
+    var who = "haru", emo = "기본", lang = "en";
     btnGroup("[data-sw]", function (b) { who = b.getAttribute("data-sw"); });
     btnGroup("[data-se]", function (b) { emo = b.getAttribute("data-se"); });
-    $("#sayGo").addEventListener("click", function () { var s = K.speak($("#sayText").value || "헬로우!", K.withEmotion(K.VOICES6[who], emo), { seed: 1 + Math.floor(Math.random() * 1000) }); K.play(s.y, SR); });
+    btnGroup("[data-sl]", function (b) { lang = b.getAttribute("data-sl"); var box = $("#sayText"); if (lang === "ko" && /^[\x00-\x7F]*$/.test(box.value)) box.value = "안녕하세요! 오늘도 같이 소리를 만들어 봐요."; if (lang === "en" && /[가-힣]/.test(box.value)) box.value = "Hello! Let's make some sounds together."; });
+    $("#sayGo").addEventListener("click", function () { var v = K.withEmotion(K.VOICES6[who], emo), txt = $("#sayText").value || "Hello!", opt = { seed: 1 + Math.floor(Math.random() * 1000) }, btn = $("#sayGo");
+      K.ctx();
+      if (lang === "ko") { K.play(K.speak(txt, v, opt).y, SR); return; }
+      btn.textContent = "사전 내려받는 중…"; K.speakEn(txt, v, opt).then(function (s) { btn.textContent = "▶ 말하기"; K.play(s.y, SR); }).catch(function () { btn.textContent = "▶ 말하기"; }); });
   }
 
   function boot() {

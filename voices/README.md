@@ -68,3 +68,14 @@ y, info = speak("안녕하세요! 저는 하루예요.", V["haru"], sr=22050, se
 감정 6가지(기본·기쁨·놀람·슬픔·화남·속삭임)는 `voice_design.json`의 `emotions` 배율 가안입니다. 파이썬 `with_emotion(V["haru"], "기쁨")`, 브라우저 `VK.withEmotion(VK.VOICES6.haru, "기쁨")`. 영상에 감정 이름표가 없어 감정별로는 재지 못했습니다.
 
 검사(문장 5개씩): 높이 가운데값 291·262·229Hz, 낱말 알아듣기 30/30, 화자 유사도 같은 캐릭터 평균 0.74(최소 0.28) · 다른 캐릭터 평균 −0.39(최대 0.11). 듣기: `audio/v6/trio_hello.wav`, `*_intro.wav`, `*_emotions.wav`, `*_v5_vs_v6.wav`. `load_voices()`는 이제 v6를 돌려주고, 8회차는 `load_voices(version="v5")`, 6·7회차는 `load_voices(v4=True)`를 씁니다.
+
+## 영어로 말하기 (2026-12-19)
+
+하루의 원래 영상이 영어라서, 세 목소리가 영어로도 말하게 했습니다. 한글로 발음을 적는 방식이 아니라 영어 규칙입니다.
+
+- 글 → 소리 기호: CMU 발음 사전(`assets/data/cmudict.txt`, Carnegie Mellon University, BSD 2조항 형태의 자유 이용 허가 — `assets/data/CMUDICT_LICENSE.txt`). 사전에 없는 낱말은 간단한 글자 규칙으로 읽습니다.
+- 소리 단위: 영어 모음 15개(Hillenbrand 외 1995의 포먼트 평균에 가깝게), 이중모음은 두 목표 사이를 미끄러짐, 유성 막음소리·마찰음, 강세에 따른 기식(p·t·k)
+- 억양: 강세 음절마다 높이 봉우리, 문장 끝은 . 내림 · ? 올림
+- 파이썬 `from voice_en import speak_en; speak_en("Hello! I'm Haru.", load_voices()["haru"])`, 브라우저 `VK.speakEn("Hello!", VK.VOICES6.haru).then(s => VK.play(s.y, 16000))` (`assets/js/voice-en.js`)
+
+검사: 영어 낱말 10개를 다른 두 캐릭터 본보기로 DTW 알아듣기 30/30. 사람 녹음으로 배운 모델이 아니라 규칙 합성이라 또박또박한 기계 말투입니다.
