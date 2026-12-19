@@ -244,8 +244,25 @@
     draw(null); K.txt(k, "단추를 누르면 검사합니다.", k.w * 0.5 + 10, 60, C.muted, 13);
   }
 
+
+  /* ---------- 맨 위: 목소리 공개 ---------- */
+  function initReveal() {
+    var EMO = [["기본", "neutral"], ["기쁨", "joy"], ["놀람", "surprise"], ["슬픔", "sad"], ["화남", "angry"], ["속삭임", "whisper"]];
+    $$(".emo").forEach(function (box) { var who = box.getAttribute("data-who"); EMO.forEach(function (e) { var b = document.createElement("button"); b.type = "button"; b.className = "pl"; b.textContent = e[0]; b.setAttribute("data-src", "../../audio/v6/" + who + "_" + e[1] + ".wav"); box.appendChild(b); }); });
+    $$("#reveal .pl").forEach(function (b) { var label = b.textContent, au = null;
+      b.addEventListener("click", function () {
+        if (au && K.audioEl === au && !au.paused) { K.stop(); return; }
+        K.stop(); if (!au) { au = new Audio(b.getAttribute("data-src")); au.setAttribute("playsinline", ""); au.addEventListener("ended", function () { b.classList.remove("on"); if (K.audioEl === au) K.audioEl = null; }); au.addEventListener("pause", function () { b.classList.remove("on"); }); }
+        $$("#reveal .pl.on").forEach(function (x) { x.classList.remove("on"); });
+        K.audioEl = au; try { au.currentTime = 0; } catch (e) {} var pr = au.play(); if (pr && pr.catch) pr.catch(function () { b.classList.remove("on"); }); b.classList.add("on"); }); });
+    var who = "haru", emo = "기본";
+    btnGroup("[data-sw]", function (b) { who = b.getAttribute("data-sw"); });
+    btnGroup("[data-se]", function (b) { emo = b.getAttribute("data-se"); });
+    $("#sayGo").addEventListener("click", function () { var s = K.speak($("#sayText").value || "헬로우!", K.withEmotion(K.VOICES6[who], emo), { seed: 1 + Math.floor(Math.random() * 1000) }); K.play(s.y, SR); });
+  }
+
   function boot() {
-    initFw(); initTr(); initRv(); initCd(); initSt(); initMm(); initFv(); initCk(); K.initQuiz(); $$(".clip").forEach(K.initClip);
+    initReveal(); initFw(); initTr(); initRv(); initCd(); initSt(); initMm(); initFv(); initCk(); K.initQuiz(); $$(".clip").forEach(K.initClip);
     fetch("diff_model.json").then(function (r) { return r.json(); }).then(function (j) {
       var H = j.hidden, i; M = { H: H, W1: Float64Array.from(j.W1), b1: Float64Array.from(j.b1), W2: Float64Array.from(j.W2), b2: Float64Array.from(j.b2), loss: j.loss, stats: j.stats, data: [], lab: [] };
       for (i = 0; i < j.label.length / 2; i++) { M.data.push(Float64Array.from(j.data.slice(i * L, (i + 1) * L))); M.lab.push([j.label[2 * i], j.label[2 * i + 1]]); }

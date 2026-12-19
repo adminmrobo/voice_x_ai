@@ -20,13 +20,20 @@
   /* 소리 재생: 한 번에 하나만 */
   var actx = null;
   K.current = null;
+  /* 아이폰: 무음 스위치가 켜져 있으면 Web Audio 소리가 나지 않는다. 재생용 오디오 세션으로 바꾸고, 첫 재생 때 무음 <audio>를 한 번 틀어 세션을 연다 */
+  var unlocked = false, SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+  function unlock() { if (unlocked) return; unlocked = true;
+    try { if (W.navigator.audioSession) W.navigator.audioSession.type = "playback"; } catch (e) {}
+    try { var au = new Audio(SILENT); au.setAttribute("playsinline", ""); var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
   K.ctx = function () {
+    unlock();
     if (!actx) { var A = W.AudioContext || W.webkitAudioContext; if (!A) return null; actx = new A(); }
-    if (actx.state === "suspended") actx.resume();
+    if (actx.state === "suspended" || actx.state === "interrupted") { var r = actx.resume(); if (r && r.catch) r.catch(function () {}); }
     return actx;
   };
+  K.audioEl = null;
   K.now = function () { return actx ? actx.currentTime : 0; };
-  K.stop = function () { if (K.current) { try { K.current.stop(); } catch (e) {} K.current = null; } };
+  K.stop = function () { if (K.current) { try { K.current.stop(); } catch (e) {} K.current = null; } if (K.audioEl) { var a0 = K.audioEl; K.audioEl = null; try { a0.pause(); } catch (e) {} } };
   K.play = function (data, sr, gain, onend) {
     var a = K.ctx(); if (!a) return null;
     K.stop();
@@ -260,24 +267,26 @@
     var src = el.getAttribute("data-src"), label = el.getAttribute("data-label") || "";
     el.innerHTML = '<div class="hd"><button type="button">▶ 듣기</button><span></span></div><canvas width="420" height="56" aria-hidden="true"></canvas>';
     K.$("span", el).textContent = label;
-    var btn = K.$("button", el), k = K.cv(K.$("canvas", el)), wav = null;
+    var btn = K.$("button", el), k = K.cv(K.$("canvas", el)), wav = null, au = new Audio();
+    au.preload = "metadata"; au.src = src; au.setAttribute("playsinline", "");
     btn.setAttribute("aria-label", label + " 듣기");
     function draw(prog) {
-      K.clear(k, K.C.soft); var mid = k.h / 2, d = wav.data, step = d.length / k.w;
+      K.clear(k, K.C.soft); if (!wav) return; var mid = k.h / 2, d = wav.data, step = d.length / k.w;
       for (var x = 0; x < k.w; x++) { var lo = 1, hi = -1; for (var i = Math.floor(x * step); i < Math.floor((x + 1) * step); i++) { if (d[i] < lo) lo = d[i]; if (d[i] > hi) hi = d[i]; }
         k.g.fillStyle = prog != null && x / k.w <= prog ? K.C.teal : "#9fb3c8"; k.g.fillRect(x, mid - hi * mid * 0.95, 1, Math.max(1, (hi - lo) * mid * 0.95)); }
       if (prog != null) { k.g.fillStyle = K.C.amber; k.g.fillRect(prog * k.w, 0, 2, k.h); }
     }
     fetch(src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
-      .then(function (ab) { wav = K.parseWav(ab); draw(); })
-      .catch(function () { k.c.style.display = "none"; btn.style.display = "none"; var au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = src; el.appendChild(au); });
+      .then(function (ab) { wav = K.parseWav(ab); draw(); }).catch(function () { draw(); });
+    function done() { btn.textContent = "▶ 듣기"; draw(); }
+    au.addEventListener("ended", function () { if (K.audioEl === au) K.audioEl = null; done(); });
+    au.addEventListener("pause", function () { done(); });
     btn.addEventListener("click", function () {
-      if (!wav) return;
-      var h = K.play(wav.data, wav.sr, 1, function () { btn.textContent = "▶ 듣기"; draw(); });
-      if (!h) return;
-      K.$$(".clip .hd button").forEach(function (b) { if (b !== btn && b.textContent.indexOf("■") === 0) b.textContent = "▶ 듣기"; });
-      btn.textContent = "■ 재생 중";
-      (function tick() { if (K.current !== h.src) return; draw(Math.min(1, (K.now() - h.t0) / h.dur)); requestAnimationFrame(tick); })();
+      if (K.audioEl === au && !au.paused) { K.stop(); return; }
+      K.stop(); K.audioEl = au; try { au.currentTime = 0; } catch (e) {}
+      var pr = au.play(); if (pr && pr.catch) pr.catch(function () { done(); });
+      btn.textContent = "■ 멈추기";
+      (function tick() { if (K.audioEl !== au || au.paused) return; if (au.duration) draw(Math.min(1, au.currentTime / au.duration)); requestAnimationFrame(tick); })();
     });
   };
 
