@@ -45,8 +45,8 @@
   <h2>목소리 공개 — 하루·시아·모아</h2>
   <p style="margin-top:0">0회차의 사인파 하나에서 시작한 목소리가 여기까지 왔습니다. 하루는 하루 영상에서 잰 높이와 울림에 맞췄고, 시아와 모아는 그 하루 목소리에서 높이와 몸집을 옮겨 만들었습니다. 먼저 들어 보세요.</p>
   <div class="trio">
-    <button type="button" class="pl" data-src="../../audio/v6/trio_hello_en.wav">▶ 세 사람의 영어 인사 (Hello!)</button>
-    <button type="button" class="pl" data-src="../../audio/v6/trio_hello.wav">▶ 세 사람의 한국어 인사</button>
+    <button type="button" class="pl" data-src="../../audio/v6/trio_hello_en.wav">▶ 세 사람의 인사 (English)</button>
+    <button type="button" class="pl" data-src="../../audio/v6/trio_hello.wav">▶ 한국어로 듣기</button>
   </div>
   <div class="vc-grid">
     <div class="vc" style="border-color:#0f8f84">
@@ -69,11 +69,12 @@
     </div>
   </div>
   <h3 style="margin-bottom:6px">직접 말 시키기</h3>
-  <input id="sayText" type="text" value="헬로우! 오늘도 같이 소리를 만들어 봐요." aria-label="세 캐릭터에게 시킬 문장">
+  <input id="sayText" type="text" value="Hello! Let's make some sounds together." aria-label="세 캐릭터에게 시킬 문장">
+  <div class="ctl"><span>말</span><button data-sl="en" class="on">English</button><button data-sl="ko">한국어</button></div>
   <div class="ctl"><span>누가</span><button data-sw="haru" class="on">하루</button><button data-sw="sia">시아</button><button data-sw="moa">모아</button>
     <span>감정</span><button data-se="기본" class="on">기본</button><button data-se="기쁨">기쁨</button><button data-se="놀람">놀람</button><button data-se="슬픔">슬픔</button><button data-se="화남">화남</button><button data-se="속삭임">속삭임</button>
     <button id="sayGo" style="font-weight:700">▶ 말하기</button></div>
-  <p class="note" style="margin:10px 0 0">우리 합성기는 한국어 규칙으로 말합니다. 영어는 발음을 한글로 적어 말하게 했으므로("헬로우! 아임 하루") 한국어 억양이 섞입니다. 감정 6가지는 정해 둔 가안이며, 감정별로 측정한 값이 아닙니다. 아이폰에서 소리가 작거나 안 나면 무음 스위치와 음량을 확인해 주세요.</p>
+  <p class="note" style="margin:10px 0 0">영어는 CMU 발음 사전(카네기멜런 대학교, 자유 이용 허가)으로 낱말을 소리 기호로 바꾸고, 영어 모음·자음 단위와 강세 억양 규칙으로 말합니다. 사전은 처음 말할 때 한 번 내려받습니다(약 3MB). 사람 녹음으로 배운 모델이 아니라 규칙 합성이라 또박또박한 기계 말투입니다. 감정 6가지는 정해 둔 가안이며, 감정별로 측정한 값이 아닙니다. 아이폰에서 소리가 작거나 안 나면 무음 스위치와 음량을 확인해 주세요.</p>
 </section>
 
 <section>
@@ -659,6 +660,7 @@ json.load(open("voices/final_check.json"))          # 저장소 검사표</code>
 <script src="../../assets/js/voice-kit.js"></script>
 <script src="../../assets/js/voice-ml.js"></script>
 <script src="../../assets/js/voice-tts.js"></script>
+<script src="../../assets/js/voice-en.js"></script>
 <script src="ep08.js"></script>
 </body>
 </html>

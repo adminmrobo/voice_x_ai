@@ -57,7 +57,7 @@ python3 tools/make_audio_ep05.py     # audio/ep05/*.wav (세 캐릭터의 숨 �
 python3 tools/make_audio_ep06.py     # audio/ep06/*.wav (세 캐릭터의 자기소개, 규칙 기반 TTS tools/voice_tts.py)
 python3 tools/make_audio_ep07.py     # audio/ep07/*.wav + voices/voice_space.json (신경망 장난감 tools/neural_toy.py)
 python3 tools/make_audio_ep08.py     # audio/ep08/*.wav + 확산 모델 무게 + voices/final_check.json (최종 목소리 v5)
-python3 tools/make_audio_v6.py       # audio/v6/*.wav (하루 영상 측정값에 맞춘 v6 목소리와 감정 6가지)
+python3 tools/make_audio_v6.py       # audio/v6/*.wav (하루 영상 측정값에 맞춘 v6 목소리, 영어 인사·감정 6가지는 tools/voice_en.py)
 ```
 
 ## 저작권 원칙
@@ -70,3 +70,6 @@ python3 tools/make_audio_v6.py       # audio/v6/*.wav (하루 영상 측정값�
 ## 글
 
 안상선 · (주)M-Robo 대표 · [저자 소개](https://adminmrobo.github.io/who_am_i/who_am_i.html)
+
+
+영어 발음 사전 `assets/data/cmudict.txt`는 CMU Pronouncing Dictionary(Carnegie Mellon University)이며, 그 허가문(`assets/data/CMUDICT_LICENSE.txt`)을 따릅니다. 이 사전 말고는 외부 데이터를 쓰지 않았습니다.

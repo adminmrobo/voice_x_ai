@@ -96,9 +96,9 @@
 |---|---|
 | trio_hello.wav | v6 세 사람의 인사 |
 | haru_intro / sia_intro / moa_intro.wav | v6 자기소개 |
-| haru_emotions / sia_emotions / moa_emotions.wav | 기본 → 기쁨 → 놀람 → 슬픔 → 화남 → 속삭임 순서 |
+| haru_emotions / sia_emotions / moa_emotions.wav | 기본 → 기쁨 → 놀람 → 슬픔 → 화남 → 속삭임 순서(영어) |
 | haru_v5_vs_v6 / sia_v5_vs_v6 / moa_v5_vs_v6.wav | 같은 문장을 v5 → v6 순서로 |
-| {haru,sia,moa}_{neutral,joy,surprise,sad,angry,whisper}.wav | 감정 하나씩(기본·기쁨·놀람·슬픔·화남·속삭임) |
-| haru_hello_en / sia_hello_en / moa_hello_en.wav, trio_hello_en.wav | "Hello"로 시작하는 영어 인사(발음을 한글로 적어 말함, 한국어 억양이 섞임) |
+| {haru,sia,moa}_{neutral,joy,surprise,sad,angry,whisper}.wav | 감정 하나씩(기본·기쁨·놀람·슬픔·화남·속삭임), 영어 |
+| haru_hello_en / sia_hello_en / moa_hello_en.wav, trio_hello_en.wav | "Hello"로 시작하는 영어 인사(tools/voice_en.py, CMU 발음 사전) |
 
 라이선스: 이 폴더의 코드 생성음은 CC0 1.0으로 공개합니다(LICENSE). 외부 음성을 더할 때는 그 파일의 원 라이선스를 따릅니다.
