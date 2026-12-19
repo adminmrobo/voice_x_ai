@@ -39,4 +39,15 @@
 | {haru,sia,moa}_says_{haru,sia,moa}.wav | 세 캐릭터가 '하루'·'시아'·'모아'를 말하는 소리 (9개) |
 | haru_says_haru_fast.wav / _slow.wav | 하루가 '하루'를 1.4배 빠르게 / 0.7배 느리게 (DTW 길이 맞추기용) |
 
+## ep03 (3회차)
+
+`python3 tools/make_audio_ep03.py` · 22.05kHz · `tools/sfx.py`
+
+| 파일 | 내용 |
+|---|---|
+| clap / whistle / rain / bell.wav | 코드로 만든 박수·휘파람·빗소리·종 |
+| mix_rain_clap_speech.wav | 빗소리 + 박수 + 시아 목소리의 "모루"를 섞은 클립 |
+
+페이지의 학습 데이터(말소리 240개, 클립 200개)는 브라우저에서 같은 방법으로 바로 만듭니다.
+
 라이선스: 이 폴더의 코드 생성음은 CC0 1.0으로 공개합니다(LICENSE). 외부 음성을 더할 때는 그 파일의 원 라이선스를 따릅니다.

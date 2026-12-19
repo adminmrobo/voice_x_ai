@@ -120,8 +120,13 @@ def _tv_resonator(x, F, B, sr):
 
 def word(name, sr=22050, f0=220.0, f0_range=0.1, scale=1.0, tilt=1.0, breath=0.0, speed=1.0, seed=1):
     """'하루'·'시아'·'모아'를 코드로 말한다. speed > 1 이면 빠르게."""
+    return utter(WORDS[name], sr, f0, f0_range, scale, tilt, breath, speed, seed)
+
+
+def utter(phones, sr=22050, f0=220.0, f0_range=0.1, scale=1.0, tilt=1.0, breath=0.0, speed=1.0, seed=1):
+    """음소 줄 [(음소, 초), ...]을 코드로 말한다(3회차부터). word()도 이것을 쓴다."""
     rng = np.random.default_rng(seed)
-    segs = [(p, d / speed) for p, d in WORDS[name]]
+    segs = [(p, d / speed) for p, d in phones]
     lens = [int(sr * d) for _, d in segs]
     n = sum(lens)
     # 음소별 목표 포먼트를 이어 붙이고 25ms로 부드럽게
@@ -130,7 +135,7 @@ def word(name, sr=22050, f0=220.0, f0_range=0.1, scale=1.0, tilt=1.0, breath=0.0
     for i, (p, _) in enumerate(segs):
         ph = PHONES[p]
         F = ph["F"]
-        if p == "h":                               # ㅎ는 다음 모음의 입 모양
+        if p == "h" and i + 1 < len(segs):         # ㅎ는 다음 모음의 입 모양
             F = PHONES[segs[i + 1][0]]["F"]
         if F is None or len(F) < 4:
             F = (500, 1500, 2500, 3500)

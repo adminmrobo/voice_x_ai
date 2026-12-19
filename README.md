@@ -15,7 +15,7 @@
 | 0 | [소리를 읽는 수학·통계](episodes/00_math_stats/index.html) | 0막 개념표, ahnboat.xyz ML·DL 해설 | 초안 |
 | 1 | [소리는 숫자다](episodes/01_sound_is_numbers/index.html) | 기초 DSP (표본화·STFT·로그 멜·MFCC) | 초안 |
 | 2 | [사람이 짠 규칙으로 듣기](episodes/02_rule_based_listening/index.html) | DTW, Rabiner 1989 (HMM) | 초안 |
-| 3 | 데이터로 듣기 | CTC 2006, PANNs 2020 | 준비 중 |
+| 3 | [데이터로 듣기](episodes/03_learning_to_listen/index.html) | CTC 2006, PANNs 2020 | 초안 |
 | 4 | 어떤 소리도 알아듣는 기계 | Whisper 2022 | 준비 중 |
 | 5 | 잡음은 소리의 원재료 | Box-Muller 1958, Ziggurat 2000, Kasdin 1995 | 준비 중 |
 | 6 | 규칙으로 말하기 | 소스-필터, Griffin-Lim, Tacotron 2017 | 준비 중 |
@@ -52,6 +52,7 @@ pip install -r requirements.txt
 python3 tools/make_audio_ep00.py     # audio/ep00/*.wav
 python3 tools/make_audio_ep01.py     # audio/ep01/*.wav (tools/voice_synth.py 사용)
 python3 tools/make_audio_ep02.py     # audio/ep02/*.wav (세 캐릭터가 세 이름을 말하는 소리)
+python3 tools/make_audio_ep03.py     # audio/ep03/*.wav (박수·휘파람·빗소리·종, tools/sfx.py)
 ```
 
 ## 저작권 원칙

@@ -147,7 +147,7 @@ print(len(a), len(b))                # 서로 다른 길이</code></pre>
     <div class="why">
       <h4>왜 이 방법을 쓰나</h4>
       <p>문제: 1단계처럼 미리 짝을 정하면 틀릴 수 있습니다.</p>
-      <p>해법: 짝을 정하기 전에 모든 조합의 거리를 재 둡니다. 닮은 짝은 어두운 칸이 되고, 같은 말이면 어두운 칸이 왼쪽 아래에서 오른쪽 위로 이어진 골짜기를 이룹니다.</p>
+      <p>해법: 짝을 정하기 전에 모든 조합의 거리를 재 둡니다. 닮은 짝은 밝은 칸이 되고, 같은 말이면 밝은 칸이 왼쪽 아래에서 오른쪽 위로 이어진 띠를 이룹니다.</p>
       <p><b>쉽게 말하면:</b> 두 도시의 모든 동네 쌍 사이 거리를 적은 표를 먼저 만들어 두는 일입니다.</p>
     </div>
     <div class="mathq">
@@ -173,7 +173,7 @@ print(len(a), len(b))                # 서로 다른 길이</code></pre>
   <div class="talk">
     <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>"하루"와 "하루"의 거리표, "하루"와 "모아"의 거리표는 어떻게 다를까요?</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>둘 다 숫자로 가득한 표니까 똑같아 보일 겁니다!</p></div>
-    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>어두운 칸이 한 줄로 이어지는지 봐. 비교 대상을 바꿔 가며.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>밝은 칸이 한 줄로 이어지는지 봐. 비교 대상을 바꿔 가며.</p></div>
   </div>
   <div class="panel">
     <h4>거리표: 가로 = 느린 "하루", 세로 = 비교할 말 (밝을수록 닮음)</h4>
@@ -186,14 +186,14 @@ print(len(a), len(b))                # 서로 다른 길이</code></pre>
     </div>
     <div class="out" id="costOut"></div>
   </div>
-  <p><b>풀이.</b> 같은 말끼리는 어두운 골짜기가 왼쪽 아래에서 오른쪽 위로 이어집니다. 기울기가 1이 아닌 것은 빠르기가 다르기 때문입니다. 다른 말이면 골짜기가 끊기거나 흐릿합니다. 이제 남은 일은 <b>골짜기를 따라 걷는 길</b>을 찾는 것입니다.</p>
+  <p><b>풀이.</b> 같은 말끼리는 밝은 띠가 왼쪽 아래에서 오른쪽 위로 이어집니다. 기울기가 1이 아닌 것은 빠르기가 다르기 때문입니다. 다른 말이면 띠가 끊기거나 흐릿합니다. 이제 남은 일은 <b>띠를 따라 걷는 길</b>을 찾는 것입니다.</p>
   <p class="limit">이 단계의 한계: 표는 만들었지만 어느 칸을 이어 걸을지는 아직 정하지 않았습니다. 칸이 수천 개라 모든 길을 다 해 볼 수는 없습니다.</p>
   <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
     <pre><code>C = np.linalg.norm(a[:, None] - b[None], axis=2)   # 모든 짝의 거리</code></pre>
   </details>
   <div class="quiz" data-answer="0">
-    <div class="qq">확인 질문. 같은 말을 같은 빠르기로 말했다면 어두운 골짜기는 어떤 모양일까요?</div>
-    <div class="opts"><button>대각선(기울기 1)</button><button>가로줄</button><button>골짜기가 없다</button></div>
+    <div class="qq">확인 질문. 같은 말을 같은 빠르기로 말했다면 밝은 띠는 어떤 모양일까요?</div>
+    <div class="opts"><button>대각선(기울기 1)</button><button>가로줄</button><button>띠가 없다</button></div>
     <div class="fb" aria-live="polite"></div>
     <template>i번째 조각이 j = i번째 조각과 닮았으니 대각선이 됩니다.</template>
   </div>
@@ -234,7 +234,7 @@ print(len(a), len(b))                # 서로 다른 길이</code></pre>
   <div class="talk">
     <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="박사"><p><b>박사</b>아래 작은 표에서 직접 길을 그려 볼까요? 왼쪽 아래 칸부터 눌러 오른쪽 위까지.</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>대각선으로 쭉 가면 최단입니다! 거리가 가장 짧은 선이니까요!</p></div>
-    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>짧은 선 말고 칸 값의 합이 작아야 해. 대각선으로 한 번, 골짜기로 한 번 그려서 합을 비교해 봐.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>짧은 선 말고 칸 값의 합이 작아야 해. 대각선으로 한 번, 밝은 띠를 따라 한 번 그려서 합을 비교해 봐.</p></div>
   </div>
   <div class="panel">
     <h4>DTW 길 손으로 그리기 — 칸 숫자는 두 줄의 거리 |aᵢ − bⱼ|</h4>
@@ -676,7 +676,7 @@ m = hmm.GaussianHMM(n_components=2, n_iter=20).fit(zcr.reshape(-1, 1))</code></p
     <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="초파리"><p><b>초파리</b>인식률 옆에는 늘 "어떤 소리로 시험했나"를 붙여 둬.</p></div>
     <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="박사"><p><b>박사</b>Forward와 Viterbi 표가 낯설었다면, 6·7단계를 관측 두세 개로 다시 눌러 보세요. 표를 채우는 방식만 익히면 나머지는 같은 모양의 되풀이입니다.</p></div>
   </div>
-  <p><a href="../../index.html">← 시리즈 목차로</a> · <a href="../01_sound_is_numbers/index.html">← 1회차</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/02_rule_based_listening.ipynb">2회차 실습 노트북</a></p>
+  <p><a href="../../index.html">← 시리즈 목차로</a> · <a href="../01_sound_is_numbers/index.html">← 1회차</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/02_rule_based_listening.ipynb">2회차 실습 노트북</a> · <a href="../03_learning_to_listen/index.html">3회차 →</a></p>
 </section>
 
 <footer>

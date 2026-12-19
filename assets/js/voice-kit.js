@@ -182,13 +182,15 @@
     moa: { name: "모아", f0: 200, range: 0.12, scale: 0.95, tilt: 1.2, breath: 0.25, col: "#5f3dc4", img: "moa_smile" } };
   function smooth(a, w) { var n = a.length, out = new Float32Array(n), s = 0, i; var get = function (j) { return a[Math.max(0, Math.min(n - 1, j))]; };
     for (i = -w; i < w; i++) s += get(i); for (i = 0; i < n; i++) { out[i] = s / (2 * w); s += get(i + w) - get(i - w); } return out; }
-  K.word = function (name, sr, who, speed, seed) {
+  K.word = function (name, sr, who, speed, seed) { return K.say(K.WORDS[name], sr, who, speed, seed); };
+  /* 3회차부터: 음소 줄 [[음소, 초], ...]을 말하기 (word 도 이것을 씀) */
+  K.say = function (phones, sr, who, speed, seed) {
     var v = typeof who === "string" ? K.VOICES[who] : who; speed = speed || 1;
     var rnd = K.mulberry(seed || 1), g = function () { return K.gauss(rnd); };
-    var segs = K.WORDS[name].map(function (s) { return [s[0], s[1] / speed]; }), lens = segs.map(function (s) { return Math.floor(sr * s[1]); });
+    var segs = phones.map(function (s) { return [s[0], s[1] / speed]; }), lens = segs.map(function (s) { return Math.floor(sr * s[1]); });
     var n = lens.reduce(function (a, b) { return a + b; }, 0), F = [0, 1, 2, 3].map(function () { return new Float32Array(n); }), amp = new Float32Array(n), kind = new Array(n), pos = 0;
     segs.forEach(function (s, i) { var ph = K.PHONES[s[0]], f = ph[1];
-      if (s[0] === "h") f = K.PHONES[segs[i + 1][0]][1]; if (!f) f = [500, 1500, 2500, 3500];
+      if (s[0] === "h" && segs[i + 1]) f = K.PHONES[segs[i + 1][0]][1]; if (!f) f = [500, 1500, 2500, 3500];
       for (var j = 0; j < lens[i]; j++) { for (var k = 0; k < 4; k++) F[k][pos + j] = f[k] * v.scale; amp[pos + j] = ph[2]; kind[pos + j] = ph[0]; }
       pos += lens[i]; });
     var w = Math.max(1, Math.round(sr * 0.0125)); F = F.map(function (a) { return smooth(a, w); }); amp = smooth(amp, w);
