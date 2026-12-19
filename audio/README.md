@@ -88,4 +88,15 @@
 | haru_diff_aa / sia_diff_aa / moa_diff_aa.wav | 작은 확산 모델이 잡음에서 되찾은 주기를 이어 붙인 "아" |
 | sia_reverse.wav | 같은 잡음에서 t = 50, 40, 30, 20, 10, 0으로 가는 시아의 "아" |
 
+## v6 (하루 측정 기준 목소리)
+
+`python3 tools/make_audio_v6.py` · 22.05kHz · 값은 `voices/voice_design.json` v6 (영상 소리는 쓰지 않고 숫자만)
+
+| 파일 | 내용 |
+|---|---|
+| trio_hello.wav | v6 세 사람의 인사 |
+| haru_intro / sia_intro / moa_intro.wav | v6 자기소개 |
+| haru_emotions / sia_emotions / moa_emotions.wav | 기본 → 기쁨 → 놀람 → 슬픔 → 화남 → 속삭임 순서 |
+| haru_v5_vs_v6 / sia_v5_vs_v6 / moa_v5_vs_v6.wav | 같은 문장을 v5 → v6 순서로 |
+
 라이선스: 이 폴더의 코드 생성음은 CC0 1.0으로 공개합니다(LICENSE). 외부 음성을 더할 때는 그 파일의 원 라이선스를 따릅니다.

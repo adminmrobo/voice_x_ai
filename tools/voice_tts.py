@@ -255,9 +255,28 @@ def speak(text, v, sr=22050, seed=1, flat=False):
     return y, info
 
 
-def load_voices(path=None, v4=False):
-    """voices/voice_design.json 의 캐릭터 값을 이름별 사전으로. v4=True면 8회차 사람다움 손잡이(jitter·shimmer·drift)를 뺀 6·7회차 값."""
+def load_voices(path=None, v4=False, version=None):
+    """voices/voice_design.json 의 캐릭터 값을 이름별 사전으로.
+    version=None: 지금 값(v6, 하루 측정 기준). version="v5": 8회차 값. v4=True: 6·7회차 값(v5에서 사람다움 손잡이를 뺌)."""
     path = Path(path) if path else Path(__file__).resolve().parent.parent / "voices" / "voice_design.json"
     d = json.loads(path.read_text(encoding="utf-8"))
-    drop = ("jitter", "shimmer", "drift") if v4 else ()
-    return {c["id"]: {k: x for k, x in c.items() if k not in drop} for c in d["characters"]}
+    out = {c["id"]: dict(c) for c in d["characters"]}
+    if v4 or version in ("v4", "v5"):
+        h = next(x for x in d.get("history", []) if x["version"] == "v5")
+        for cid, vals in h["values"].items():
+            out[cid].update(vals)
+    if v4 or version == "v4":
+        for c in out.values():
+            for k in ("jitter", "shimmer", "drift"):
+                c.pop(k, None)
+    return out
+
+
+def with_emotion(v, name, path=None):
+    """감정 배율(voice_design.json emotions)을 적용한 새 목소리 사전."""
+    path = Path(path) if path else Path(__file__).resolve().parent.parent / "voices" / "voice_design.json"
+    e = json.loads(path.read_text(encoding="utf-8"))["emotions"][name]
+    o = dict(v)
+    o["f0_hz"] = v["f0_hz"] * e["f0"]; o["f0_range"] = v["f0_range"] * e["range"]; o["speed"] = v.get("speed", 1.0) * e["speed"]
+    o["tilt"] = v["tilt"] + e["tilt"]; o["breath"] = min(0.6, v.get("breath", 0.0) + e["breath"])
+    return o

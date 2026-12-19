@@ -168,3 +168,12 @@
   var K = W.VK; K.VOICES5 = {};
   [["haru", 0.006, 0.028, 0.015], ["sia", 0.004, 0.022, 0.010], ["moa", 0.007, 0.032, 0.012]].forEach(function (r) { var o = {}, b = K.VOICES4[r[0]]; for (var key in b) o[key] = b[key]; o.jitter = r[1]; o.shimmer = r[2]; o.drift = r[3]; K.VOICES5[r[0]] = o; });
 })(window);
+/* v6 (2026-12-19): 하루를 사용자가 준 하루 영상의 측정값에 맞추고(voices/haru_reference.json), 시아·모아는 하루 값에서 옮김. voices/voice_design.json v6와 같은 값 */
+(function (W) {
+  var K = W.VK; K.VOICES6 = {};
+  [["haru", 284, 0.6, 1.29, 0.61, 0.105], ["sia", 261, 0.24, 1.194, 0.81, 0.063], ["moa", 227, 0.288, 1.135, 1.01, 0.28]].forEach(function (r) { var o = {}, b = K.VOICES5[r[0]]; for (var key in b) o[key] = b[key]; o.f0 = r[1]; o.range = r[2]; o.scale = r[3]; o.tilt = r[4]; o.breath = r[5]; K.VOICES6[r[0]] = o; });
+  /* 감정 배율 가안: 높이·폭·빠르기는 곱하고 밝기·숨은 더함 */
+  K.EMOTIONS = { "기본": [1, 1, 1, 0, 0], "기쁨": [1.1, 1.35, 1.08, -0.1, 0], "놀람": [1.25, 1.6, 1.12, -0.15, 0.03], "슬픔": [0.9, 0.55, 0.82, 0.25, 0.12], "화남": [1.05, 1.2, 1.1, -0.3, 0], "속삭임": [0.95, 0.7, 0.9, 0.2, 0.4] };
+  K.withEmotion = function (v, name) { var e = K.EMOTIONS[name] || K.EMOTIONS["기본"], o = {}, key; for (key in v) o[key] = v[key];
+    o.f0 = v.f0 * e[0]; o.range = v.range * e[1]; o.speed = (v.speed || 1) * e[2]; o.tilt = v.tilt + e[3]; o.breath = Math.min(0.6, (v.breath || 0) + e[4]); return o; };
+})(window);
