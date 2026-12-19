@@ -153,6 +153,17 @@
   function onePole(x, a) { var y = new Float32Array(x.length), p = 0; for (var n = 0; n < x.length; n++) { p = (1 - a) * x[n] + a * p; y[n] = p; } return y; }
   function env(n, sr, at, rl) { var e = new Float32Array(n).fill(1), a = Math.floor(sr * at), r = Math.floor(sr * rl); for (var i = 0; i < a; i++) e[i] = i / a; for (i = 0; i < r; i++) e[n - 1 - i] = i / r; return e; }
   function peakNorm(x, p) { return K.normalize(x, p); }
+  K.resonator = resonator; K.onePole = onePole; K.env = env;
+  /* 5회차: Kasdin 1/f^α 잡음(길이 n, 무게 L개, RMS 1로 맞춤) */
+  K.kasdin = function (n, alpha, rnd, L) {
+    L = L || 512; var h = new Float64Array(L), w = new Float64Array(n + L), y = new Float32Array(n), i, k, s = 0;
+    h[0] = 1; for (k = 1; k < L; k++) h[k] = h[k - 1] * (k - 1 + alpha / 2) / k;
+    for (i = 0; i < n + L; i++) w[i] = K.gauss(rnd);
+    var last = 0; for (k = L - 1; k >= 0; k--) if (Math.abs(h[k]) > 1e-6) { last = k; break; }
+    for (i = 0; i < n; i++) { var acc = 0; for (k = 0; k <= last; k++) acc += h[k] * w[i + L - k]; y[i] = acc; s += acc * acc; }
+    var m = 0; for (i = 0; i < n; i++) m += y[i] / n; s = 0; for (i = 0; i < n; i++) { y[i] -= m; s += y[i] * y[i]; }
+    var r = Math.sqrt(s / n) || 1; for (i = 0; i < n; i++) y[i] /= r; return y;
+  };
   K.saa = function (sr, f0, scale, seed) {
     sr = sr || 16000; f0 = f0 || 220; scale = scale || 1;
     var rnd = K.mulberry(seed || 1), g = function () { return K.gauss(rnd); };
@@ -180,6 +191,9 @@
     haru: { name: "하루", f0: 250, range: 0.25, scale: 1.08, tilt: 0.8, breath: 0, col: "#0f8f84", img: "asst_smile" },
     sia: { name: "시아", f0: 230, range: 0.10, scale: 1.0, tilt: 1.0, breath: 0, col: "#d6336c", img: "sia_smile" },
     moa: { name: "모아", f0: 200, range: 0.12, scale: 0.95, tilt: 1.2, breath: 0.25, col: "#5f3dc4", img: "moa_smile" } };
+  /* 5회차부터: 숨의 양과 색(voice_design.json v3). 2~4회차는 위 v2 값을 그대로 씀 */
+  K.VOICES3 = {};
+  [["haru", 0.08, 0.6], ["sia", 0.05, 1.0], ["moa", 0.28, 1.5]].forEach(function (r) { var o = {}; for (var key in K.VOICES[r[0]]) o[key] = K.VOICES[r[0]][key]; o.breath = r[1]; o.breathAlpha = r[2]; K.VOICES3[r[0]] = o; });
   function smooth(a, w) { var n = a.length, out = new Float32Array(n), s = 0, i; var get = function (j) { return a[Math.max(0, Math.min(n - 1, j))]; };
     for (i = -w; i < w; i++) s += get(i); for (i = 0; i < n; i++) { out[i] = s / (2 * w); s += get(i + w) - get(i - w); } return out; }
   K.word = function (name, sr, who, speed, seed) { return K.say(K.WORDS[name], sr, who, speed, seed); };
@@ -200,7 +214,8 @@
     var sm = onePole(onePole(pul, a), a), src = new Float32Array(n), prev = 0, mx = 0;
     for (i = 0; i < n; i++) { src[i] = sm[i] - prev; prev = sm[i]; mx = Math.max(mx, Math.abs(src[i])); }
     var y = new Float32Array(n);
-    for (i = 0; i < n; i++) { var nz = g(); y[i] = (kind[i] === "v" || kind[i] === "n") ? src[i] / mx + v.breath * 0.3 * nz : kind[i] === "h" ? nz * 0.25 : 0; }
+    var bn = v.breathAlpha != null && v.breath > 0 ? K.kasdin(n, v.breathAlpha, K.mulberry((seed || 1) + 7919)) : null;
+    for (i = 0; i < n; i++) { var nz = g(); y[i] = (kind[i] === "v" || kind[i] === "n") ? src[i] / mx + v.breath * 0.3 * (bn ? bn[i] : nz) : kind[i] === "h" ? nz * 0.25 : 0; }
     var BW = [80, 90, 120, 200];
     for (var k = 0; k < 4; k++) { var r = Math.exp(-Math.PI * BW[k] / sr), y1 = 0, y2 = 0, out = new Float32Array(n);
       for (i = 0; i < n; i++) { var c1 = 2 * r * Math.cos(TAU * F[k][i] / sr), val = (1 - r) * y[i] + c1 * y1 - r * r * y2; out[i] = val; y2 = y1; y1 = val; } y = out; }

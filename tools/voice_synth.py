@@ -123,7 +123,17 @@ def word(name, sr=22050, f0=220.0, f0_range=0.1, scale=1.0, tilt=1.0, breath=0.0
     return utter(WORDS[name], sr, f0, f0_range, scale, tilt, breath, speed, seed)
 
 
-def utter(phones, sr=22050, f0=220.0, f0_range=0.1, scale=1.0, tilt=1.0, breath=0.0, speed=1.0, seed=1):
+def kasdin(n, alpha, rng, L=512):
+    """5회차: Kasdin(1995) 1/f^α 잡음. RMS 1로 맞춤."""
+    h = np.ones(L)
+    for k in range(1, L):
+        h[k] = h[k - 1] * (k - 1 + alpha / 2) / k
+    y = np.convolve(rng.standard_normal(n + L), h)[L:L + n]
+    y = y - y.mean()
+    return y / (np.sqrt(np.mean(y ** 2)) + 1e-12)
+
+
+def utter(phones, sr=22050, f0=220.0, f0_range=0.1, scale=1.0, tilt=1.0, breath=0.0, speed=1.0, seed=1, breath_alpha=None):
     """음소 줄 [(음소, 초), ...]을 코드로 말한다(3회차부터). word()도 이것을 쓴다."""
     rng = np.random.default_rng(seed)
     segs = [(p, d / speed) for p, d in phones]
@@ -162,7 +172,8 @@ def utter(phones, sr=22050, f0=220.0, f0_range=0.1, scale=1.0, tilt=1.0, breath=
     src /= np.max(np.abs(src)) + 1e-9
     noise = rng.standard_normal(n)
     voiced = np.isin(kind, ["v", "n"])
-    exc = np.where(voiced, src + breath * 0.3 * noise, 0.0)
+    bnoise = kasdin(n, breath_alpha, np.random.default_rng(seed + 7919)) if (breath_alpha is not None and breath > 0) else noise
+    exc = np.where(voiced, src + breath * 0.3 * bnoise, 0.0)
     exc = np.where(kind == "h", noise * 0.25, exc)
     y = exc
     for k in range(4):

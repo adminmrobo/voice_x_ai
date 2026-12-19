@@ -17,7 +17,7 @@
 | 2 | [사람이 짠 규칙으로 듣기](episodes/02_rule_based_listening/index.html) | DTW, Rabiner 1989 (HMM) | 초안 |
 | 3 | [데이터로 듣기](episodes/03_learning_to_listen/index.html) | CTC 2006, PANNs 2020 | 초안 |
 | 4 | [어떤 소리도 알아듣는 기계](episodes/04_whisper/index.html) | Whisper 2022 | 초안 |
-| 5 | 잡음은 소리의 원재료 | Box-Muller 1958, Ziggurat 2000, Kasdin 1995 | 준비 중 |
+| 5 | [잡음은 소리의 원재료](episodes/05_noise/index.html) | Box-Muller 1958, Ziggurat 2000, Kasdin 1995, DiffWave 2021 | 초안 |
 | 6 | 규칙으로 말하기 | 소스-필터, Griffin-Lim, Tacotron 2017 | 준비 중 |
 | 7 | 신경망으로 말하기 | WaveNet 2016, HiFi-GAN 2020 | 준비 중 |
 | 8 | 노이즈에서 목소리로 (피날레) | DiffWave 2020 | 준비 중 |
@@ -53,6 +53,7 @@ python3 tools/make_audio_ep00.py     # audio/ep00/*.wav
 python3 tools/make_audio_ep01.py     # audio/ep01/*.wav (tools/voice_synth.py 사용)
 python3 tools/make_audio_ep02.py     # audio/ep02/*.wav (세 캐릭터가 세 이름을 말하는 소리)
 python3 tools/make_audio_ep03.py     # audio/ep03/*.wav (박수·휘파람·빗소리·종, tools/sfx.py)
+python3 tools/make_audio_ep05.py     # audio/ep05/*.wav (세 캐릭터의 숨 섞인 '아', voice_design.json v3)
 ```
 
 ## 저작권 원칙
