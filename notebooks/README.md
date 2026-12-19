@@ -6,5 +6,6 @@
 | 01_sound_is_numbers.ipynb | 1 | 전처리 사다리: 리샘플링·정리·프리엠퍼시스·STFT·멜·MFCC·증강을 NumPy로 |
 | 02_rule_based_listening.ipynb | 2 | DTW 이름 인식기, HMM Forward·Viterbi·Baum-Welch, 잡음 시험, F0 상자그림을 NumPy로 |
 | 03_learning_to_listen.ipynb | 3 | 시그모이드·소프트맥스, CTC 길 세기·Forward·학습, 약한 이름표 소리 분류(평균 대 최댓값)를 NumPy로 |
+| 04_whisper.ipynb | 4 | 손계산 확인(곱셈 정리·어텐션·바이트 BPE·빔 탐색·WER/CER·압축률), 실제 Whisper로 받아 적기(선택) |
 
 GPU 없이 돌아가는 범위를 기본으로 합니다. `pip install -r ../requirements.txt`

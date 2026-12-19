@@ -16,7 +16,7 @@
 | 1 | [소리는 숫자다](episodes/01_sound_is_numbers/index.html) | 기초 DSP (표본화·STFT·로그 멜·MFCC) | 초안 |
 | 2 | [사람이 짠 규칙으로 듣기](episodes/02_rule_based_listening/index.html) | DTW, Rabiner 1989 (HMM) | 초안 |
 | 3 | [데이터로 듣기](episodes/03_learning_to_listen/index.html) | CTC 2006, PANNs 2020 | 초안 |
-| 4 | 어떤 소리도 알아듣는 기계 | Whisper 2022 | 준비 중 |
+| 4 | [어떤 소리도 알아듣는 기계](episodes/04_whisper/index.html) | Whisper 2022 | 초안 |
 | 5 | 잡음은 소리의 원재료 | Box-Muller 1958, Ziggurat 2000, Kasdin 1995 | 준비 중 |
 | 6 | 규칙으로 말하기 | 소스-필터, Griffin-Lim, Tacotron 2017 | 준비 중 |
 | 7 | 신경망으로 말하기 | WaveNet 2016, HiFi-GAN 2020 | 준비 중 |

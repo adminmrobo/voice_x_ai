@@ -224,6 +224,12 @@
     var mean = new Array(12).fill(0); keep.forEach(function (r) { r.forEach(function (v, k) { mean[k] += v / keep.length; }); });
     return keep.map(function (r) { return r.map(function (v, k) { return v - mean[k]; }); });
   };
+  /* 3회차부터: 로그 멜 조각(25ms 창·10ms 이동, 멜 n칸) — 값은 대략 0~1 로 맞춤 */
+  K.logMelSeq = function (x, sr, nMel) {
+    var n = Math.round(sr * 0.025), hop = Math.round(sr * 0.01), nfft = K.pow2(n), bank = K.melBank(nMel || 40, nfft, sr), win = K.window("hann", n), rows = [];
+    for (var s = 0; s + n <= x.length; s += hop) rows.push(Float64Array.from(K.applyMel(K.magSpec(x, s, n, win, nfft), bank).map(function (p) { return (10 * Math.log10(p + 1e-10) + 80) / 80; })));
+    return rows;
+  };
   K.dtw = function (a, b) {
     var I = a.length, J = b.length, C = [], D = [], i, j;
     for (i = 0; i < I; i++) { C.push(new Float64Array(J)); for (j = 0; j < J; j++) { var s = 0; for (var k = 0; k < a[i].length; k++) { var d = a[i][k] - b[j][k]; s += d * d; } C[i][j] = Math.sqrt(s); } }
