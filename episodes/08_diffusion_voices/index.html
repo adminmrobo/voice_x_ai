@@ -14,7 +14,7 @@
 .slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
 .reveal{background:linear-gradient(135deg,#f3fbfa,#fbf5ff);border:2px solid var(--line);border-radius:18px;padding:22px 22px 18px;margin:8px 0 28px}
 .reveal h2{margin-top:0}
-.vc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+.vc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
 .vc{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
 .vc .top{display:flex;gap:10px;align-items:center}
 .vc img{width:64px;height:64px;object-fit:contain;border-radius:12px;background:#f4f6f9}
@@ -27,7 +27,10 @@
 .trio{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .trio button{font-size:17px;padding:12px 16px;font-weight:700}
 #sayText{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
-@media(max-width:860px){.vc-grid{grid-template-columns:1fr}}
+@media(max-width:1100px){.vc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.vc-grid{grid-template-columns:1fr}}
+.say-wrap{display:grid;grid-template-columns:1fr minmax(220px,300px);gap:14px;align-items:start}
+@media(max-width:760px){.say-wrap{grid-template-columns:1fr}}
 #fvText{width:100%;max-width:620px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
 </style>
 </head>
@@ -42,12 +45,12 @@
 </header>
 
 
-<section class="reveal" id="reveal" aria-label="세 캐릭터의 목소리 공개">
-  <h2>목소리 공개 — 하루·시아·모아</h2>
-  <p style="margin-top:0">0회차의 사인파 하나에서 시작한 목소리가 여기까지 왔습니다. 모아는 기준 영상의 목소리에서 잰 높이와 울림에 맞췄고, 하루는 그보다 나이 든 톤, 시아는 가장 어른스러운 톤으로 옮겼습니다. 말은 영어와 한국어 두 가지이고, 둘을 섞지 않습니다. 먼저 들어 보세요.</p>
+<section class="reveal" id="reveal" aria-label="네 목소리 공개">
+  <h2>목소리 공개 — 하루·시아·모아·작화선생</h2>
+  <p style="margin-top:0">0회차의 사인파 하나에서 시작한 목소리가 여기까지 왔습니다. 모아는 기준 영상(연구실이 직접 생성한 캐릭터 영상, 실존 인물 아님)의 목소리에서 잰 높이와 울림에 맞췄고, 하루는 그보다 나이 든 톤, 시아는 셋 중 가장 어른스러운 톤으로 옮겼습니다. 작화선생은 어른 선생님의 목소리로 넷째로 더했습니다. 말은 영어와 한국어 두 가지이고, 둘을 섞지 않습니다. 먼저 들어 보세요.</p>
   <div class="trio">
-    <button type="button" class="pl" data-src="../../audio/v7/trio_hello_en.wav">▶ 세 사람의 인사 (English)</button>
-    <button type="button" class="pl" data-src="../../audio/v7/trio_hello_ko.wav">▶ 세 사람의 인사 (한국어)</button>
+    <button type="button" class="pl" data-src="../../audio/v7/trio_hello_en.wav">▶ 네 사람의 인사 (English)</button>
+    <button type="button" class="pl" data-src="../../audio/v7/trio_hello_ko.wav">▶ 네 사람의 인사 (한국어)</button>
   </div>
   <div class="vc-grid">
     <div class="vc" style="border-color:#0f8f84">
@@ -77,14 +80,28 @@
       <button type="button" class="pl big" data-src="../../audio/v7/moa_hello_ko.wav">▶ "안녕하세요, 저는 모아예요."</button>
       <div class="emo" data-who="moa" data-lang="ko"></div>
     </div>
+    <div class="vc" style="border-color:#495057">
+      <div class="top"><img src="../../assets/chars/teacher_smile.webp" alt="작화선생"><div><div class="nm" style="color:#495057">작화선생</div><div class="md">어른 선생님 · 가장 낮고 차분한 톤 · 200Hz</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/teacher_hello_en.wav">▶ "Hello. I'm the drawing teacher."</button>
+      <div class="emo" data-who="teacher" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/teacher_hello_ko.wav">▶ "안녕하세요. 저는 작화선생이에요."</button>
+      <div class="emo" data-who="teacher" data-lang="ko"></div>
+    </div>
   </div>
-<h3 style="margin-bottom:6px">직접 말 시키기</h3>
+    <h3 style="margin-bottom:6px">직접 말 시키기 — 입안 움직임과 함께</h3>
+  <div class="say-wrap">
+    <div>
   <input id="sayText" type="text" value="Hello! Let's make some sounds together." aria-label="세 캐릭터에게 시킬 문장">
   <div class="ctl"><span>말</span><button data-sl="en" class="on">English</button><button data-sl="ko">한국어</button></div>
-  <div class="ctl"><span>누가</span><button data-sw="haru" class="on">하루</button><button data-sw="sia">시아</button><button data-sw="moa">모아</button>
+  <div class="ctl"><span>누가</span><button data-sw="haru" class="on">하루</button><button data-sw="sia">시아</button><button data-sw="moa">모아</button><button data-sw="teacher">작화선생</button>
     <span>감정</span><button data-se="기본" class="on">기본</button><button data-se="기쁨">기쁨</button><button data-se="놀람">놀람</button><button data-se="슬픔">슬픔</button><button data-se="화남">화남</button><button data-se="속삭임">속삭임</button>
     <button id="sayGo" style="font-weight:700">▶ 말하기</button></div>
   <p class="note" style="margin:10px 0 0">영어는 CMU 발음 사전(카네기멜런 대학교, 자유 이용 허가)으로 낱말을 소리 기호로 바꾸고, 영어 모음·자음 단위와 강세 억양 규칙으로 말합니다. 사전은 처음 말할 때 한 번 내려받습니다(약 3MB). 사람 녹음으로 배운 모델이 아니라 규칙 합성이라 또박또박한 기계 말투입니다. 감정 6가지는 정해 둔 가안이며, 감정별로 측정한 값이 아닙니다. 아이폰에서 소리가 작거나 안 나면 무음 스위치와 음량을 확인해 주세요.</p>
+    </div>
+    <div><div id="sayMouth"></div><p class="note" style="margin:4px 0 0">말하는 동안 혀·입술·턱이 움직이고, 지금 소리의 발음 기호가 아래에 나옵니다(6회차 "발음 기호와 혀"와 같은 그림).</p></div>
+  </div>
 </section>
 
 <section>
@@ -100,6 +117,17 @@
       <p style="margin:0">DDPM(잡음 제거 확산 확률 모델) · DDIM(걸음을 건너뛰는 확산 모델 생성법) · SNR(신호 대 잡음비) · DTW(동적 시간 맞춤, 2회차) · MFCC(멜 주파수 켑스트럼 계수, 1회차) · TTS(글을 소리로)</p>
     </details>
   </div>
+</section>
+
+<section id="lp">
+  <h2>청음과 발화로 나눠 보기 <span class="badge">발화 쪽 회차(시리즈 마무리)</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>청음 — 소리를 듣고 알아듣기</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> 검사표(높이, 낱말 알아듣기, 목소리만 듣고 누구인지 맞히기)로 결과를 듣고 판정합니다.</p></div></div>
+    <div class="side speak"><h4>발화 — 소리를 만들어 말하기</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> 잡음에서 소리 주기를 되찾는 확산 모델을 거쳐, 하루·시아·모아의 최종 목소리를 확정합니다.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> 처음 회차의 듣는 도구가 마지막 회차의 목소리를 채점해요.</p></div>
 </section>
 
 <section id="why">
@@ -603,11 +631,12 @@ json.load(open("voices/final_check.json"))          # 저장소 검사표</code>
     <tr><th>캐릭터</th><th>톤</th><th>높이 · 폭</th><th>몸집 · 밝기</th><th>숨 양</th><th>빠르기 · 끝맺음</th><th>모아와의 관계</th></tr>
     <tr><td style="color:#5f3dc4"><b>모아</b></td><td>가장 어림(기준 영상)</td><td>329Hz · 0.78</td><td>1.49 · 0.00</td><td>0.055</td><td>0.88 · 흐리게</td><td>영상 측정 기준(가운데값 372Hz)</td></tr>
     <tr><td style="color:#0f8f84"><b>하루</b></td><td>나이 든 톤</td><td>277Hz · 0.45</td><td>1.39 · 0.30</td><td>0.08</td><td>1.12 · 또렷이 내림</td><td>높이 −3반음, 몸집 ×0.93</td></tr>
-    <tr><td style="color:#d6336c"><b>시아</b></td><td>가장 어른스러움</td><td>233Hz · 0.40</td><td>1.29 · 0.55</td><td>0.06</td><td>1.00 · 분명히 내림</td><td>높이 −6반음, 몸집 ×0.87</td></tr>
+    <tr><td style="color:#d6336c"><b>시아</b></td><td>셋 중 가장 어른스러움</td><td>233Hz · 0.40</td><td>1.29 · 0.55</td><td>0.06</td><td>1.00 · 분명히 내림</td><td>높이 −6반음, 몸집 ×0.87</td></tr>
+    <tr><td style="color:#495057"><b>작화선생</b></td><td>어른 선생님</td><td>200Hz · 0.30</td><td>1.18 · 0.75</td><td>0.07</td><td>0.95 · 분명히 내림</td><td>높이 −8.6반음, 몸집 ×0.79</td></tr>
   </table></div>
-  <p class="note">v7 검사(한국어 문장 5개씩): 높이 가운데값 모아 348 · 하루 286 · 시아 235Hz, 낱말 알아듣기 한국어 30/30 · 영어 30/30, 목소리만 듣고 누구인지 맞히기 15개 중 14개. 아래 v5·v6 소리는 그 당시의 기록입니다.</p>
+  <p class="note">v7 검사(한국어 문장 5개씩): 높이 가운데값 모아 348 · 하루 281 · 시아 235 · 작화선생 203Hz, 낱말 알아듣기 한국어 40/40 · 영어 40/40, 목소리만 듣고 누구인지 맞히기 20개 중 18개. 아래 v5·v6 소리는 그 당시의 기록입니다.</p>
 <div class="clips">
-    <div class="clip" data-src="../../audio/v7/trio_hello_ko.wav" data-label="v7 세 사람의 인사(하루 → 시아 → 모아 → 하루)"></div>
+    <div class="clip" data-src="../../audio/v7/trio_hello_ko.wav" data-label="v7 네 사람의 인사(하루 → 시아 → 모아 → 작화선생 → 하루)"></div>
     <div class="clip" data-src="../../audio/v7/moa_emotions_ko.wav" data-label="v7 모아의 감정 6가지(기본 → 기쁨 → 놀람 → 슬픔 → 화남 → 속삭임)"></div>
     <div class="clip" data-src="../../audio/v7/haru_v6_vs_v7.wav" data-label="하루 v6 → v7(같은 문장)"></div>
     <div class="clip" data-src="../../audio/v7/sia_v6_vs_v7.wav" data-label="시아 v6 → v7"></div>
@@ -675,6 +704,7 @@ json.load(open("voices/final_check.json"))          # 저장소 검사표</code>
 <script src="../../assets/js/voice-ml.js"></script>
 <script src="../../assets/js/voice-tts.js"></script>
 <script src="../../assets/js/voice-en.js"></script>
+<script src="../../assets/js/voice-mouth.js"></script>
 <script src="ep08.js"></script>
 </body>
 </html>

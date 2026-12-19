@@ -226,6 +226,46 @@
     K.clear(k);
   }
 
-  function boot() { initSf(); initVm(); initVt(); initG2p(); initPr(); initSay(); initGl(); initTc(); initIv(); K.initQuiz(); $$(".clip").forEach(K.initClip); }
+
+  /* ---------- 더 보기: 발음 기호와 혀 ---------- */
+  function initMouth() {
+    var box = $("#moBox"); if (!box || !K.mouth) return;
+    var m = K.mouth(box, { max: 360 }), who = "haru", lang = "ko";
+    var voice = function () { return (K.VOICES7 || K.VOICES6)[who]; };
+    var KV = [["a", "ㅏ", "아"], ["eo", "ㅓ", "어"], ["o", "ㅗ", "오"], ["u", "ㅜ", "우"], ["eu", "ㅡ", "으"], ["i", "ㅣ", "이"], ["e", "ㅔ", "에"]];
+    var KC = [["bp", "ㅂ", "바"], ["m", "ㅁ", "마"], ["bt", "ㄷ", "다"], ["n", "ㄴ", "나"], ["bk", "ㄱ", "가"], ["ng", "ㅇ", "앙"], ["s", "ㅅ", "사"], ["ss", "ㅆ", "싸"], ["sh", "ㅈ", "자"], ["h", "ㅎ", "하"], ["l", "ㄹ", "알"]];
+    var KE = [["EIY", "see"], ["EIH", "sit"], ["EAE", "cat"], ["EAA", "father"], ["EUW", "food"], ["EER", "bird"], ["ETH", "think"], ["EF", "fine"], ["ER", "red"]];
+    function strip(s) {
+      var el = $("#moStrip"); el.innerHTML = "";
+      return (s.units || []).map(function (u) { var sp = document.createElement("span"), ip = K.IPA[u[0]]; sp.textContent = ip && ip[0] ? ip[0] : u[0] === "_" ? "·" : ""; if (sp.textContent) el.appendChild(sp); return sp; });
+    }
+    function run(s, endUnit) {
+      var spans = strip(s);
+      m.play(s, SR, function (jj) { spans.forEach(function (x, q) { x.classList.toggle("on", q === jj); }); }, endUnit);
+    }
+    function key(row, unit, label, sub, say) {
+      var b = document.createElement("button"); b.type = "button"; var ip = K.IPA[unit];
+      b.innerHTML = label + "<small>[" + (ip ? ip[0] : "") + "]</small>"; if (sub) b.title = sub;
+      b.addEventListener("click", function () {
+        m.set(unit); K.ctx();
+        if (say.en) K.speakEn(say.en, voice()).then(function (s) { run(s, unit); }); else run(K.speak(say.ko, voice()), unit);
+      });
+      $(row).appendChild(b);
+    }
+    KV.forEach(function (r) { key("#moV", r[0], r[1], r[2], { ko: r[2] }); });
+    KC.forEach(function (r) { key("#moC", r[0], r[1], r[2], { ko: r[2] }); });
+    KE.forEach(function (r) { key("#moE", r[0], r[1], r[1], { en: r[1] }); });
+    btnGroup("[data-mw]", function (b) { who = b.getAttribute("data-mw"); });
+    btnGroup("[data-ml]", function (b) { lang = b.getAttribute("data-ml"); var t = $("#moText");
+      if (lang === "en" && /[가-힣]/.test(t.value)) t.value = "Hello! I'm Haru."; if (lang === "ko" && /^[\x00-\x7F]*$/.test(t.value)) t.value = "안녕하세요, 하루예요."; });
+    function speakIt(slow) { K.ctx(); var txt = $("#moText").value || "아", v = voice(), o = {}, k;
+      for (k in v) o[k] = v[k]; if (slow) o.speed = (v.speed || 1) * 0.5;
+      if (lang === "en") K.speakEn(txt, o).then(function (s) { run(s); }); else run(K.speak(txt, o)); }
+    $("#moGo").addEventListener("click", function () { speakIt(false); });
+    $("#moSlow").addEventListener("click", function () { speakIt(true); });
+    m.set("a");
+  }
+
+  function boot() { initSf(); initVm(); initVt(); initG2p(); initPr(); initSay(); initMouth(); initGl(); initTc(); initIv(); K.initQuiz(); $$(".clip").forEach(K.initClip); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

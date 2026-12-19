@@ -181,4 +181,7 @@
 (function (W) {
   var K = W.VK; K.VOICES7 = {};
   [["haru", 277, 0.45, 1.39, 0.3, 0.08], ["sia", 233, 0.4, 1.29, 0.55, 0.06], ["moa", 329, 0.78, 1.49, 0.0, 0.055]].forEach(function (r) { var o = {}, b = K.VOICES6[r[0]]; for (var key in b) o[key] = b[key]; o.f0 = r[1]; o.range = r[2]; o.scale = r[3]; o.tilt = r[4]; o.breath = r[5]; K.VOICES7[r[0]] = o; });
+  /* 작화선생(어른 선생님, v7에서 더함): 시아 값을 바탕으로 높이·몸집·밝기·빠르기를 바꿈 */
+  var t = {}, sb = K.VOICES7.sia; for (var key in sb) t[key] = sb[key];
+  t.f0 = 200; t.range = 0.3; t.scale = 1.18; t.tilt = 0.75; t.breath = 0.07; t.speed = 0.95; t.ending = "clear"; K.VOICES7.teacher = t;
 })(window);

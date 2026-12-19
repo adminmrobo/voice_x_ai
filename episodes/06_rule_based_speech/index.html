@@ -14,6 +14,16 @@
 .slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 .txtin{width:100%;max-width:520px;font-size:17px;padding:8px 10px;border:1px solid #dfe4ea;border-radius:8px;font-family:inherit}
+#moText{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.mo-wrap{display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:16px;align-items:start}
+.mo-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.mo-row > span:first-child{font-size:13px;color:var(--muted);width:78px;flex:none}
+.mo-row button{font-size:15px;padding:5px 10px;min-width:44px}
+.mo-row button small{display:block;font-size:11px;color:var(--muted)}
+.mo-strip{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;font-family:"Times New Roman",serif;font-size:18px}
+.mo-strip span{padding:2px 6px;border-radius:6px;background:var(--soft)}
+.mo-strip span.on{background:#f08ca0;color:#fff}
+@media(max-width:760px){.mo-wrap{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -41,6 +51,17 @@
   </div>
 </section>
 
+<section id="lp">
+  <h2>청음과 발화로 나눠 보기 <span class="badge">발화 쪽 회차</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>청음 — 소리를 듣고 알아듣기</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> 모음 지도(F1·F2)는 듣는 쪽에서 모음을 가르는 기준입니다. 가까운 모음은 헷갈립니다.</p></div></div>
+    <div class="side speak"><h4>발화 — 소리를 만들어 말하기</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> 혀·입술·턱을 움직여 포먼트를 만들고, 한글 발음 규칙으로 문장을 말합니다. 아래 "발음 기호와 혀"에서 입안 움직임을 직접 봅니다.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> 혀가 움직이면 포먼트가 움직이고, 포먼트가 움직이면 다른 모음으로 들려요.</p></div>
+</section>
+
 <section id="why">
   <h2>왜 규칙으로 먼저 만들어 볼까요</h2>
   <div class="talk">
@@ -63,6 +84,7 @@
       <li><a href="#s2">한국어 모음 일곱 개의 지도</a></li>
       <li><a href="#s3">터지는 소리와 VOT</a></li>
       <li><a href="#s4">글자를 소리 기호로</a></li>
+      <li style="list-style:none"><a href="#mouth">더 보기: 발음 기호와 혀 — 입안에서는 무슨 일이</a></li>
       <li><a href="#s5">길이와 높낮이 — 운율</a></li>
       <li><a href="#s6">모두 합쳐 문장 말하기</a></li>
       <li><a href="#s7">Griffin-Lim — 크기만 남은 스펙트로그램에서 소리 되찾기</a></li>
@@ -300,6 +322,68 @@ syl, rules = g2p("국물이 신라면")                  # tools/voice_tts.py</c
     <div class="opts"><button>연음</button><button>유음화</button><button>비음화</button></div>
     <div class="fb" aria-live="polite"></div>
     <template>ㄴ과 ㄹ이 만나 ㄹㄹ로 소리 나는 것이 유음화입니다.</template>
+  </div>
+</section>
+
+<!-- ===== 발음 기호와 혀 ===== -->
+<section class="step" id="mouth">
+  <span class="badge tag">더 보기</span><span class="badge">발화: 발음 기호 ↔ 입안 움직임(조음)</span>
+  <h2>발음 기호와 혀 — 입안에서는 무슨 일이</h2>
+  <p>박사가 묻습니다. "[i]와 [u]라는 기호를 보면, 혀는 어디에 가 있어야 할까요?" 발음 기호는 소리의 이름표일 뿐입니다. 그 이름표 뒤에는 혀·입술·턱·여린입천장이 만드는 <b>입안의 모양</b>이 있습니다. 모양이 바뀌면 소리가 울리는 방(성도)이 바뀌고, 그래서 포먼트(F1·F2)가 바뀝니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>왜 입안을 같이 보나</h4>
+      <p>문제: 단계 2의 모음 지도는 숫자(F1·F2)만 보여 줍니다. "혀를 높이라"는 말이 F1과 어떻게 이어지는지 감이 오지 않습니다.</p>
+      <p>해법: 기호를 누르면 옆에서 자른 입안 그림이 그 소리의 모양으로 움직이게 했습니다. 그림의 혀 높이와 앞뒤는 합성기가 쓰는 포먼트 숫자에서 바로 계산합니다. 그래서 그림과 소리가 같은 숫자로 움직입니다.</p>
+      <p><b>쉽게 말하면:</b> 피리의 구멍을 막는 손가락(혀·입술)을 보면서 소리를 듣는 것입니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">포먼트 숫자에서 혀 위치를 어떻게 거꾸로 구해요?</p></div>
+      <p class="note" style="margin:0">학교 수학으로 보면: 일차함수, 값을 0~1 사이로 자르기</p>
+      <div class="eq">혀 높이 = (820 − F1) ÷ 520 · 혀 앞쪽 = (F2 − 750) ÷ 1,650 (둘 다 0~1로 자름)</div>
+      <table>
+        <tr><td>F1</td><td>첫째 포먼트. 입을 크게 벌리고 혀를 낮출수록 커집니다.</td></tr>
+        <tr><td>F2</td><td>둘째 포먼트. 혀가 앞으로 나올수록 커집니다.</td></tr>
+        <tr><td>820, 520</td><td>"아"(F1 약 800)를 0, "이"(F1 약 300)를 1 근처로 놓기 위한 값입니다.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> "이"(F1 300, F2 2,300): 높이 = (820 − 300) ÷ 520 = <b>1.0</b>, 앞쪽 = (2,300 − 750) ÷ 1,650 ≈ <b>0.94</b> → 혀가 높고 앞.</p>
+        <p>"우"(F1 320, F2 800): 높이 ≈ <b>0.96</b>, 앞쪽 = 50 ÷ 1,650 ≈ <b>0.03</b> → 혀가 높고 뒤, 그리고 입술을 둥글게.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">모음 지도를 뒤집어 읽으면 입안 그림이 되네요!</p></div>
+    </div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/x2_think.webp" alt="X2"><p><b>X2</b>발화 쪽에서 보면, 혀를 높이고 앞으로 내미는 동작이 곧 "이"를 만드는 일이에요. 기호를 눌러 그림과 소리를 같이 확인해 보세요.</p></div>
+    <div class="line"><img src="../../assets/chars/x1_think.webp" alt="X1"><p><b>X1</b>청음 쪽에서는 같은 동작이 F1이 작고 F2가 큰 소리로 들어와요. 단계 2 지도의 왼쪽 위 점이 그거예요.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>그림이 있으니 이제 실제 혀 모양과 똑같습니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리"><p><b>초파리</b>정말 똑같을까? 사람마다 입 크기가 다르고, 이 그림은 숫자 몇 개로 그린 단순한 모형이야. "어느 쪽으로 움직이나"만 믿고, 정확한 모양은 MRI 자료와 견줘 봐.</p></div>
+    <div class="line"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p><b>X3</b>그러니까 기호 → 입 모양 → 포먼트 → 소리, 이 줄이 발화고, 거꾸로 읽으면 청음이에요.</p></div>
+  </div>
+  <div class="panel">
+    <h4>발음 기호를 누르면 입안이 그 소리 모양으로 움직이고 소리가 납니다</h4>
+    <div class="mo-wrap">
+      <div id="moBox" class="mo-box"></div>
+      <div class="mo-keys">
+        <div class="mo-row"><span>한국어 모음</span><span id="moV"></span></div>
+        <div class="mo-row"><span>한국어 자음</span><span id="moC"></span></div>
+        <div class="mo-row"><span>영어</span><span id="moE"></span></div>
+        <p class="note" style="margin:6px 0 0">이 패널의 목소리는 8회차에서 확정한 지금 값(v7, 작화선생 포함)입니다. 위 단계들의 하루 1.08배·모아 0.95배 같은 숫자는 6회차 당시 값입니다. 그림 읽는 법: 왼쪽이 입술, 오른쪽이 목입니다. 분홍 덩어리가 혀, 위쪽 회색 선이 입천장, 오른쪽 위 분홍 혀 모양이 여린입천장(내려가면 코로 숨이 나감), 아래 초록 물결이 목청(울리면 흔들림), 파란 점선이 숨길입니다.</p>
+      </div>
+    </div>
+    <h4 style="margin-top:14px">문장을 말하면서 입안 보기</h4>
+    <input id="moText" type="text" value="안녕하세요, 하루예요." aria-label="입안 움직임을 볼 문장">
+    <div class="ctl"><span>말</span><button data-ml="ko" class="on">한국어</button><button data-ml="en">English</button>
+      <span>누가</span><button data-mw="haru" class="on">하루</button><button data-mw="sia">시아</button><button data-mw="moa">모아</button><button data-mw="teacher">작화선생</button>
+      <button id="moGo">▶ 말하면서 보기</button><button id="moSlow">천천히 말하며 보기</button></div>
+    <div class="mo-strip" id="moStrip" aria-live="off"></div>
+  </div>
+  <p><b>풀이.</b> 모음은 혀 덩어리의 높이와 앞뒤, 입술 둥글기로 갈립니다. "이"는 혀가 높고 앞, "우"는 높고 뒤에 입술까지 둥급니다. "아"는 턱이 내려가 혀가 가장 낮습니다. 자음은 <b>어디를 막는가</b>(두 입술 ㅂ·ㅁ, 혀끝과 잇몸 ㄷ·ㄴ·ㅅ, 혀 뒤와 여린입천장 ㄱ·ㅇ)와 <b>코로 숨이 나가는가</b>(ㅁ·ㄴ·ㅇ은 여린입천장이 내려감)로 갈립니다. 문장을 천천히 말하게 하면 혀가 쉬지 않고 다음 자리로 미끄러지는 것이 보입니다. 이 미끄러짐이 단계 3의 짧은 순간(VOT)과 포먼트 전이입니다.</p>
+  <p class="limit">이 그림의 한계: 혀의 옆모양(ㄹ의 옆으로 새는 숨), 혀뿌리, 목청의 정확한 움직임은 그리지 않았습니다. 사람마다 입안 크기가 달라 실제 MRI 단면과는 차이가 있습니다. 그림은 "어느 쪽으로 움직이나"를 보여 주는 단순화한 모형입니다.</p>
+  <div class="quiz" data-answer="1">
+    <div class="qq">확인 질문. ㅁ·ㄴ·ㅇ이 다른 자음과 다른 점은?</div>
+    <div class="opts"><button>혀를 전혀 쓰지 않는다</button><button>여린입천장이 내려가 코로 숨이 나간다</button><button>목청이 울리지 않는다</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>ㅁ·ㄴ·ㅇ은 콧소리(비음)입니다. 입안 어딘가를 막은 채 여린입천장을 내려 코로 숨을 내보냅니다. 목청은 울립니다.</template>
   </div>
 </section>
 
@@ -594,6 +678,8 @@ skips = np.diff(A.argmax(axis=1)).max() &gt; 1             # 한 번에 두 칸 
 </div>
 <script src="../../assets/js/voice-kit.js"></script>
 <script src="../../assets/js/voice-tts.js"></script>
+<script src="../../assets/js/voice-en.js"></script>
+<script src="../../assets/js/voice-mouth.js"></script>
 <script src="ep06.js"></script>
 </body>
 </html>

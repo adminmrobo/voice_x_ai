@@ -263,6 +263,7 @@ def load_voices(path=None, v4=False, version=None):
     out = {c["id"]: dict(c) for c in d["characters"]}
     if v4 or version in ("v4", "v5", "v6"):
         h = next(x for x in d.get("history", []) if x["version"] == ("v6" if version == "v6" else "v5"))
+        out = {cid: c for cid, c in out.items() if cid in h["values"]}   # 예전 값에는 v7에서 더한 작화선생이 없음
         for cid, vals in h["values"].items():
             out[cid].update(vals)
     if v4 or version == "v4":
