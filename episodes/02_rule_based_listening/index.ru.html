@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Серия 2 · Слушание по правилам, придуманным человеком — машина, которая слушает звук, и машина, которая его создаёт</title>
+<meta name="description" content="DTW выравнивает слова, произнесённые с разной скоростью, а HMM с помощью Forward, Viterbi и Baum-Welch распознаёт по вероятностям. Здесь же на странице вы сами построите небольшой распознаватель, который понимает имена Хару, Сия и Моа.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Серия 2 · Слушание по правилам, придуманным человеком">
+<meta property="og:description" content="Соберите распознаватель на правилах: DTW и HMM научатся понимать имена Хару, Сия и Моа.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep02.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.grid-toy{display:inline-grid;gap:3px;margin:8px 0;user-select:none}
+.grid-toy button{width:44px;height:38px;padding:0;font-size:13px;border-radius:6px;border:1px solid var(--line);color:var(--ink);background:#fff}
+.grid-toy button.path{background:var(--teal);color:#fff;border-color:var(--teal)}
+.grid-toy button.best{box-shadow:inset 0 0 0 3px var(--amber)}
+.grid-toy .hd{font-size:12px;color:var(--muted);display:grid;place-items:center}
+@media (max-width:520px){.grid-toy{gap:2px}.grid-toy button{width:32px;height:32px;font-size:12px}}
+.obs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.obs button{min-width:46px}
+table.alpha td,table.alpha th{text-align:center;font-variant-numeric:tabular-nums}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Серия 2 · Слушание по правилам, придуманным человеком — машина, которая слушает звук, и машина, которая его создаёт">
+<meta name="dc.title" content="Серия 2 · Слушание по правилам, придуманным человеком — машина, которая слушает звук, и машина, которая его создаёт">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Машина, которая слушает звук, и машина, которая создаёт звук — голос × ИИ">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Машина, которая слушает звук, и машина, которая его создаёт</a> · Серия 2 · <a href="../01_sound_is_numbers/index.html">← Серия 1</a></div>
+  <h1>Слушание по правилам, придуманным человеком</h1>
+  <p class="sub">DTW подгоняет слова с разной скоростью, HMM распознаёт по вероятностям. Соберите небольшой распознаватель, который понимает имена Хару, Сия и Моа.</p>
+  <p class="by">Текст · Ан Санъсон (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">о себе</a>) · генеральный директор M-Robo · v0.1 (2026-12-18) · Основная статья: Rabiner (1989)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep02.webp" width="1600" height="900" alt="Х1 и Х2 с доктором, которые подгоняют две звуковые ленты перед машиной, понимающей по правилам">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>Для тех, кто здесь впервые — эта страница в трёх строках</h3>
+    <ol class="three">
+      <li><b>Что делаем:</b> запускаем сами два метода на правилах (DTW и HMM), которые по числам MFCC из части 1 определяют, «что это за звук».</li>
+      <li><b>Почему это важно:</b> с 1970-х по 2000-е распознавание речи делалось почти полностью этими методами, а современные нейронные распознаватели (CTC, Whisper) унаследовали ту же постановку задачи.</li>
+      <li><b>На практике:</b> на чистом звуке метод угадывает хорошо, но шум его ломает. Проверить эту слабость числами — последний эксперимент сегодняшнего дня.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">Знать код и формулы не обязательно. «Хару», «Сия» и «Моа» на этой странице — звуки, созданные кодом, и говорят они голосами черновой версии (v2) трёх персонажей.</p>
+    <details><summary>Расшифровка английских сокращений на этой странице</summary>
+      <p style="margin:0">DTW (динамическая подгонка по времени, выравнивание двух рядов разной скорости) · HMM (скрытая марковская модель) · MFCC (мел-кепстральные коэффициенты) · CMN (вычитание среднего по признакам) · SNR (отношение сигнал/шум) · F0 (основная частота, высота голоса) · EM (максимизация ожидания, обучение при догадках о скрытых значениях)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Слушание и речь <span class="badge">Выпуски о слушании</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Слушание — слышим звук и распознаём его</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>Х1</b> Понимаем имена по правилам, придуманным человеком (выравнивание длин DTW, HMM).</p></div></div>
+    <div class="side speak"><h4>Речь — создаём звук и говорим</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>Х2</b> Задаём признак высоты (F0), по которому различаем три голоса. Это линейка, которой позже проверим, звучат ли созданные голоса по-разному.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>Х3</b> Правила понимания становятся проверочной таблицей для говорения.</p></div>
+</section>
+
+<section id="why">
+  <h2>Почему начинаем с правил</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>В 1-й серии мы превратили звук в ряд чисел MFCC. Сегодня по этому ряду определим, «Хару», «Сия» или «Моа».</p></div>
+    <div class="line"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p><b>Хару</b>Машина узнаёт моё имя? А если я говорю быстро?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Именно это первая проблема. Посмотрим по порядку, каким правилом её решал человек. Понимая ограничения правил, вы увидите, зачем нужно глубокое обучение в 3-й серии.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>Большая картина — порядок сегодняшних шагов</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① Одно и то же слово имеет разную длину → ② считаем расстояния между кадрами → ③ <b>DTW</b>: растягиваем и сжимаем, чтобы совместить → ④ собираем распознаватель имён → ⑤ смотрим на речь как на цепочку <b>скрытых состояний</b> (HMM) → ⑥ вероятность появления этого звука (Forward) → ⑦ самая правдоподобная последовательность состояний (Viterbi) → ⑧ учимся вероятностям по данным (Baum-Welch) → ⑨ ограничения правил</p>
+    <p style="margin-bottom:0"><b>Векторы и расстояния</b> из шага 5 нулевой серии поддерживают ①–④, а <b>Байес, марковские цепи и максимальное правдоподобие</b> (шаги 6, 9, 10) — ⑤–⑧. Rabiner (1989) сформулировал три задачи HMM: оценка, декодирование и обучение. На этой странице ⑥⑦⑧ соответствуют этим трём задачам.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Оглавление шагов">
+    <b>Шаги сегодня</b>
+    <ol>
+      <li><a href="#s1">Одно слово, разная длина</a></li>
+      <li><a href="#s2">Таблица расстояний между кадрами</a></li>
+      <li><a href="#s3">DTW — растягиваем и сжимаем, чтобы совместить</a></li>
+      <li><a href="#s4">Распознаватель имён на DTW</a></li>
+      <li><a href="#s5">HMM — цепочка скрытых состояний</a></li>
+      <li><a href="#s6">Оценка: алгоритм Forward</a></li>
+      <li><a href="#s7">Декодирование: алгоритм Viterbi</a></li>
+      <li><a href="#s8">Обучение: алгоритм Baum-Welch</a></li>
+      <li><a href="#s9">Ограничения правил — шум</a></li>
+    </ol>
+    <a href="#voice">→ Голоса сегодня</a> · <a href="#links">→ Читать дальше на ahnboat.xyz</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Шаг 1</span><span class="badge">Задача: скорость речи</span>
+  <h2>Одно слово, разная длина</h2>
+  <p>Доктор спрашивает: «Хару сказал «хару» быстро один раз и медленно один раз. Можно ли сравнить два ряда MFCC, сопоставляя их по кадрам?» Быстрая речь даёт меньше кадров, медленная — больше. <b>Если число кадров разное, пары не составить.</b></p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему это проблема</h4>
+      <p>Проблема: один и тот же человек говорит с разной скоростью, и части слова растягиваются и сжимаются по-разному. Гласные растягиваются, согласные почти не меняются.</p>
+      <p>Наивное решение: растянуть короткую запись равномерно. Но если растянулись только гласные, согласные оказываются не на своих местах.</p>
+      <p><b>Проще говоря:</b> это как сравнивать две записи одной песни, спетой в разном темпе, по секундам — текст сразу разъедется.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Насколько различается число кадров?</p></div>
+      <p class="note" style="margin:0">В школьной математике: пропорция</p>
+      <div class="eq">Число кадров ≈ длина речи / 10 мс</div>
+      <table>
+        <tr><td>10ms</td><td>Шаг сдвига кадров из 1-й серии.</td></tr>
+        <tr><td>скорость</td><td>Если в 1.4 раза быстрее, длина 1/1.4; если в 0.7 раза — 1/0.7.</td></tr>
+      </table>
+      <div class="calc"><p><b>Проверим на числах.</b> Для «Хару» в обычном темпе длина 0.5 с, что даёт примерно <b>50 кадров</b>.</p>
+        <p>В 1.4 раза быстрее: 0.5 / 1.4 ≈ 0.36 с → около <b>36 кадров</b>; в 0.7 раза медленнее: 0.5 / 0.7 ≈ 0.71 с → около <b>71 кадр</b>. 36 и 71 кадров нельзя сопоставить по одному.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Почти двукратная разница. Значит, просто наложить нельзя.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> медленная и быстрая подпись похожи по форме, но каждая черта занимает разное время.</div>
+    <div><b>В работе со звуком</b> синтезатор из 3-го акта решает ту же задачу наоборот. Ключевая задача синтеза — сколько кадров звука дать каждой букве (предсказание длительности).</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep02/haru_says_haru_fast.wav" data-label="하루가 '하루' (1.4배 빠르게)"></div>
+    <div class="clip" data-src="../../audio/ep02/haru_says_haru.wav" data-label="하루가 '하루' (보통)"></div>
+    <div class="clip" data-src="../../audio/ep02/haru_says_haru_slow.wav" data-label="하루가 '하루' (0.7배 느리게)"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>А если равномерно растянуть короткую запись и совместить?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Равномерное растягивание совпадёт идеально! Это же одно и то же слово!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Посмотри на «Р» на картинке ниже. Оно точно там же, где ровная полоса?</p></div>
+  </div>
+  <div class="panel">
+    <h4>MFCC-ряды быстрого «Хару» (сверху) и медленного «Хару» (снизу): серая пунктирная линия — равномерно растянутая пара, оранжевая — пара, подобранная по звуку (DTW из шага 3)</h4>
+    <canvas id="lenCv" width="900" height="320" aria-label="Тепловые карты MFCC быстрого и медленного «Хару» и равномерно растянутая пара"></canvas>
+    <div class="out" id="lenOut"></div>
+  </div>
+  <p><b>Разбор.</b> Оранжевая линия (пара, подобранная по звуку) постепенно расходится с серой пунктирной (равномерно растянутой). Синтезатор здесь сжимал все фонемы в одинаковой пропорции, но обрезка тишины по краям и плавное соединение границ тоже вносят сдвиги. У настоящих людей при быстрой речи гласные сокращаются заметно сильнее согласных, поэтому расхождение больше. Где и насколько растягивать — надо <b>определять по звуку</b>.</p>
+  <p class="limit">Ограничение этого шага: чтобы понять, как сопоставить пары, сначала нужно число, показывающее, насколько два кадра похожи.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>a = mfcc(fast); b = mfcc(slow)       # (число кадров, 12)
+print(len(a), len(b))                # разная длина</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Проверочный вопрос. Если то же слово произнести в два раза медленнее, примерно сколько будет кадров MFCC?</div>
+    <div class="opts"><button>Столько же</button><button>Вдвое больше</button><button>Вдвое меньше</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Кадр создаётся каждые 10 мс, поэтому при вдвое большей длине кадров примерно вдвое больше.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Шаг 2</span><span class="badge">Метод: расстояние между кадрами</span><span class="badge">Связь с шагом 5 нулевой серии</span>
+  <h2>Таблица расстояний между кадрами — сразу все пары</h2>
+  <p>Доктор спрашивает: «Если не знаем заранее, какие кадры сопоставлять, что делать?» Ответ: <b>составить таблицу расстояний для всех возможных пар</b>. По горизонтали — кадры одной записи, по вертикали — кадры другой, значение в клетке — расстояние между MFCC двух кадров.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: как в шаге 1, заранее назначенные пары могут оказаться неверными.</p>
+      <p>Решение: сначала измеряем расстояния для всех комбинаций. Похожие пары становятся светлыми клетками, а если слова одинаковые, светлые клетки образуют полосу от левого нижнего угла к правому верхнему.</p>
+      <p><b>Проще говоря:</b> заранее записываем расстояния между всеми парами районов двух городов.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Как считать расстояние между кадрами из 12 чисел?</p></div>
+      <p class="note" style="margin:0">В школьной математике: обобщение теоремы Пифагора</p>
+      <div class="eq">c(i, j) = √( Σ<sub>k</sub> (a<sub>i,k</sub> − b<sub>j,k</sub>)² )</div>
+      <table>
+        <tr><td>a<sub>i</sub></td><td>i-й кадр первой записи (12 коэффициентов MFCC).</td></tr>
+        <tr><td>b<sub>j</sub></td><td>j-й кадр второй записи.</td></tr>
+        <tr><td>k</td><td>Номер коэффициента MFCC (1–12). Разности возводим в квадрат и складываем.</td></tr>
+        <tr><td>c(i, j)</td><td>Значение клетки таблицы. Чем меньше, тем больше похожи.</td></tr>
+      </table>
+      <div class="calc"><p><b>Проверим на числах.</b> Если два кадра — (1, 2) и (4, 6), то √((4−1)² + (6−2)²) = √(9 + 16) = <b>5</b>.</p>
+        <p>С 12 числами то же самое: возводим в квадрат разности по 12 коэффициентам и берём корень.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Это та же формула расстояния, что и на карте голосов из 0-й серии. Только осей здесь 12.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> это как сравнить расписания двух людей по всем часам и найти, в какое время они заняты одним и тем же.</div>
+    <div><b>В работе со звуком</b> как в 1-й серии мы вычитали среднее записи, так и здесь MFCC по каждой записи центрируют (CMN) перед расчётом расстояний. Разница в микрофонах уменьшается.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Чем отличаются таблица «Хару»–«Хару» и таблица «Хару»–«Моа»?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Обе таблицы заполнены цифрами, так что выглядят одинаково!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Смотри, тянется ли светлая клетка одной линией. Меняй то, с чем сравниваем.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Таблица расстояний: по горизонтали — медленное «Хару», по вертикали — слово для сравнения (чем светлее, тем похожее)</h4>
+    <canvas id="costCv" width="900" height="440" aria-label="Таблица расстояний между кадрами двух записей и оптимальный путь"></canvas>
+    <div class="ctl">
+      <button data-cmp="haru" class="on">Быстрое «Хару»</button>
+      <button data-cmp="sia">«Сия»</button>
+      <button data-cmp="moa">«Моа»</button>
+      <button id="costPath">Наложенный путь DTW</button>
+    </div>
+    <div class="out" id="costOut"></div>
+  </div>
+  <p><b>Разбор.</b> У одинаковых слов светлая полоса идёт от левого нижнего угла к правому верхнему. Наклон не равен 1, потому что скорость разная. У разных слов полоса прерывается или размывается. Остаётся найти <b>путь, который идёт вдоль полосы</b>.</p>
+  <p class="limit">Ограничение этого шага: таблицу мы построили, но ещё не решили, по каким клеткам идти. Клеток тысячи, и перебрать все пути невозможно.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>C = np.linalg.norm(a[:, None] - b[None], axis=2)   # расстояния для всех пар</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Проверочный вопрос. Если одно и то же слово произнесено с одинаковой скоростью, какой будет светлая полоса?</div>
+    <div class="opts"><button>Диагональ (наклон 1)</button><button>Горизонтальная линия</button><button>Полосы нет</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>i-й кадр похож на j = i-й кадр, поэтому получается диагональ.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Шаг 3</span><span class="badge">Метод: DTW (динамическая подгонка по времени)</span>
+  <h2>DTW — растягиваем и сжимаем, чтобы совместить</h2>
+  <p>Доктор спрашивает: «Какой путь от левого нижнего угла таблицы расстояний до правого верхнего имеет наименьшую сумму расстояний по клеткам?» Путь может идти вправо, вверх или по диагонали (время не идёт назад). <b>Если записать в каждой клетке «наименьшее значение, с которым можно сюда прийти»</b>, ответ найдётся за один проход.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: возможных путей очень много, их число растёт с размером таблицы (см. ограничение шага 2).</p>
+      <p>Решение: лучший путь в клетку — это «минимум из соседей слева, снизу и по диагонали + расстояние в этой клетке». Заполняя клетки от левого нижнего угла, каждую считаем один раз (динамическое программирование).</p>
+      <p><b>Проще говоря:</b> на схеме метро записываем у каждой станции «самое быстрое время, за которое сюда можно доехать» и так доходим до конечной.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">D внутри формулы содержит D. Разве такое вычисляется?</p></div>
+      <p class="note" style="margin:0">В школьной математике: рекуррентное соотношение (следующее значение через предыдущие)</p>
+      <div class="eq">D(i, j) = c(i, j) + min{ D(i−1, j), D(i, j−1), D(i−1, j−1) }</div>
+      <table>
+        <tr><td>c(i, j)</td><td>Значение клетки в таблице расстояний из шага 2.</td></tr>
+        <tr><td>D(i, j)</td><td>Наименьшая сумма вдоль пути от начала до этой клетки.</td></tr>
+        <tr><td>min</td><td>Минимум из трёх соседей.</td></tr>
+      </table>
+      <div class="calc"><p><b>Проверим на числах.</b> a = [1, 3, 4], b = [1, 1, 3, 4], расстояние |aᵢ − bⱼ|.</p>
+        <p>Первая строка D: 0, 0, 2, 5. Вторая: 2, 2, <b>0</b>, 1. Третья: 5, 5, 1, <b>0</b>.</p>
+        <p>Конечная клетка равна <b>0</b>, значит две строки одинаковы по форме с точностью до скорости. Путь: (1,1) → (1,2) → (2,3) → (3,4): первое значение a растянуто на два шага, чтобы совпасть.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Значит, D считается через уже вычисленные D — и поэтому всё работает!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> поиск кратчайшего пути в навигаторе работает по тому же принципу (динамическое программирование).</div>
+    <div><b>В работе со звуком</b> DTW используется и для подгонки ритма в караоке, и для выравнивания субтитров по двум чтениям текста.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Давайте проведём путь на маленькой таблице ниже. Нажимайте клетки от левого нижнего угла до правого верхнего.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Прямо по диагонали — самый короткий путь! Ведь это линия с наименьшим расстоянием!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Не короткая линия, а путь с наименьшей суммой значений клеток. Проведи диагональ и путь вдоль светлой полосы, сравни суммы.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Ручная прорисовка пути DTW — значения клеток это расстояния |aᵢ − bⱼ| между двумя рядами</h4>
+    <div class="scroll"><div id="toyGrid" class="grid-toy" aria-label="Ручная сетка DTW"></div></div>
+    <div class="ctl">
+      <button id="toyUndo">Отменить шаг</button>
+      <button id="toyReset">Сначала</button>
+      <button id="toyBest">Показать правильный путь</button>
+    </div>
+    <div class="out" id="toyOut"></div>
+  </div>
+  <p><b>Разбор.</b> Если идти только по диагонали, либо не доберёшься до конца, либо пройдёшь по дорогим клеткам. Самый дешёвый путь задерживается на одной строке несколько клеток (растягивание) и догоняет другую. Чем меньше сумма на правильном пути (или её средняя по длине), тем больше слова похожи по форме, хотя темп разный. DTW использует эту сумму (делённую на длину) как <b>расстояние</b> между двумя записями.</p>
+  <p class="limit">Ограничение этого шага: мы научились сопоставлять две записи. Чтобы теперь определить, «что сказано», нужно сравнивать с эталонной записью (образцом).</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>D = np.full((I+1, J+1), np.inf); D[0, 0] = 0
+for i in range(1, I+1):
+    for j in range(1, J+1):
+        D[i, j] = C[i-1, j-1] + min(D[i-1, j], D[i, j-1], D[i-1, j-1])</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Проверочный вопрос. Почему в DTW нельзя идти влево (назад во времени)?</div>
+    <div class="opts"><button>Это медленно считается</button><button>Значения клеток отрицательные</button><button>Порядок звуков в речи не меняется назад</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Даже если «Хару» произнести быстро, это не станет «руха». Путь только растягивает и сжимает, сохраняя порядок.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Шаг 4</span><span class="badge">Метод: сравнение с эталоном (template matching)</span>
+  <h2>Распознаватель имён на DTW — понимаем Хару, Сия и Моа</h2>
+  <p>Доктор спрашивает: «Если взять три эталонные записи и выбрать ту, у которой DTW-расстояние до новой записи меньше всего, получится распознаватель?» Так работает ранний распознаватель из нескольких слов. Эталоны — три имени, сказанные <b>Хару в обычном темпе</b>.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: шаг 3 даёт только расстояние между двумя записями.</p>
+      <p>Решение: на каждое слово — по одному образцу; меряем DTW между новой записью и всеми образцами и называем ближайшее слово (ближайший сосед).</p>
+      <p><b>Проще говоря:</b> слышанную речь сравнивают по очереди с несколькими известными произношениями и выбирают самое похожее.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Что такое argmin?</p></div>
+      <p class="note" style="margin:0">Если по школьной математике: поиск минимума</p>
+      <div class="eq">Ответ = argmin<sub>w</sub> DTW(новая запись, образец<sub>w</sub>)</div>
+      <table>
+        <tr><td>w</td><td>Слова-кандидаты (Хару, Сия, Моа).</td></tr>
+        <tr><td>argmin</td><td>Знак «выбрать кандидата, при котором значение наименьшее». Возвращает не значение, а имя кандидата.</td></tr>
+      </table>
+      <div class="calc"><p><b>Попробуем с числами.</b> Если дистанции: Хару 3,1, Сия 7,4, Моа 6,2, то min = 3,1, а argmin = <b>«Хару»</b>.</p>
+        <p>Чем больше разрыв со вторым по близости (Моа: 6,2 − 3,1 = 3,1), тем увереннее ответ.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">min — «сколько», argmin — «кто».</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> так работал «голосовой набор» старых телефонов: для каждого имени записывали один образец и сравнивали.</div>
+    <div><b>В звуковой работе</b> на шаге 8 проверяем, узнаёт ли распознаватель три голоса, которые мы сделали. Сегодняшний вариант — самая простая такая проверка.</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep02/haru_says_haru.wav" data-label="본보기: 하루가 '하루'"></div>
+    <div class="clip" data-src="../../audio/ep02/haru_says_sia.wav" data-label="본보기: 하루가 '시아'"></div>
+    <div class="clip" data-src="../../audio/ep02/haru_says_moa.wav" data-label="본보기: 하루가 '모아'"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Образец только голос Хару. Узнает ли «Сия», которую Моа произнесла медленно?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Голос другой — точно ошибётся!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>В MFCC мы вычитали среднее, помнишь? Попробуй сам, меняя говорящего и темп.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Распознаватель имён — выберите запись для проверки</h4>
+    <div class="ctl">
+      <span>Говорящий</span><button data-who="haru" class="on">Хару</button><button data-who="sia">Сия</button><button data-who="moa">Моа</button>
+    </div>
+    <div class="ctl">
+      <span>Слово</span><button data-wd="haru">Хару</button><button data-wd="sia" class="on">Сия</button><button data-wd="moa">Моа</button>
+      <label>скорость <input type="range" id="recSp" min="0.6" max="1.6" step="0.1" value="1"><output id="recSpo"></output></label>
+    </div>
+    <canvas id="recCv" width="900" height="220" aria-label="Столбики DTW-дистанций до трёх образцов"></canvas>
+    <div class="ctl">
+      <button id="recPlay">Послушать тестовую запись</button>
+      <button id="recAll">Проверка всех 27 вариантов (3 голоса × 3 слова × темп 0,7·1,0·1,4)</button>
+    </div>
+    <div class="out" id="recOut"></div>
+  </div>
+  <p><b>Разбор.</b> Образец только один (голос Хару), но на чистых записях распознаватель угадывает имена других людей и других темпов. MFCC передаёт движения рта (форманты), а не высоту голоса (F0); вычитание среднего уменьшает различия голосов, а DTW гасит разницу в темпе.</p>
+  <p class="limit">Ограничения этого шага: для каждого слова нужен свой образец, и при тысячах слов сравнивать придётся с тысячами образцов. Нет критерия, чтобы различить похожие слова вроде «Хару» и «Харуя».</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>scores = {w: dtw(query, tpl[w]) for w in tpl}
+answer = min(scores, key=scores.get)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Проверочный вопрос. Как научить распознаватель на DTW понимать ещё одно слово?</div>
+    <div class="opts"><button>Переписать формулу DTW</button><button>Добавить образец записи этого слова</button><button>Увеличить MFCC с 13 до 14 коэффициентов</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Это сравнение с образцами: для каждого нового слова нужен образец. Это становится узким местом при большом словаре.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">Шаг 5</span><span class="badge">Метод: HMM (скрытая марковская модель)</span><span class="badge">Связано с шагами 6·9 вводного цикла</span>
+  <h2>HMM — цепочка скрытых состояний</h2>
+  <p>Доктор спрашивает: «Что если вместо одного образца записи записать вероятностями, <b>как устроено</b> слово «Хару»?» HMM описывает речь как процесс: скрытые состояния (фонемы) сменяют друг друга, и в каждом состоянии случайным образом выдаётся набор признаков.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: образец шага 4 опирается на одну запись и повторяет её случайные особенности.</p>
+      <p>Решение: по многим записям выучиваем вероятности вида «в состоянии А часто выпадает такой MFCC», «после А обычно идёт Р». Нужны три набора чисел: ① начальные вероятности π ② переходы между состояниями A ③ выдача признаков B (эмиссия).</p>
+      <p><b>Проще говоря:</b> в комнате без окна по мокрому зонту (наблюдение) гадаем, какая погода снаружи (скрытое состояние).</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Получилось обозначение набора параметров λ = (π, A, B).</p></div>
+      <p class="note" style="margin:0">Если по школьной математике: условная вероятность, произведение независимых событий</p>
+      <div class="eq">P(путь состояний, наблюдения) = π<sub>s₁</sub>·b<sub>s₁</sub>(o₁) · a<sub>s₁s₂</sub>·b<sub>s₂</sub>(o₂) · …</div>
+      <table>
+        <tr><td>λ</td><td>«лямбда». Название одной модели (набор π, A, B).</td></tr>
+        <tr><td>π<sub>s</sub></td><td>Вероятность, что первое состояние — s.</td></tr>
+        <tr><td>a<sub>ij</sub></td><td>Вероятность перехода из состояния i в j (переходная вероятность из шага 0).</td></tr>
+        <tr><td>b<sub>j</sub>(o)</td><td>Вероятность, что состояние j выдаёт наблюдение o.</td></tr>
+      </table>
+      <div class="calc"><p><b>Попробуем с числами.</b> В игрушечной модели ниже (гласная V и согласная C, наблюдения: высокая частота переходов через ноль H или низкая L) — какова вероятность пути состояний C → V при наблюдениях H, L?</p>
+        <p>π<sub>C</sub> 0.6 × b<sub>C</sub>(H) 0.8 × a<sub>CV</sub> 0.6 × b<sub>V</sub>(L) 0.9 = <b>0.2592</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Значит, на каждом шаге перемножаем «вероятность перехода × вероятность выдачи».</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> так же устроено: телефон по числу шагов угадывает, идёте вы, бежите или сидите.</div>
+    <div><b>В звуковой работе</b> настоящий распознаватель использует на каждую фонему три состояния слева направо, а выдача — смесь гауссиан (GMM) по MFCC. Сегодня для ясности берём два состояния и два вида наблюдений.</div>
+  </div>
+  <div class="panel">
+    <h4>Слово «Хару» — HMM слева направо (сверху) и игрушечная HMM для сегодняшнего расчёта (снизу)</h4>
+    <svg id="hmmSvg" class="chart" viewBox="0 0 900 430" role="img" aria-label="Схема переходов слова «Хару» и игрушечная HMM из двух состояний: гласная и согласная"></svg>
+    <p class="note" style="margin:8px 0 0">Сверху: у каждого состояния есть петля (остаться в нём), поэтому разный темп поглощается. Это вероятностная версия растяжения в DTW. Числа — для пояснения.</p>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Если вероятность остаться в состоянии «А» равна 0,8, сколько в среднем отрезков длится «А»?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p>Раз вероятность <b>АбаБота</b> 0,8, получается 0,8 шага!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Считали же на шаге 9 вводного цикла. 1 / (1 − 0,8).</p></div>
+  </div>
+  <p><b>Решение.</b> При вероятности остаться 0,8 среднее время пребывания в состоянии составляет 1 / 0,2 = 5 шагов (50 мс). Длительность состояния не фиксирована, она растягивается и сжимается по вероятностям, поэтому одна и та же модель описывает и быструю, и медленную речь.</p>
+  <p class="limit">Ограничение шага: модель нарисовали, но чтобы найти вероятность наблюдаемого звука при этой модели, нужно сложить по всем возможным путям состояний. Число путей растёт со временем взрывообразно.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>pi = np.array([0.4, 0.6])                  # V, C
+A  = np.array([[0.7, 0.3], [0.6, 0.4]])    # переходы
+B  = np.array([[0.9, 0.1], [0.2, 0.8]])    # выдача: (L, H)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Проверочный вопрос. Что в HMM «скрыто»?</div>
+    <div class="opts"><button>Числа MFCC</button><button>Звуковой файл</button><button>Какая сейчас фонема (состояние)</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Мы видим числа признаков (наблюдения), а фонемное состояние за ними напрямую не видно.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">Шаг 6</span><span class="badge">Задача HMM 1: оценка</span><span class="badge">Метод: алгоритм прямого хода (Forward)</span>
+  <h2>Оценка — вероятность, что звук порождён этой моделью</h2>
+  <p>Доктор спрашивает: «Есть модели «Хару», «Сия», «Моа». Какая из них лучше всего объясняет новый звук?» Для каждой модели считаем <b>P(наблюдения | модель)</b> и выбираем наибольшую. Проблема в том, что надо сложить все пути состояний; как и DTW, это делают таблицей, шаг за шагом.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: при 2 состояниях и 100 отрезках путей 2¹⁰⁰ (ограничение шага 5).</p>
+      <p>Решение: для каждого момента t и состояния j записываем «прямую» вероятность α<sub>t</sub>(j). Следующая клетка — сумма прежних α, умноженных на переходы, затем умножаем на выдачу. Пути не перебираем по одному: складываем по клеткам.</p>
+      <p><b>Проще говоря:</b> на каждом развилке записываем «сколькими способами сюда можно прийти» и складываем. DTW берёт самый дешёвый путь (min), Forward суммирует все пути (Σ).</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">У α уже два индекса!</p></div>
+      <p class="note" style="margin:0">Если по школьной математике: рекуррентное соотношение, сложение и умножение вероятностей</p>
+      <div class="eq">α<sub>t+1</sub>(j) = [ Σ<sub>i</sub> α<sub>t</sub>(i) · a<sub>ij</sub> ] · b<sub>j</sub>(o<sub>t+1</sub>)</div>
+      <table>
+        <tr><td>α<sub>t</sub>(i)</td><td>Вероятность оказаться в состоянии i в момент t, видя наблюдения от первого до t-го.</td></tr>
+        <tr><td>Σ<sub>i</sub></td><td>Сумма по всем предыдущим состояниям i.</td></tr>
+        <tr><td>P(O | λ)</td><td>Сумма α по последнему моменту.</td></tr>
+      </table>
+      <div class="calc"><p><b>Попробуем с числами.</b> Наблюдения H, L, L.</p>
+        <p>t=1: α(V) = 0.4 × 0.1 = 0.04, α(C) = 0.6 × 0.8 = 0.48.</p>
+        <p>t=2: α(V) = (0.04 × 0.7 + 0.48 × 0.6) × 0.9 = <b>0.2844</b>, α(C) = (0.04 × 0.3 + 0.48 × 0.4) × 0.2 = <b>0.0408</b>.</p>
+        <p>t=3: α(V) = 0.201204, α(C) = 0.020328 → P = <b>0.221532</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Не перебирали 8 путей, а посчитали 6 клеток!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> приложение погоды считает «вероятность дождя вечером», складывая несколько сценариев — то же самое.</div>
+    <div><b>В звуковой работе</b> для каждой модели слова считаем P(наблюдения | модель) и по теореме Байеса умножаем на априорную вероятность слова, выбирая наибольшее.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Если добавить ещё одно наблюдение, вероятность вырастет или упадёт?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Информации больше, значит вероятность вырастет!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Ты всё время умножаешь на числа меньше единицы. Добавляй наблюдения и смотри на последнюю клетку.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Таблица Forward — нажимайте наблюдения, меняйте длину кнопками + / −</h4>
+    <div class="obs" id="fwObs"></div>
+    <div class="ctl"><button id="fwAdd">+ добавить наблюдение</button><button id="fwDel">− убрать наблюдение</button></div>
+    <div class="scroll"><table class="t alpha" id="fwTable"></table></div>
+    <div class="out" id="fwOut"></div>
+  </div>
+  <p><b>Разбор.</b> С ростом числа наблюдений P(O | λ) всё время уменьшается, потому что умножаем на вероятности меньше единицы. При сотнях отрезков значение становится настолько маленьким, что компьютер округляет его до нуля, поэтому на практике переходят к логарифмам и суммам или нормируют каждую клетку. Важно: модели сравниваются <b>на одних и тех же</b> наблюдениях.</p>
+  <p class="limit">Ограничение шага: P(O | λ) показывает «насколько правдоподобно», но не говорит, какой отрезок какой фонеме соответствует (выравнивание).</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>alpha = pi * B[:, o[0]]
+for t in range(1, T):
+    alpha = (alpha @ A) * B[:, o[t]]
+P = alpha.sum()</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Проверочный вопрос. В чём главное различие Forward и DTW?</div>
+    <div class="opts"><button>Forward суммирует вероятности всех путей, а DTW выбирает один самый дешёвый путь</button><button>Forward использует расстояние, а DTW — вероятность</button><button>Они полностью одинаковы</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Таблицы заполняются похоже, но Forward использует Σ (сумму), а DTW — min (минимум).</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">Шаг 7</span><span class="badge">Задача HMM 2: декодирование</span><span class="badge">Метод: алгоритм Витерби</span>
+  <h2>Декодирование — самая правдоподобная последовательность состояний</h2>
+  <p>Доктор спрашивает: «Какой порядок скрытых состояний стоял за наблюдениями H, L, L?» Заменяем Σ в Forward на <b>max</b> и записываем для каждой клетки, «откуда пришли»; потом идём назад от конца. Это алгоритм Витерби, он даёт результат распознавания (последовательность фонем).</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: шаг 6 даёт только сумму вероятностей и не показывает, какой отрезок какой фонеме соответствует.</p>
+      <p>Решение: в каждой клетке записываем вероятность δ «самого правдоподобного пути, приходящего сюда» и предыдущее состояние. Начиная с наибольшей клетки в конце, проходим стрелки назад и получаем лучшую последовательность состояний.</p>
+      <p><b>Проще говоря:</b> детектив по следам восстанавливает «самый правдоподобный путь» назад.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Что поменялось по сравнению с Forward?</p></div>
+      <p class="note" style="margin:0">Если по школьной математике: максимум, рекуррентное соотношение</p>
+      <div class="eq">δ<sub>t+1</sub>(j) = max<sub>i</sub> [ δ<sub>t</sub>(i) · a<sub>ij</sub> ] · b<sub>j</sub>(o<sub>t+1</sub>)</div>
+      <table>
+        <tr><td>δ<sub>t</sub>(j)</td><td>«Дельта». Вероятность самого правдоподобного пути, заканчивающегося в состоянии j в момент t.</td></tr>
+        <tr><td>max<sub>i</sub></td><td>Вместо суммы — наибольшее значение.</td></tr>
+        <tr><td>Обратный ход</td><td>Запоминаем, какое i дало max, и идём назад от конца.</td></tr>
+      </table>
+      <div class="calc"><p><b>Попробуем с числами.</b> Наблюдения H, L, L.</p>
+        <p>t=1: δ(V) 0,04, δ(C) 0,48. t=2: δ(V) = max(0,04×0,7, <b>0,48×0,6</b>) × 0,9 = 0,2592 (пришли из C), δ(C) = 0,0384.</p>
+        <p>t=3: δ(V) = max(<b>0,2592×0,7</b>, 0,0384×0,6) × 0,9 = <b>0,163296</b> (пришли из V). Проходим назад: <b>C → V → V</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">То есть «согласный, потом долгая гласная» — как «с» и «а» в слове «сама»?</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> Витерби используется, когда телефон исправляет опечатки и выбирает самую вероятную последовательность слов.</div>
+    <div><b>В звуковой работе</b> при создании синтетических данных Витерби сопоставляет буквы и отрезки звука (принудительное выравнивание). Это тот самый «подгон текста под звук», о котором говорили в первом цикле.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Если на каждом шаге брать состояние с наибольшей вероятностью, получится то же, что и Витерби?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Если каждый раз выбирать лучшее, то и целое будет лучшим!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>А переходы-то между ними возможны? Проверь на анимации решётки, меняя наблюдения шага 6.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Решётка Витерби — используем те же наблюдения, что в шаге 6</h4>
+    <canvas id="vitCv" width="900" height="300" aria-label="Решётка Витерби и восстановленный лучший путь состояний"></canvas>
+    <div class="ctl"><button id="vitRun">Анимация заполнения решётки</button></div>
+    <div class="out" id="vitOut"></div>
+  </div>
+  <p><b>Разбор.</b> В каждой клетке остаётся одна жирная стрелка, и путь, восстановленный от конца, — ответ. Иногда состояние, выбранное «жадно» на каждом шаге (с наибольшим α в этот момент), отличается от пути Витерби: жадный выбор может смешать переходы, которые на практике почти невозможны.</p>
+  <p class="limit">Ограничение шага: π, A и B задал человек. Числа, подходящие к настоящим записям, нужно выучить по данным.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>delta = pi * B[:, o[0]]; back = []
+for t in range(1, T):
+    s = delta[:, None] * A; back.append(s.argmax(0))
+    delta = s.max(0) * B[:, o[t]]</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Проверочный вопрос. Зачем Витерби записывает, «откуда пришли», в каждой клетке?</div>
+    <div class="opts"><button>Чтобы сложить вероятности</button><button>Чтобы пройти назад от конца и восстановить весь лучший путь</button><button>Чтобы дважды посчитать</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>По значению последней клетки путь не узнать. Надо пройти по записанным стрелкам, и получится последовательность состояний.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">Шаг 8</span><span class="badge">Задача HMM 3: обучение</span><span class="badge">Метод: Баум–Велч (EM)</span><span class="badge">Связано с шагом 10 вводного цикла</span>
+  <h2>Обучение — подбираем вероятности по данным</h2>
+  <p>Доктор спрашивает: «Записей много, но таблицы «какой отрезок какой фонеме» нет. Можно ли всё равно выучить π, A и B?» Баум–Велч на каждом шаге <b>угадывает скрытые состояния по текущей модели</b> (ожидание) и <b>пересчитывает параметры по этим догадкам</b> (максимизация). При повторении правдоподобие данных не уменьшается.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: у состояний нет меток, поэтому нельзя просто подсчитать «сколько раз гласная перешла в согласную» (ограничение шага 7).</p>
+      <p>Решение: через вероятности Forward (с начала) и Backward (с конца) считаем «вероятность быть в состоянии i в момент t», а затем подсчитываем переходы <b>дробными счётчиками</b>, например 0,7 и 0,3, и снова нормируем.</p>
+      <p><b>Проще говоря:</b> проверяем тест без ключа. По текущим знаниям угадываем ответы, на основе догадок учимся, снова угадываем.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Что такое ξ и γ? Я таких букв не видел.</p></div>
+      <p class="note" style="margin:0">Если по школьной математике: доли, взвешенные средние</p>
+      <div class="eq">Новое a<sub>ij</sub> = Σ<sub>t</sub> ξ<sub>t</sub>(i, j) / Σ<sub>t</sub> γ<sub>t</sub>(i),&nbsp;&nbsp; новое μ<sub>j</sub> = Σ<sub>t</sub> γ<sub>t</sub>(j)·o<sub>t</sub> / Σ<sub>t</sub> γ<sub>t</sub>(j)</div>
+      <table>
+        <tr><td>γ<sub>t</sub>(i)</td><td>«Гамма». Вероятность, что в момент t было состояние i (доля одного дробного счёта).</td></tr>
+        <tr><td>ξ<sub>t</sub>(i, j)</td><td>«Кси». Вероятность, что в момент t было i, а в t+1 — j.</td></tr>
+        <tr><td>μ<sub>j</sub></td><td>«Мю». Среднее значение признаков, которые выдаёт состояние j.</td></tr>
+      </table>
+      <div class="calc"><p><b>Попробуем с числами.</b> Сложили дробные счётчики: из гласной ушли 10 раз, из них в гласную перешли 7 раз. Тогда новое a<sub>VV</sub> = 7 / 10 = <b>0,7</b>.</p>
+        <p>Значения признаков 0,1, 0,2, 0,6 с вероятностями «гласная» 1, 1, 0,5: новое μ<sub>V</sub> = (0,1 + 0,2 + 0,3) / 2,5 = <b>0,24</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">То есть неуверенный отрезок учитывается наполовину.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> владелец магазина смотрит на чеки, делит покупателей на «постоянных» и «случайных», потом по этому делению меняет критерии и снова делит.</div>
+    <div><b>В звуковой работе</b> глубокое обучение из первого цикла тоже наследует «учимся, угадывая скрытое выравнивание». CTC из шага 3 — как раз способ включить Forward и Backward в обучение нейросети.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Давайте выучим двухсостоянийную HMM по нулевой частоте переходов через ноль в записи слова «Сия». Начальные числа зададим наугад.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Если начало наугад, то и конец будет наугад!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Понажимай «Ещё раз» несколько раз и посмотри, куда идёт кривая правдоподобия.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Частота переходов через ноль у «Сия» (точки) и выученные состояния (цвет) · справа: логарифм правдоподобия по итерациям</h4>
+    <canvas id="bwCv" width="900" height="320" aria-label="Разделение состояний и кривая логарифма правдоподобия при обучении Баум–Велчем"></canvas>
+    <div class="ctl"><button id="bwStep">Ещё раз</button><button id="bwAuto">10 раз</button><button id="bwReset">Начальные числа</button></div>
+    <div class="out" id="bwOut"></div>
+  </div>
+  <p><b>Разбор.</b> Сначала средние двух состояний почти одинаковы, и различить их трудно. После нескольких повторов одно состояние уходит к высокой частоте переходов через ноль («С»), другое — к низкой, гласной. Логарифм правдоподобия растёт с каждым шагом и останавливается. Но Баум–Велч может остановиться у <b>ближайшего пика</b>, поэтому важно хорошо задать начальные значения.</p>
+  <p class="limit">Ограничение шага: структура модели (число состояний, форма распределений выдачи) и признаки (MFCC) по-прежнему выбираются человеком. Учится только набор чисел внутри этой структуры.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>from hmmlearn import hmm
+m = hmm.GaussianHMM(n_components=2, n_iter=20).fit(zcr.reshape(-1, 1))</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Проверочный вопрос. Если повторять Баум–Велч, что будет с правдоподобием данных?</div>
+    <div class="opts"><button>Всегда придёт к самому лучшему значению</button><button>Будет колебаться вверх и вниз</button><button>Не уменьшается, растёт и где-то останавливается</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>EM не уменьшает правдоподобие, но может остановиться у не самого высокого пика, а у ближайшего.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 9 ===== -->
+<section class="step" id="s9">
+  <span class="badge tag">Шаг 9</span><span class="badge">Проверка: распознавание в шуме</span><span class="badge">Связано с шагом 9 первого цикла</span>
+  <h2>Ограничения правил — когда появляется шум</h2>
+  <p>Доктор спрашивает: «Распознаватель имён из шага 4 почти безошибочно работал на чистых записях. А в метро?» Как в первом цикле при аугментации, добавляем белый шум с заданным SNR и снова проверяем все 27 вариантов.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Зачем эта проверка</h4>
+      <p>Проблема: образцы и MFCC создавались по чистому звуку.</p>
+      <p>Проверка: шум заполняет верхние полосы мел-фильтров и меняет форму MFCC. Широкие звуки вроде «с» глохнут первыми. Результат измеряем долей правильных ответов.</p>
+      <p><b>Проще говоря:</b> ученик, который тренировал диктант в тихом классе, пишет его в шумной столовой.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Точность — это просто число правильных ответов?</p></div>
+      <p class="note" style="margin:0">Если по школьной математике: доли, проценты</p>
+      <div class="eq">Точность = число правильных / число проверок × 100%</div>
+      <table>
+        <tr><td>27</td><td>3 голоса × 3 слова × 3 темпа.</td></tr>
+        <tr><td>Случайность</td><td>Если выбирать одно из трёх наугад, будет около 33%.</td></tr>
+      </table>
+      <div class="calc"><p><b>Попробуем с числами.</b> Из 27 верно 18: 18 / 27 = <b>66,7%</b>. Это вдвое больше случайных 33,3%, но каждый третий ответ всё же неверен.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Значит, надо сравнивать ещё и с тем, что дало бы простое угадывание.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> голосовой помощник в тихой квартире понимает хорошо, а в машине всё время переспрашивает.</div>
+    <div><b>В звуковой работе</b> Whisper из шага 4 справился с этой слабостью, обучившись на 680 тысячах часов речи с шумом. Шаг 8 тоже проверяет и на чистых, и на зашумлённых записях.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Снижаем SNR от 40 дБ до 0 дБ и рисуем точность.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>При чистом звуке было 100%, значит и с шумом будет больше 90%!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Нажми кнопку и посмотри на столбики. Видно, какие слова и как ошибаются.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Точность распознавания имён по DTW при разном шуме (по 27 вариантов)</h4>
+    <canvas id="noiseCv" width="900" height="280" aria-label="Столбчатая диаграмма точности по SNR"></canvas>
+    <div class="ctl"><button id="noiseRun">Проверить 40·20·10·5·0 дБ</button></div>
+    <div class="out" id="noiseOut">По нажатию на кнопку на этой странице считаются 135 сравнений DTW (несколько секунд).</div>
+  </div>
+  <div class="ai-judge">
+    <h4>Коннер суждений ИИ — когда слышишь «точность 100%»</h4>
+    <p style="margin:0">Тот же распознаватель на чистом звуке даёт 100%, при шуме 10 дБ — ниже 70%. Глядя на точность, всегда спрашивайте: <b>«Похожи ли тестовые звуки на те, где это будет использоваться?»</b>, <b>«Насколько лучше случайного (33%)?»</b>, <b>«Попал ли сам образец в проверку?»</b> В этой проверке голос Хару — тот же человек, что в образце, поэтому у него преимущество.</p>
+  </div>
+  <p><b>Разбор.</b> С ростом шума первой начинает ошибаться «Сия» — её перепутывают с другими словами. Звук «с» похож на широкий шум, и он глохнет первым. Распознаватель на правилах привязан к признакам, которые выбрал человек (MFCC), и к структуре, которую задал человек (образцы, число состояний). Поэтому он ломается, когда меняется шум, интонация или говорящий. <b>Именно поэтому в третьем цикле мы переходим к глубокому обучению.</b></p>
+  <p class="limit">Ограничение этого цикла: сегодняшний распознаватель знает только три слова. Распознавание предложений, разных шумов и множества говорящих — в циклах 3 и 4.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>for snr in [40, 20, 10, 5, 0]:
+    acc = np.mean([recognize(add_noise(x, snr)) == w for x, w in tests])</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Проверочный вопрос. Точность распознавания трёх слов 35%. Что это значит?</div>
+    <div class="opts"><button>Почти то же, что выбирать наугад (около 33%)</button><button>Вполне пригодно</button><button>Половина ответов верна</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>При трёх вариантах случайный выбор даёт 33%. Оценивать надо вместе с этим уровнем.</template>
+  </div>
+</section>
+
+<!-- ===== 오늘의 목소리 ===== -->
+<section id="voice">
+  <h2>Голоса героев — выбираем признаки F0 для различения трёх голосов</h2>
+  <p>По настроению из референсного видео (Хару — яркий и активный, Сия — спокойная и чёткая, Моа — мягкая и застенчивая) мы исправили черновик голосов до <b>v2</b>. По 9 словам (три голоса × три имени), которые сделали сегодня, измеряем F0 по каждому фрагменту и рисуем ящики по людям. Если ящики не перекрываются, по одной F0 можно различить три голоса.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Персонаж</th><th>Настроение</th><th>Средняя высота</th><th>Ширина высоты</th><th>Множитель формант</th><th>Яркость и дыхание</th></tr>
+    <tr><td style="color:#0f8f84"><b>Хару</b></td><td>Яркость · активность · озорство</td><td>250Hz (v1 220)</td><td>±25% (широко)</td><td>×1.08</td><td>Ярче</td></tr>
+    <tr><td style="color:#d6336c"><b>Сия</b></td><td>Спокойствие · чёткость · уверенность</td><td>230Hz (v1 262)</td><td>±10% (узко)</td><td>×1.00</td><td>Обычная</td></tr>
+    <tr><td style="color:#5f3dc4"><b>Моа</b></td><td>Мягкость · застенчивость · теплота</td><td>200Hz (v1 196)</td><td>±12%</td><td>×0.95</td><td>Темнее, немного дыхания</td></tr>
+  </table></div>
+  <div class="clips" id="voiceClips"></div>
+  <div class="panel">
+    <h4>Ящики F0 по людям и линии разделения</h4>
+    <canvas id="boxCv" width="900" height="300" aria-label="Ящики распределения F0 у Хару, Сии и Моа"></canvas>
+    <div class="out" id="boxOut"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p><b>Хару</b>У меня самый длинный ящик — я говорю ярко и с большими перепадами высоты.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Сия"><p><b>Сия</b>У меня короткий ящик, в середине. Я говорю спокойно.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Моа"><p><b>Моа</b>Я внизу. Но мой край немного заходит на Сию?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>Поэтому одной высоты мало: смотрим также форманты и дыхание. Таблица тембра в шестом цикле собирает эти три рычага вместе.</p></div>
+  </div>
+  <p class="note">Все значения — <b>черновик</b>, до подтверждения настроек персонажей (<a href="../../voices/voice_design.json">voices/voice_design.json</a>, <a href="../../voices/README.md">черновик настроения</a>). Референсное видео использовали только для описания настроения словами; звук из видео не сохраняли, не анализировали и не использовали для обучения.</p>
+</section>
+
+<section id="links">
+  <h2>Читать дальше на ahnboat.xyz</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Шаги сегодня</th><th>Статьи, которые стоит прочесть дальше</th><th>Что ещё можно посмотреть</th></tr>
+    <tr><td>Шаги 5·6·7</td><td><a href="https://adminmrobo.github.io/statistics_note/">Наука случайности: статистика</a></td><td>Условная вероятность, умножение вероятностей</td></tr>
+    <tr><td>Шаг 8</td><td><a href="https://adminmrobo.github.io/likelihood_vs_probability/">Вероятность и правдоподобие</a></td><td>Правдоподобие и максимум правдоподобия — зачем его повышать</td></tr>
+    <tr><td>После шага 9</td><td><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/">Нейросеть учится, ошибаясь</a></td><td>Подготовка к распознаванию глубоким обучением в третьем цикле</td></tr>
+    <tr><td>Шаги 2·4</td><td><a href="https://adminmrobo.github.io/data_to_numbers_lab/">Все данные становятся числами</a></td><td>Расстояние между векторами и ближайший сосед</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Итог — мост к следующему выпуску</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Вопрос сегодня: <b>«Можно ли понимать речь только по правилам, которые задал человек?»</b></p>
+    <ol>
+      <li>Сопоставление: таблица расстояний и DTW поглощают разницу темпа, сравнение с образцами даёт имя (шаги 1–4)</li>
+      <li>Через вероятности: оценка (Forward), декодирование (Витерби), обучение (Баум–Велч) HMM (шаги 5–8)</li>
+      <li>Ограничение: в шуме точность заметно падает (шаг 9)</li>
+    </ol>
+    <p style="margin-bottom:0">В третьем цикле «Учимся слушать по данным» нейросеть сама выучит признаки и правила выравнивания, которые здесь выбирал человек. CTC — способ включить сегодняшние Forward и Backward в обучение нейросети; PANNs читают спектрограмму как картинку и называют звуки.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p><b>Хару</b>Машина узнала моё имя. Если нет шума.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="АбаБот"><p><b>АбаБот</b>Я чуть не закричал «100%» по одному чистому тесту…</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Дрозофила"><p><b>Дрозофила</b>: рядом с долей распознавания всегда пиши, на каком звуке её проверяли.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Доктор"><p><b>Доктор</b>Если таблицы Forward и Витерби показались сложными, нажмите шаги 6 и 7 с двумя-тремя наблюдениями. Освоив метод заполнения таблицы, вы поймёте остальное — это одна и та же схема.</p></div>
+  </div>
+  <p><a href="../../index.html">← К оглавлению серии</a> · <a href="../01_sound_is_numbers/index.html">← Цикл 1</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/02_rule_based_listening.ipynb">Блокнот практики цикла 2</a> · <a href="../03_learning_to_listen/index.html">Цикл 3 →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__02_rule_based_listening__index", "nodes": [{"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "ru": "Статус"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "ru": "шум"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "ru": "среднее"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#voice", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/rule-based", "type": "Concept", "label": {"ko": "규칙 기반", "en": "Rule-based system"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "neuro"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#noiseOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:term/baseline", "type": "Term", "label": {"ko": "기준선", "en": "Baseline"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#voiceClips", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "biz", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "실험 결과가 나아졌는지 판단할 때 비교하는 기준 점수이다."}}, {"id": "lab:concept/connected", "type": "Concept", "label": {"ko": "연결", "en": "connected space"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:term/maximum-likelihood", "type": "Term", "label": {"ko": "최대우도", "en": "maximum likelihood"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "관측한 데이터가 나올 확률(우도)을 가장 크게 만드는 모수를 고르는 방법."}}, {"id": "lab:concept/validation", "type": "Concept", "label": {"ko": "검증", "en": "validation"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "biz", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "하이퍼파라미터를 고르기 위한 채점. 시험과 구분한다."}}, {"id": "lab:concept/recurrence", "type": "Concept", "label": {"ko": "점화식", "en": "Recurrence relations"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/candidate", "type": "Term", "label": {"ko": "후보", "en": "Candidate"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "이번 걸음에 셀 상태에 적을 새 내용. tanh로 −1~1 사이 값이다."}}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "ru": "рекуррентная нейронная сеть"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/rule-vs-learning", "type": "Topic", "label": {"ko": "규칙 기반 vs 학습 기반", "en": "Rule-based vs learned systems"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/maximum-likelihood", "type": "Topic", "label": {"ko": "최대우도", "en": "Maximum likelihood"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/data-splitting", "type": "Topic", "label": {"ko": "훈련·검증·시험 분리", "en": "Train/validation/test split"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/recurrence", "type": "Topic", "label": {"ko": "점화식", "en": "Recurrence relations"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/human-in-the-loop-creation", "type": "Topic", "label": {"ko": "사람이 고르는 반복 제작", "en": "Human-in-the-loop creation"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}], "edges": [{"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#voice", "confidence": "medium"}, {"s": "lab:concept/rule-based", "p": "lab:broader", "o": "lab:topic/rule-vs-learning", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#noiseOut", "confidence": "medium"}, {"s": "lab:term/baseline", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#voiceClips", "confidence": "medium"}, {"s": "lab:concept/connected", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#map", "confidence": "medium"}, {"s": "lab:term/maximum-likelihood", "p": "lab:broader", "o": "lab:topic/maximum-likelihood", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/validation", "p": "lab:broader", "o": "lab:topic/data-splitting", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/recurrence", "p": "lab:broader", "o": "lab:topic/recurrence", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/candidate", "p": "lab:broader", "o": "lab:topic/human-in-the-loop-creation", "anchor": "#s4", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2회차 · 사람이 짠 규칙으로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/hidden-state"},{"@id":"lab:concept/token"},{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/rule-based"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#voice","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/rule-based","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반","@language":"ko"},{"@value":"Rule-based system","@language":"en"}],"skos:definition":[{"@value":"사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/rule-vs-learning"}],"skos:broader":[{"@id":"lab:topic/rule-vs-learning"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#noiseOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:term/baseline","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"기준선","@language":"ko"},{"@value":"Baseline","@language":"en"}],"skos:definition":[{"@value":"실험 결과가 나아졌는지 판단할 때 비교하는 기준 점수이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#voiceClips","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/connected","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연결","@language":"ko"},{"@value":"connected space","@language":"en"}],"skos:definition":[{"@value":"서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}]},{"@id":"lab:term/maximum-likelihood","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"최대우도","@language":"ko"},{"@value":"maximum likelihood","@language":"en"}],"skos:definition":[{"@value":"관측한 데이터가 나올 확률(우도)을 가장 크게 만드는 모수를 고르는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/maximum-likelihood"}],"skos:broader":[{"@id":"lab:topic/maximum-likelihood"}]},{"@id":"lab:concept/validation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"검증","@language":"ko"},{"@value":"validation","@language":"en"}],"skos:definition":[{"@value":"하이퍼파라미터를 고르기 위한 채점. 시험과 구분한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/data-splitting"}],"skos:broader":[{"@id":"lab:topic/data-splitting"}]},{"@id":"lab:concept/recurrence","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"점화식","@language":"ko"},{"@value":"Recurrence relations","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/recurrence"}],"skos:broader":[{"@id":"lab:topic/recurrence"}]},{"@id":"lab:concept/candidate","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"후보","@language":"ko"},{"@value":"Candidate","@language":"en"}],"skos:definition":[{"@value":"이번 걸음에 셀 상태에 적을 새 내용. tanh로 −1~1 사이 값이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/human-in-the-loop-creation"}],"skos:broader":[{"@id":"lab:topic/human-in-the-loop-creation"}]},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/rule-vs-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반 vs 학습 기반","@language":"ko"},{"@value":"Rule-based vs learned systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/maximum-likelihood","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"최대우도","@language":"ko"},{"@value":"Maximum likelihood","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/data-splitting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"훈련·검증·시험 분리","@language":"ko"},{"@value":"Train/validation/test split","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/recurrence","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"점화식","@language":"ko"},{"@value":"Recurrence relations","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/human-in-the-loop-creation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"사람이 고르는 반복 제작","@language":"ko"},{"@value":"Human-in-the-loop creation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Серия 2 · Слушание по правилам, придуманным человеком — машина, которая слушает звук, и машина, которая его создаёт", "number": "03", "series": "Машина, которая слушает звук, и машина, которая создаёт звук — голос × ИИ", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/hidden-state", "lab:concept/token", "lab:concept/mc-noise", "lab:concept/mean", "lab:concept/rule-based"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/02_rule_based_listening/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 2회차 · 사람이 짠 규칙으로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "2회차 · 사람이 짠 규칙으로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 2회차 · 사람이 짠 규칙으로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["ru"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Автор · Ан Сангсун (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">об авторе</a>) · генеральный директор M-Robo</p>
+  <p>Все звуки на этой странице созданы кодом (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep02.py">tools/make_audio_ep02.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>, CC0). Экспериментальная панель тем же способом создаёт слова на 16 кГц прямо на странице и анализирует их. Записей людей не использовали.</p>
+  <p>Справка: Rabiner, L. R. (1989). A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition. <i>Proceedings of the IEEE</i>, 77(2), 257–286. · Sakoe, H. &amp; Chiba, S. (1978). Dynamic programming algorithm optimization for spoken word recognition. <i>IEEE Trans. ASSP</i>, 26(1), 43–49.</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="ep02.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

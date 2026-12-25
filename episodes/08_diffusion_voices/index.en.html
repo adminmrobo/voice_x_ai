@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Episode 8 · From noise to voice — a machine that hears sound, a machine that makes sound</title>
+<meta name="description" content="We run a diffusion model (DDPM·DiffWave) in reverse to recover the vowel periods of Haru, Sia and Moa from pure noise, and experiment with step count and the memorization problem. Finally we settle and check the three characters' final voices.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Episode 8 · From noise to voice">
+<meta property="og:description" content="A diffusion model that recovers voices from noise, and the final voices of Haru, Sia and Moa.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep08.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
+.reveal{background:linear-gradient(135deg,#f3fbfa,#fbf5ff);border:2px solid var(--line);border-radius:18px;padding:22px 22px 18px;margin:8px 0 28px}
+.reveal h2{margin-top:0}
+.vc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.vc{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.vc .top{display:flex;gap:10px;align-items:center}
+.vc img{width:64px;height:64px;object-fit:contain;border-radius:12px;background:#f4f6f9}
+.vc .nm{font-size:20px;font-weight:700}
+.vc .md{font-size:13px;color:var(--muted)}
+.vc .big{font-size:16px;padding:10px 12px;font-weight:700}
+.emo{display:flex;flex-wrap:wrap;gap:6px}
+.emo button{font-size:13px;padding:5px 9px}
+.vc .lg{font-size:12px;font-weight:700;color:var(--muted);margin-top:4px;letter-spacing:.04em}
+.trio{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.trio button{font-size:17px;padding:12px 16px;font-weight:700}
+#sayText{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+@media(max-width:1100px){.vc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.vc-grid{grid-template-columns:1fr}}
+.say-wrap{display:grid;grid-template-columns:1fr minmax(220px,300px);gap:14px;align-items:start}
+@media(max-width:760px){.say-wrap{grid-template-columns:1fr}}
+#fvText{width:100%;max-width:620px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Episode 8 · From noise to voice — a machine that hears sound, a machine that makes sound">
+<meta name="dc.title" content="Episode 8 · From noise to voice — a machine that hears sound, a machine that makes sound">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Machines that hear sound, machines that make sound — speech × AI">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">A machine that hears sound, a machine that makes sound</a> · Episode 8 · <a href="../07_neural_speech/index.html">← Episode 7</a></div>
+  <h1>From noise to voice</h1>
+  <p class="sub">In Episode 5 we saw the forward process: gradually mixing noise into a voice until only a "hiss" remains. Today we run that process backward. If we remove a little noise at a time, starting from noise, do the voices of Haru, Sia and Moa emerge? And then, the last task of this series: settle and check the final voices of the three characters.</p>
+  <p class="by">Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">author profile</a>) · CEO, M-Robo Inc. · v0.1 (2026-12-19) · Reference papers: Ho et al. DDPM (2020), Kong et al. DiffWave (2021), Song et al. DDIM (2021), Carlini et al. (2023)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep08.webp" width="1600" height="900" alt="A stage where the noise cloud clears and a voice ribbon connects to Haru, Sia and Moa, conducted by the Illustrator Teacher">
+</header>
+
+
+<section class="reveal" id="reveal" aria-label="Unveiling the four voices">
+  <h2>Unveiling the voices — Haru, Sia, Moa and the Illustrator Teacher</h2>
+  <p style="margin-top:0">The voice that began as a single sine wave in Episode 0 has come this far. Moa was matched to the pitch and resonance measured from the reference video (a character video the lab generated itself, not a real person). Haru was given a slightly older tone, and Sia the most mature tone of the three. The Illustrator Teacher joins as the fourth, with the voice of an adult teacher. The speech is in English and Korean, and the two are not mixed. Listen first.</p>
+  <div class="trio">
+    <button type="button" class="pl" data-src="../../audio/v7/trio_hello_en.wav">▶ Greetings from all four (English)</button>
+    <button type="button" class="pl" data-src="../../audio/v7/trio_hello_ko.wav">▶ Greetings from all four (Korean)</button>
+  </div>
+  <div class="vc-grid">
+    <div class="vc" style="border-color:#0f8f84">
+      <div class="top"><img src="../../assets/chars/asst_smile.webp" alt="Haru"><div><div class="nm" style="color:#0f8f84">Haru</div><div class="md">Assistant · older tone than Moa · 277 Hz</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/haru_hello_en.wav">▶ "Hello! I'm Haru."</button>
+      <div class="emo" data-who="haru" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/haru_hello_ko.wav">▶ "Hello, I'm Haru."</button>
+      <div class="emo" data-who="haru" data-lang="ko"></div>
+    </div>
+    <div class="vc" style="border-color:#d6336c">
+      <div class="top"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><div><div class="nm" style="color:#d6336c">Sia</div><div class="md">Intern · the most mature tone · 233 Hz</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/sia_hello_en.wav">▶ "Hello. I'm Sia."</button>
+      <div class="emo" data-who="sia" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/sia_hello_ko.wav">▶ "Hello. I'm Sia."</button>
+      <div class="emo" data-who="sia" data-lang="ko"></div>
+    </div>
+    <div class="vc" style="border-color:#5f3dc4">
+      <div class="top"><img src="../../assets/chars/moa_smile.webp" alt="Moa"><div><div class="nm" style="color:#5f3dc4">Moa</div><div class="md">Intern · reference video tone · 329 Hz</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/moa_hello_en.wav">▶ "Hello... I'm Moa."</button>
+      <div class="emo" data-who="moa" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/moa_hello_ko.wav">▶ "Hello, I'm Moa."</button>
+      <div class="emo" data-who="moa" data-lang="ko"></div>
+    </div>
+    <div class="vc" style="border-color:#495057">
+      <div class="top"><img src="../../assets/chars/teacher_smile.webp" alt="Artwork teacher"><div><div class="nm" style="color:#495057">Artwork teacher</div><div class="md">Adult teacher · the lowest and calmest tone · 200 Hz</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/teacher_hello_en.wav">▶ "Hello. I'm the drawing teacher."</button>
+      <div class="emo" data-who="teacher" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/teacher_hello_ko.wav">▶ "Hello. I'm the Illustrator Teacher."</button>
+      <div class="emo" data-who="teacher" data-lang="ko"></div>
+    </div>
+  </div>
+    <h3 style="margin-bottom:6px">Make them speak — with the mouth moving</h3>
+  <div class="say-wrap">
+    <div>
+  <input id="sayText" type="text" value="Hello! Let's make some sounds together." aria-label="Sentences to have the three characters say">
+  <div class="ctl"><span>Speech</span><button data-sl="en" class="on">English</button><button data-sl="ko">한국어</button></div>
+  <div class="ctl"><span>Who</span><button data-sw="haru" class="on">Haru</button><button data-sw="sia">Sia</button><button data-sw="moa">Moa</button><button data-sw="teacher">Artwork teacher</button>
+    <span>Emotion</span><button data-se="기본" class="on">Neutral</button><button data-se="기쁨">Joy</button><button data-se="놀람">Surprise</button><button data-se="슬픔">Sadness</button><button data-se="화남">Anger</button><button data-se="속삭임">Whisper</button>
+    <button id="sayGo" style="font-weight:700">▶ Speak</button></div>
+  <p class="note" style="margin:10px 0 0">English is converted to phonetic symbols via the CMU Pronouncing Dictionary (Carnegie Mellon University, free use license), then spoken using English vowel and consonant units and stress/intonation rules. The dictionary is downloaded once at first use (about 3 MB). This is rule-based synthesis, not a model trained on human recordings, so the speech sounds clear but mechanical. The six emotions are provisional choices, not values measured per emotion. On iPhone, if the sound is quiet or silent, check the silent switch and the volume.</p>
+    </div>
+    <div><div id="sayMouth"></div><p class="note" style="margin:4px 0 0">While speaking, the tongue, lips and jaw move, and the phonetic symbols of the current sound appear below (the same picture as Episode 6's "phonetic symbols and the tongue").</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="box key">
+    <h3>For first-time readers — this page in three lines</h3>
+    <ol class="three">
+      <li><b>What:</b> A small neural network trained to predict the "noise itself" mixed into noisy signals. Starting from pure noise, it recovers the vowel waveforms of the three characters one step at a time. Then we settle the final voices of the three characters and make a checklist.</li>
+      <li><b>Why it matters:</b> Many of today's image and sound generative AIs are built on this "removing noise" process (diffusion models). Understanding it lets you judge why it is slow and why it can spit back training material verbatim.</li>
+      <li><b>In practice:</b> Our diffusion model is for principle experiments. The final voices were settled by adding a "human-likeness knob" to the rule-based synthesizer from Episode 6, and we show the numbers behind that reason.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">You don't need to know code or equations. A pretrained model comes with the page, so pressing the button generates sound from noise right away.</p>
+    <details><summary>Glossary of the English abbreviations on this page</summary>
+      <p style="margin:0">DDPM (denoising diffusion probabilistic model) · DDIM (diffusion sampling that skips steps) · SNR (signal-to-noise ratio) · DTW (dynamic time warping, Episode 2) · MFCC (mel-frequency cepstral coefficients, Episode 1) · TTS (text to speech)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Listening and speaking, a look <span class="badge">Speaking-side episode (series finale)</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Listening — hearing sound and understanding it</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Listen to and judge the results with the checklist (pitch, word intelligibility, identifying who it is from the voice alone).</p></div></div>
+    <div class="side speak"><h4>Speaking — making sound and talking</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> Through a diffusion model that recovers the sound's periodic structure from noise, we settle the final voices of Haru, Sia and Moa.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> The listening tool from the first episode grades the final voices of the last episode.</p></div>
+</section>
+
+<section id="why">
+  <h2>Why start from noise</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> In Episode 7, GANs were a contest, so training was unstable, and autoregressive networks made samples one at a time, so they were slow. Diffusion models take a different path. They learn only "how to remove a little noise" and repeat it many times.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b> I follow removing noise, but why does a voice appear in the spot where noise was removed?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Good question. Because the network learned to remove noise "in the direction of voice." Today we look at what that learning remembers and what it makes up. It may feel unfamiliar at first, so feel free to pause at each step.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>The big picture — the order we build today</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① Re-examine the noise schedule → ② network that predicts noise → ③ going backward one step at a time → ④ conditioning on speaker and vowel → ⑤ reducing step count → ⑥ the memorization problem → ⑦ settling the final voices → ⑧ the checklist</p>
+    <p style="margin-bottom:0">Today builds on Episode 5's <b>Gaussian random numbers and the diffusion forward process</b>, Episode 7's <b>neural network training, voice space and speaker similarity</b>, Episode 2's <b>DTW</b>, and Episode 6's <b>rule-based TTS</b>.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Step contents">
+    <b>Today's steps</b>
+    <ol>
+      <li><a href="#s1">The noise schedule — re-examining the forward process</a></li>
+      <li><a href="#s2">The network that predicts noise</a></li>
+      <li><a href="#s3">Going backward one step at a time</a></li>
+      <li><a href="#s4">Whose vowel? — conditioning</a></li>
+      <li><a href="#s5">Reducing step count</a></li>
+      <li><a href="#s6">The memorization problem</a></li>
+      <li><a href="#s7">Final voices — the human-likeness knob</a></li>
+      <li><a href="#s8">Checklist — pitch, intelligibility, resemblance</a></li>
+    </ol>
+    <a href="#voice">→ The final voices of the three characters</a> · <a href="#links">→ Read more at ahnboat.xyz</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Step 1</span><span class="badge">Method: diffusion forward process (DDPM)</span><span class="badge">Connects to Episode 5, step 8</span>
+  <h2>The noise schedule — re-examining the forward process</h2>
+  <p>The Doctor asks: "To run it backward, don't we first need to know exactly how the noise was mixed in forward?" The diffusion forward process mixes noise according to a fixed schedule (β). The material today is not a sentence but <b>one period of a vowel</b>: the waveform of Haru, Sia and Moa making a, e, i, o, u, sampled at 48 points for one opening and closing of the vocal folds.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this schedule</h4>
+      <p>Problem: running backward starts from pure noise. But if the forward process still keeps a lot of the original signal at its last step, the starting point (pure noise) and the end of the forward process do not match.</p>
+      <p>Solution: with DiffWave's default schedule (β end 0.05), the original signal still remains at √ᾱ = 0.53 even after 50 steps. DiffWave has a strong condition, the mel spectrogram, so that's fine. Our toy's only condition is the "character and vowel label," which is weak, so we raised the β end to 0.2 so only 0.07 remains at the end.</p>
+      <p><b>Simply put:</b> to retrace the path back, the starting point really has to be the same place as the end of the map.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">After 25 steps, how much of the original sound remains?</p></div>
+      <p class="note" style="margin:0">In school math terms: cumulative products (sequences), the Pythagorean theorem</p>
+      <div class="eq">x_t = √ᾱ_t × x₀ + √(1 − ᾱ_t) × ε, &nbsp; ᾱ_t = (1 − β₁)(1 − β₂)…(1 − β_t)</div>
+      <table>
+        <tr><td>x₀, x_t</td><td>original period, the period mixed over t steps.</td></tr>
+        <tr><td>ε (epsilon)</td><td>Gaussian noise with mean 0 and standard deviation 1 (Box-Muller, Episode 5).</td></tr>
+        <tr><td>β_t (beta)</td><td>the share of noise mixed in at step t, rising evenly from 0.0001 to 0.2.</td></tr>
+        <tr><td>ᾱ_t (alpha-bar)</td><td>the share of the original signal that survives t steps (the cumulative product of 1 − β).</td></tr>
+      </table>
+      <div class="calc"><p><b>Try the numbers</b> With this page's schedule ᾱ₂₅ = 0.281 → share of original √0.281 = <b>0.53</b>, share of noise √0.719 = 0.85. The squares add to 0.281 + 0.719 = 1, so the overall signal power stays the same.</p>
+        <p>SNR = 10 log₁₀(0.281 ÷ 0.719) ≈ <b>−4.1 dB</b>. The DiffWave default schedule at the same 25 steps has ᾱ = 0.733, SNR +4.4 dB. At 50 steps, this page's end is −23.3 dB and DiffWave's is −4.1 dB.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So the shares are chosen so that their squares add to 1.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> this is like dropping ink one drop at a time until the writing can no longer be seen. You decide in advance how much each drop is (β) and how many drops there are.</div>
+    <div><b>In voice production</b> the schedule strongly affects model quality. If too much signal remains at the end, generation skews one way; if noise takes over too quickly, the earlier steps are wasted.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Move the step t and compare the two schedules. Check by ear with "Listen to the mixed sound".</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> DiffWave is also 50 steps, and so are we! Same step count, so the end must match!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> Change the schedule at t = 50 and see where the grey curve ends.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Mixed period (left) and share of the original signal remaining (right)</h4>
+    <canvas id="fwCv" width="900" height="300" aria-label="Mixed period and schedule curves of the diffusion forward process"></canvas>
+    <div class="slid"><span>Step t</span><input type="range" id="fwT" min="0" max="50" step="1" value="25" aria-label="Step t"><b id="fwTo">25</b></div>
+    <div class="ctl"><span>Character</span><button data-fwc="0">Haru</button><button data-fwc="1" class="on">Sia</button><button data-fwc="2">Moa</button><span>Schedule</span><button data-fws="ours" class="on">This page (β end 0.2)</button><button data-fws="dw">DiffWave default (0.05)</button><button id="fwPlay">Listen to the mixed sound</button></div>
+    <div class="out" id="fwOut"></div>
+  </div>
+  <p><b>Solution.</b> In this page's schedule, the original signal and the noise reach similar strength around t = 25 (SNR −4dB), and at t = 50 only 0.07 of the original remains, so to the ear it's almost just "shhh." DiffWave's default schedule still has SNR −4dB at the end of 50 steps, so the vowel is audible. Even with the same number of steps, the end result is entirely different depending on the schedule. The number we saw in Part 5 step 8 (+4dB at t = 25) is the value for DiffWave's default schedule.</p>
+  <p class="limit">Limits of this step: the forward process is the easy direction, just computation. To go backward you have to know which part of the mixed signal is noise, and the network has to learn that.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>beta = np.linspace(1e-4, 0.2, 50); abar = np.cumprod(1 - beta)
+xt = np.sqrt(abar[t-1]) * x0 + np.sqrt(1 - abar[t-1]) * np.random.randn(48)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Check question. As ᾱ_t approaches 0, what does x_t become?</div>
+    <div class="opts"><button>almost the same as the original period</button><button>almost pure noise</button><button>the sound becomes 0</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>As the noise ratio grows, the original signal's share √ᾱ approaches 0 and the noise share approaches 1. The strength itself stays the same.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Step 2</span><span class="badge">Method: training by predicting noise (DDPM objective)</span><span class="badge">Connects to Step 4 of Lesson 7</span>
+  <h2>A neural network that predicts noise</h2>
+  <p>The Doctor asks: "Should we show the mixed cycle and ask for the original cycle, or ask it to predict the mixed noise?" DDPM (2020) chose the <b>noise</b> side. Training is simple. Pick a sample, pick a step t at random, mix noise ε into it, show the network the result, and reduce the gap between its predicted noise ε̂ and the true ε.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: In Lesson 7, GANs had two networks competing, so training wobbled, and a loss number alone made it hard to tell whether learning was going well.</p>
+      <p>Fix: Predicting noise is a plain regression problem where the correct answer (the noise you mixed in) is always clear. When the loss goes down, learning is really happening. And since one network handles every step t, we also tell it "which step are we on now."</p>
+      <p><b>In plain terms:</b> you practice drawing only the smudge from a smudged photo. Once you know the smudge, you just subtract it.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How is the loss calculated?</p></div>
+      <p class="note" style="margin:0">In school-math terms: the mean of squared errors (variance)</p>
+      <div class="eq">Loss = the mean of (ε − ε̂(x_t, t, condition))²</div>
+      <table>
+        <tr><td>ε</td><td>The 48 points of noise actually mixed in.</td></tr>
+        <tr><td>ε̂ (epsilon hat)</td><td>The noise the network predicts. Input: 48 points of the mixed cycle + 8 condition slots + 8 step slots = 64 slots.</td></tr>
+        <tr><td>condition</td><td>3 character slots + 5 vowel slots (only the matching slot is 1). More in Step 4.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> Just two points: ε = (0.5, −1.0), ε̂ = (0.3, −0.6) → difference (0.2, −0.4) → squares 0.04, 0.16 → mean <b>0.10</b>.</p>
+        <p>If you know nothing and always answer 0, the loss is <b>1</b>, the variance of the noise. The final loss of the pretrained model is 0.085.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">How far it drops below 1 is the measure of skill.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> many features like a smartphone camera's night mode or noise reduction are built with similar regression training.</div>
+    <div><b>In sound work</b> the training loss of a diffusion model differs in size at each step t (at small t there is little noise, so it is hard to predict). So we compare loss numbers only within the same settings.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Train a small network (64 hidden units) directly for 40 passes on 360 clips. The gray curve is a model pretrained for 250 passes on 3,282 clips (256 hidden units).</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> A loss of 0.2 means 80% right! Almost there!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> On the right, compare the cycles the two models make against the training average. See how the loss gap shows up in shape.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Loss curves (left) and each model's 'a' cycle of Sia from noise (right)</h4>
+    <canvas id="trCv" width="900" height="300" aria-label="Loss curve of noise-prediction training"></canvas>
+    <div class="ctl"><button id="trRun">Direct training (360 clips × 40 passes, about a second)</button></div>
+    <div class="out" id="trOut"></div>
+  </div>
+  <p><b>Reading.</b> The small directly-trained model's loss drops from near 1 to about 0.25 in roughly a second. Its cycle still differs noticeably from the training average (distance about 0.9). The pretrained model, with loss 0.085, makes a cycle much closer to the average (distance about 0.5; even individual clips differ from the average by 0.2 to 0.3 because of breath noise). A loss of 0.2 doesn't mean "80% right" but "missing 0.2 of the variance of 1." That leftover error piles up over 50 steps and smears the shape.</p>
+  <p class="limit">Limit of this step: we learned to predict noise, but have not yet shown what to build from pure noise.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>t = rng.integers(1, 51, B); eps = rng.standard_normal((B, 48))
+xt = np.sqrt(abar[t-1])[:, None] * x0 + np.sqrt(1 - abar[t-1])[:, None] * eps
+loss = np.mean((net(xt, cond, t) - eps) ** 2)        # tools/diffusion_toy.py train()</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Check question: What does this network predict?</div>
+    <div class="opts"><button>The mixed-in noise</button><button>The character name</button><button>The next sample</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>It predicts the noise ε in the mixed cycle. Predicting the next sample is the autoregressive method from Lesson 7.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Step 3</span><span class="badge">Method: reverse sampling (DDPM)</span>
+  <h2>Step back one at a time</h2>
+  <p>The Doctor asks: "If we can predict the noise, why not subtract it all at once from pure noise and be done?" Subtracting in one go yields only a blurry average shape. So we subtract only <b>part</b> of the predicted noise, add a tiny bit of fresh noise back, and predict again at the next step. We repeat this 50 times.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: At t = 50 the noise is about fourteen times larger than the original signal. The predicted noise there is "the average of likely possibilities," so subtracting it at once gives a featureless average cycle.</p>
+      <p>Fix: Subtract a little, look again, and at the next step the signal is a bit clearer, so the network predicts more specifically. The small noise added at each step sends the path down a different route each time, so even under the same condition you get slightly different cycles.</p>
+      <p><b>In plain terms:</b> instead of running across foggy ground in one go, you take a few steps, look around again, and repeat.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How much do we subtract per step?</p></div>
+      <p class="note" style="margin:0">In school-math terms: linear expressions, the recurrence</p>
+      <div class="eq">x_{t−1} = (x_t − β_t ÷ √(1 − ᾱ_t) × ε̂) ÷ √(1 − β_t) + σ_t × z</div>
+      <table>
+        <tr><td>ε̂</td><td>The noise the network predicts now.</td></tr>
+        <tr><td>β_t ÷ √(1 − ᾱ_t)</td><td>The fraction subtracted this step.</td></tr>
+        <tr><td>σ_t × z</td><td>A small fresh noise added (z is a normal random number). No noise is added at the last step.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> t = 50 (β = 0.2, ᾱ = 0.0046), one point x = 1.0, predicted ε̂ = 0.9: subtraction fraction 0.2 ÷ √0.9954 = 0.200 → 1.0 − 0.200 × 0.9 = 0.820 → ÷ √0.8 = <b>0.916</b>.</p>
+        <p>Then add a random draw scaled by σ₅₀ ≈ 0.447. In the first steps the fresh noise is large too, so the paths split widely.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Subtract, shuffle a little, predict again. Then do it 50 times.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> it's like a sculptor carving a stone a little at a time and looking again each time. Carve it all at once and you fail.</div>
+    <div><b>In sound work</b> DiffWave runs these 50 steps at once over the entire waveform of tens of thousands of samples. That's faster than WaveNet, which makes samples one at a time, but slower than GAN vocoders because the network runs 50 times.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Pick a character and a vowel, then press "start from noise." As the 50 steps run, the boxes below keep a snapshot every 10 steps.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Noise is different every time, so the result will be a mess and different every time!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> Press it three times. See whether the final shape is the same each time, or whether it's "a different cycle of the same vowel."</p></div>
+  </div>
+  <div class="panel">
+    <h4>From noise to cycle — 50 steps</h4>
+    <canvas id="rvCv" width="900" height="330" aria-label="Animation of recovering a cycle from noise through reverse sampling"></canvas>
+    <div class="ctl"><span>Character</span><button data-rvc="0">Haru</button><button data-rvc="1" class="on">Sia</button><button data-rvc="2">Moa</button><span>Vowel</span><button data-rvv="0" class="on">ah</button><button data-rvv="1">eh</button><button data-rvv="2">ee</button><button data-rvv="3">oh</button><button data-rvv="4">oo</button></div>
+    <div class="ctl"><button id="rvRun">Start from noise</button><button id="rvPlay">Listen to the current shape</button></div>
+    <div class="out" id="rvOut"></div>
+  </div>
+  <p><b>Reading.</b> Through about the first 20 steps it looks like noise. Once t drops below 20 the big shape of the cycle suddenly appears, and over the last 10 steps the fine ripples (higher harmonics) are smoothed. Press it several times and the final shape differs slightly each time, yet each is a cycle of the same vowel. Even real voices vary slightly from cycle to cycle, so this variation is a feature, not a flaw.</p>
+  <p class="limit">Limit of this step: one vowel's cycle is just 48 points. The real DiffWave generates the whole sentence waveform (tens of thousands of points) at once, conditioned on a mel spectrogram.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>for t in range(50, 0, -1):
+    e = net(x, cond, t)
+    x = (x - beta[t-1] / np.sqrt(1 - abar[t-1]) * e) / np.sqrt(1 - beta[t-1])
+    if t > 1: x += sigma[t-1] * rng.standard_normal(48)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Check question: Why add a small noise back at each reverse step?</div>
+    <div class="opts"><button>To make the sound louder</button><button>To make the computation faster</button><button>To take a different path each time and get different results</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Thanks to the fresh noise, several different cycles can come out under the same condition.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Step 4</span><span class="badge">Method: conditional generation</span><span class="badge">Connects to one-hot in Lesson 3</span>
+  <h2>Which voice, which vowel? — attaching a condition</h2>
+  <p>The Doctor asks: "If you want the 'Moa's ee' out of noise, what should you tell the network?" We attach a <b>condition</b> to the network input. DiffWave attached a mel spectrogram; we attached a name tag made of 3 character slots and 5 vowel slots. Start from the same noise, and a different tag gives a different cycle.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: Without a condition, the network makes any plausible sound from the whole set (three characters × five vowels). You can't choose the voice you want.</p>
+      <p>Fix: During training, show each sample together with its tag, and the network learns "noise removal for this tag." At generation time, just change the tag.</p>
+      <p><b>In plain terms:</b> it's like telling someone walking in fog "head toward Moa's house" to give a destination.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How does the tag go into the network as numbers?</p></div>
+      <p class="note" style="margin:0">In school-math terms: vectors, linear expressions</p>
+      <div class="eq">Condition = (Haru, Sia, Moa | a, e, i, o, u) with only the matching slot set to 1</div>
+      <table>
+        <tr><td>Moa·i</td><td>(0, 0, 1 | 0, 0, 1, 0, 0)</td></tr>
+        <tr><td>Input slot count</td><td>Cycle 48 + condition 8 + step 8 = 64</td></tr>
+        <tr><td>Number of weights</td><td>64 × 256 + 256 + 256 × 48 + 48</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> Number of weights = 16,384 + 256 + 12,288 + 48 = <b>28,976</b>. Larger than the autoregressive network of Lesson 7, but about 1% of DiffWave (about 2.5 million).</p>
+        <p>A 1 in a condition slot adds that slot's 256 weights into the hidden layer. In effect, each tag shifts the starting point a little.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">It's the same way Lesson 3 marked the correct vowel with a 1.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> telling an image generator "a cat" in words is a condition. The text is turned into a numeric vector and fed in the same way.</div>
+    <div><b>In sound work</b> the stronger the condition (the more information, like a mel spectrogram), the more the desired sound comes out even with few steps and a small model. Weak conditions like a name tag give more scattered results.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Change character and vowel and make 8 of each. On the right is the harmonic strength (from Lesson 1's spectrum). Then listen to 'a' from the recovered cycle.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> With a name tag attached, you get exactly the character you want, 100%!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> Try several times with Sia and Moa. Are the vowel and character numbers equally good?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Eight cycles of the requested condition (left) and their harmonic strengths (right)</h4>
+    <canvas id="cdCv" width="900" height="300" aria-label="Comparison of conditional generation results and harmonics"></canvas>
+    <div class="ctl"><span>Character</span><button data-cdc="0" class="on">Haru</button><button data-cdc="1">Sia</button><button data-cdc="2">Moa</button><span>Vowel</span><button data-cdv="0" class="on">ah</button><button data-cdv="1">eh</button><button data-cdv="2">ee</button><button data-cdv="3">oh</button><button data-cdv="4">oo</button></div>
+    <div class="ctl"><button id="cdRun">Make 8</button><button id="cdPlay">Listen to the cycle recovered from noise</button><button id="cdRule">Listen to the same vowel from the rule synthesizer</button></div>
+    <div class="out" id="cdOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI judgment corner — when you hear "attach a name tag and you get the voice you want"</h4>
+    <p style="margin:0">On 300 pre-checked samples, the vowel was right 98% of the time but the character only 80%. The question to ask: "Was there still a cue for telling characters apart?" We stretched the cycle to 48 points and scaled it (height information got lost) and matched the loudness (magnitude information got lost). The cues left are the formant ratio and brightness, and Sia (1.00) and Moa (0.95) have close formant ratios. Looking at the result numbers, suspect "we erased the cues when making the training data" before "the model failed to learn."</p>
+  </div>
+  <p><b>Reading.</b> The vowel is almost always right, since vowels differ a lot in formants (mouth shape), so their cycle shapes are clearly distinct. Haru is the most often right on the character, and Sia and Moa occasionally swap. Listening, the 'a' from the recovered cycle sounds close to the rule synthesizer's 'a' but a bit rougher. Each cycle was made separately and joined, so the shape differences between cycles are larger than in reality.</p>
+  <p class="limit">Limit of this step: we set the height (cycle length) ourselves and stretched it. To learn height too, you need to handle the whole waveform, not single cycles.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>c = np.zeros(8); c[char_id] = 1; c[3 + vowel_id] = 1
+inp = np.concatenate([xt, c, temb(t)])               # 48 + 8 + 8 = 64 slots</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Check question: The main reason our model gets vowels right more often than characters?</div>
+    <div class="opts"><button>There are more vowel slots</button><button>Vowel cycle shapes differ a lot, while the character cues (height, loudness) were erased when making the training data</button><button>It trained less</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>By stretching to 48 points and matching loudness, the cues for telling characters apart were reduced.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">Step 5</span><span class="badge">Method: skipping steps (DDIM)</span>
+  <h2>Reducing the number of steps</h2>
+  <p>The Doctor asks: "If we need 50 network passes to get one bit of sound, isn't that too slow for real-time conversation?" DDIM (2021) kept the same network and proposed a way to <b>skip steps</b>. Estimate the original cycle first from the predicted noise ("it probably looked like this"), then drop down a few steps directly.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: The method in Step 3 adds fresh noise at each step, so the math doesn't work if you skip steps.</p>
+      <p>Fix: Use a deterministic update that adds no fresh noise, and you can step only through 10 or 5 of the 50 steps. No retraining needed. The DiffWave paper also offered a 6-step schedule for fast generation.</p>
+      <p><b>In plain terms:</b> instead of taking the stairs one step at a time, you guess roughly where the floor below is and jump down several steps.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How do you go down several steps at once?</p></div>
+      <p class="note" style="margin:0">In school-math terms: solving a linear equation (solve the Step 1 formula for x₀)</p>
+      <div class="eq">x̂₀ = (x_t − √(1 − ᾱ_t) × ε̂) ÷ √ᾱ_t, &nbsp; x_s = √ᾱ_s × x̂₀ + √(1 − ᾱ_s) × ε̂</div>
+      <table>
+        <tr><td>x̂₀</td><td>The "original cycle" estimate obtained by solving backward from the predicted noise.</td></tr>
+        <tr><td>s</td><td>The next step to take (smaller than t). With 5 steps: 50 → 38 → 26 → 13 → 1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> t = 50 (ᾱ = 0.0046), x = 1.0, ε̂ = 0.9: x̂₀ = (1.0 − 0.998 × 0.9) ÷ 0.068 ≈ <b>1.50</b>.</p>
+        <p>Jump straight to s = 38 (ᾱ = 0.048): x = 0.22 × 1.50 + 0.976 × 0.9 ≈ <b>1.21</b>. One network pass covered 12 steps.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So it's solving the Step 1 formula in reverse.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> the "fast mode" of an image generation service usually just reduces the step count. Faster, but the fine details are a little less polished.</div>
+    <div><b>In sound work</b> the step count is a dial trading speed against quality. How far you can cut it has to be measured directly for each model and schedule.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Let's change the step count and make 4 clips each of three characters × five vowels, 60 in all. Compare the match rate and the time.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> With 2 steps it's 25 times faster, so 2 steps is the best!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> Press the 2-step button too. Don't look only at the bars; look at the orange dots (distance to the training data) as well.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Match rate and distance to the training data by step count</h4>
+    <canvas id="stCv" width="900" height="300" aria-label="Bar chart comparing quality by step count"></canvas>
+    <div class="ctl"><button data-st="50">50 steps (default)</button><button data-st="25">25 steps</button><button data-st="10">10 steps</button><button data-st="5">5 steps</button><button data-st="2">2 steps</button></div>
+    <div class="out" id="stOut"></div>
+  </div>
+  <p><b>Reading.</b> On 300 pre-checked samples, 50 steps gives 82%, while 10 and 5 steps drop only slightly to around 77%. Running the network 5 times instead of 50 is 10 times faster. But at 2 steps it falls to 45%, and the distance to the training data jumps to 1.8, so the cycle shape falls apart. There is a range where reduction is fine, and you have to measure where it ends.</p>
+  <p class="limit">Limit of this step: there are better ways to cut steps (learned schedules, distillation), but here we looked only at the simplest skipping method.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>x0 = (x - np.sqrt(1 - abar[t-1]) * e) / np.sqrt(abar[t-1])
+x = np.sqrt(abar[s-1]) * x0 + np.sqrt(1 - abar[s-1]) * e      # sample(..., steps=5)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Check question: When skipping steps, what does the network do?</div>
+    <div class="opts"><button>It is reused as is without retraining</button><button>It must be retrained for each step count</button><button>Not needed</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>It uses the same noise-prediction network; only the update arithmetic changes.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">Step 6</span><span class="badge">Method: checking for memorization with nearest-neighbor distance</span><span class="badge">Connects to copyright and privacy</span>
+  <h2>The problem of memorizing</h2>
+  <p>The Doctor asks: "What would a model that has learned noise prediction <b>perfectly</b> make?" Surprisingly, it copies the training data exactly. With a finite training set, perfect noise prediction amounts to "pulling toward the nearest training sample." Indeed, one study (Carlini et al. 2023) extracted training images almost verbatim from a large image diffusion model.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why do this check?</h4>
+      <p>Problem: if a model trained on people's voice recordings reproduces a person's voice exactly, it raises copyright, portrait-right, and privacy issues. A low loss alone isn't enough.</p>
+      <p>Fix: For each output, measure the distance to the closest training sample and compare it with the distances among the training samples themselves. If it's much closer than those, suspect copying. Our training data is all code-made sound, so there's no concern, but the checking method is the same.</p>
+      <p><b>In plain terms:</b> it's a plagiarism check that compares a student's answers sentence by sentence against the textbook.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Why would a perfect model copy?</p></div>
+      <p class="note" style="margin:0">In school-math terms: exponential functions, weighted averages</p>
+      <div class="eq">x̂₀ = Σ weightᵢ × trainᵢ, &nbsp; weightᵢ ∝ exp(−(x_t − √ᾱ × trainᵢ)² ÷ (2(1 − ᾱ)))</div>
+      <table>
+        <tr><td>weightᵢ</td><td>How likely it is that the current x_t came from training sample i. The closer, the larger.</td></tr>
+        <tr><td>x̂₀</td><td>The perfect model's "original cycle" estimate = the weighted average of the training samples.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> Two training samples at 1 and −1, ᾱ = 0.5, x_t = 0.5: squared distances (0.5 − 0.707)² = 0.043, (0.5 + 0.707)² = 1.457 → exp(−0.043) = 0.958, exp(−1.457) = 0.233 → weights <b>0.80 : 0.20</b> → x̂₀ = 0.61.</p>
+        <p>As t gets smaller, 1 − ᾱ shrinks, so the exponent grows and the weight piles onto the nearest sample. At the end, one training sample remains as is.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So the more perfect it is, the less it can invent anything new. That's surprising.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> a student who memorized only the exam questions solves those perfectly but can't solve new ones. For generative models, "outputting what was memorized as is" is the danger.</div>
+    <div><b>In sound work</b> before releasing a voice model, the basics are to check the similarity between outputs and training recordings and to keep a record of the source and consent for the training data.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Let's compare a model that has perfectly memorized the training data (an ideal noise predictor computed analytically) with our network. If the bars pile up at 0 on the left, that's copying.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> The perfect model is obviously the best! Distance 0 to the training data means perfect quality!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> Is distance 0 quality or copying? See which side of the orange line (the distance among training samples) our network sits on.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Distance from each generated cycle to its nearest training sample</h4>
+    <canvas id="mmCv" width="900" height="330" aria-label="Memorization check distance bar chart"></canvas>
+    <div class="ctl"><button data-mm="i15">Perfectly memorized model · 15 training clips</button><button data-mm="i360">Perfectly memorized model · 360 training clips</button><button data-mm="net">Our network</button></div>
+    <div class="out" id="mmOut"></div>
+  </div>
+  <p><b>Reading.</b> The perfectly memorized model clusters near distance 0 whether there are 15 or 360 training clips. All 30 are copies of one of the training clips. Our network averages about 0.2, which is farther than the distance among training clips (0.08). It doesn't copy, but it makes new cycles slightly less accurate than the training data. The lesson of this experiment: a generative model's ability to create "something new" comes from its imperfection. When there are very few training clips and the model is very large, the network also finds it easier to memorize.</p>
+  <p class="limit">Limit of this step: a single distance can't catch every copy. Copies that are slightly delayed or only different in loudness may appear far away by this measure.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>w = softmax(-((xt - np.sqrt(ab) * Xs) ** 2).sum(1) / (2 * (1 - ab)))
+x0_hat = w @ Xs                                       # tools/diffusion_toy.py ideal_eps()
+nn = np.sqrt(((gen[:, None] - Xs[None]) ** 2).mean(2)).min(1)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Check question: If the distance between a generated sample and the training data is much smaller than the distance among the training samples themselves?</div>
+    <div class="opts"><button>It is clear proof of very high quality</button><button>It means the model is small</button><button>You should suspect the model copied the training data</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>A newly made sample should naturally sit about as far from the training data as the training samples sit from each other.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">Step 7</span><span class="badge">Setting: voice_design.json v5</span><span class="badge">Connects to Lessons 5, 6, and 7</span>
+  <h2>Final voices — the human-feel dials</h2>
+  <p>The Doctor says: "Now it's time to decide. What should the final voices of Haru, Sia, and Moa be?" As we saw in Steps 4–6, our diffusion model can't go beyond the training material (the rule-based voice) and only handles a single vowel cycle. So the final voices are set on the <b>Lesson 6 rule-based TTS + Lesson 7 voice-space coordinates</b>, plus <b>three human-feel dials</b> that fix the "mechanical" quality noted at the end of Lesson 6.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: a rule-based voice vibrates its vocal cords at exactly the same interval and strength every time, so it sounds like a machine. Real vocal cords vary slightly in length and strength from cycle to cycle, and the pitch drifts slowly.</p>
+      <p>Fix: use the normal random numbers from Lesson 5 to add ① cycle-length wobble (jitter), ② cycle-strength wobble (shimmer), and ③ slow pitch wobble (noise smoothed over a 0.2-second span). This carries over the "small cycle-to-cycle differences are a feature" idea from Step 3 into a dial. The values are set below the thresholds the voice-analysis tool Praat treats as pathological.</p>
+      <p><b>In plain terms:</b> it's adding the faint tremor of a human hand to the beat of a metronome.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How much wobble is 0.6% jitter?</p></div>
+      <p class="note" style="margin:0">In school-math terms: normal distribution, standard deviation, mean</p>
+      <div class="eq">Local jitter = mean of |T₁ − T₂| ÷ mean of T ≈ 1.13 × σ</div>
+      <table>
+        <tr><td>T₁, T₂</td><td>The lengths of two adjacent cycles.</td></tr>
+        <tr><td>sigma (sigma)</td><td>The standard deviation (as a ratio) of the normal random numbers that wobble the cycle length. Haru: 0.006.</td></tr>
+        <tr><td>1.13</td><td>The mean absolute difference of two independent normal values = σ × √2 × √(2/π) ≈ 1.128σ.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> One cycle of Haru (250 Hz) is 4 ms. With σ = 0.006, each cycle wobbles about 0.024 ms, and local jitter is 1.128 × 0.6% ≈ <b>0.68%</b>. Smaller than Praat's 1.04% threshold.</p>
+        <p>Shimmer uses the same formula: Haru 2.8% → 3.16%, Sia 2.2% → 2.48%, Moa 3.2% → <b>3.61%</b>. Below the 3.81% threshold.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Even this tiny wobble is something the ear catches.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> ENT clinics measure jitter and shimmer in voice tests. If the values are too high, the voice sounds rough or hoarse.</div>
+    <div><b>In sound work</b> earlier rule-based synthesizers also added this kind of wobble for naturalness. Adding too much makes the voice sound old or ill, so it's tuned within a normal range to fit the character.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Type a sentence, pick a character, and alternate between v4 (no dials) and v5 (final). The graph is the pitch line.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Adding wobble lowers accuracy, which is a loss! Straight and flat is best!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> Listen to a long sentence with Moa. The difference is most audible on vowels that drag at the end.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Pitch lines of v4 and v5 (final)</h4>
+    <canvas id="fvCv" width="900" height="260" aria-label="Comparison of pitch lines of the final voice"></canvas>
+    <input id="fvText" type="text" value="오늘부터 이 목소리로 여러분을 만나요. 반가워요!" aria-label="Sentence to say">
+    <div class="ctl"><span>Character</span><button data-fv="haru" class="on">Haru</button><button data-fv="sia">Sia</button><button data-fv="moa">Moa</button><button id="fvMake">Make again</button><button id="fvA">Listen to v4</button><button id="fvB">Listen to v5 (final)</button></div>
+    <div class="out" id="fvOut"></div>
+  </div>
+  <p><b>Reading.</b> On the pitch line, v5 drifts gently up and down around v4 (slow wobble). The per-cycle wobble (jitter and shimmer) is too fast to see in the graph, but on a long-held vowel it makes the sound less of a flat "beep" and less rigid. The dial values are tuned to each character's personality: Sia gets the least (clarity), Haru the most pitch drift (liveliness), and Moa a little more loudness wobble (softness and shyness).</p>
+  <p class="limit">Limit of this step: even with the human-feel dials, the sound quality of a rule-based synthesizer doesn't reach the level of human recordings. Going beyond that is the job of the next stage: training a large neural TTS on consented recordings or on a large amount of synthetic material made with these voices.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>v = load_voices()["haru"]            # voices/voice_design.json v5 (jitter, shimmer, drift included)
+y, info = speak("Starting today, I'll meet you with this voice.", v, sr=22050)   # tools/voice_tts.py</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Check question: What does jitter measure the wobble of?</div>
+    <div class="opts"><button>Loudness</button><button>The length of adjacent cycles</button><button>Speaking rate</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Jitter is the wobble of cycle length; shimmer is the wobble of cycle strength.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">Step 8</span><span class="badge">Method: checklist (pitch distribution, DTW word recognition, speaker similarity)</span><span class="badge">Connects to Lessons 2 and 7</span>
+  <h2>Checklist — pitch, intelligibility, similarity</h2>
+  <p>The Doctor asks: "What should we check before we call a voice 'finished'?" We confirm three things with numbers. ① Are the pitches of the three people separated as designed, without overlap? ② Can we understand words when another character's voice is used as the template, i.e., is the pronunciation clear enough? ③ Are the three people distinguishable from each other? We also honestly note what cannot be verified with numbers, including whether a voice resembles a real person.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why do this check?</h4>
+      <p>Problem: the ear of the person who made it is lenient toward their own result. "It sounds fine" alone can't be offered to others.</p>
+      <p>Fix: check with the tools learned in this series. Pitch uses the autocorrelation from Lesson 1, intelligibility uses MFCC + DTW from Lesson 2, and distinguishability uses speaker similarity from Lesson 7. Whisper scoring from Lesson 4 would also work, but it's too heavy to run on the page, so only the method is noted in the notebook.</p>
+      <p><b>In plain terms:</b> it's like ticking off each item on a shipping inspection sheet before a new product goes out.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">What does the box in a box plot mean?</p></div>
+      <p class="note" style="margin:0">In school math terms: quartiles, percentiles</p>
+      <div class="eq">Box = 1st quartile (25%) to 3rd quartile (75%); middle line = median (50%)</div>
+      <table>
+        <tr><td>median</td><td>the middle value when the heights are lined up in order.</td></tr>
+        <tr><td>box width</td><td>the range holding the middle half of the values. The wider the pitch range, the wider the box.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers.</b> If the pitch values are 200, 210, 220, 230, 240, the median is <b>220</b>. The 25% position (between the 1st and 2nd values) is 210, and the 75% position is 230, so the box width is 20 Hz.</p>
+        <p>Repository check sheet (5 sentences each): Haru 239–267 Hz (width 28), Sia 225–235 Hz (width 10), Moa 195–205 Hz (width 10). The three boxes don't overlap.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">My box is the widest! The pitch range slider is still at 0.25!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b>, navigation and announcement voices are also chosen after word-recognition scores and listening tests across several devices.</div>
+    <div><b>In sound work</b>, the standard practice is to run a human listening test (MOS) alongside numeric checks. This series did not run a listening test, so it does not claim any naturalness score.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Press "Run check" and this page will synthesize 9 sentences and 30 words with v5 and check them.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> If it gets all 30 words right, that means people understand it 100%, right?</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> Look at what the baseline is. It's compared against the same synthesizer saying the same words. Human ears are a different question.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Final voice check sheet</h4>
+    <canvas id="ckCv" width="900" height="300" aria-label="Pitch distribution of the final voices and word-recognition results"></canvas>
+    <div class="ctl"><button id="ckRun">Run check (a few seconds)</button></div>
+    <div class="out" id="ckOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI judgment corner: when you hear "This voice doesn't resemble any real person"</h4>
+    <p style="margin:0">Ask: "Compared with whom?" To prove a voice doesn't resemble someone, you'd need a recording to compare against, and you can't compare with everyone in the world. This series didn't compare against any real person, because its principle is not to use anyone else's recordings. Instead, it did what it could: ① recorded the full creation process (parameter values and code) in the repository. ② did not use any human recording as training material. ③ used the reference video only to set the mood in words, and did not analyze its sound. The honest phrasing is not "doesn't resemble" but "was not taken from any real person's voice."</p>
+  </div>
+  <p><b>Reading.</b> The three people's pitch boxes don't overlap and sit close to the design values (250, 230, 200 Hz). In the repository check, word recognition got all 30 right. Speaker similarity averages 0.74 within the same character and −0.37 across different characters, a clear separation. However, in the 15 utterances that include short sentences, the lowest same-character cell (0.20) fell below the highest different-character cell (0.36), so the edges overlapped. Separation is clearer for longer sentences, as in episode 7. A perfect word-recognition score means "the same synthesizer pronounces consistently," not that humans understand 100%.</p>
+  <p class="limit">Limits of this step: no human listening test (MOS) and no scoring with a large recognizer like Whisper were done. The notebook describes how to run these yourself on your computer.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>f0 = f0_track(y)                                   # tools/voice_check.py
+word, d = recognize(mfcc_seq(test), templates)      # DTW against the other two characters' templates
+json.load(open("voices/final_check.json"))          # repository check sheet</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Check question. What is the most honest thing this series can say about resemblance to real people?</div>
+    <div class="opts"><button>It doesn't resemble anyone</button><button>Similarity 0.1, so it's safe</button><button>No recording of anyone's voice was used, and the creation process is fully recorded</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>It makes no claim about what wasn't compared; it shows what was actually done, as a record.</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>The final voices of the three characters</h2>
+  <p>The v5 voices confirmed in steps 7 and 8 were refined once with values measured from Haru's video (<b>v6</b>), and again with a new reference video (<b>v7</b>) (<a href="../../voices/v7_reference.json">v7_reference.json</a>). The video audio is not in the repository; only the numbers were carried over. The values are in <a href="../../voices/voice_design.json">voice_design.json</a>. In the browser, <code>VK.speak("sentence", VK.VOICES7.haru)</code> (Korean) and <code>VK.speakEn("Hello", VK.VOICES7.haru)</code> (English); in Python, <code>speak("sentence", load_voices()["haru"])</code> and <code>speak_en("Hello", load_voices()["haru"])</code> produce the same voice (<a href="../../voices/README.md">usage</a>). The sounds and values are all CC0.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Character</th><th>Tone</th><th>Pitch · width</th><th>Build · brightness</th><th>Breath amount</th><th>Speed · sentence ending</th><th>Relation to Moa</th></tr>
+    <tr><td style="color:#5f3dc4"><b>Moa</b></td><td>Closest (reference video)</td><td>329Hz · 0.78</td><td>1.49 · 0.00</td><td>0.055</td><td>0.88 · hazy</td><td>Video measurement baseline (median 372 Hz)</td></tr>
+    <tr><td style="color:#0f8f84"><b>Haru</b></td><td>Older tone</td><td>277Hz · 0.45</td><td>1.39 · 0.30</td><td>0.08</td><td>1.12 · crisp falling</td><td>Pitch −3 semitones, build ×0.93</td></tr>
+    <tr><td style="color:#d6336c"><b>Sia</b></td><td>The most mature of the three</td><td>233Hz · 0.40</td><td>1.29 · 0.55</td><td>0.06</td><td>1.00 · clearly falling</td><td>Pitch −6 semitones, build ×0.87</td></tr>
+    <tr><td style="color:#495057"><b>Teacher Jakhwa</b></td><td>Adult teacher</td><td>200Hz · 0.30</td><td>1.18 · 0.75</td><td>0.07</td><td>0.95 · clearly falling</td><td>Pitch −8.6 semitones, build ×0.79</td></tr>
+  </table></div>
+  <p class="note">v7 check (5 Korean sentences each): median pitch Moa 348 · Haru 281 · Sia 235 · Teacher Jakhwa 203 Hz; word recognition Korean 40/40 · English 40/40; identifying who is speaking from voice alone, 18 of 20. The v5 and v6 sounds below are records from that time.</p>
+<div class="clips">
+    <div class="clip" data-src="../../audio/v7/trio_hello_ko.wav" data-label="v7 네 사람의 인사(하루 → 시아 → 모아 → 작화선생 → 하루)"></div>
+    <div class="clip" data-src="../../audio/v7/moa_emotions_ko.wav" data-label="v7 모아의 감정 6가지(기본 → 기쁨 → 놀람 → 슬픔 → 화남 → 속삭임)"></div>
+    <div class="clip" data-src="../../audio/v7/haru_v6_vs_v7.wav" data-label="하루 v6 → v7(같은 문장)"></div>
+    <div class="clip" data-src="../../audio/v7/sia_v6_vs_v7.wav" data-label="시아 v6 → v7"></div>
+    <div class="clip" data-src="../../audio/v7/moa_v6_vs_v7.wav" data-label="모아 v6 → v7"></div>
+    <div class="clip" data-src="../../audio/v6/trio_hello.wav" data-label="v6 세 사람의 인사(하루 영상 기준 당시)"></div>
+    <div class="clip" data-src="../../audio/ep08/trio_hello.wav" data-label="v5 세 사람의 인사(단계 7·8 당시)"></div>
+    <div class="clip" data-src="../../audio/ep08/haru_final.wav" data-label="v5 하루: 안녕하세요! 저는 연구실 조수 하루예요."></div>
+    <div class="clip" data-src="../../audio/ep08/sia_final.wav" data-label="v5 시아: 안녕하세요. 저는 인턴 시아입니다."></div>
+    <div class="clip" data-src="../../audio/ep08/moa_final.wav" data-label="v5 모아: 안녕하세요… 저는 인턴 모아예요."></div>
+    <div class="clip" data-src="../../audio/ep08/haru_v4_vs_v5.wav" data-label="하루 v4 → v5(같은 문장, 사람다움 손잡이 전후)"></div>
+    <div class="clip" data-src="../../audio/ep08/sia_v4_vs_v5.wav" data-label="시아 v4 → v5"></div>
+    <div class="clip" data-src="../../audio/ep08/moa_v4_vs_v5.wav" data-label="모아 v4 → v5"></div>
+    <div class="clip" data-src="../../audio/ep08/sia_reverse.wav" data-label="잡음에서 시아의 '아'로: t = 50, 40, 30, 20, 10, 0"></div>
+    <div class="clip" data-src="../../audio/ep08/haru_diff_aa.wav" data-label="확산 모델이 잡음에서 되찾은 하루의 '아'"></div>
+    <div class="clip" data-src="../../audio/ep08/sia_diff_aa.wav" data-label="확산 모델이 잡음에서 되찾은 시아의 '아'"></div>
+    <div class="clip" data-src="../../audio/ep08/moa_diff_aa.wav" data-label="확산 모델이 잡음에서 되찾은 모아의 '아'"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b> My voice started as a single sine wave in episode 0, and it has come this far!</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b> I like that my voice was set by a few numbers, so anyone can reproduce it the same way.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b> It doesn't sound like a person yet… but I can feel it's my voice.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Doctor"><p><b>Doctor</b> Once the settings are fixed, you can re-tune by changing a few parameters. And synthesizing sentences in bulk with this voice gives you training material with no copyright worries. It's a starting point toward larger neural TTS.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>Read more on ahnboat.xyz</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Today's steps</th><th>Commentary to read next</th><th>What else you can look at</th></tr>
+    <tr><td>Steps 1–5</td><td><a href="https://adminmrobo.github.io/character_x_ai_generate/">Generation series · the drawing hand</a></td><td>the same principle as the diffusion models that make pictures</td></tr>
+    <tr><td>Stage 2</td><td><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/">Neural networks learn by being wrong</a></td><td>Loss and gradient descent</td></tr>
+    <tr><td>Steps 6 and 8</td><td><a href="https://adminmrobo.github.io/ai_crime_lab/ch03.html">A world that looks real but isn't — the threat of deepfakes</a></td><td>When synthetic voices are misused and how to stop it</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Wrap-up — closing the series</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Today's question was <b>"Can we recover a voice from noise, and what should the final voice be?"</b></p>
+    <ol>
+      <li>Mixing and removing noise: schedule → guess the noise → step back one at a time (steps 1–3)</li>
+      <li>Pulling out what you want and going faster: add conditions → skip steps (steps 4 and 5)</li>
+      <li>The boundary between new and copied: a memorization check (step 6)</li>
+      <li>Final voices and the check sheet: the humanness slider, pitch, recognition, and distinctness (steps 7 and 8)</li>
+    </ol>
+    <p>Across the whole series: episode 0 taught how to read sound as numbers; episodes 1–4 built up how machines learn to recognize sound (rules → DTW/HMM → neural networks → Whisper); episodes 5–8 built up how to run that backwards to make sound (noise → rule-based TTS → neural networks → diffusion). The one-line summary of this series is that listening machines and speaking machines use the same mathematics, in opposite directions.</p>
+    <p style="margin-bottom:0">The voices of Haru, Sia, and Moa were made from a few numbers and code, with no human recordings. Once the character settings (age, personality) are decided, you can re-tune the knobs in voice_design.json.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b> Remove the noise and a voice comes out. In episode 5 we only mixed it; today it all connected!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b> A perfect model that only copies… so perfect isn't necessarily good.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> The most important thing is that the check sheet also lists what was NOT done. That builds more trust than the numbers do.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Doctor"><p><b>Doctor</b> If today had a lot of content, just rerun step 3. "Strip away a little and look again" — this one sentence is the whole of a diffusion model. Thank you for joining me through all nine parts.</p></div>
+  </div>
+  <p><a href="../../index.html">← Series index</a> · <a href="../07_neural_speech/index.html">← Episode 7</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/08_diffusion_voices.ipynb">Episode 8 practice notebook</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__08_diffusion_voices__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "loss"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/diffusion", "type": "Concept", "label": {"ko": "확산 모델", "en": "Diffusion model"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#sayMouth", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터"}}, {"id": "lab:concept/normal-distribution", "type": "Concept", "label": {"ko": "정규분포", "en": "normal distribution"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다."}}, {"id": "lab:concept/connected", "type": "Concept", "label": {"ko": "연결", "en": "connected space"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#cdOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:method/loss-curve", "type": "Method", "label": {"ko": "손실 곡선", "en": "Training/Validation loss curve"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "학습을 언제 멈춰야 하나? 가로는 반복 횟수(에폭)입니다."}}, {"id": "lab:method/gan", "type": "Method", "label": {"ko": "GAN", "en": "Generative adversarial network"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["crime", "genai", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "생성자와 판별자가 겨루며 학습하는 구조"}}, {"id": "lab:concept/spectrogram", "type": "Term", "label": {"ko": "스펙트로그램", "en": "Spectrogram"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "소리를 시간×높낮이로 펼친 그림"}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/diffusion", "type": "Topic", "label": {"ko": "확산 모델", "en": "Diffusion models"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/continuous-distributions", "type": "Topic", "label": {"ko": "연속분포", "en": "Continuous distributions"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/early-stopping", "type": "Topic", "label": {"ko": "조기 종료", "en": "Early stopping"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/deepfake-crime", "type": "Topic", "label": {"ko": "딥페이크 범죄", "en": "Deepfake crime"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["crime"], "match": []}, {"id": "lab:topic/audio-signal", "type": "Topic", "label": {"ko": "소리 신호의 수치화", "en": "Digitizing audio"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/diffusion", "p": "lab:broader", "o": "lab:topic/diffusion", "anchor": "#sayMouth", "confidence": "medium"}, {"s": "lab:concept/normal-distribution", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/connected", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#cdOut", "confidence": "medium"}, {"s": "lab:method/loss-curve", "p": "lab:broader", "o": "lab:topic/early-stopping", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:method/gan", "p": "lab:broader", "o": "lab:topic/deepfake-crime", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/spectrogram", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#s1", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/09","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"8회차 · 노이즈에서 목소리로 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/loss"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/diffusion"},{"@id":"lab:concept/normal-distribution"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"loss","@language":"en"}],"skos:definition":[{"@value":"그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/diffusion","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion model","@language":"en"}],"skos:definition":[{"@value":"섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#sayMouth","lab:broader":[{"@id":"lab:topic/diffusion"}],"skos:broader":[{"@id":"lab:topic/diffusion"}]},{"@id":"lab:concept/normal-distribution","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정규분포","@language":"ko"},{"@value":"normal distribution","@language":"en"}],"skos:definition":[{"@value":"종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:concept/connected","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연결","@language":"ko"},{"@value":"connected space","@language":"en"}],"skos:definition":[{"@value":"서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#cdOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:method/loss-curve","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"손실 곡선","@language":"ko"},{"@value":"Training/Validation loss curve","@language":"en"}],"skos:definition":[{"@value":"학습을 언제 멈춰야 하나? 가로는 반복 횟수(에폭)입니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/early-stopping"}],"skos:broader":[{"@id":"lab:topic/early-stopping"}]},{"@id":"lab:method/gan","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GAN","@language":"ko"},{"@value":"Generative adversarial network","@language":"en"}],"skos:definition":[{"@value":"생성자와 판별자가 겨루며 학습하는 구조","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/deepfake-crime"}],"skos:broader":[{"@id":"lab:topic/deepfake-crime"}]},{"@id":"lab:concept/spectrogram","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"스펙트로그램","@language":"ko"},{"@value":"Spectrogram","@language":"en"}],"skos:definition":[{"@value":"소리를 시간×높낮이로 펼친 그림","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion models","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/continuous-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"연속분포","@language":"ko"},{"@value":"Continuous distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/early-stopping","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"조기 종료","@language":"ko"},{"@value":"Early stopping","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/deepfake-crime","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"딥페이크 범죄","@language":"ko"},{"@value":"Deepfake crime","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/audio-signal","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"소리 신호의 수치화","@language":"ko"},{"@value":"Digitizing audio","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Episode 8 · From noise to voice — a machine that hears sound, a machine that makes sound", "number": "09", "series": "Machines that hear sound, machines that make sound — speech × AI", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/loss", "lab:concept/mean", "lab:concept/diffusion", "lab:concept/normal-distribution"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/08_diffusion_voices/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 8회차 · 노이즈에서 목소리로 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "8회차 · 노이즈에서 목소리로 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 8회차 · 노이즈에서 목소리로 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["en"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">about the author</a>) · CEO, M-Robo Inc.</p>
+  <p>All the sounds on this page were made with code (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep08.py">tools/make_audio_ep08.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/diffusion_toy.py">tools/diffusion_toy.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_tts.py">tools/voice_tts.py</a>, CC0). The training material for the diffusion model is also only code-generated sound; no human recordings were used.</p>
+  <p>References: Sohl-Dickstein, J. et al. (2015). Deep Unsupervised Learning using Nonequilibrium Thermodynamics. <i>ICML</i>. · Ho, J., Jain, A. &amp; Abbeel, P. (2020). Denoising Diffusion Probabilistic Models. <i>NeurIPS</i>. · Kong, Z., Ping, W., Huang, J., Zhao, K. &amp; Catanzaro, B. (2021). DiffWave: A Versatile Diffusion Model for Audio Synthesis. <i>ICLR</i>. · Song, J., Meng, C. &amp; Ermon, S. (2021). Denoising Diffusion Implicit Models. <i>ICLR</i>. · Carlini, N. et al. (2023). Extracting Training Data from Diffusion Models. <i>USENIX Security</i>. · Boersma, P. &amp; Weenink, D. Praat: doing phonetics by computer (basis for the jitter and shimmer in the voice report).</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="../../assets/js/voice-ml.js"></script>
+<script src="../../assets/js/voice-tts.js"></script>
+<script src="../../assets/js/voice-en.js"></script>
+<script src="../../assets/js/voice-mouth.js"></script>
+<script src="ep08.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8-й выпуск · От шума к голосу — машина, которая слушает звук, и машина, которая его создаёт</title>
+<meta name="description" content="Запускаем назад диффузионную модель (DDPM·DiffWave): из чистого шума восстанавливаем мелодию гласных Хару, Сии и Моа, экспериментируем с числом шагов и с проблемой «заучивания». В конце фиксируем и проверяем итоговые голоса трёх персонажей.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="8-й выпуск · От шума к голосу">
+<meta property="og:description" content="Диффузионная модель, которая восстанавливает голос из шума, и итоговые голоса Хару, Сии и Моа.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep08.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
+.reveal{background:linear-gradient(135deg,#f3fbfa,#fbf5ff);border:2px solid var(--line);border-radius:18px;padding:22px 22px 18px;margin:8px 0 28px}
+.reveal h2{margin-top:0}
+.vc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.vc{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.vc .top{display:flex;gap:10px;align-items:center}
+.vc img{width:64px;height:64px;object-fit:contain;border-radius:12px;background:#f4f6f9}
+.vc .nm{font-size:20px;font-weight:700}
+.vc .md{font-size:13px;color:var(--muted)}
+.vc .big{font-size:16px;padding:10px 12px;font-weight:700}
+.emo{display:flex;flex-wrap:wrap;gap:6px}
+.emo button{font-size:13px;padding:5px 9px}
+.vc .lg{font-size:12px;font-weight:700;color:var(--muted);margin-top:4px;letter-spacing:.04em}
+.trio{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.trio button{font-size:17px;padding:12px 16px;font-weight:700}
+#sayText{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+@media(max-width:1100px){.vc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.vc-grid{grid-template-columns:1fr}}
+.say-wrap{display:grid;grid-template-columns:1fr minmax(220px,300px);gap:14px;align-items:start}
+@media(max-width:760px){.say-wrap{grid-template-columns:1fr}}
+#fvText{width:100%;max-width:620px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="8-й выпуск · От шума к голосу — машина, которая слушает звук, и машина, которая его создаёт">
+<meta name="dc.title" content="8-й выпуск · От шума к голосу — машина, которая слушает звук, и машина, которая его создаёт">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Машина, которая слушает звук, и машина, которая создаёт звук — голос × ИИ">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Машина, которая слушает звук, и машина, которая его создаёт</a> · 8-й выпуск · <a href="../07_neural_speech/index.html">← 7-й выпуск</a></div>
+  <h1>От шума к голосу</h1>
+  <p class="sub">В 5-м выпуске мы видели прямой ход: голос постепенно зашумляется, пока не остаётся только «шшш». Сегодня запускаем этот процесс назад. Если шаг за шагом убирать шум, появятся голоса Хару, Сии и Моа? А затем последняя задача серии: зафиксировать итоговые голоса трёх персонажей и проверить их.</p>
+  <p class="by">Текст · Ан Сансун (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">об авторе</a>) · M-Robo, генеральный директор · v0.1 (2026-12-19) · Опорные статьи: Ho et al. DDPM (2020), Kong et al. DiffWave (2021), Song et al. DDIM (2021), Carlini et al. (2023)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep08.webp" width="1600" height="900" alt="Облако шума рассеивается, и лента голоса тянется к Хару, Сие и Моа на сцене, где дирижирует художник-учитель">
+</header>
+
+
+<section class="reveal" id="reveal" aria-label="Раскрытие четырёх голосов">
+  <h2>Раскрытие голосов — Хару, Сия, Моа и художник-учитель</h2>
+  <p style="margin-top:0">Голос, начавшийся с одной синусоиды в 0-м выпуске, дошёл до этой точки. Моа настроили по высоте и резонансу голоса в эталонном видео (видео персонажа, созданное лабораторией, не реальный человек), Хару сделали тоном постарше, а Сию — самым взрослым из троих. Художника-учителя добавили четвёртым, с голосом взрослого учителя. Фразы звучат на английском и на корейском, и два языка не смешиваем. Сначала послушайте.</p>
+  <div class="trio">
+    <button type="button" class="pl" data-src="../../audio/v7/trio_hello_en.wav">▶ Приветствие четверых (English)</button>
+    <button type="button" class="pl" data-src="../../audio/v7/trio_hello_ko.wav">▶ Приветствие четверых (한국어)</button>
+  </div>
+  <div class="vc-grid">
+    <div class="vc" style="border-color:#0f8f84">
+      <div class="top"><img src="../../assets/chars/asst_smile.webp" alt="Хару"><div><div class="nm" style="color:#0f8f84">Хару</div><div class="md">Ассистент · тон постарше, чем у Моа · 277 Гц</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/haru_hello_en.wav">▶ "Hello! I'm Haru."</button>
+      <div class="emo" data-who="haru" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/haru_hello_ko.wav">▶ «Здравствуйте, я Хару.»</button>
+      <div class="emo" data-who="haru" data-lang="ko"></div>
+    </div>
+    <div class="vc" style="border-color:#d6336c">
+      <div class="top"><img src="../../assets/chars/sia_smile.webp" alt="Сия"><div><div class="nm" style="color:#d6336c">Сия</div><div class="md">Стажёр · самый взрослый тон · 233 Гц</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/sia_hello_en.wav">▶ "Hello. I'm Sia."</button>
+      <div class="emo" data-who="sia" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/sia_hello_ko.wav">▶ «Здравствуйте. Я Сия.»</button>
+      <div class="emo" data-who="sia" data-lang="ko"></div>
+    </div>
+    <div class="vc" style="border-color:#5f3dc4">
+      <div class="top"><img src="../../assets/chars/moa_smile.webp" alt="Моа"><div><div class="nm" style="color:#5f3dc4">Моа</div><div class="md">Стажёр · тон эталонного видео · 329 Гц</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/moa_hello_en.wav">▶ "Hello... I'm Moa."</button>
+      <div class="emo" data-who="moa" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/moa_hello_ko.wav">▶ «Здравствуйте, я Моа.»</button>
+      <div class="emo" data-who="moa" data-lang="ko"></div>
+    </div>
+    <div class="vc" style="border-color:#495057">
+      <div class="top"><img src="../../assets/chars/teacher_smile.webp" alt="Иллюстратор"><div><div class="nm" style="color:#495057">Иллюстратор</div><div class="md">Взрослый учитель · самый низкий и спокойный тон · 200 Гц</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/teacher_hello_en.wav">▶ "Hello. I'm the drawing teacher."</button>
+      <div class="emo" data-who="teacher" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/teacher_hello_ko.wav">▶ «Здравствуйте. Я художник-учитель.»</button>
+      <div class="emo" data-who="teacher" data-lang="ko"></div>
+    </div>
+  </div>
+    <h3 style="margin-bottom:6px">Заставьте говорить самим — вместе с движением рта</h3>
+  <div class="say-wrap">
+    <div>
+  <input id="sayText" type="text" value="Hello! Let's make some sounds together." aria-label="Фразы для персонажей">
+  <div class="ctl"><span>Говорит</span><button data-sl="en" class="on">English</button><button data-sl="ko">한국어</button></div>
+  <div class="ctl"><span>Кто</span><button data-sw="haru" class="on">Хару</button><button data-sw="sia">Сия</button><button data-sw="moa">Моа</button><button data-sw="teacher">Иллюстратор</button>
+    <span>Эмоция</span><button data-se="기본" class="on">Обычный</button><button data-se="기쁨">Радость</button><button data-se="놀람">Удивление</button><button data-se="슬픔">Грусть</button><button data-se="화남">Злость</button><button data-se="속삭임">Шёпот</button>
+    <button id="sayGo" style="font-weight:700">▶ Говорить</button></div>
+  <p class="note" style="margin:10px 0 0">Английский: слова переводятся в звуковые символы по словарю произношения CMU (Университет Карнеги — Меллон, свободная лицензия), и говорим по правилам английских гласных и согласных и ударению с интонацией. Словарь загружается один раз при первом произнесении (около 3 МБ). Это не модель, обученная на записях людей, а синтез по правилам, поэтому речь механическая и чёткая. Шесть эмоций — предварительные установки, а не значения, измеренные для каждой эмоции. Если на iPhone звук тихий или его нет, проверьте переключатель беззвучного режима и громкость.</p>
+    </div>
+    <div><div id="sayMouth"></div><p class="note" style="margin:4px 0 0">Во время речи движутся язык, губы и челюсть, а под ними выводятся фонетические символы текущего звука (та же схема, что в 6-м выпуске «Фонетические символы и язык»).</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="box key">
+    <h3>Для тех, кто здесь впервые — эта страница в трёх строках</h3>
+    <ol class="three">
+      <li><b>Что делаем:</b> маленькая нейросеть учится угадывать сам шум, добавленный к звуку. Из чистого шума она шаг за шагом восстанавливает мелодию гласных трёх персонажей. Затем определяем итоговые голоса трёх персонажей и составляем таблицу проверки.</li>
+      <li><b>Почему важно:</b> многие сегодняшние генераторы картинок и звука работают на этом «восстановлении из шума» (диффузионных моделях). Поняв принцип, можно судить, почему они медленные и почему могут выдавать обучающий материал почти дословно.</li>
+      <li><b>На практике:</b> наша диффузионная модель — учебный эксперимент. Итоговые голоса мы создали, добавив к правилам синтеза 6-го выпуска «ручки человечности», и покажем причины в цифрах.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">Код и формулы знать не обязательно. Предобученная модель загружается вместе со страницей, поэтому после нажатия кнопки звук создаётся прямо из шума.</p>
+    <details><summary>Расшифровка английских сокращений на этой странице</summary>
+      <p style="margin:0">DDPM (вероятностная модель диффузии с шумоподавлением) · DDIM (способ генерации диффузии с пропуском шагов) · SNR (отношение сигнал/шум) · DTW (динамическая трансформация времени, 2-й выпуск) · MFCC (мел-кепстральные коэффициенты, 1-й выпуск) · TTS (текст в речь)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Слушаем и говорим по отдельности <span class="badge">Выпуск речевой части (финал серии)</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Слушание — слышим звук и распознаём его</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Оцениваем результаты по таблице проверки (высота, понимание слов, узнавание голоса по звуку).</p></div></div>
+    <div class="side speak"><h4>Речь — создаём звук и говорим</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> Через диффузионную модель, которая восстанавливает мелодию гласных из шума, фиксируем итоговые голоса Хару, Сии и Моа.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> Инструмент слушания из первого выпуска оценивает голоса из последнего выпуска.</p></div>
+</section>
+
+<section id="why">
+  <h2>Почему начинаем с шума</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b> GAN из 7-го выпуска был соревнованием, поэтому обучение колебалось, а авторегрессионная сеть создавала отсчёты по одному и была медленной. Диффузионная модель идёт другим путём: она учится одному — «немного убрать шум» — и повторяет это много раз.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Сия"><p><b>Сия</b> Понятно, что шум убирают, но почему на месте шума вдруг появляется голос?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b> Хороший вопрос. Потому что сеть научилась убирать шум «в сторону голоса». Сегодня посмотрим, что это обучение запоминает, а что додумывает. Сначала может быть непривычно, поэтому смело останавливайтесь на каждом этапе.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>Большая картина — порядок сегодняшних шагов</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① Снова смотрим расписание добавления шума → ② Нейросеть, угадывающая шум → ③ Шаг за шагом назад → ④ Чей и какой гласный? — добавляем условия → ⑤ Сокращаем число шагов → ⑥ Проблема «заучивания» → ⑦ Фиксируем итоговые голоса → ⑧ Таблица проверки</p>
+    <p style="margin-bottom:0">Основа сегодняшнего занятия — <b>случайные числа с нормальным распределением и прямой ход диффузии</b> из 5-го выпуска, <b>обучение нейросети, пространство голосов и сходство дикторов</b> из 7-го выпуска, <b>DTW</b> из 2-го выпуска и <b>синтез по правилам</b> из 6-го выпуска.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Оглавление шагов">
+    <b>Шаги сегодня</b>
+    <ol>
+      <li><a href="#s1">Расписание добавления шума — снова прямой ход</a></li>
+      <li><a href="#s2">Нейросеть, угадывающая шум</a></li>
+      <li><a href="#s3">Шаг за шагом назад</a></li>
+      <li><a href="#s4">Чей и какой гласный? — добавляем условия</a></li>
+      <li><a href="#s5">Сокращаем число шагов</a></li>
+      <li><a href="#s6">Проблема «заучивания»</a></li>
+      <li><a href="#s7">Итоговый голос — ручки человечности</a></li>
+      <li><a href="#s8">Таблица проверки — высота, понимание, сходство</a></li>
+    </ol>
+    <a href="#voice">→ Итоговые голоса трёх персонажей</a> · <a href="#links">→ Читать дальше на ahnboat.xyz</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Этап 1</span><span class="badge">Метод: прямой ход диффузии (DDPM)</span><span class="badge">Связь с 5-м выпуском, этап 8</span>
+  <h2>Расписание добавления шума — снова прямой ход</h2>
+  <p>Доктор спрашивает: «Чтобы повернуть процесс назад, сначала надо точно знать, как шум добавлялся вперёд?» Прямой ход диффузионной модели добавляет шум по заданному расписанию (β). Материал сегодня — не фраза, а <b>один период гласного</b>. Это 48 точек волны, когда голосовые связки раскрываются и закрываются за один цикл, при произнесении «а», «э», «и», «о», «у» Хару, Сией и Моа.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Зачем нужно это расписание</h4>
+      <p>Проблема: при обратном ходе начинаем с чистого шума. Но если на последнем шаге прямого хода остаётся много исходного сигнала, начальная точка (чистый шум) не совпадает с концом прямого хода.</p>
+      <p>Решение: по стандартному расписанию DiffWave (β в конце 0.05) после 50 шагов исходный сигнал всё ещё сохраняет √ᾱ = 0.53. DiffWave при этом опирается на сильное условие — мел-спектрограмму, — поэтому так можно. В нашей игрушке условие — лишь «метка персонажа и гласной», то есть слабое, поэтому мы подняли конец β до 0.2: тогда в конце остаётся всего 0.07 исходного.</p>
+      <p><b>Попросту:</b> чтобы вернуться по пройденной дороге, начальная точка должна действительно быть концом карты.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Сколько от исходного звука остаётся после 25 шагов?</p></div>
+      <p class="note" style="margin:0">Школьная математика: произведение накапливается (последовательность), теорема Пифагора</p>
+      <div class="eq">x_t = √ᾱ_t × x₀ + √(1 − ᾱ_t) × ε, &nbsp; ᾱ_t = (1 − β₁)(1 − β₂)…(1 − β_t)</div>
+      <table>
+        <tr><td>x₀, x_t</td><td>исходная волна, смешанная волна после t шагов.</td></tr>
+        <tr><td>ε (эпсилон)</td><td>шум с нормальным распределением (среднее 0, стандартное отклонение 1; Box-Muller из 5-го выпуска).</td></tr>
+        <tr><td>β_t (бета)</td><td>доля шума, добавляемая на t-м шаге. Растёт равномерно от 0,0001 до 0,2.</td></tr>
+        <tr><td>ᾱ_t (альфа с чертой)</td><td>доля исходного сигнала, сохранившаяся за t шагов (накопленное произведение 1 − β).</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем</b> В этом расписании ᾱ₂₅ = 0,281 → доля исходного √0,281 = <b>0,53</b>, доля шума √0,719 = 0,85. Сумма квадратов долей 0,281 + 0,719 = 1, поэтому громкость сигнала не меняется.</p>
+        <p>SNR = 10 log₁₀(0,281 ÷ 0,719) ≈ <b>−4,1 дБ</b>. У стандартного расписания DiffWave на тех же 25 шагах ᾱ = 0,733, SNR +4,4 дБ. На 50-м шаге здесь −23,3 дБ, у DiffWave −4,1 дБ.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">То есть доли выбраны так, что при возведении в квадрат и сложении получается 1.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> это как капать чернила в воду по одной капле, пока надпись не растворится. Размер капли (β) и число капель задаются заранее.</div>
+    <div><b>В работе со звуком</b> расписание сильно влияет на качество модели. Если в конце остаётся много сигнала, генерация уходит в одну сторону, а если шум нарастает слишком быстро, предыдущие шаги пропадают впустую.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b> Двигая шаг t, сравните два расписания. Послушайте «смешанный звук», чтобы проверить на слух.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b> У DiffWave тоже 50 шагов, у нас 50 шагов! Число одинаковое, значит и конец одинаковый!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b> Поменяй расписание при t = 50. Посмотри, где окажется конец серой кривой.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Смешанная волна (слева) и доля оставшегося исходного сигнала (справа)</h4>
+    <canvas id="fwCv" width="900" height="300" aria-label="Смешанная волна прямого хода диффузии и кривые расписания"></canvas>
+    <div class="slid"><span>Шаг t</span><input type="range" id="fwT" min="0" max="50" step="1" value="25" aria-label="Шаг t"><b id="fwTo">25</b></div>
+    <div class="ctl"><span>Персонаж</span><button data-fwc="0">Хару</button><button data-fwc="1" class="on">Сия</button><button data-fwc="2">Моа</button><span>Расписание</span><button data-fws="ours" class="on">Эта страница (конец β 0,2)</button><button data-fws="dw">DiffWave стандарт (0,05)</button><button id="fwPlay">Послушать смешанный звук</button></div>
+    <div class="out" id="fwOut"></div>
+  </div>
+  <p><b>Разбор.</b> При расписании этой страницы около t = 25 сила исходного сигнала и шума примерно сравнивается (SNR −4 dB), а при t = 50 от исходного остаётся лишь 0.07, и на слух это почти чистое «шшш». Стандартное расписание DiffWave даёт SNR −4 dB даже после 50 шагов, поэтому гласная там слышна. Одинаковое число шагов — а итог совершенно разный, всё зависит от расписания. Цифра из шага 8 пятого занятия (при t = 25 получается +4 dB) относится к стандартному расписанию DiffWave.</p>
+  <p class="limit">Ограничение этого этапа: прямой ход — простое вычисление. Чтобы идти назад, нужно понять, что в смеси является шумом, и этому должна научиться нейросеть.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>beta = np.linspace(1e-4, 0.2, 50); abar = np.cumprod(1 - beta)
+xt = np.sqrt(abar[t-1]) * x0 + np.sqrt(1 - abar[t-1]) * np.random.randn(48)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Проверочный вопрос. Когда ᾱ_t близко к 0, что представляет собой x_t?</div>
+    <div class="opts"><button>почти совпадает с исходной волной</button><button>почти чистый шум</button><button>звук становится нулевым</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Доля исходного сигнала √ᾱ стремится к нулю, а доля шума — к единице. Сила самого шума остаётся прежней.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Шаг 2</span><span class="badge">Метод: обучение предсказывать шум (цель DDPM)</span><span class="badge">Связь с 7-й серией, шаг 4</span>
+  <h2>Нейросеть, предсказывающая шум</h2>
+  <p>Доктор спрашивает: «Показать сеть смешанный период и просить восстановить исходный период или просить угадать смешанный шум?» DDPM (2020) выбрала <b>шум</b>. Обучение простое: берём один образец, выбираем шаг t наугад, добавляем шум ε, показываем сети и уменьшаем разницу между предсказанным ε̂ и настоящим ε.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: в GAN из 7-й серии две сети соревнуются, обучение шатается, и по одному значению потерь трудно понять, учится ли модель.</p>
+      <p>Решение: предсказание шума — обычная регрессия, где правильный ответ (добавленный шум) всегда ясен. Если потери падают, модель действительно учится. Кроме того, одна сеть обслуживает все шаги t, поэтому ей сообщают, на каком шаге она находится.</p>
+      <p><b>Проще говоря:</b> это тренировка — глядя на пятнистое фото, учишься рисовать только пятна. Зная пятна, их достаточно вычесть.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Как считаются потери?</p></div>
+      <p class="note" style="margin:0">По школьной математике: среднее квадратов ошибок (дисперсия)</p>
+      <div class="eq">Потери = среднее (ε − ε̂(x_t, t, условие))²</div>
+      <table>
+        <tr><td>ε</td><td>Шум, который мы действительно смешали: 48 точек.</td></tr>
+        <tr><td>ε̂ (эпсилон с крышкой)</td><td>Шум, который угадала сеть. Вход — смешанный период из 48 точек + 8 ячеек условия + 8 ячеек шага = 64 ячейки.</td></tr>
+        <tr><td>Условие</td><td>3 ячейки персонажа + 5 ячеек гласной (отмечена только нужная). Подробнее на шаге 4.</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем на двух точках:</b> ε = (0.5, −1.0), ε̂ = (0.3, −0.6) → разница (0.2, −0.4) → квадраты 0.04, 0.16 → среднее <b>0.10</b>.</p>
+        <p>Если ничего не знать и всегда отвечать 0, потери равны дисперсии шума, то есть <b>1</b>. Предобученная модель в конце имеет потери 0.085.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Важно, насколько значение опустилось от 1.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> режимы «ночная съёмка» или шумоподавление в смартфонах часто построены на похожем обучении регрессии.</div>
+    <div><b>В звуковых задачах</b> потери диффузионной модели различаются по шагам t (при малом t шума мало и предсказать его труднее). Поэтому значения потерь сравнивают только при одинаковых настройках.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Обучите маленькую сеть (скрытый слой 64) на 360 образцах, 40 проходов. Серая кривая — модель, предобученная на 3 282 образцах, 250 проходов (скрытый слой 256).</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Потери 0.2 — значит, попал на 80%! Почти готово!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Исследователь дрозофилы</b>Справа сравните периоды, которые построили две модели, со средним по образцам. Посмотрите, как разница в потерях видна по форме.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Кривая потерь (слева) и период «а» Сии, построенный каждой моделью из шума (справа)</h4>
+    <canvas id="trCv" width="900" height="300" aria-label="Кривая потерь при обучении предсказанием шума"></canvas>
+    <div class="ctl"><button id="trRun">Самостоятельное обучение (360 образцов × 40 проходов, около секунды)</button></div>
+    <div class="out" id="trOut"></div>
+  </div>
+  <p><b>Разбор.</b> Маленькая модель, обученная сама, за секунду опускает потери от 1 примерно до 0.25. Но её период заметно отличается от среднего образцов (расстояние около 0.9). Предобученная модель с потерями 0.085 строит период, гораздо ближе к среднему (расстояние около 0.5; даже отдельные образцы отличаются от среднего примерно на 0.2–0.3 из-за дыхания). Потери 0.2 значат не «80% верно», а «не угадали 0.2 из дисперсии 1». Эта ошибка за 50 шагов накапливается и размывает форму.</p>
+  <p class="limit">Ограничение этого шага: мы научились предсказывать шум, но ещё не показали, как из чистого шума построить что-то.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>t = rng.integers(1, 51, B); eps = rng.standard_normal((B, 48))
+xt = np.sqrt(abar[t-1])[:, None] * x0 + np.sqrt(1 - abar[t-1])[:, None] * eps
+loss = np.mean((net(xt, cond, t) - eps) ** 2)        # tools/diffusion_toy.py train()</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Проверочный вопрос. Что предсказывает эта нейросеть?</div>
+    <div class="opts"><button>Смешанный шум</button><button>Имя персонажа</button><button>Следующий один образец</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Она угадывает шум ε в смешанном периоде. Предсказание следующего образца — авторегрессия из 7-й серии.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Шаг 3</span><span class="badge">Метод: обратная выборка (DDPM)</span>
+  <h2>По шагу назад</h2>
+  <p>Доктор спрашивает: «Если можно угадать шум, нельзя ли сразу вычесть его из чистого шума?» Одним махом получается размытая средняя форма. Поэтому вычитаем лишь <b>часть</b> угаданного шума, добавляем немного нового шума и снова угадываем на следующем шаге. Так повторяем 50 раз.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: при t = 50 шум примерно в четырнадцать раз сильнее исходного сигнала. Угаданный шум — «среднее возможных», и вычесть его сразу — значит получить безликий средний период.</p>
+      <p>Решение: вычитаем понемногу, и на следующем шаге сигнал чуть отчётливее, поэтому сеть угадывает конкретнее. Добавляемый на каждом шаге шум уводит процесс по-разному, так что даже при одних условиях получаются слегка разные периоды.</p>
+      <p><b>Проще говоря:</b> не пробегать туманную дорогу одним рывком, а идти несколькими шагами и каждый раз осматриваться.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Сколько вычитать за один шаг?</p></div>
+      <p class="note" style="margin:0">По школьной математике: линейное выражение, рекуррентная формула</p>
+      <div class="eq">x_{t−1} = (x_t − β_t ÷ √(1 − ᾱ_t) × ε̂) ÷ √(1 − β_t) + σ_t × z</div>
+      <table>
+        <tr><td>ε̂</td><td>Шум, который сейчас угадала сеть.</td></tr>
+        <tr><td>β_t ÷ √(1 − ᾱ_t)</td><td>Доля, которую вычитаем на этом шаге.</td></tr>
+        <tr><td>σ_t × z</td><td>Новый небольшой шум (z — случайное число из нормального распределения). На последнем шаге не добавляется.</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем на одной точке</b> t = 50 (β = 0.2, ᾱ = 0.0046), x = 1.0, угаданное ε̂ = 0.9: доля вычитания 0.2 ÷ √0.9954 = 0.200 → 1.0 − 0.200 × 0.9 = 0.820 → ÷ √0.8 = <b>0.916</b>.</p>
+        <p>Затем добавляем σ₅₀ ≈ 0.447, умноженное на случайное число. На первых шагах новый шум велик, поэтому пути сильно расходятся.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Вычесть, немного перемешать, снова угадать. И так 50 раз.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> это похоже на скульптора, который понемногу снимает камень и каждый раз смотрит заново. Если снять всё сразу, выйдет провал.</div>
+    <div><b>В звуковых задачах</b> DiffWave делает эти 50 шагов сразу для всей волновой формы из десятков тысяч отсчётов. Это быстрее WaveNet, который строит отсчёты по одному, но медленнее вокодера на GAN, потому что сеть нужно вызвать 50 раз.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Выберите персонажа и гласную и нажмите «Из шума». За 50 шагов внизу будет сохраняться вид каждые 10 шагов.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Шум каждый раз разный, значит и результат будет каждый раз беспорядочный!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Исследователь дрозофилы</b>Нажмите три раза. Одинаков ли конечный вид, или это «разные периоды одной гласной»?</p></div>
+  </div>
+  <div class="panel">
+    <h4>От шума к периоду — 50 шагов</h4>
+    <canvas id="rvCv" width="900" height="330" aria-label="Анимация: восстановление периода из шума обратным процессом"></canvas>
+    <div class="ctl"><span>Персонаж</span><button data-rvc="0">Хару</button><button data-rvc="1" class="on">Сия</button><button data-rvc="2">Моа</button><span>Гласный</span><button data-rvv="0" class="on">а</button><button data-rvv="1">э</button><button data-rvv="2">и</button><button data-rvv="3">о</button><button data-rvv="4">у</button></div>
+    <div class="ctl"><button id="rvRun">Из шума</button><button id="rvPlay">Послушать текущий вид</button></div>
+    <div class="out" id="rvOut"></div>
+  </div>
+  <p><b>Разбор.</b> Примерно до 20 шагов виден шум, затем при t ниже 20 внезапно проявляется крупная форма периода, а за последние 10 шагов шлифуются мелкие волны (высокие обертоны). При многократных запусках конечный вид каждый раз немного отличается, но всё это периоды одной и той же гласной. Реальные периоды голоса тоже каждый раз немного различаются, так что эта разница не дефект, а достоинство.</p>
+  <p class="limit">Ограничение: один период гласной — всего 48 точек. Настоящий DiffWave строит целую фразу (десятки тысяч точек) сразу, при условии мел-спектрограммы.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>for t in range(50, 0, -1):
+    e = net(x, cond, t)
+    x = (x - beta[t-1] / np.sqrt(1 - abar[t-1]) * e) / np.sqrt(1 - beta[t-1])
+    if t > 1: x += sigma[t-1] * rng.standard_normal(48)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Проверочный вопрос. Зачем на каждом шаге обратного хода снова добавлять небольшой шум?</div>
+    <div class="opts"><button>Чтобы звук стал громче</button><button>Чтобы вычисления были быстрее</button><button>Чтобы каждый раз идти новым путём и получать разные результаты</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Благодаря новому шуму при одинаковых условиях получаются разные периоды.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Шаг 4</span><span class="badge">Метод: условная генерация</span><span class="badge">Связь с one-hot из 3-й серии</span>
+  <h2>Чей звук и какая гласная? — добавляем условие</h2>
+  <p>Доктор спрашивает: «Если хотим вытащить из шума «а» Моа, что нужно сообщить нейросети?» Ко входу добавляется <b>условие</b>. DiffWave подаёт мел-спектрограмму, мы подаём ярлык из 3 ячеек персонажа и 5 ячеек гласной. Даже из одного и того же шума при другом ярлыке получится другой период.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: без условия сеть создаёт что-то правдоподобное из всего набора (три персонажа × пять гласных). Выбрать нужный голос нельзя.</p>
+      <p>Решение: при обучении каждому образцу показываем его ярлык, и сеть учится «убирать шум при этом ярлыке». При генерации меняем только ярлык.</p>
+      <p><b>Проще говоря:</b> как в тумане сказать направление: «Туда, к дому Моа».</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Как ярлык подаётся в виде чисел?</p></div>
+      <p class="note" style="margin:0">По школьной математике: векторы, линейная функция</p>
+      <div class="eq">Условие = (Хару, Сия, Моа | а, э, и, о, у): отмечена только нужная ячейка</div>
+      <table>
+        <tr><td>Моа · и</td><td>(0, 0, 1 | 0, 0, 1, 0, 0)</td></tr>
+        <tr><td>Число входов</td><td>Период 48 + условие 8 + шаг 8 = 64</td></tr>
+        <tr><td>Число весов</td><td>64 × 256 + 256 + 256 × 48 + 48</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем</b> число весов = 16 384 + 256 + 12 288 + 48 = <b>28 976</b>. Это больше авторегрессионной сети из 7-й серии, но примерно 1% от DiffWave (около 2.5 млн).</p>
+        <p>Отметка 1 в ячейке условия означает, что 256 весов, привязанных к этой ячейке, добавляются к скрытому слою. Каждый ярлык немного смещает стартовую точку.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Так же, как в 3-й серии мы отмечали правильную гласную единицей.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> в генераторах картинок условием служит текст «кошка». Текст превращается в числовой вектор и подаётся так же.</div>
+    <div><b>В звуковых задачах</b> чем сильнее условие (как мел-спектрограмма с большим количеством информации), тем меньше шагов и меньшая модель нужны для нужного звука. Слабое условие, как ярлык, даёт более разбросанный результат.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Меняйте персонажа и гласную, делайте по 8 образцов. Справа — сила обертонов (из 1-й серии). И послушайте «а» по периоду, восстановленному из шума.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Раз мы добавили ярлык, нужный персонаж получается на 100%!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Исследователь дрозофилы</b>Попробуйте несколько раз с Сией и Моа. Одинаково ли хорошо угадываются гласные и персонажи?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Периоды, построенные по запросу — 8 штук (слева), и сила обертонов (справа)</h4>
+    <canvas id="cdCv" width="900" height="300" aria-label="Сравнение условной генерации и обертонов"></canvas>
+    <div class="ctl"><span>Персонаж</span><button data-cdc="0" class="on">Хару</button><button data-cdc="1">Сия</button><button data-cdc="2">Моа</button><span>Гласный</span><button data-cdv="0" class="on">а</button><button data-cdv="1">э</button><button data-cdv="2">и</button><button data-cdv="3">о</button><button data-cdv="4">у</button></div>
+    <div class="ctl"><button id="cdRun">Сделать 8</button><button id="cdPlay">Послушать по периоду из шума</button><button id="cdRule">Послушать ту же гласную через правила синтеза</button></div>
+    <div class="out" id="cdOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>Раздел ИИ-оценки — когда слышим «раз есть ярлык, получим нужный голос»</h4>
+    <p style="margin:0">На 300 заранее проверенных образцах гласные угадывались в 98% случаев, а персонажи — только в 80%. Вопрос: «Остались ли у модели признаки, по которым различать?» Мы растянули период до 48 точек и подогнали амплитуду (высота потеряна), и выровняли громкость (уровень потерян). Остаются только отношение формант и яркость, а у Сии (1.00) и Моа (0.95) отношение формант близко. По результатам сначала стоит подозревать «при создании данных убрали признаки», а не «модель не научилась».</p>
+  </div>
+  <p><b>Разбор.</b> Гласные почти всегда угадываются, потому что форманты (форма рта) сильно различаются, и форма периода заметно другая. Персонажи лучше всего угадываются у Хару, а Сия и Моа иногда путаются. Если послушать, «а», восстановленное по периоду, звучит похоже на «а» правила синтеза, но немного грубее. Так как каждый период строился отдельно и склеивался, различия формы между периодами больше, чем в реальности.</p>
+  <p class="limit">Ограничение: высоту (длину периода) мы задали сами и растянули. Чтобы модель учила и высоту, нужно работать не с периодом, а с целой волной.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>c = np.zeros(8); c[char_id] = 1; c[3 + vowel_id] = 1
+inp = np.concatenate([xt, c, temb(t)])               # 48 + 8 + 8 = 64 ячеек</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Проверочный вопрос. Главная причина, по которой наша модель угадывает гласные лучше персонажей?</div>
+    <div class="opts"><button>Ячеек для гласных больше</button><button>Формы периодов сильно различаются у гласных, а признаки персонажа (высота и громкость) стёрлись при подготовке данных</button><button>Модель обучилась меньше</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>При растяжении до 48 точек и выравнивании громкости признаков, по которым различать персонажей, стало меньше.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">Шаг 5</span><span class="badge">Метод: пропуск шагов (DDIM)</span>
+  <h2>Уменьшить число шагов</h2>
+  <p>Доктор спрашивает: «Если для одного звукового отрезка нужно вызвать сеть 50 раз, не будет ли это слишком медленно для разговора в реальном времени?» DDIM (2021) предложил тот же самый сетевой вызов, но способ <b>перескакивать шаги</b>. По угаданному шуму сначала оценивается «каким был бы исходный период», а затем спускаемся на несколько шагов сразу.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: способ из шага 3 добавляет новый шум на каждом шаге, поэтому при пропуске шагов расчёт не сходится.</p>
+      <p>Решение: если использовать обновление без добавления шума, можно выбрать из расписания в 50 шагов, например 10 или 5. Обучать заново не нужно. Статья DiffWave тоже приводит расписание из 6 шагов для быстрой генерации.</p>
+      <p><b>Проще говоря:</b> вместо того, чтобы спускаться по лестнице по ступенькам, прикинуть, где нижний этаж, и прыгнуть через несколько ступенек.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Как за один раз спуститься на несколько шагов?</p></div>
+      <p class="note" style="margin:0">По школьной математике: решение линейного уравнения (выразить x₀ из формулы шага 1)</p>
+      <div class="eq">x̂₀ = (x_t − √(1 − ᾱ_t) × ε̂) ÷ √ᾱ_t, &nbsp; x_s = √ᾱ_s × x̂₀ + √(1 − ᾱ_s) × ε̂</div>
+      <table>
+        <tr><td>x̂₀</td><td>Оценка «исходного периода», выведенная из угаданного шума.</td></tr>
+        <tr><td>s</td><td>Следующий шаг (меньше t). При 5 шагах: 50 → 38 → 26 → 13 → 1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем</b> t = 50 (ᾱ = 0.0046), x = 1.0, ε̂ = 0.9: x̂₀ = (1.0 − 0.998 × 0.9) ÷ 0.068 ≈ <b>1.50</b>.</p>
+        <p>Прямо к s = 38 (ᾱ = 0.048): x = 0.22 × 1.50 + 0.976 × 0.9 ≈ <b>1.21</b>. Одним вызовом сети спустились на 12 шагов.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">То есть формулу шага 1 решают наоборот.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> «быстрый режим» в сервисах генерации обычно означает меньше шагов. Быстрее, но детали менее тщательно проработаны.</div>
+    <div><b>В звуковых задачах</b> число шагов — рычаг между скоростью и качеством. Сколько шагов можно убрать, надо измерять для каждой модели и каждого расписания.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Меняйте число шагов и сделайте по 4 образца на каждого из трёх персонажей и пяти гласных, всего 60. Сравните долю совпадений и время.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>При 2 шагах в 25 раз быстрее, значит 2 шага — лучший вариант!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Исследователь дрозофилы</b>Попробуйте и 2 шага. Смотрите не только на столбцы, но и на оранжевые точки (расстояние до образцов).</p></div>
+  </div>
+  <div class="panel">
+    <h4>Доля совпадений и расстояние до образцов в зависимости от числа шагов</h4>
+    <canvas id="stCv" width="900" height="300" aria-label="Столбчатая диаграмма: число шагов и качество генерации"></canvas>
+    <div class="ctl"><button data-st="50">50 шагов (по умолчанию)</button><button data-st="25">25 шагов</button><button data-st="10">10 шагов</button><button data-st="5">10 шагов</button><button data-st="2">5 шагов</button></div>
+    <div class="out" id="stOut"></div>
+  </div>
+  <p><b>Разбор.</b> На 300 заранее проверенных образцах 50 шагов дают 82%, а 10 и 5 шагов — около 77%, потеря небольшая. Сеть вызывается в 10 раз реже. Но при 2 шагах доля падает до 45%, расстояние до образцов подскакивает до 1.8 и форма периода полностью размывается. Есть диапазон, в котором можно сокращать, и его границы надо измерять.</p>
+  <p class="limit">Ограничение: есть более совершенные способы сокращения (обученные расписания, дистилляция), но здесь мы рассмотрели только самый простой — пропуск шагов.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>x0 = (x - np.sqrt(1 - abar[t-1]) * e) / np.sqrt(abar[t-1])
+x = np.sqrt(abar[s-1]) * x0 + np.sqrt(1 - abar[s-1]) * e      # sample(..., steps=5)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Проверочный вопрос. Что делает нейросеть, когда шаги пропускаются?</div>
+    <div class="opts"><button>Используется без переобучения</button><button>Переобучается для каждого числа шагов</button><button>Не нужна</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Используется та же сеть угадывания шума, меняется только формула обновления.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">Шаг 6</span><span class="badge">Метод: проверка заучивания по расстоянию до ближайшего образца</span><span class="badge">Связь с авторским правом и персональными данными</span>
+  <h2>Проблема заучивания</h2>
+  <p>Доктор спрашивает: «Что создаст модель, которая <b>идеально</b> научилась угадывать шум?» Удивительно: она будет копировать образцы. Если образцов конечное число, идеальное угадывание шума означает «сдвигать к ближайшему образцу». В реальности в больших диффузионных моделях для изображений были исследования (Carlini и др., 2023), где почти дословно извлекали обучающие картинки.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Зачем нужна эта проверка</h4>
+      <p>Проблема: если модель, обученная на записях человеческого голоса, воспроизводит именно этот голос, возникают вопросы авторского права, права на изображение и персональных данных. Низкие потери сами по себе не гарантируют хорошего результата.</p>
+      <p>Решение: для каждого результата измеряем расстояние до ближайшего образца из обучающих данных и сравниваем с расстояниями между самими образцами. Если результат намного ближе, подозреваем копирование. Наши образцы синтезированы кодом и риска нет, но сама проверка такая же.</p>
+      <p><b>Проще говоря:</b> это проверка на плагиат, когда ответы ученика сверяют с учебником фраза за фразой.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Почему идеальная модель копирует?</p></div>
+      <p class="note" style="margin:0">По школьной математике: экспонента, среднее взвешенное</p>
+      <div class="eq">x̂₀ = Σ вес_i × образец_i, &nbsp; вес_i ∝ exp(−(x_t − √ᾱ × образец_i)² ÷ (2(1 − ᾱ)))</div>
+      <table>
+        <tr><td>вес_i</td><td>Насколько вероятно, что текущий x_t получен из образца i. Чем ближе, тем больше.</td></tr>
+        <tr><td>x̂₀</td><td>«Исходный период» идеальной модели = взвешенное среднее образцов.</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем</b> для двух образцов 1 и −1, ᾱ = 0.5, x_t = 0.5: квадраты расстояний (0.5 − 0.707)² = 0.043, (0.5 + 0.707)² = 1.457 → exp(−0.043) = 0.958, exp(−1.457) = 0.233 → веса <b>0.80 : 0.20</b> → x̂₀ = 0.61.</p>
+        <p>С уменьшением t величина 1 − ᾱ уменьшается, экспонента растёт, и вес сосредотачивается на ближайшем образце. В конце остаётся один образец как есть.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">То есть чем совершеннее модель, тем меньше она может создать нового. Интересно.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> студент, который заучил только задачи из учебника, решит эти задачи идеально, а новые не сможет. Для генеративной модели опасно «выдавать заученное».</div>
+    <div><b>В звуковых задачах</b> перед публикацией модели голоса стандартом является проверка сходства созданного с записями обучения и фиксация источников и согласия на обучающие записи.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Сравним модель, идеально заучившую образцы (вычисленную формулой), с нашей нейросетью. Если столбцы сваливаются к левому краю 0, это копирование.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Идеальная модель, конечно, лучше всех! Расстояние 0 до образцов — идеальное качество!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Исследователь дрозофилы</b>Расстояние 0 — это качество или копирование? Посмотрите, по какую сторону от оранжевой линии (расстояния между образцами) находится наша сеть.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Расстояние от созданного периода до ближайшего образца</h4>
+    <canvas id="mmCv" width="900" height="330" aria-label="Столбчатая диаграмма: проверка заучивания по расстоянию"></canvas>
+    <div class="ctl"><button data-mm="i15">Идеально заученная модель · 15 образцов</button><button data-mm="i360">Идеально заученная модель · 360 образцов</button><button data-mm="net">Наша нейросеть</button></div>
+    <div class="out" id="mmOut"></div>
+  </div>
+  <p><b>Разбор.</b> Идеально заученная модель, независимо от 15 или 360 образцов, попадает в окрестность расстояния 0. Все 30 — точные копии одного из образцов. Наша сеть в среднем около 0.2, что дальше, чем расстояние между самими образцами (0.08). Значит, она не копирует, но строит новые периоды, немного менее точные, чем образцы. Главный вывод опыта: способность модели создавать «новое» возникает из её несовершенства. На малом числе образцов при большой модели сеть тоже легко заучивает.</p>
+  <p class="limit">Ограничение: одно расстояние не ловит все случаи копирования. Копия со сдвигом по времени или с изменённой громкостью может выглядеть далёкой по этой метрике.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>w = softmax(-((xt - np.sqrt(ab) * Xs) ** 2).sum(1) / (2 * (1 - ab)))
+x0_hat = w @ Xs                                       # tools/diffusion_toy.py ideal_eps()
+nn = np.sqrt(((gen[:, None] - Xs[None]) ** 2).mean(2)).min(1)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Проверочный вопрос. Если расстояние от созданного результата до образца намного меньше расстояния между самими образцами, что это значит?</div>
+    <div class="opts"><button>Это явное доказательство очень высокого качества</button><button>Что модель маленькая</button><button>Есть основания подозревать копирование образца</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Если результат действительно новый, он обычно должен отстоять от образцов по крайней мере на расстояние между самими образцами.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">Шаг 7</span><span class="badge">Настройка: voice_design.json v5</span><span class="badge">Связь с 5, 6 и 7-й сериями</span>
+  <h2>Итоговый голос — ручки человечности</h2>
+  <p>Доктор говорит: «Теперь пора решать. Чем сделать итоговые голоса Хару, Сии и Моа?» Как видели на шагах 4–6, наша диффузионная модель не выходит за пределы образцов (правил-голосов) и работает только с одним периодом гласной. Поэтому итоговый голос сделан на основе <b>правил TTS из 6-й серии + координат пространства голосов из 7-й</b>, плюс <b>три ручки человечности</b>, которые исправляют то, что в 6-й серии звучало «механически».</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: правило-голос звучит механически, потому что голосовые связки дрожат всегда с одинаковым интервалом и одинаковой силой. У настоящих связок длина и сила периода немного меняются, а высота тоже медленно колеблется.</p>
+      <p>Решение: используем нормальные случайные числа из 5-й серии для ① дрожания длины периода (jitter), ② дрожания силы периода (shimmer), ③ медленного колебания высоты (шум, сглаженный по окну 0.2 с). Это перенос идеи «каждый период немного отличается — достоинство» из шага 3 в ручки. Значения выбраны ниже пороговых для патологического голоса в программе анализа речи Praat.</p>
+      <p><b>Проще говоря:</b> это метроном с добавленным микродрожанием человеческой руки.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Насколько заметно дрожание 0.6%?</p></div>
+      <p class="note" style="margin:0">По школьной математике: нормальное распределение, стандартное отклонение, среднее</p>
+      <div class="eq">Локальный jitter = среднее |T₁ − T₂| ÷ среднее T ≈ 1.13 × σ</div>
+      <table>
+        <tr><td>T₁, T₂</td><td>Длины двух соседних периодов.</td></tr>
+        <tr><td>σ (сигма)</td><td>Стандартное отклонение нормальных случайных чисел, которые дрожат длину периода (в долях). Для Хару 0.006.</td></tr>
+        <tr><td>1.13</td><td>Среднее модуля разности двух независимых нормальных значений = σ × √2 × √(2/π) ≈ 1.128σ.</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем</b> для Хару (250 Гц) один период длится 4 мс. При σ = 0.006 каждый период дрожит примерно на 0.024 мс, а локальный jitter составляет 1.128 × 0.6% ≈ <b>0.68%</b>. Это меньше порога Praat 1.04%.</p>
+        <p>Shimmer по той же формуле: Хару 2.8% → 3.16%, Сия 2.2% → 2.48%, Моа 3.2% → <b>3.61%</b>. Меньше порога 3.81%.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Дрожат чуть-чуть, но ухо это замечает.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> в ЛОР-кабинетах измеряют jitter и shimmer голоса. Слишком большие значения означают хриплость или дребезжание.</div>
+    <div><b>В звуковых задачах</b> старые правило-синтезаторы тоже добавляли такое дрожание для естественности. Слишком сильное звучит как старческий или больной голос, поэтому его подгоняют в нормальном диапазоне под персонажа.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Напишите фразу, выберите персонажа и поочерёдно послушайте v4 (без ручек) и v5 (итоговый). На картинке — линия высоты.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Если добавить дрожание, точность падает, это убыток! Ровное — лучше всего!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Исследователь дрозофилы</b>Послушайте длинную фразу Моа. Разница лучше всего слышна на концах длинных гласных.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Линия высоты v4 и v5 (итоговый)</h4>
+    <canvas id="fvCv" width="900" height="260" aria-label="Сравнение линии высоты итогового голоса"></canvas>
+    <input id="fvText" type="text" value="오늘부터 이 목소리로 여러분을 만나요. 반가워요!" aria-label="Фраза для произнесения">
+    <div class="ctl"><span>Персонаж</span><button data-fv="haru" class="on">Хару</button><button data-fv="sia">Сия</button><button data-fv="moa">Моа</button><button id="fvMake">Сделать заново</button><button id="fvA">Послушать v4</button><button id="fvB">Послушать v5 (итоговый)</button></div>
+    <div class="out" id="fvOut"></div>
+  </div>
+  <p><b>Разбор.</b> На линии высоты v5 медленно колеблется вокруг v4 (медленное дрожание). Дрожание каждого периода (jitter и shimmer) слишком мало, чтобы видеть его на графике, но на длинных гласных звук становится менее «пищащим» и менее ровным. Значения ручек подобраны под характер персонажей: у Сии колебания меньше всего (чёткость), у Хару колебание высоты самое большое (живость), у Моа немного больше колебания силы (мягкость и застенчивость).</p>
+  <p class="limit">Ограничение: даже с ручками человечности качество правил-синтеза не достигает записи живого человека. Дальше нужны записи с согласием или большой объём синтетических данных для обучения крупной нейросетевой TTS — это задача следующего этапа.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>v = load_voices()["haru"]            # voices/voice_design.json v5 (jitter, shimmer, drift включены)
+y, info = speak("Сегодня я встречаюсь с вами этим голосом.", v, sr=22050)   # tools/voice_tts.py</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Проверочный вопрос. Джиттер (jitter) — это дрожание чего?</div>
+    <div class="opts"><button>Силы звука</button><button>Длины соседних периодов</button><button>Темпа речи</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Джиттер — дрожание длины периода, шиммер — дрожание силы периода.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">Шаг 8</span><span class="badge">Метод: контрольный список (распределение высоты, распознавание слов через DTW, сходство диктора)</span><span class="badge">Связь со 2-й и 7-й сериями</span>
+  <h2>Контрольный список — высота, понятность, сходство</h2>
+  <p>Доктор спрашивает: «Что нужно проверить, чтобы назвать голос „готовым“?» Мы проверяем три вещи в числах. ① Высоты трёх людей не перекрываются и соответствуют замыслу. ② Голос персонажа как образец достаточно чёткий, чтобы распознавать слова. ③ Три человека различимы. А то, что нельзя проверить числом, например сходство с реальными людьми, честно указываем отдельно.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Зачем эта проверка</h4>
+      <p>Проблема: слух автора снисходителен к собственному результату. Одного ощущения «слышно хорошо» недостаточно, чтобы выпустить голос в мир.</p>
+      <p>Решение: проверяем инструментами из этой серии. Высоту — автокорреляцией из 1-й серии, понятность — MFCC + DTW из 2-й серии, различимость — сходством диктора из 7-й серии. Оценка через Whisper из 4-й серии тоже хороша, но для работы на странице она слишком тяжёлая, поэтому здесь записан только метод для ноутбука.</p>
+      <p><b>Если говорить просто:</b> это как ставить галочку напротив каждого пункта в приёмочном протоколе перед выпуском нового продукта.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Что означает прямоугольник на ящичковой диаграмме?</p></div>
+      <p class="note" style="margin:0">Если смотреть со школьной математики: квартили, перцентили</p>
+      <div class="eq">Ящик = от 1-го квартиля (25%) до 3-го квартиля (75%), средняя линия = медиана (50%)</div>
+      <table>
+        <tr><td>Медиана</td><td>Середина, когда все значения высоты выстроить по порядку.</td></tr>
+        <tr><td>Ширина ящика</td><td>Диапазон, в котором находится средняя половина значений. Чем больше ручка «ширины высоты», тем шире.</td></tr>
+      </table>
+      <div class="calc"><p><b>Попробуем на цифрах</b> Если значения высоты 200, 210, 220, 230, 240, то медиана — <b>220</b>. Позиция 25% (между 1-м и 2-м значением, позиция 1) — 210, позиция 75% — 230 → ширина ящика 20 Гц.</p>
+        <p>Проверочная таблица в репозитории (по 5 предложений): Хару 239–267 Гц (ширина 28), Сия 225–235 Гц (ширина 10), Моа 195–205 Гц (ширина 10). Три ящика не пересекаются.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Мой ящик самый широкий. Ручка ширины 0.25 стоит как есть!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> голоса навигатора и объявлений тоже принимаются после оценки разборчивости слов и проверки на разных устройствах.</div>
+    <div><b>В звуковой работе</b> помимо числовых проверок обычно проводят слуховую оценку с людьми (MOS). В этой серии слуховой оценки не делали, поэтому баллы естественности не заявляем.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b> Нажмите «Запустить проверку» — на этой странице будут синтезированы 9 предложений и 30 слов голосом v5 и проверены.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b> Если угадаете все 30 слов, значит, и люди поймут на 100%, верно?!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b> Смотри, что такое эталон. Это сравнение с тем же словом, произнесённым тем же синтезатором. Человеческое ухо — это уже другая задача.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Таблица проверки итогового голоса</h4>
+    <canvas id="ckCv" width="900" height="300" aria-label="Распределение высоты итогового голоса и результаты распознавания слов"></canvas>
+    <div class="ctl"><button id="ckRun">Запустить проверку (несколько секунд)</button></div>
+    <div class="out" id="ckOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>Уголок AI-вердикта — когда слышишь «этот голос не похож ни на одного реального человека»</h4>
+    <p style="margin:0">Вопрос: «С кем сравнивали?» Чтобы доказать непохожесть, нужны записи для сравнения, но сравнить со всеми людьми мира невозможно. Эта серия из принципа не использует записи других людей, поэтому не сравнивала с реальными персонами. Зато сделано то, что возможно: ① весь процесс создания голоса (значения ручек и код) записан в репозитории; ② записи людей не использовались как учебный материал; ③ референсное видео использовалось только для словесного описания атмосферы, его звук не анализировался. Честная формулировка — не «не похож», а «ни один голос не взят ни у кого».</p>
+  </div>
+  <p><b>Разбор.</b> Высотные ящики трёх персонажей не пересекаются и находятся рядом с проектными значениями (250·230·200 Гц). В проверке в репозитории распознавание слов дало 30 из 30. Сходство голосов: у одинаковых персонажей в среднем 0.74, у разных — −0.37, разница заметна. Однако в 15 высказываниях с короткими фразами самый низкий показатель «одинаковый персонаж» (0.20) оказался ниже самого высокого «разный персонаж» (0.36), то есть хвосты пересеклись. Как и в 7-й серии, длинные фразы различаются лучше. Полный балл в распознавании слов означает, что одна и та же синтезирующая система произносит согласованно, но не то, что люди понимают на 100%.</p>
+  <p class="limit">Ограничение этого этапа: не проводили слуховую оценку (MOS) и не проверяли большими распознавателями вроде Whisper. Способ записан в блокноте, его можно запустить самостоятельно на компьютере.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>f0 = f0_track(y)                                   # tools/voice_check.py
+word, d = recognize(mfcc_seq(test), templates)      # эталоны двух других персонажей и DTW
+json.load(open("voices/final_check.json"))          # проверочная таблица в репозитории</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Контрольный вопрос. Что честно может сказать эта серия о сходстве с реальными людьми?</div>
+    <div class="opts"><button>Не похож ни на кого</button><button>Сходство 0.1, значит безопасно</button><button>Ни одна запись голоса никого не использовалась, весь процесс создания записан</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Не заявляем о том, чего не сравнивали; показываем то, что реально сделали, в виде записей.</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>Итоговые голоса трёх персонажей</h2>
+  <p>В этапах 7 и 8 голос v5 был уточнён дважды: сначала по измеренным значениям записи Хару (<b>v6</b>), затем по голосу новой эталонной записи (<b>v7</b>) (<a href="../../voices/v7_reference.json">v7_reference.json</a>). Звук из видео в репозиторий не добавлен, перенесены только числа. Значения находятся в <a href="../../voices/voice_design.json">voice_design.json</a>. В браузере тот же голос создаётся через <code>VK.speak("문장", VK.VOICES7.haru)</code> (корейский) и <code>VK.speakEn("Hello", VK.VOICES7.haru)</code> (английский), в Python — через <code>speak("문장", load_voices()["haru"])</code> и <code>speak_en("Hello", load_voices()["haru"])</code> (<a href="../../voices/README.md">инструкция</a>). И звук, и значения распространяются под лицензией CC0.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Персонаж</th><th>Тон</th><th>Высота · ширина</th><th>Комплекция · яркость</th><th>Объём дыхания</th><th>Темп · окончания</th><th>Отношение к Моа</th></tr>
+    <tr><td style="color:#5f3dc4"><b>Моа</b></td><td>Ближе всего (референсное видео)</td><td>329Hz · 0.78</td><td>1.49 · 0.00</td><td>0.055</td><td>0.88 · размыто</td><td>Референс измерения видео (медиана 372 Гц)</td></tr>
+    <tr><td style="color:#0f8f84"><b>Хару</b></td><td>Взрослый тон</td><td>277Hz · 0.45</td><td>1.39 · 0.30</td><td>0.08</td><td>1.12 · чётко вниз</td><td>Высота −3 полутона, комплекция ×0.93</td></tr>
+    <tr><td style="color:#d6336c"><b>Сия</b></td><td>Самый взрослый из троих</td><td>233Hz · 0.40</td><td>1.29 · 0.55</td><td>0.06</td><td>1.00 · явно вниз</td><td>Высота −6 полутонов, комплекция ×0.87</td></tr>
+    <tr><td style="color:#495057"><b>Учитель-художник</b></td><td>Взрослый учитель</td><td>200Hz · 0.30</td><td>1.18 · 0.75</td><td>0.07</td><td>0.95 · явно вниз</td><td>Высота −8.6 полутона, комплекция ×0.79</td></tr>
+  </table></div>
+  <p class="note">Проверка v7 (по 5 корейских предложений): медианная высота Моа 348 · Хару 281 · Сия 235 · Учитель-художник 203 Гц, распознавание слов по-корейски 40/40 · по-английски 40/40, угадывание по голосу 18 из 20. Звуки v5 и v6 ниже — записи того времени.</p>
+<div class="clips">
+    <div class="clip" data-src="../../audio/v7/trio_hello_ko.wav" data-label="v7 네 사람의 인사(하루 → 시아 → 모아 → 작화선생 → 하루)"></div>
+    <div class="clip" data-src="../../audio/v7/moa_emotions_ko.wav" data-label="v7 모아의 감정 6가지(기본 → 기쁨 → 놀람 → 슬픔 → 화남 → 속삭임)"></div>
+    <div class="clip" data-src="../../audio/v7/haru_v6_vs_v7.wav" data-label="하루 v6 → v7(같은 문장)"></div>
+    <div class="clip" data-src="../../audio/v7/sia_v6_vs_v7.wav" data-label="시아 v6 → v7"></div>
+    <div class="clip" data-src="../../audio/v7/moa_v6_vs_v7.wav" data-label="모아 v6 → v7"></div>
+    <div class="clip" data-src="../../audio/v6/trio_hello.wav" data-label="v6 세 사람의 인사(하루 영상 기준 당시)"></div>
+    <div class="clip" data-src="../../audio/ep08/trio_hello.wav" data-label="v5 세 사람의 인사(단계 7·8 당시)"></div>
+    <div class="clip" data-src="../../audio/ep08/haru_final.wav" data-label="v5 하루: 안녕하세요! 저는 연구실 조수 하루예요."></div>
+    <div class="clip" data-src="../../audio/ep08/sia_final.wav" data-label="v5 시아: 안녕하세요. 저는 인턴 시아입니다."></div>
+    <div class="clip" data-src="../../audio/ep08/moa_final.wav" data-label="v5 모아: 안녕하세요… 저는 인턴 모아예요."></div>
+    <div class="clip" data-src="../../audio/ep08/haru_v4_vs_v5.wav" data-label="하루 v4 → v5(같은 문장, 사람다움 손잡이 전후)"></div>
+    <div class="clip" data-src="../../audio/ep08/sia_v4_vs_v5.wav" data-label="시아 v4 → v5"></div>
+    <div class="clip" data-src="../../audio/ep08/moa_v4_vs_v5.wav" data-label="모아 v4 → v5"></div>
+    <div class="clip" data-src="../../audio/ep08/sia_reverse.wav" data-label="잡음에서 시아의 '아'로: t = 50, 40, 30, 20, 10, 0"></div>
+    <div class="clip" data-src="../../audio/ep08/haru_diff_aa.wav" data-label="확산 모델이 잡음에서 되찾은 하루의 '아'"></div>
+    <div class="clip" data-src="../../audio/ep08/sia_diff_aa.wav" data-label="확산 모델이 잡음에서 되찾은 시아의 '아'"></div>
+    <div class="clip" data-src="../../audio/ep08/moa_diff_aa.wav" data-label="확산 모델이 잡음에서 되찾은 모아의 '아'"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p><b>Хару</b> В 0-й серии мой голос был одной синусоидой, а теперь вот до чего дошёл!</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Сия"><p><b>Сия</b> Голос задан несколькими числами, поэтому мне нравится, что его может воспроизвести любой.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Моа"><p><b>Моа</b> Пока я не очень похожа на человека… но ощущение, что это мой голос, есть.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Доктор"><p><b>Доктор</b> Когда настройки определены, можно подстроить голос, поменяв несколько ручек. А если синтезировать им много предложений, получится учебный материал без вопросов об авторских правах. Это отправная точка к более крупным нейросетевым TTS.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>Читать дальше на ahnboat.xyz</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Шаги сегодня</th><th>Статьи, которые стоит прочесть дальше</th><th>Что ещё можно посмотреть</th></tr>
+    <tr><td>Этапы 1–5</td><td><a href="https://adminmrobo.github.io/character_x_ai_generate/">Генерация · рисующая рука</a></td><td>Тот же принцип диффузионной модели, что рисует картинки</td></tr>
+    <tr><td>Этап 2</td><td><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/">Нейросеть учится, ошибаясь</a></td><td>Функция потерь и градиентный спуск</td></tr>
+    <tr><td>Этапы 6·8</td><td><a href="https://adminmrobo.github.io/ai_crime_lab/ch03.html">Мир, похожий на настоящий — угрозы дипфейков</a></td><td>Когда синтетические голоса используют во зло и как их остановить</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Итоги — завершая серию</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Сегодняшний вопрос: <b>«Можно ли вернуть голос из шума и какой выбрать окончательный голос?»</b></p>
+    <ol>
+      <li>Смешивание шума и его удаление: расписание → угадывание шума → шаг назад за шагом (этапы 1–3)</li>
+      <li>Извлечение нужного и ускорение: условия → пропуск шагов (этапы 4·5)</li>
+      <li>Граница между новым и копией: проверка запоминания (этап 6)</li>
+      <li>Итоговый голос и проверочная таблица: ручка «человечности», высота, разборчивость, различимость (этапы 7·8)</li>
+    </ol>
+    <p>Если смотреть на всю серию: в 0-й серии мы учились читать звук как числа, в 1–4-й — как машина распознаёт звук (правила → DTW·HMM → нейросеть → Whisper), в 5–8-й — как запустить это в обратную сторону и создать звук (шум → правила TTS → нейросеть → диффузия). Главная мысль серии: машина, которая слушает, и машина, которая говорит, используют одну и ту же математику в обе стороны.</p>
+    <p style="margin-bottom:0">Голоса Хару, Сии и Моа созданы без записей людей, только с помощью нескольких чисел и кода. Если определить характер персонажей (возраст, темперамент), можно поменять ручки в voice_design.json и перенастроить голос.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p><b>Хару</b> Уберёшь шум — и появится голос. В 5-й серии я только смешивала, а сегодня всё сошлось!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="АбаБот"><p><b>АбаБот</b> Идеальная модель только копирует… Значит, идеальное не всегда хорошо.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Дрозофила"><p><b>Дрозофила</b> Самое важное — что в проверочной таблице записано и то, чего не делали. Это внушает доверие больше, чем цифры.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Доктор"><p><b>Доктор</b>Если сегодня материала было много, просто перезапустите этап 3. «Убрать немного шума и посмотреть снова» — вот и вся суть диффузионной модели. Спасибо, что прошли все девять выпусков вместе с нами.</p></div>
+  </div>
+  <p><a href="../../index.html">← К оглавлению серии</a> · <a href="../07_neural_speech/index.html">← 7-я серия</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/08_diffusion_voices.ipynb">Блокнот практики 8-й серии</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__08_diffusion_voices__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "ru": "шум"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "loss"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "ru": "среднее"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/diffusion", "type": "Concept", "label": {"ko": "확산 모델", "en": "Diffusion model"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#sayMouth", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터"}}, {"id": "lab:concept/normal-distribution", "type": "Concept", "label": {"ko": "정규분포", "en": "normal distribution"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다."}}, {"id": "lab:concept/connected", "type": "Concept", "label": {"ko": "연결", "en": "connected space"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#cdOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:method/loss-curve", "type": "Method", "label": {"ko": "손실 곡선", "en": "Training/Validation loss curve"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "학습을 언제 멈춰야 하나? 가로는 반복 횟수(에폭)입니다."}}, {"id": "lab:method/gan", "type": "Method", "label": {"ko": "GAN", "en": "Generative adversarial network"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["crime", "genai", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "생성자와 판별자가 겨루며 학습하는 구조"}}, {"id": "lab:concept/spectrogram", "type": "Term", "label": {"ko": "스펙트로그램", "en": "Spectrogram"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "소리를 시간×높낮이로 펼친 그림"}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/diffusion", "type": "Topic", "label": {"ko": "확산 모델", "en": "Diffusion models"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/continuous-distributions", "type": "Topic", "label": {"ko": "연속분포", "en": "Continuous distributions"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/early-stopping", "type": "Topic", "label": {"ko": "조기 종료", "en": "Early stopping"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/deepfake-crime", "type": "Topic", "label": {"ko": "딥페이크 범죄", "en": "Deepfake crime"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["crime"], "match": []}, {"id": "lab:topic/audio-signal", "type": "Topic", "label": {"ko": "소리 신호의 수치화", "en": "Digitizing audio"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/diffusion", "p": "lab:broader", "o": "lab:topic/diffusion", "anchor": "#sayMouth", "confidence": "medium"}, {"s": "lab:concept/normal-distribution", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/connected", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#cdOut", "confidence": "medium"}, {"s": "lab:method/loss-curve", "p": "lab:broader", "o": "lab:topic/early-stopping", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:method/gan", "p": "lab:broader", "o": "lab:topic/deepfake-crime", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/spectrogram", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#s1", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/09","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"8회차 · 노이즈에서 목소리로 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/loss"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/diffusion"},{"@id":"lab:concept/normal-distribution"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"loss","@language":"en"}],"skos:definition":[{"@value":"그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/diffusion","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion model","@language":"en"}],"skos:definition":[{"@value":"섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#sayMouth","lab:broader":[{"@id":"lab:topic/diffusion"}],"skos:broader":[{"@id":"lab:topic/diffusion"}]},{"@id":"lab:concept/normal-distribution","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정규분포","@language":"ko"},{"@value":"normal distribution","@language":"en"}],"skos:definition":[{"@value":"종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:concept/connected","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연결","@language":"ko"},{"@value":"connected space","@language":"en"}],"skos:definition":[{"@value":"서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#cdOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:method/loss-curve","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"손실 곡선","@language":"ko"},{"@value":"Training/Validation loss curve","@language":"en"}],"skos:definition":[{"@value":"학습을 언제 멈춰야 하나? 가로는 반복 횟수(에폭)입니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/early-stopping"}],"skos:broader":[{"@id":"lab:topic/early-stopping"}]},{"@id":"lab:method/gan","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GAN","@language":"ko"},{"@value":"Generative adversarial network","@language":"en"}],"skos:definition":[{"@value":"생성자와 판별자가 겨루며 학습하는 구조","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/deepfake-crime"}],"skos:broader":[{"@id":"lab:topic/deepfake-crime"}]},{"@id":"lab:concept/spectrogram","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"스펙트로그램","@language":"ko"},{"@value":"Spectrogram","@language":"en"}],"skos:definition":[{"@value":"소리를 시간×높낮이로 펼친 그림","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion models","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/continuous-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"연속분포","@language":"ko"},{"@value":"Continuous distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/early-stopping","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"조기 종료","@language":"ko"},{"@value":"Early stopping","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/deepfake-crime","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"딥페이크 범죄","@language":"ko"},{"@value":"Deepfake crime","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/audio-signal","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"소리 신호의 수치화","@language":"ko"},{"@value":"Digitizing audio","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "8-й выпуск · От шума к голосу — машина, которая слушает звук, и машина, которая его создаёт", "number": "09", "series": "Машина, которая слушает звук, и машина, которая создаёт звук — голос × ИИ", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/loss", "lab:concept/mean", "lab:concept/diffusion", "lab:concept/normal-distribution"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/08_diffusion_voices/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 8회차 · 노이즈에서 목소리로 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "8회차 · 노이즈에서 목소리로 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 8회차 · 노이즈에서 목소리로 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["ru"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Автор · Ан Сангсун (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">об авторе</a>) · генеральный директор M-Robo</p>
+  <p>Все звуки на этой странице созданы кодом (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep08.py">tools/make_audio_ep08.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/diffusion_toy.py">tools/diffusion_toy.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_tts.py">tools/voice_tts.py</a>, CC0). Учебный материал для диффузионной модели тоже создан кодом, записи людей не использовались.</p>
+  <p>Источники: Sohl-Dickstein, J. и др. (2015). Deep Unsupervised Learning using Nonequilibrium Thermodynamics. <i>ICML</i>. · Ho, J., Jain, A. &amp; Abbeel, P. (2020). Denoising Diffusion Probabilistic Models. <i>NeurIPS</i>. · Kong, Z., Ping, W., Huang, J., Zhao, K. &amp; Catanzaro, B. (2021). DiffWave: A Versatile Diffusion Model for Audio Synthesis. <i>ICLR</i>. · Song, J., Meng, C. &amp; Ermon, S. (2021). Denoising Diffusion Implicit Models. <i>ICLR</i>. · Carlini, N. и др. (2023). Extracting Training Data from Diffusion Models. <i>USENIX Security</i>. · Boersma, P. &amp; Weenink, D. Praat: doing phonetics by computer (базис джиттера и шиммера в отчёте Voice).</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="../../assets/js/voice-ml.js"></script>
+<script src="../../assets/js/voice-tts.js"></script>
+<script src="../../assets/js/voice-en.js"></script>
+<script src="../../assets/js/voice-mouth.js"></script>
+<script src="ep08.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

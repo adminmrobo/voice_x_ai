@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Episode 5 · Noise is the raw material of sound — a machine that hears sound, a machine that makes sound</title>
+<meta name="description" content="The noise we wanted to remove becomes an ingredient for voice. You'll hear and play with computer random numbers, Gaussian random numbers made with Box-Muller and Ziggurat, colored noise made with a Kasdin filter, breath and &quot;ㅅ&quot; sounds, and the first step of diffusion models.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Episode 5 · Noise is the raw material of voice">
+<meta property="og:description" content="We make noise with Box-Muller, Ziggurat, and Kasdin, and set the breath color of Haru, Sia, and Moa.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep05.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Episode 5 · Noise is the raw material of sound — a machine that hears sound, a machine that makes sound">
+<meta name="dc.title" content="Episode 5 · Noise is the raw material of sound — a machine that hears sound, a machine that makes sound">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Machines that hear sound, machines that make sound — speech × AI">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">A machine that hears sound, a machine that makes sound</a> · Episode 5 · <a href="../04_whisper/index.html">← Episode 4</a></div>
+  <h1>Noise is the raw material of sound</h1>
+  <p class="sub">In Act 1, noise was the enemy that got in the way of recognition. From Act 2 on, we flip the arrow and make sound. Noise is the first ingredient. The breath, the wind in the "ㅅ" sound, and the starting point of the diffusion model in Round 8 are all noise.</p>
+  <p class="by">Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">author profile</a>) · CEO, M-Robo Inc. · v0.1 (2026-12-19) · Reference papers: Box &amp; Muller (1958), Marsaglia &amp; Tsang (2000), Kasdin (1995)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep05.webp" width="1600" height="900" alt="X1, X2, and X3 holding white, pink, and brown noise jars, and Moa making breath sounds">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>For first-time readers — this page in three lines</h3>
+    <ol class="three">
+      <li><b>What:</b> how a computer makes random numbers, two ways to turn uniform random numbers into bell-curve (normal distribution) random numbers, and how to give noise a "color" — you can hear and see each.</li>
+      <li><b>Why it matters:</b> breath in a voice and sounds like "ㅅ" and "ㅎ" are made by shaping noise. The diffusion model in Round 8 starts from pure noise and builds a voice from it.</li>
+      <li><b>In practice:</b> if you choose the "shape" (distribution) or "color" (strength per frequency) of noise wrongly, the voice comes out rough or muddy. Today we set the breath color of Haru, Sia, and Moa.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">You don't need to know code or formulas. This page makes and plays every noise on the spot. Please turn the volume down at first.</p>
+    <details><summary>Glossary of the English abbreviations on this page</summary>
+      <p style="margin:0">PRNG (pseudorandom number generator) · LCG (linear congruential generator) · HNR (harmonics-to-noise ratio) · SNR (signal-to-noise ratio) · 1/f (strength inversely proportional to frequency) · dB/oct (decibels lost per octave)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Splitting into listening and speaking <span class="badge">Speaking-side episode (a bridge from listening)</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Listening — hearing sound and understanding it</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Checks how much harder it is to hear in noise (signal-to-noise ratio).</p></div></div>
+    <div class="side speak"><h4>Speaking — making sound and talking</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> uses noise as an <b>ingredient</b>. It is the base of the breath, "ㅅ", and "ㅎ", and the starting point of the diffusion model in Round 8.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> In listening, noise is something you want to remove; in speaking, it is an essential ingredient.</p></div>
+</section>
+
+<section id="why">
+  <h2>Why start with noise</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Dr.</b>Moa's voice has a bit of breath mixed in, as set since episode 2. What was that breath made of?</p></div>
+    <div class="line"><img src="../../assets/chars/moa_smile.webp" alt="Moa"><p><b>Moa</b>Hmm… we didn't record real breath, right? We don't use recordings.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Dr.</b>Right. It is random numbers made by the computer. But a computer only does fixed calculations, so how does it make "anything"? That is where we start.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>The big picture — the order we build today</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① Uniform random numbers from the computer → ② Box-Muller: turn uniform numbers into a bell curve → ③ Ziggurat: faster → ④ Colors of noise (white, pink, brown) → ⑤ Color it with a Kasdin filter → ⑥ Breath = shaped noise → ⑦ "ㅅ" and "ㅎ" = shaped noise → ⑧ Add a little noise to sound (the first step of diffusion)</p>
+    <p style="margin-bottom:0">The <b>Box-Muller and normal distribution</b> (step 7 of episode 0) and <b>decibels and Fourier</b> (steps 2·3) support this whole episode. The white noise used for augmentation (step 9 of episode 1) becomes material here.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Step contents">
+    <b>Today's steps</b>
+    <ol>
+      <li><a href="#s1">The computer's "anything"</a></li>
+      <li><a href="#s2">Box-Muller — uniform to bell-curve</a></li>
+      <li><a href="#s3">Ziggurat — stacking steps to go faster</a></li>
+      <li><a href="#s4">The colors of noise</a></li>
+      <li><a href="#s5">Kasdin filter — coloring as you like</a></li>
+      <li><a href="#s6">Breath is shaped noise</a></li>
+      <li><a href="#s7">"ㅅ" and "ㅎ" are also shaped noise</a></li>
+      <li><a href="#s8">A little noise added to sound — the first step of diffusion</a></li>
+    </ol>
+    <a href="#voice">→ Today's voices</a> · <a href="#links">→ Read more at ahnboat.xyz</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Step 1</span><span class="badge">Method: pseudorandom number generator</span>
+  <h2>The computer's "anything"</h2>
+  <p>Dr. asks: "Can we make random numbers with calculation alone, without throwing dice?" Computer random numbers are <b>pseudorandom</b>, made by repeating a fixed formula. Put in the same seed (starting value) and the same sequence comes out every time. That is why the sounds in this series come out identical whenever and wherever they are made.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: true randomness (electrical noise, radioactive decay) is slow and cannot be reproduced exactly.</p>
+      <p>Solution: compute the next number from the previous one with a formula whose results spread evenly and whose pattern is hard to see. Record the seed and you can repeat the experiment exactly.</p>
+      <p><b>Put simply:</b> you have a very long random-number table, and the seed decides "which page to start reading from".</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">What does the simplest random-number formula look like?</p></div>
+      <p class="note" style="margin:0">In school math: remainder operation, recurrence</p>
+      <div class="eq">x<sub>n+1</sub> = (a · x<sub>n</sub> + c) mod m, &nbsp; u<sub>n</sub> = x<sub>n</sub> / m</div>
+      <table>
+        <tr><td>mod m</td><td>The remainder after dividing by m. The result is always 0 to m−1.</td></tr>
+        <tr><td>a, c</td><td>A multiplier and an addend. Choose them well so values spread evenly.</td></tr>
+        <tr><td>u</td><td>Uniform random number from 0 up to but not including 1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> a = 5, c = 3, m = 16, seed x₀ = 7.</p>
+        <p>5×7+3 = 38 → 38 mod 16 = <b>6</b>, 5×6+3 = 33 → <b>1</b>, 5×1+3 = <b>8</b>, 5×8+3 = 43 → <b>11</b>, 5×11+3 = 58 → <b>10</b>. u = 6/16, 1/16, 8/16 … = 0.375, 0.0625, 0.5, 0.6875, 0.625. With m = 16, the same run repeats every 16 values.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">If m is made very large, the repetition would almost disappear, right?</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> it's like sharing a game's "map seed number" with a friend: the friend gets exactly the same map.</div>
+    <div><b>In sound work</b> a generative model reads the same sentence in a slightly different voice when the seed changes. To recreate a result you liked, you must record its seed.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Dr.</b>Let's compare a small formula with m = 16 and the 32-bit random-number generator this series uses. Look at the histogram and listen to the sound together.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Both are random numbers made by calculation, so they should sound the same!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit fly</b>Listen to the m = 16 one. If you hear a "beep" rather than a "hiss", that's the repetition.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Histogram of 10,000 uniform random numbers (top) and the first 200 values as a sequence (bottom)</h4>
+    <canvas id="rngCv" width="900" height="300" aria-label="Uniform random number histogram and sequence"></canvas>
+    <div class="ctl"><button data-rng="lcg" class="on">Small formula (m = 16)</button><button data-rng="mul">32-bit generator</button><button data-seed="1">Seed 1</button><button data-seed="2">Seed 2</button><button id="rngPlay">Listen for 1 second</button></div>
+    <div class="out" id="rngOut"></div>
+  </div>
+  <p><b>Explanation.</b> The small formula (m = 16) stands bars only in 16 slots, and the sequence repeats identically every 16 values. Listening, you hear a beep mixed in that repeats 1,000 times per second (16,000 / 16). The 32-bit generator has even bars and no visible pattern in its sequence. Change the seed and the whole sequence changes; use the same seed again and the first sequence comes back exactly.</p>
+  <p class="limit">Limit of this step: uniform random numbers have every value equally likely. Natural noise is mostly bell-shaped (normal distribution), with more values in the middle.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>rng = np.random.default_rng(seed=1)   # record the seed to reproduce it
+u = rng.random(16000)                  # 1 second of uniform numbers in 0~1</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Check question. If you run the random-number generator twice with the same seed, what do you get?</div>
+    <div class="opts"><button>Different sequences each time</button><button>Half the same sequence</button><button>The identical sequence</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>It repeats a fixed formula, so the same seed gives the same sequence.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Step 2</span><span class="badge">Method: Box-Muller transform</span><span class="badge">Linked to step 7 of episode 0</span>
+  <h2>Box-Muller — uniform to bell-curve</h2>
+  <p>Dr. asks: "Can we make normal distribution random numbers from two uniform random numbers between 0 and 1?" Box and Muller (1958) treated two uniform numbers as a <b>radius and an angle</b>, and showed that converting to coordinates yields two normally distributed random numbers.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: no simple formula exists for inverting the cumulative normal distribution.</p>
+      <p>Solution: plot two normal values on a plane and every direction is equally likely (the angle is uniform). The squared distance from the origin follows an exponential distribution. So the angle can come from a uniform number and the distance from a logarithm.</p>
+      <p><b>Put simply:</b> it is like throwing a dart at a target, deciding separately "which direction (angle)" and "how far (radius)".</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Show me one formula. I'll follow it with numbers.</p></div>
+      <p class="note" style="margin:0">In school math: logarithm, trigonometric functions</p>
+      <div class="eq">R = √(−2 ln u₁), &nbsp; θ = 2π u₂, &nbsp; z₀ = R cos θ, &nbsp; z₁ = R sin θ</div>
+      <table>
+        <tr><td>u₁, u₂</td><td>Two uniform random numbers (greater than 0, up to 1).</td></tr>
+        <tr><td>R</td><td>The radius. The smaller u₁ is, the farther it goes.</td></tr>
+        <tr><td>z₀, z₁</td><td>Two normal random numbers with mean 0 and standard deviation 1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> u₁ = 0.5, u₂ = 0.25.</p>
+        <p>R = √(−2 × ln 0.5) = √1.386 ≈ <b>1.177</b>, θ = 2π × 0.25 = π/2(90°). z₀ = 1.177 × cos 90° = <b>0</b>, z₁ = 1.177 × sin 90° = <b>1.177</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Two uniform numbers become two normal numbers, and nothing is thrown away.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> values made by adding many small factors, like people's heights or test scores, form a bell shape. Electrical noise in a microphone is like that too.</div>
+    <div><b>In sound work</b> the diffusion model (episode 8) adds and removes noise at every step, and that noise is exactly these normal random numbers. Making one second of Haru's voice can need millions of them.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Dr.</b>Watch the animation of how the uniform dots in the left square spread on the right.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>They're scattered evenly, so the right side should also spread evenly over the square!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit fly</b>Overlay the histogram on the right with the bell curve. And listen to uniform noise and normal noise alternately.</p></div>
+  </div>
+  <div class="panel">
+    <h4>(u₁, u₂) uniform points → (z₀, z₁) normal points; below: histogram of z and the normal curve</h4>
+    <canvas id="bmCv" width="900" height="420" aria-label="Box-Muller transform animation and histogram"></canvas>
+    <div class="ctl"><button id="bmGo">Move 2,000 points</button><button id="bmPlayU">Listen to uniform noise</button><button id="bmPlayN">Listen to normal noise</button></div>
+    <div class="out" id="bmOut"></div>
+  </div>
+  <p><b>Explanation.</b> The points evenly inside the square turn into a round cloud around the origin. It is dense in the middle and sparse toward the edges. The histogram overlaps the bell curve. In sound, if you match the standard deviation of the two noises, they are hard to tell apart by ear. But normal noise occasionally includes very large values. That difference matters in probability calculations (episode 8).</p>
+  <p class="limit">Limit of this step: each random number requires a logarithm, a square root, and trigonometric functions. It is slow when millions are needed.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>u1, u2 = 1 - rng.random(n), rng.random(n)
+R = np.sqrt(-2 * np.log(u1)); z0, z1 = R * np.cos(2*np.pi*u2), R * np.sin(2*np.pi*u2)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Check question. If u₁ = 1, what is R?</div>
+    <div class="opts"><button>0</button><button>1</button><button>Infinity</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>ln 1 = 0, so R = 0. The point lands at the origin. Conversely, if u₁ is close to 0, R becomes very large, so u₁ = 0 is avoided.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Step 3</span><span class="badge">Method: Ziggurat rejection sampling</span>
+  <h2>Ziggurat — stacking steps to go faster</h2>
+  <p>Dr. asks: "If we scatter points evenly under a bell curve, the horizontal coordinate of each point is a normal random number. How do we hit the area under the curve quickly?" Marsaglia and Tsang (2000) covered the curve with <b>steps (layers) of equal area</b>. Most points fall in the rectangle inside the curve, finishing with one multiplication and one comparison.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: Box-Muller needs logarithms, square roots, and trigonometric functions every time.</p>
+      <p>Solution: choose a layer (an integer random number), then choose a horizontal position inside it. If it falls inside the width of the layer above, it is certainly under the curve and is accepted immediately. Only the rare cases at the edge require computing the curve value to decide whether to accept or reject.</p>
+      <p><b>Put simply:</b> you stack a stepped pyramid (a ziggurat) over the mountain shape; most points fall in the "certainly inside the mountain" part of a step and are decided by looking only at that part.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How is the ratio of points accepted immediately calculated?</p></div>
+      <p class="note" style="margin:0">In school math: ratio of areas, probability</p>
+      <div class="eq">Fast-path ratio = (1/N) Σ<sub>i</sub> x<sub>i+1</sub> / x<sub>i</sub></div>
+      <table>
+        <tr><td>N</td><td>Number of layers. In practice 128 or 256.</td></tr>
+        <tr><td>x<sub>i</sub></td><td>Right edge (width) of layer i. Chosen so each layer has equal area.</td></tr>
+        <tr><td>x<sub>i+1</sub> / x<sub>i</sub></td><td>The fraction of layer i that is "certainly inside the curve".</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> if one layer has width x<sub>i</sub> = 1.0 and the layer above has width x<sub>i+1</sub> = 0.9, then 90% of points falling in this layer are accepted without any calculation.</p>
+        <p>From the table this page computes, with 4 layers the fast path is about <b>56%</b>, and with 128 layers about <b>97%</b>. The more layers, the more tightly the steps hug the curve.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So 97 out of 100 finish with one comparison!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> at airport security, most people pass the walk-through detector, and only the few who set it off get a closer inspection.</div>
+    <div><b>In sound work</b> NumPy's normal random numbers (<span class="mono">default_rng().standard_normal</span>) use a Ziggurat-family method. The random numbers we have used since episode 2 are fast for that reason.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Dr.</b>Change the number of layers and watch the ratio of green points (fast path) to orange points (closer inspection). Let's also race the two methods.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Ziggurat is definitely several times faster! The paper says so!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit fly</b>The paper's speed is a C language story. Measure it yourself in this browser.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Ziggurat layers and sample points (only the right half is drawn; the left uses flipped signs)</h4>
+    <canvas id="zigCv" width="900" height="360" aria-label="Ziggurat layers and sample points"></canvas>
+    <div class="ctl"><span>Number of layers</span><button data-zn="4" class="on">4</button><button data-zn="8">8</button><button data-zn="16">16</button><button data-zn="128">128</button><button id="zigRace">Speed race (2 million each)</button></div>
+    <div class="out" id="zigOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI judgment corner — when you hear "this method is several times faster"</h4>
+    <p style="margin:0">AbaBot copied the paper's number as is. Speed depends on the language, the computer, how many random numbers are made, and whether tables were precomputed. Questions to ask: "What environment was it measured in?", "Were the comparisons made with the same count?", "Did you also check the distribution (mean 0, standard deviation 1)?" Fast but wrong random numbers are useless. This page shows the standard deviation alongside the speed.</p>
+  </div>
+  <p><b>Explanation.</b> With 4 layers many points are orange (closer inspection), but at 128 almost all are green. The speed race results vary by browser and computer. In JavaScript, logarithms and trigonometric functions are already fast, and reading the tables has a relatively larger cost, so the difference can be small or even reversed. Any claim of "faster" should always state "measured where".</p>
+  <p class="limit">Limit of this step: we can now make normal noise quickly, but that noise is "white" noise, with the same strength at every pitch (frequency). Natural sound has different strength at each pitch.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>i = rng.integers(N); x = rng.random() * X[i]
+if x &lt; X[i+1]: return x                 # fast path (most cases)
+y = f(X[i]) + rng.random() * (f(X[i+1]) - f(X[i]))
+if y &lt; np.exp(-x*x/2): return x          # passes closer inspection</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Check question. If we increase the number of layers, what happens to the fast-path ratio?</div>
+    <div class="opts"><button>It decreases</button><button>It increases</button><button>The same</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>The denser the layers, the closer the steps hug the curve, so the edge cases that need closer inspection shrink.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Step 4</span><span class="badge">Concept: color of noise (spectral slope)</span><span class="badge">Linked to step 3 of episode 0</span>
+  <h2>The colors of noise — white, pink, and brown</h2>
+  <p>Dr. asks: "Rain, a waterfall, and TV static are all noise, so why do they sound different?" If you Fourier-transform noise, you see the strength at each pitch (frequency). If all pitches are equal, it is <b>white noise</b>; if the strength halves each time the pitch doubles, it is <b>pink noise</b> (1/f); if it is a quarter, it is <b>brown noise</b> (1/f²). The names borrow from the colors of light.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this distinction matters</h4>
+      <p>Problem: white noise has strong high pitches and sounds like a sharp "hiss". Soft noises like breath or a distant wind are stronger at the low end.</p>
+      <p>Solution: tilt the noise strength by frequency. A slope α (alpha) of 0 is white, 1 is pink, 2 is brown.</p>
+      <p><b>Put simply:</b> even the same sand sound feels different depending on whether fine sand (high sound) or coarse gravel (low sound) dominates.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">If "double the pitch, half the power" is in decibels?</p></div>
+      <p class="note" style="margin:0">In school math: powers, logarithms</p>
+      <div class="eq">Power P(f) ∝ 1 / f<sup>α</sup>, &nbsp; change per octave = −10 log₁₀(2<sup>α</sup>) dB</div>
+      <table>
+        <tr><td>α = 0</td><td>White noise: 0 dB per octave.</td></tr>
+        <tr><td>α = 1</td><td>Pink noise: −3 dB per octave.</td></tr>
+        <tr><td>α = 2</td><td>Brown noise: −6 dB per octave (same as a random walk).</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> if α = 1, doubling the pitch gives power 2<sup>−1</sup> = 1/2 → 10 log₁₀ 0.5 = <b>−3.01 dB</b>.</p>
+        <p>With α = 2, 1/4 → <b>−6.02dB</b>. Going from 1000Hz to 4000Hz (two octaves), pink drops −6dB and brown drops −12dB.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">The decibel scale from the 0th episode has become the ruler for measuring a noise's "color".</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> many "white noise" sleep apps actually play pink or brown noise, because white noise is harsh on the ear.</div>
+    <div><b>In sound work</b> pink noise is used to measure audio equipment's frequency response, because its power is equal per octave, which resembles how we hear.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b>Listen to the three noises and compare the slopes of their spectra.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>White noise is the most "even" one, so it should sound the most comfortable! Don't you think?</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b>I've matched all three to the same loudness. Listen directly and see which one bothers your ear most.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Average spectrum of the three noises (horizontal: log frequency, vertical: dB) and their slopes</h4>
+    <canvas id="colCv" width="900" height="300" aria-label="White, pink, and brown noise spectra"></canvas>
+    <div class="ctl"><button data-col="0">Listen to white noise</button><button data-col="1">Listen to pink noise</button><button data-col="2">Listen to brown noise</button></div>
+    <div class="out" id="colOut"></div>
+  </div>
+  <p><b>Explanation.</b> On a log frequency axis the spectra of the three noises are nearly straight lines with slopes of about 0, −3, and −6 dB/octave. White noise sounds like "shhh", pink like "shoosh", brown like "hmmm". Even though the overall loudness (RMS) of the three is matched, white noise sounds the sharpest because our ears are especially sensitive around 2–5kHz.</p>
+  <p class="limit">Limitation of this step: to make colors between 0, 1, and 2 (for example α = 1.3), or any color you want precisely, you need a method.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>f, P = scipy.signal.welch(noise, fs=16000, nperseg=1024)
+slope = np.polyfit(np.log2(f[1:]), 10*np.log10(P[1:]), 1)[0]   # dB/octave</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Check question. For pink noise, what is the power difference between 500Hz and 2000Hz?</div>
+    <div class="opts"><button>0dB</button><button>−3dB</button><button>−6dB</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>500 → 2000Hz is two octaves, so −3dB × 2 = −6dB.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">Step 5</span><span class="badge">Method: Kasdin fractional differencing filter</span><span class="badge">Kasdin (1995)</span>
+  <h2>Kasdin filter — giving noise the color you want</h2>
+  <p>The Doctor asks: "Can we use a filter on white noise to make an intermediate color like α = 1.3?" Kasdin (1995) summarized the coefficients of the filter that produces 1/f<sup>α</sup> noise in a simple recurrence. Taking a <b>weighted average</b> (convolution) of white noise with these coefficients gives the desired color.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: brown noise (α = 2) can be made by adding white noise repeatedly (a random walk), but α = 1 or 1.3 cannot be made so simply.</p>
+      <p>Solution: "add white noise α/2 times" turns fractional repeated addition into a list of coefficients. Adding past values with progressively smaller weights, the slower the weight decays, the stronger the low sounds become.</p>
+      <p><b>Simply put:</b> if today's mood inherits a little from yesterday, the day before, and last week, how long it inherits determines the noise's color.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How are the coefficients computed?</p></div>
+      <p class="note" style="margin:0">In school math terms: recurrence, products of a sequence</p>
+      <div class="eq">h₀ = 1, &nbsp; h<sub>k</sub> = h<sub>k−1</sub> × (k − 1 + α/2) / k, &nbsp; y<sub>n</sub> = Σ<sub>k</sub> h<sub>k</sub> w<sub>n−k</sub></div>
+      <table>
+        <tr><td>w</td><td>White Gaussian noise (steps 2·3).</td></tr>
+        <tr><td>h<sub>k</sub></td><td>Weight given to noise k steps ago.</td></tr>
+        <tr><td>y</td><td>Colored noise.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> α = 1 (pink): h₁ = 1 × (0 + 0.5) / 1 = <b>0.5</b>, h₂ = 0.5 × 1.5 / 2 = <b>0.375</b>, h₃ = 0.375 × 2.5 / 3 = <b>0.3125</b>.</p>
+        <p>α = 2 (brown): h<sub>k</sub> = h<sub>k−1</sub> × k / k = 1 → all weights are 1, i.e., a random walk summing all past noise. α = 0 gives h₁ onward as 0, just white noise.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">One α takes you smoothly from white to brown!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> data that "remembers the past for a long time", like river water levels, stock prices, or heartbeat intervals, shows 1/f-like behavior.</div>
+    <div><b>In sound work</b> this filter sets the color of breath noise in a voice, and the color of tiny wobbles (jitter) in pitch. We use it on today's voices.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b>Move the α slider and watch whether the weight bars and the spectral slope change together.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>With α = 1.5 the slope should come out exactly −4.5 dB/octave!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b>You cut the weights at 512, so the lowest range will be off. Look at the measured values and target values together.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Kasdin weights h<sub>k</sub> (top, first 40) and the spectrum of the resulting noise (bottom)</h4>
+    <canvas id="kasCv" width="900" height="380" aria-label="Kasdin filter coefficients and spectrum"></canvas>
+    <div class="slid"><span>Color α</span><input type="range" id="kasA" min="0" max="2" step="0.1" value="1" aria-label="Noise color alpha"><b id="kasAo">1.0</b></div>
+    <div class="ctl"><button id="kasPlay">Listen to this color</button></div>
+    <div class="out" id="kasOut"></div>
+  </div>
+  <p><b>Explanation.</b> The larger α is, the more slowly the weights decay (remembering the past longer), so low sounds get stronger and the spectral slope becomes steeper. The measured slope is close to the target (−3α dB/octave) but not exactly equal, because the weights are cut at 512 and cannot fully boost very low frequencies (below about 30Hz), and the finite number of averaged segments causes wobble.</p>
+  <p class="limit">Limitation of this step: even with the color set, the noise is still "just noise". To sound like a voice it needs the shape of the voice (formants) and the flow of time.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>h = np.ones(512)
+for k in range(1, 512): h[k] = h[k-1] * (k - 1 + alpha/2) / k
+colored = np.convolve(rng.standard_normal(n), h)[:n]</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Check question. If α = 0, what are the Kasdin filter weights?</div>
+    <div class="opts"><button>h₀ = 1, the rest 0</button><button>All 1</button><button>All 0.5</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>h₁ = 1 × (0 + 0) / 1 = 0 and so on after that. The noise passes through unchanged, so it's white noise.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">Step 6</span><span class="badge">Method: breath mixing · HNR</span>
+  <h2>Breath is shaped noise</h2>
+  <p>The Doctor asks: "A whispering voice has no vocal fold vibration. Why does it still sound like 'ah'?" Whisper is sound made when <b>breath (noise)</b> passes through the mouth shape (formants) instead of the vocal folds. Normal voices also mix in a little breath, and that amount decides the smoothness or roughness of the voice. It's measured by the power ratio of harmonics to noise (HNR).</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: the synthetic voice we've used since episode 1 is made only from vocal-fold pulses, so it's too clean and mechanical.</p>
+      <p>Solution: mix colored noise (breath) into the pulses (harmonics) and pass both through the same formant filter. More breath feels soft and whispery; less feels crisp.</p>
+      <p><b>Simply put:</b> it's like how adding a bit of breathy air to a flute's sound changes the instrument's character.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">What HNR counts as a clear voice?</p></div>
+      <p class="note" style="margin:0">In school math terms: logarithm, ratio</p>
+      <div class="eq">HNR = 10 log₁₀(harmonic power / noise power) dB</div>
+      <table>
+        <tr><td>Harmonics</td><td>The regular part coming from the vocal-fold pulses.</td></tr>
+        <tr><td>Noise</td><td>The irregular part coming from breath.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> If harmonic power is 100× noise power, 10 log₁₀ 100 = <b>20dB</b>; 10× gives <b>10dB</b>; equal gives 0dB.</p>
+        <p>A healthy adult's sustained vowel is known to be roughly around 20dB, and breathy voices come out lower.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">It's the same calculation as SNR, except here the noise is part of the voice.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> when you lose your voice with a cold, breath mixes in and HNR drops. A radio host's clear voice has high HNR.</div>
+    <div><b>In sound work</b> the amount of breath is used directly to express character personality. The "Moa: softness and shyness → a little breath" in the mood draft is exactly this knob.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b>Let's mix breath amount and color into the vowel "ah". How does HNR change?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Breath is noise, so zero is best! The cleaner the better, right?</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b>Listen alternately to breath 0 and 0.1. Which one sounds more human?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Spectrogram of the vowel "ah" — breath amount and color</h4>
+    <canvas id="brCv" width="900" height="280" aria-label="Spectrogram of the vowel ah mixed with breath"></canvas>
+    <div class="slid">
+      <span>Breath amount</span><input type="range" id="brAmt" min="0" max="1" step="0.05" value="0.1" aria-label="Breath amount"><b id="brAmto">0.10</b>
+      <span>Breath color α</span><input type="range" id="brAl" min="0" max="2" step="0.1" value="1" aria-label="Breath color"><b id="brAlo">1.0</b>
+    </div>
+    <div class="ctl"><button id="brPlay">Listen</button><button id="brWhisper">Whisper (breath only, no pulses)</button></div>
+    <div class="out" id="brOut"></div>
+  </div>
+  <p><b>Explanation.</b> Increasing breath fills the gaps between the horizontal lines (harmonics) with noise and lowers HNR. At zero breath it's clear but sounds machine-like; between 0.05 and 0.3 (HNR about 10–25dB) it sounds close to a human voice. Near 1, HNR drops to near 0dB and the voice becomes hoarse. Increasing the breath color α reduces the high "sh" sounds and makes it softer. The whisper button turns off the pulses and passes only breath through the formants. Even without pitch (F0), it still sounds like "ah" — evidence that formants determine the vowel.</p>
+  <p class="limit">Limitation of this step: we handled breath mixed into vowels, but some consonants are made mainly of noise ("s", "h").</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>exc = pulses + breath * kasdin_noise(len(pulses), alpha)   # pulses + colored breath
+y = formant_filter(exc, F=(800, 1200, 2500, 3500))</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Check question. If harmonic power is 1,000 times noise power, what is HNR?</div>
+    <div class="opts"><button>3dB</button><button>30dB</button><button>1,000dB</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>10 log₁₀ 1000 = 30dB.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">Step 7</span><span class="badge">Method: band-pass noise</span>
+  <h2>"s" and "h" are also shaped noise</h2>
+  <p>The Doctor asks: "'s' in 'sa' and 'h' in 'ha' are both wind sounds, so why do they sound different?" "s" is wind through a narrow gap between the tongue tip and the gum ridge, so its energy concentrates in a <b>very high band</b> (about 4–8kHz). "h" is breath from the throat passing through the <b>shape of the next vowel's mouth</b>, so it becomes noise with the same formants as the vowel.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why make it this way</h4>
+      <p>Problem: depending on which band of the same white noise you keep, you get the wind sounds "s", "sh", "h", "f".</p>
+      <p>Solution: apply a band-pass filter to white noise to set its center frequency and width. For "h", instead of a band, use the next vowel's formant filter (we already did this in the 2nd episode's synthesizer).</p>
+      <p><b>Simply put:</b> the same wind makes a "sss" sound through a narrow gap, while breathing out with an open mouth makes "hhh".</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How is the width of the band expressed?</p></div>
+      <p class="note" style="margin:0">Schoolbook math: ratios</p>
+      <div class="eq">Q = center frequency / bandwidth</div>
+      <table>
+        <tr><td>Center frequency</td><td>The height where the noise is strongest.</td></tr>
+        <tr><td>Bandwidth</td><td>The gap between the two points where power is half (−3dB).</td></tr>
+        <tr><td>Q</td><td>The larger it is, the narrower and sharper the band (closer to a whistle).</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> Center 5,500Hz, width 2,500Hz → Q = 5500 / 2500 = <b>2.2</b>. This is the "s" setting in this series.</p>
+        <p>If we narrow the width to 250Hz, Q = 22. The noise is concentrated almost at one height and sounds like a whistle.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So when Q is large, noise also gets a pitch!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> confusing "sa" and "pa" on the phone happens because the phone cuts above 3.4kHz, so the high band of "s" disappears.</div>
+    <div><b>In sound work</b> one reason we use 16kHz (Nyquist 8kHz) in episode 1 is to preserve this "s" band.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b>Move the center frequency and width to find where "s" turns into "h" or a whistle.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>You only need to set the center frequency! The width doesn't matter!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b>Place the center at 5,500Hz and only narrow the width. Do you still hear "s"?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Spectrum of band-pass noise and "s+ah"</h4>
+    <canvas id="frCv" width="900" height="260" aria-label="Band-pass noise spectrum"></canvas>
+    <div class="slid">
+      <span>Center frequency</span><input type="range" id="frF" min="500" max="7500" step="100" value="5500" aria-label="Center frequency"><b id="frFo">5500Hz</b>
+      <span>Bandwidth</span><input type="range" id="frB" min="100" max="4000" step="100" value="2500" aria-label="Bandwidth"><b id="frBo">2500Hz</b>
+    </div>
+    <div class="ctl"><button id="frPlay">Listen to noise only</button><button id="frSa">Listen to noise + "ah"</button><button id="frHa">Compare: "ha" (breath passed through the formants of "ah")</button></div>
+    <div class="out" id="frOut"></div>
+  </div>
+  <p><b>Explanation.</b> With the center above 4kHz and a wide band it sounds like "s". Lowering it below 2kHz blurs it toward "h" or "f", and narrowing the band very much (large Q) gives a pitch and makes it whistle-like. The "ha" compare button passes the same noise through the formants of "ah", so the color of "ah" is already audible inside the wind sound.</p>
+  <p class="limit">Limitation of this step: so far we've shaped noise and used it as part of the sound. In episode 8 we go the other way, starting from noise alone and recovering the whole sound.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>s = resonator(rng.standard_normal(n), freq=5500, bw=2500, sr=16000)   # 's'
+h = formant_filter(rng.standard_normal(n), F=(800, 1200, 2500, 3500))  # 'h' (following vowel 'a')</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Check question. On a phone (cuts above 3.4kHz), which sound becomes hardest to understand?</div>
+    <div class="opts"><button>"ah"</button><button>"m"</button><button>"s"</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>"s" has its energy concentrated above 4kHz, so it gets cut off.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">Step 8</span><span class="badge">Preview: the forward process of diffusion</span><span class="badge">Continues in episode 8</span>
+  <h2>Adding noise to sound bit by bit — the first step of diffusion</h2>
+  <p>The Doctor asks: "If we add noise to Haru's voice very slightly, dozens of times, what remains at the end?" Eventually only pure noise. The diffusion model (DiffWave, episode 8) learns this process <b>in reverse</b>. Today we look only at the forward (adding) process. It takes one formula: shrink the signal a bit and add a bit of noise.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why add it this way</h4>
+      <p>Problem: if we keep adding noise, the whole sound keeps growing.</p>
+      <p>Solution: at each step, scale the signal by √ᾱ and add noise scaled by √(1−ᾱ), keeping the total size (variance) at 1. When ᾱ (alpha-bar) is 1 it's the original sound; at 0 it's pure noise.</p>
+      <p><b>Simply put:</b> it's like repeatedly scooping out a little paint from a cup of paint and pouring in the same amount of clear water. The cup's volume stays the same and only the color fades.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">If ᾱ = 0.64, how much sound remains?</p></div>
+      <p class="note" style="margin:0">In school math terms: square roots, sum of variances</p>
+      <div class="eq">x<sub>t</sub> = √ᾱ<sub>t</sub> · x₀ + √(1 − ᾱ<sub>t</sub>) · ε</div>
+      <table>
+        <tr><td>x₀</td><td>The original sound (scaled to match).</td></tr>
+        <tr><td>ε (epsilon)</td><td>White Gaussian noise (steps 2·3).</td></tr>
+        <tr><td>ᾱ<sub>t</sub></td><td>The share of the signal left after t steps; it gets smaller as steps increase.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> ᾱ = 0.64 → x = √0.64 · x₀ + √0.36 · ε = <b>0.8 x₀ + 0.6 ε</b>.</p>
+        <p>Signal-to-noise power ratio = 0.64 / 0.36 ≈ 1.78 → 10 log₁₀ 1.78 ≈ <b>2.5dB</b>. Since 0.8² + 0.6² = 1, the overall size stays the same.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">This is like the SNR augmentation of episode 1, but here the size is kept.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> it's like making photocopies of a photo dozens of times until only a gray smudge remains. The diffusion model learns to recover the photo from the smudge.</div>
+    <div><b>In sound work</b> DiffWave goes through 50 steps like this (in training), and when reversing it uses a faster method that takes 6 steps. We'll see it directly in episode 8.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b>Move the step knob from 0 to 50 and listen and watch how Haru's "haru" gets buried in noise.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>By 50 steps the sound should be completely gone! By 25 steps half of it is already gone, right?</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b>ᾱ doesn't decrease at a constant rate. Read the √ᾱ values at 25 and 50 steps yourself.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Forward process: mixing noise into Haru's "haru" step by step (DiffWave default schedule, 50 steps)</h4>
+    <canvas id="difCv" width="900" height="300" aria-label="Waveform and signal-share curve of the forward diffusion process"></canvas>
+    <div class="slid"><span>Step t</span><input type="range" id="difT" min="0" max="50" step="1" value="10" aria-label="Diffusion step"><b id="difTo">10</b></div>
+    <div class="ctl"><button id="difPlay">Listen to this step</button><button id="difAnim">0 → 50 animation</button></div>
+    <div class="out" id="difOut"></div>
+  </div>
+  <p><b>Explanation.</b> In DiffWave's default schedule (β rising evenly from 0.0001 to 0.05), the sound is nearly unchanged for the first 10 steps (signal share √ᾱ ≈ 0.98). At 25 steps, the halfway point, √ᾱ ≈ 0.86 and SNR ≈ +4dB, so "haru" is still clearly audible. The sound becomes weaker than the noise around step 40 (SNR ≈ −1dB), and at step 50 √ᾱ ≈ 0.53 (SNR ≈ −4dB), so it isn't pure noise yet. Still, DiffWave starts generation from full noise, because the difference between the last step and pure noise is small enough for the network to fill in. Here we looked at it simply, but image diffusion models use 1,000 steps and push ᾱ below 0.0001.</p>
+  <p class="limit">Limitation of this step: the forward process is a single formula, but going backward needs a neural network that guesses "what sound was in this noise" (episodes 7–8).</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>beta = np.linspace(1e-4, 0.05, 50); alpha_bar = np.cumprod(1 - beta)
+x_t = np.sqrt(alpha_bar[t]) * x0 + np.sqrt(1 - alpha_bar[t]) * rng.standard_normal(len(x0))</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">If ᾱ = 0.36, what numbers multiply the signal and the noise?</div>
+    <div class="opts"><button>0.6 and 0.8</button><button>0.36 and 0.64</button><button>0.5 and 0.5</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>√0.36 = 0.6, √(1 − 0.36) = √0.64 = 0.8.</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>Today's voices — breath color for each character</h2>
+  <p>Matching the mood draft (Haru: bright and lively; Sia: calm and clear; Moa: soft and shy), we set each character's <b>breath amount</b> and <b>breath color α</b>. Today's values are saved as v3 in <a href="../../voices/voice_design.json">voice_design.json</a>, and the synthesizer from episode 6 onward uses them.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Character</th><th>Breath amount</th><th>Breath color α</th><th>Reason</th></tr>
+    <tr><td style="color:#0f8f84"><b>Haru</b></td><td>0.08</td><td>0.6 (between white and pink)</td><td>Bright and lively: little breath, keep the higher part for sparkle</td></tr>
+    <tr><td style="color:#d6336c"><b>Sia</b></td><td>0.05</td><td>1.0 (pink)</td><td>Calm and clear: the least breath</td></tr>
+    <tr><td style="color:#5f3dc4"><b>Moa</b></td><td>0.28</td><td>1.5 (between pink and brown)</td><td>Soft and shy: more breath, reduce the high part for warmth</td></tr>
+  </table></div>
+  <div class="panel">
+    <h4>Each character's "ah" — no breath (episode 2 values) vs. today's breath</h4>
+    <div class="ctl"><button data-vw="haru" class="on">Haru</button><button data-vw="sia">Sia</button><button data-vw="moa">Moa</button><button id="vwOld">Listen with episode 2 values</button><button id="vwNew">Listen with today's values</button></div>
+    <canvas id="vwCv" width="900" height="240" aria-label="Spectrogram comparing each character's breath"></canvas>
+    <div class="out" id="vwOut"></div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep05/haru_aa_breath.wav" data-label="하루 '아' (오늘의 숨)"></div>
+    <div class="clip" data-src="../../audio/ep05/sia_aa_breath.wav" data-label="시아 '아' (오늘의 숨)"></div>
+    <div class="clip" data-src="../../audio/ep05/moa_aa_breath.wav" data-label="모아 '아' (오늘의 숨)"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Mine has little breath but a bit of high "shh", so it feels sparkling.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>I have the highest HNR. I need to sound clear.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b>My breath is brownish, so it's warm with a "hoo"! It sounds much more human than episode 2!</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b>These values are also drafts. In episode 6 we'll have them speak sentences and refine them again.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>Read more on ahnboat.xyz</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Today's steps</th><th>Commentary to read next</th><th>What else you can look at</th></tr>
+    <tr><td>Stages 1·2</td><td><a href="https://adminmrobo.github.io/probability_distribution_dictionary/">Probability distribution dictionary</a></td><td>Shapes of uniform, normal, and exponential distributions</td></tr>
+    <tr><td>Steps 2·3</td><td><a href="https://adminmrobo.github.io/statistics_note/">The science of chance: statistics</a></td><td>Why the normal distribution is common in nature</td></tr>
+    <tr><td>Steps 4·5</td><td><a href="https://adminmrobo.github.io/timeseries/">Time series lab</a></td><td>Data that remembers the past for a long time, autocorrelation</td></tr>
+    <tr><td>Step 8</td><td><a href="https://adminmrobo.github.io/character_x_ai_generate/">Generation series · the drawing hand</a></td><td>Diffusion models that draw pictures (same principle as sound)</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Summary — the bridge to the next episode</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Today's question was <b>"How do we make noise, and how do we use it as the material of a voice?"</b></p>
+    <ol>
+      <li>Making it: pseudo-random numbers → Gaussian noise via Box-Muller or Ziggurat (steps 1–3)</li>
+      <li>Coloring it: 1/f<sup>α</sup>, Kasdin filter (steps 4·5)</li>
+      <li>Using it: breath, "s" and "h" (steps 6·7)</li>
+      <li>A preview: the forward process of diffusion that melts sound into noise (step 8)</li>
+    </ol>
+    <p style="margin-bottom:0">In episode 6 "Speaking by rules", we gather pulses, noise, and formant filters so Haru, Sia, and Moa can <b>speak sentences</b>. We'll also look at Griffin-Lim, which recovers sound from only a spectrogram, and the idea of Tacotron, which makes a spectrogram from text.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Noise isn't an enemy, it's material!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b>I said zero breath was best… but a human voice needs breath.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Fruit Fly"><p><b>Fruit Fly</b>When someone says "fast", ask where they measured it. When someone says "clean", ask whether that's actually good.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Doctor"><p><b>Doctor</b>If Kasdin's recurrence feels hard, just compute the three cases α = 0, 1, 2 by hand. The rest is connecting those.</p></div>
+  </div>
+  <p><a href="../../index.html">← Series index</a> · <a href="../04_whisper/index.html">← Episode 4</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/05_noise.ipynb">Episode 5 practice notebook</a> · <a href="../06_rule_based_speech/index.html">Episode 6 →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__05_noise__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise"}, "page": "episodes__05_noise__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "episodes__05_noise__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/normal-distribution", "type": "Concept", "label": {"ko": "정규분포", "en": "normal distribution"}, "page": "episodes__05_noise__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다."}}, {"id": "lab:concept/diffusion", "type": "Concept", "label": {"ko": "확산 모델", "en": "Diffusion model"}, "page": "episodes__05_noise__index", "anchor": "#lp", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터"}}, {"id": "lab:concept/spectrogram", "type": "Term", "label": {"ko": "스펙트로그램", "en": "Spectrogram"}, "page": "episodes__05_noise__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "소리를 시간×높낮이로 펼친 그림"}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "episodes__05_noise__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/shuffling", "type": "Concept", "label": {"ko": "섞기", "en": "Shuffling"}, "page": "episodes__05_noise__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "에포크마다 순서를 섞어 묶음. 경로는 달라도 같은 답 근처에 도착한다."}}, {"id": "lab:concept/recurrence", "type": "Concept", "label": {"ko": "점화식", "en": "Recurrence relations"}, "page": "episodes__05_noise__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__05_noise__index", "anchor": "#zigOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/weighted-mean", "type": "Concept", "label": {"ko": "가중평균", "en": "weighted mean"}, "page": "episodes__05_noise__index", "anchor": "#s5", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "항목마다 중요도(가중치)를 곱해 더한 뒤 가중치 합으로 나눈 평균."}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/continuous-distributions", "type": "Topic", "label": {"ko": "연속분포", "en": "Continuous distributions"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/diffusion", "type": "Topic", "label": {"ko": "확산 모델", "en": "Diffusion models"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/audio-signal", "type": "Topic", "label": {"ko": "소리 신호의 수치화", "en": "Digitizing audio"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/sgd-minibatch", "type": "Topic", "label": {"ko": "확률적 경사하강·미니배치", "en": "SGD and mini-batches"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/recurrence", "type": "Topic", "label": {"ko": "점화식", "en": "Recurrence relations"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/normal-distribution", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/diffusion", "p": "lab:broader", "o": "lab:topic/diffusion", "anchor": "#lp", "confidence": "medium"}, {"s": "lab:concept/spectrogram", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/shuffling", "p": "lab:broader", "o": "lab:topic/sgd-minibatch", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/recurrence", "p": "lab:broader", "o": "lab:topic/recurrence", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#zigOut", "confidence": "medium"}, {"s": "lab:concept/weighted-mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s5", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/gradient"},{"@id":"lab:concept/normal-distribution"},{"@id":"lab:concept/diffusion"},{"@id":"lab:concept/spectrogram"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/normal-distribution","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정규분포","@language":"ko"},{"@value":"normal distribution","@language":"en"}],"skos:definition":[{"@value":"종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:concept/diffusion","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion model","@language":"en"}],"skos:definition":[{"@value":"섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#lp","lab:broader":[{"@id":"lab:topic/diffusion"}],"skos:broader":[{"@id":"lab:topic/diffusion"}]},{"@id":"lab:concept/spectrogram","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"스펙트로그램","@language":"ko"},{"@value":"Spectrogram","@language":"en"}],"skos:definition":[{"@value":"소리를 시간×높낮이로 펼친 그림","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/shuffling","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"섞기","@language":"ko"},{"@value":"Shuffling","@language":"en"}],"skos:definition":[{"@value":"에포크마다 순서를 섞어 묶음. 경로는 달라도 같은 답 근처에 도착한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/sgd-minibatch"}],"skos:broader":[{"@id":"lab:topic/sgd-minibatch"}]},{"@id":"lab:concept/recurrence","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"점화식","@language":"ko"},{"@value":"Recurrence relations","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/recurrence"}],"skos:broader":[{"@id":"lab:topic/recurrence"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#zigOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/weighted-mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중평균","@language":"ko"},{"@value":"weighted mean","@language":"en"}],"skos:definition":[{"@value":"항목마다 중요도(가중치)를 곱해 더한 뒤 가중치 합으로 나눈 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s5","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/continuous-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"연속분포","@language":"ko"},{"@value":"Continuous distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion models","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/audio-signal","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"소리 신호의 수치화","@language":"ko"},{"@value":"Digitizing audio","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/sgd-minibatch","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확률적 경사하강·미니배치","@language":"ko"},{"@value":"SGD and mini-batches","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/recurrence","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"점화식","@language":"ko"},{"@value":"Recurrence relations","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Episode 5 · Noise is the raw material of sound — a machine that hears sound, a machine that makes sound", "number": "06", "series": "Machines that hear sound, machines that make sound — speech × AI", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/gradient", "lab:concept/normal-distribution", "lab:concept/diffusion", "lab:concept/spectrogram"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/05_noise/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["en"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">about the author</a>) · CEO, M-Robo Inc.</p>
+  <p>All sounds on this page were made with code (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep05.py">tools/make_audio_ep05.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>, CC0). No human recordings are used.</p>
+  <p>References: Box, G. E. P. &amp; Muller, M. E. (1958). A Note on the Generation of Random Normal Deviates. <i>Ann. Math. Statist.</i>, 29(2), 610–611. · Marsaglia, G. &amp; Tsang, W. W. (2000). The Ziggurat Method for Generating Random Variables. <i>J. Statistical Software</i>, 5(8). · Kasdin, N. J. (1995). Discrete Simulation of Colored Noise and Stochastic Processes and 1/f<sup>α</sup> Power Law Noise Generation. <i>Proc. IEEE</i>, 83(5), 802–827. · Kong, Z. et al. (2021). DiffWave. <i>ICLR</i>.</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="ep05.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6回目・ルールで話す — 音を聞く機械、音を作る機械</title>
+<meta name="description" content="ソース・フィルターモデルに、韓国語の発音規則と韻律規則を加えて、ハル・シア・モアに文を話させます。スペクトログラムだけから音を取り戻すGriffin-Limと、文字からスペクトログラムを学ぶTacotronの考え方まで、自分で実験します。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="6回目・ルールで話す">
+<meta property="og:description" content="文字 → 音素 → 長さ・高さ → 音。ルールだけで作る韓国語の話す機械と、Griffin-Lim、Tacotron。">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep06.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.txtin{width:100%;max-width:520px;font-size:17px;padding:8px 10px;border:1px solid #dfe4ea;border-radius:8px;font-family:inherit}
+#moText{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.mo-wrap{display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:16px;align-items:start}
+.mo-face{margin:8px 0 0;max-width:200px}
+.mo-face img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.mo-face figcaption{font-size:12px;color:var(--muted)}
+.mo-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.mo-row > span:first-child{font-size:13px;color:var(--muted);width:78px;flex:none}
+.mo-row button{font-size:15px;padding:5px 10px;min-width:44px}
+.mo-row button small{display:block;font-size:11px;color:var(--muted)}
+.mo-strip{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;font-family:"Times New Roman",serif;font-size:18px}
+.mo-strip span{padding:2px 6px;border-radius:6px;background:var(--soft)}
+.mo-strip span.on{background:#f08ca0;color:#fff}
+@media(max-width:760px){.mo-wrap{grid-template-columns:1fr}}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="6回目・ルールで話す — 音を聞く機械、音を作る機械">
+<meta name="dc.title" content="6回目・ルールで話す — 音を聞く機械、音を作る機械">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="音を聞く機械、音を作る機械 — 音声 × 人工知能">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">音を聞く機械、音を作る機械</a> · 6回目 · <a href="../05_noise/index.html">← 5回目</a></div>
+  <h1>ルールで話す</h1>
+  <p class="sub">5回目までに集めた材料（パルス、ノイズ、フォルマントフィルター）を組み立てます。韓国語の発音規則と高さの規則を加えると、録音を一つも使わずに、ハル・シア・モアが文を話します。そして、そのルールを人が書く代わりに機械が学ぶ道（Tacotron）の最初の考え方を見ます。</p>
+  <p class="by">文 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a>） · (株)M-Robo 代表 · v0.1（2026-12-19） · 基準論文：Fant (1960)、Klatt (1980)、Griffin &amp; Lim (1984)、Wang ほか Tacotron (2017)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep06.webp" width="1600" height="900" alt="口の中の断面モデルの舌を鍵盤で動かすハル、口の形を描く作画先生、横のX1・X2・X3">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>初めての方へ — このページを3行で</h3>
+    <ol class="three">
+      <li><b>何を：</b>文字を音声記号に変え（発音規則）、音ごとに長さと高さを決め（韻律規則）、ソース・フィルター合成器で音を作ります。入力欄に書いた韓国語の文を、3人のキャラクターがすぐに読み上げます。</li>
+      <li><b>なぜ大切か：</b>最近のニューラルネットTTSも中を開けると、同じ3段階（文字 → 音声記号・長さ → 音）を踏んでいます。ルールで一度作ってみると、ニューラルネットが代わりに何を学んでいるかが見えます。</li>
+      <li><b>実際には：</b>ルール合成器は軽く予測しやすいですが、機械のように聞こえます。人らしさは、ルールで書くのが難しい細かな変化から生まれます。その限界が、7回目（ニューラルネット）へ進む理由です。</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">コードや数式を知らなくても大丈夫です。すべての音は、このページがその場で作ります。人の録音は使いません。</p>
+    <details><summary>このページに出てくる英語の略語の説明</summary>
+      <p style="margin:0">TTS（文字を音声にして読み上げる技術）· G2P（文字を音声記号に）· VOT（破裂から声帯の振動までの時間）· F0（声の高さ）· F1・F2（第一・第二フォルマント）· STFT（短い区間のフーリエ変換）· SC（スペクトル収束誤差）· seq2seq（列を列に変えるニューラルネット）</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>聴くことと話すことに分けて見る <span class="badge">話す側の回</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>聴き取り — 音を聞いて理解する</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> 母音の地図（F1・F2）は、聞く側で母音を分ける基準です。近い母音は混同しやすいです。</p></div></div>
+    <div class="side speak"><h4>発話 — 音を作って話す</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> 舌・唇・顎を動かしてフォルマントを作り、韓国語の発音規則で文を話します。下の「発音記号と舌」で口の中の動きを直接見ます。</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> 舌が動くとフォルマントが動き、フォルマントが動くと別の母音に聞こえます。</p></div>
+</section>
+
+<section id="why">
+  <h2>なぜルールで先に作ってみるのか</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>ここまで三人のキャラクターは「ハル」「シア」「モア」の三つの言葉だけを話しました。今日は任意の文を読ませてみましょう。</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="シア"><p><b>シア</b>いきなりニューラルネットワークでやればいいのでは？最近のTTSは全部ニューラルネットワークじゃないですか。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>ニューラルネットワークは、学習材料（人の録音、数十時間分）が必要で、何を学んだのかを覗き込むのが難しいです。1980年代の人々がルールとして何を書いたかを先に追ってみると、ニューラルネットワークが代わりに学ぶものが正確にわかります。ここで一度ゆっくり進めても構いません。</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>大きな流れ — 今日積み上げる順番</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① ソースとフィルターを別々に決める → ② 韓国語母音7つの位置 → ③ 破裂音とVOT → ④ 文字を音声記号に（発音規則） → ⑤ 長さと高さ（韻律） → ⑥ すべて合わせて文を話す → ⑦ スペクトログラムだけで音を取り戻す（Griffin-Lim） → ⑧ ルールの代わりに学ぶ（Tacotron）</p>
+    <p style="margin-bottom:0">1回目の<b>フォルマント・スペクトログラム</b>、2回目の<b>単語合成器</b>、3回目の<b>整列（CTC）</b>、4回目の<b>アテンション</b>、5回目の<b>息の音・ㅅ・ㅎ</b>がすべてここで出会います。</p>
+  </div>
+  <nav class="toc box soft" aria-label="段階の目次">
+    <b>今日の段階</b>
+    <ol>
+      <li><a href="#s1">ソースとフィルターを別々に決める</a></li>
+      <li><a href="#s2">韓国語母音7つの地図</a></li>
+      <li><a href="#s3">破裂音とVOT</a></li>
+      <li><a href="#s4">文字を音声記号に</a></li>
+      <li style="list-style:none"><a href="#mouth">もっと見る：音声記号と舌 — 口の中では何が起きるか</a></li>
+      <li><a href="#s5">長さと高さ — 韻律</a></li>
+      <li><a href="#s6">すべて合わせて文を話す</a></li>
+      <li><a href="#s7">Griffin-Lim — 大きさだけ残ったスペクトログラムから音を取り戻す</a></li>
+      <li><a href="#s8">Tacotron — ルールの代わりに学ぶ</a></li>
+    </ol>
+    <a href="#voice">→ 今日の声</a> · <a href="#links">→ ahnboat.xyzでさらに読む</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">ステップ1</span><span class="badge">方法：ソース・フィルターモデル</span><span class="badge">1回目のステップ7と連結</span>
+  <h2>ソースとフィルターを別々に決める</h2>
+  <p>博士が尋ねます。「同じ「ア」を高くも低くも言えますね。高さと母音はどこで別々に決まるのでしょう？」Fant(1960)は声を<b>ソース</b>（声帯が作るパルス、高さを決める）と<b>フィルター</b>（口と喉の形、母音を決める）の積として見ました。二つを別々に回せることが、ルール合成の出発点です。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこのモデルを使うのか</h4>
+      <p>問題：すべての高さ×すべての母音の音を一つずつ録音しておくことはできません。</p>
+      <p>解決：高さはパルスの間隔で、母音はフォルマント四つで別々に決めて掛け合わせます。つまみ二つでほぼすべての母音の音を作れます。</p>
+      <p><b>簡単にいうと：</b>同じ笛の音（ソース）を、手で作った違う形の筒（フィルター）に吹き込むと違う音がするのと同じです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">倍音とフォルマントはどう出会うのですか？</p></div>
+      <p class="note" style="margin:0">学校の数学でいえば：倍数、関数の積</p>
+      <div class="eq">音のスペクトル = ソース（倍音 f0, 2f0, 3f0 …） × フィルター（フォルマントの山 F1〜F4）</div>
+      <table>
+        <tr><td>f0</td><td>声の高さ。倍音は f0 の整数倍の位置にだけ立ちます。</td></tr>
+        <tr><td>F1, F2</td><td>口の形が作る山。母音を決めます。</td></tr>
+        <tr><td>×</td><td>倍音の高さをフィルターの山の形が削ります。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> ハルの高さ f0 = 250Hzなら倍音は 250, 500, <b>750</b>, 1,000, 1,250 …Hz。「ア」の F1 = 800Hz は三番目（750）と四番目（1,000）の間にあるので、三番目の倍音が最も大きく残ります。</p>
+        <p>モア（f0 = 200Hz）なら四番目の倍音がちょうど 800Hz に立って最も大きく残ります。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">高さが変わっても山の位置は同じなので、同じ「ア」に聞こえるのですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>同じ歌を男性歌手と女性歌手が歌っても、歌詞（母音）は同じに聞こえます。高さ（ソース）だけが違い、口の形（フィルター）は同じだからです。</div>
+    <div><b>音作りでは</b>声の高さを変えるエフェクト（ピッチシフト）でフィルターまで一緒に動かすと「リスの声」になります。ソースだけ動かすと自然です。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>高さのつまみと母音のボタンを別々に動かしてみてください。棒（倍音）と曲線（フィルター）はどう動きますか？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>高さを上げるとフォルマントも一緒に上がります！声が高くなったのですから！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>高さを100から400に動かしながら、オレンジの曲線が動くか見てみて。</p></div>
+  </div>
+  <div class="panel">
+    <h4>倍音（棒、ソース）とフォルマントフィルター（曲線） — 横：周波数 0〜5kHz、縦：dB</h4>
+    <canvas id="sfCv" width="900" height="300" aria-label="倍音とフォルマントフィルターのスペクトル"></canvas>
+    <div class="ctl"><span>母音</span><button data-sv="a" class="on">ア</button><button data-sv="e">エ</button><button data-sv="i">イ</button><button data-sv="o">オ</button><button data-sv="u">ウ</button><button data-sv="eo">オ（こもった）</button><button data-sv="eu">ウ（こもった）</button></div>
+    <div class="slid"><span>高さ f0</span><input type="range" id="sfF0" min="100" max="400" step="10" value="250" aria-label="声の高さ"><b id="sfF0o">250Hz</b></div>
+    <div class="ctl"><button id="sfPlay">聞く</button></div>
+    <div class="out" id="sfOut"></div>
+  </div>
+  <p><b>解説。</b>高さを上げると棒の間隔が広がるだけで、オレンジの曲線（フィルター）はそのままです。だから母音が保たれます。ただし f0 が400Hz程度になると棒がまばらになり、山の形を「描く」棒が足りなくなります。とても高い声ほど母音の区別が難しくなる理由です。</p>
+  <p class="limit">この段階の限界：一つの母音を長く伸ばすことしかしていません。話し言葉では母音が何十回も変わり、韓国語には母音が7個（標準語の単母音基準、ㅐ・ㅔを合わせた場合）あります。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>harmonics = f0 * np.arange(1, 5000 // f0)            # ソース：倍音の位置
+gain = np.prod([resonance(harmonics, F, B) for F, B in formants], axis=0)   # フィルター</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">確認問題。声の高さ（f0）だけを二倍にすると、フォルマント F1 は？</div>
+    <div class="opts"><button>二倍になる</button><button>そのまま</button><button>半分になる</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>高さはソース、フォルマントはフィルターが決めます。二つは別々に動きます。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">ステップ2</span><span class="badge">方法：母音の四角（F1–F2 地図）</span>
+  <h2>韓国語母音7つの地図</h2>
+  <p>博士が尋ねます。「「オ」と「ウ」を取り違える外国人学習者が多いですね。数字で見るとなぜでしょう？」母音は F1（口をどれだけ開くか）と F2（舌が前にあるか後ろにあるか）の二つの数字でほぼ決まります。二つを縦横に置くと口の中の地図になります。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの地図を使うのか</h4>
+      <p>問題：合成器に母音ごとにフォルマントの数字四つを決めてやる必要がありますが、どの値が良いかの感覚がありません。</p>
+      <p>解決：F1を縦（下に行くほど大きい）、F2を横（左に行くほど大きい）に置くと、実際の口の中の舌の位置に近い形になります。近い母音同士は取り違えやすいです。</p>
+      <p><b>簡単にいうと：</b>母音ごとに口の中の地図の上に住所を一つずつ与えるのです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">母音同士がどれだけ近いかはどう測るのですか？</p></div>
+      <p class="note" style="margin:0">学校の数学でいえば：座標平面、二点間の距離</p>
+      <div class="eq">距離 = √((F1 の差)² + (F2 の差)²)</div>
+      <table>
+        <tr><td>F1</td><td>口を大きく開くほど大きくなります（「ア」が最大）。</td></tr>
+        <tr><td>F2</td><td>舌が前に出るほど大きくなります（「イ」が最大）。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b>「エ」（500, 1,900）と「イ」（300, 2,300）：√(200² + 400²) = √200,000 ≈ <b>447Hz</b>。</p>
+        <p>「オ」（450, 800）と「ウ」（320, 800）：√(130² + 0²) = <b>130Hz</b>。地図の上で非常に近く、取り違えやすいです。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">0回目のピタゴラスの距離そのままですね！</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>最近のソウル言葉では、「ㅐ」と「ㅔ」を音で区別しない人が多いです。ㅐとㅔの住所がほとんど同じになったからです。このページも二つを一つとして扱います。</div>
+    <div><b>音作りでは</b>キャラクターの声を作るとき、フォルマント全体を少し伸ばしたり縮めたり（倍率）して体格の感じを出します。ハル 1.08倍、モア 0.95倍がその値です。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>地図の点を押して各母音を聞いてみてください。キャラクターを変えると地図全体が少し移動します。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>モアはフォルマントが0.95倍だから、モアの「イ」はハルの「エ」のように聞こえるはずです！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>倍率は全部の点を同じ比率で動かすんだ。地図で順番が変わるか確認してみて。</p></div>
+  </div>
+  <div class="panel">
+    <h4>F1–F2 母音地図（横：F2、左ほど大きい · 縦：F1、下ほど大きい）— 点を押すと音が出ます</h4>
+    <canvas id="vmCv" width="900" height="360" aria-label="韓国語母音 F1 F2 地図"></canvas>
+    <div class="ctl"><button data-vmw="haru" class="on">ハル</button><button data-vmw="sia">シア</button><button data-vmw="moa">モア</button><button id="vmAll">七つの母音を順番に聞く</button></div>
+    <div class="out" id="vmOut"></div>
+  </div>
+  <p><b>解説。</b>キャラクターを変えると七つの点が一緒に移動するだけで、互いの順番と形はそのままです。だからモアの「イ」も「イ」に聞こえます。最も近い組は「オ–ウ」（130Hz）で、次が「オ–ア」（250Hz）、「ア–オ」（283Hz）です。合成器が「オ」と「ウ」をはっきり区別するには、F1の差を広げるか、唇の形（F2・F3）をもっと違えてやる必要があります。</p>
+  <p class="limit">この段階の限界：母音は音の胴体にすぎません。「가」「다」「바」を分けるのは、母音の前のごく短い瞬間です。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>VOWELS = {"a": (800, 1200), "e": (500, 1900), "i": (300, 2300), "o": (450, 800), "u": (320, 800), "eo": (600, 1000), "eu": (350, 1300)}
+dist = lambda p, q: np.hypot(VOWELS[p][0] - VOWELS[q][0], VOWELS[p][1] - VOWELS[q][1])</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">確認問題。口を最も大きく開く母音は F1 がどうなっているか？</div>
+    <div class="opts"><button>最も大きい</button><button>最も小さい</button><button>F1と関係ない</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>口を大きく開くほど F1 が大きくなります。「ア」の F1（800Hz）が最大です。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">ステップ3</span><span class="badge">方法：閉鎖・破裂・VOT</span>
+  <h2>破裂音とVOT</h2>
+  <p>博士が尋ねます。「『가』『카』『까』は口の形が同じなのに、なぜ違って聞こえるのでしょう？」三つの音とも、舌の根元で道を<b>ふさいでから</b>（無音）<b>破裂させます</b>（短い雑音）。違うのは、破裂してから声帯が震え始めるまでの時間、<b>VOT</b>です。その間には、5回目の「ㅎ」のような息が流れます。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこう作るのか</h4>
+      <p>問題：2回目の合成器は母音・鼻音・ㅅ・ㅎしか出せず、「ㄱ・ㄷ・ㅂ」が入った言葉を話せませんでした。</p>
+      <p>解決：破裂音を三つの断片で作ります。①閉鎖（無音30〜70ms）②破裂（10ms前後の短い雑音、ㄱは2kHz・ㄷは4kHz・ㅂは1kHz付近）③息（VOT）。濃音・平音・激音は③の長さで分けます。</p>
+      <p><b>簡単にいうと：</b>風船の口を手でふさいで（閉鎖）離すと「パン」（破裂）、空気がどれだけ長く漏れるか（VOT）が音の性格を決めます。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">70msはサンプルがいくつですか？</p></div>
+      <p class="note" style="margin:0">学校の数学でいえば：単位の換算、比例</p>
+      <div class="eq">サンプル数 = 時間（秒）× サンプリング周波数（毎秒のサンプル数）</div>
+      <table>
+        <tr><td>濃音 ㄲ</td><td>VOT 約10ms（このページの値）</td></tr>
+        <tr><td>平音 ㄱ</td><td>VOT 約30ms（語頭）、母音の間ではさらに短い</td></tr>
+        <tr><td>激音 ㅋ</td><td>VOT 約70ms</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> 16kHzで激音のVOT 70ms = 0.07 × 16,000 = <b>1,120個</b>。濃音の10msは<b>160個</b>です。</p>
+        <p>1回目で見た25msの分析窓（400個）一つの中に濃音のVOTはすっぽり入り、激音のVOTは窓三つにまたがります。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">0.06秒の差で「가」と「카」が分かれるんですね！</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>手のひらを口の前に当てて「カ」と「ッカ」を言ってみてください。「カ」でだけ息がぱっと感じられます。その息がVOTの間に流れる息です。</div>
+    <div><b>音作りでは</b>実測値は話者・話し方・位置によって違います。研究によると、最近のソウル語では平音と激音をVOTだけでなく、後ろの母音の高さ（平音の後ろの方が低い）でも区別します。このページではVOTだけを変えて単純に見ています。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>VOTのつまみを0から100msまで動かしながら「ッカ → カ → カ」に変わる地点を探してみてください。波形でも三つの断片が見えます。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>破裂の雑音が大きいほど「카」になるでしょ！激音だから強く！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>破裂の大きさはそのままでVOTだけ変えても音が変わるか聞いてみて。</p></div>
+  </div>
+  <div class="panel">
+    <h4>「ㄱ+아」の波形 — 閉鎖（灰色）・破裂（オレンジ）・息VOT（青）・母音（緑）</h4>
+    <canvas id="vtCv" width="900" height="240" aria-label="破裂音の波形と三つの断片"></canvas>
+    <div class="slid"><span>VOT</span><input type="range" id="vtV" min="0" max="100" step="5" value="30" aria-label="VOT ミリ秒"><b id="vtVo">30ms</b></div>
+    <div class="ctl"><button data-vt="10">ッカ (10ms)</button><button data-vt="30">カ (30ms)</button><button data-vt="70">カ (70ms)</button><span>破裂の位置</span><button data-vb="bk" class="on">ㄱ 2kHz</button><button data-vb="bt">ㄷ 4kHz</button><button data-vb="bp">ㅂ 1kHz</button><button id="vtPlay">聞く</button></div>
+    <div class="out" id="vtOut"></div>
+  </div>
+  <p><b>解説。</b>VOTが0～15msならしっかりした「ッカ」、25～45msなら「カ」、60msを超えると空気の混じった「カ」に聞こえます。破裂の位置を4kHzに動かすと、同じVOTで「タ·ダ·タ」寄り、1kHzに動かすと「パ·バ·パ」寄りになります。破裂は10ms程度でも子音の位置を知らせる重要な手がかりです。後ろの母音へ移るときにフォルマントが曲がる形も同じ情報を与えます（このページの合成器はその部分を単純に扱っています）。</p>
+  <p class="limit">この段階の限界：音の断片はすべてそろいました。ところが「국물」を書かれたとおり「국-물」と読むと不自然です。韓国語は文字と音が違う場合が多いのです。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>units = [("_", 0.05), ("bk", 0.01), ("h", vot), ("a", 0.3)]   # 閉鎖 · 破裂 · 息 · 母音
+y = synth_units(units, keys, voice)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">確認の質問。「가」と「카」を分ける最大の違いは？</div>
+    <div class="opts"><button>母音のフォルマント</button><button>閉鎖区間の音の大きさ</button><button>破裂の後に声帯が振動し始めるまでの時間</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>VOT（破裂から声帯の振動までの時間）が激音では格段に長くなります。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">ステップ4</span><span class="badge">方法：G2P（文字 → 音声記号）· 韓国語標準発音規則</span>
+  <h2>文字を音声記号に</h2>
+  <p>博士が尋ねます。「『국물』を発音どおりに書くと？」「궁물」です。ハングルは文字ごとに初声・中声・終声があり、隣の文字に出会うと音が変わります。合成器は文字ではなく<b>変わった音</b>を受け取らなければなりません。この仕事をG2Pといいます。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの段階が必要か</h4>
+      <p>문제: 합성기의 재료(음소)는 소리 단위인데, 입력은 글자입니다. 글자 그대로 읽으면 "음악을"이 "음-악-을"로 뚝뚝 끊깁니다.</p>
+      <p>解決：① 文字を初声・中声・終声に分け（ユニコード計算）② 標準発音の規則（連音、鼻音化、流音化、激音化、濃音化）を順番に適用し ③ 結果を合成単位に変えます。</p>
+      <p><b>簡単にいうと：</b>楽譜（文字）を実際の演奏法（音）に写す編曲の作業です。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">コンピューターは「한」をどうやってㅎ、ㅏ、ㄴに分けるんですか？</p></div>
+      <p class="note" style="margin:0">学校の数学でいえば：割り算の商と余り</p>
+      <div class="eq">番号 = 文字コード − 44,032 · 初声 = 番号 ÷ 588 の商 · 中声 =（余り ÷ 28）の商 · 終声 = 番号 ÷ 28 の余り</div>
+      <table>
+        <tr><td>44,032</td><td>「가」のユニコード番号（16進数 AC00）。</td></tr>
+        <tr><td>588</td><td>21（中声の数）× 28（終声の数、なしを含む）。</td></tr>
+        <tr><td>19 × 21 × 28</td><td>= 11,172。現代ハングルの文字数全体。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b>「한」のコード＝54,620 → 54,620 − 44,032 = <b>10,588</b>。</p>
+        <p>10,588 ÷ 588 = 商 <b>18</b>（ㅎ、19個中19番目）、余り4 → 4 ÷ 28 = 商 <b>0</b>（ㅏ）、終声 = 10,588 ÷ 28の余り = <b>4</b>（ㄴ）。だからㅎ + ㅏ + ㄴ。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">ハングルは組み合わせの規則どおりに番号が振られているので、割り算二回でできるのですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>書き取りテストで「궁물」と聞こえたのに「국물」と書かなければならないのと、ちょうど逆です。G2Pは「국물」を見て「궁물」と読みます。</div>
+    <div><b>소리 작업에서는</b> 실제 한국어 TTS의 G2P는 수백 개의 규칙과 예외 사전(외래어, 숫자 읽기 "3시 → 세 시")을 갖습니다. 이 페이지는 규칙 여섯 개만 넣었습니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>例の文ボタンを押して、どの規則がどこに当たるか見てください。自分で文を書いてもかまいません。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>規則六つで韓国語の発音は全部できますね！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>초파리</b>"맛있다", "3시", "AI"를 넣어 봐. 결과가 사람이 읽는 것과 같아?</p></div>
+  </div>
+  <div class="panel">
+    <h4>文字 → 初声・中声・終声 → 規則 → 合成単位</h4>
+    <input class="txtin" id="g2pIn" value="음악을 좋아해요" aria-label="韓国語の文を入力">
+    <div class="ctl"><button id="g2pGo">分解</button><button data-gx="국물이 신라면">国物が新羅麺</button><button data-gx="학교에 갔다">学校に行った</button><button data-gx="축하해요!">おめでとう！</button><button data-gx="맛있다 3시 AI">美味しい 3時 AI</button><button id="g2pPlay">シアの声で聞く</button></div>
+    <div class="out" id="g2pOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI 判定コーナー —「発音変換が完了しました」という答えを聞いたとき</h4>
+    <p style="margin:0">"맛있다"는 표준 발음으로 [마딛따]와 [마싣따]가 둘 다 인정되는데, 이 규칙표는 [마싣따] 하나만 냅니다. 규칙표가 고른 답이 "유일한 정답"은 아닙니다. "3시"의 숫자와 "AI"의 로마자는 아예 읽지 못하고 건너뜁니다. 물어볼 것: "숫자·외래어·약어는 어떻게 읽나?", "규칙끼리 부딪칠 때 어느 것이 먼저인가?", "사전에 없는 말에서 어떻게 되나?" 출력 소리가 매끄러워도, 읽은 내용이 틀릴 수 있습니다.</p>
+  </div>
+  <p><b>풀이.</b> "국물이"는 비음화(국→궁)와 연음(물이→무리)이, "신라면"은 유음화(신라→실라)가 적용됩니다. "학교"는 끝소리 ㄱ 뒤에서 ㄱ이 된소리(꾜)가 되고, "축하"는 ㄱ과 ㅎ이 합쳐 거센소리(추카)가 됩니다. 규칙은 이웃한 두 글자만 보고 차례대로 적용합니다. 띄어쓰기 너머로는 적용하지 않습니다(실제 발음에서는 이어 읽으면 넘어가기도 합니다).</p>
+  <p class="limit">この段階の限界：何を話すかは決めましたが、各音をどれくらい長く、どんな高さで話すかはまだ決めていません。同じ音の列も韻律によって平叙文にも疑問文にもなります。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>c = ord(ch) - 0xAC00
+L, V, T = c // 588, (c % 588) // 28, c % 28      # 첫소리 · 가운데소리 · 끝소리 번호
+syl, rules = g2p("국물이 신라면")                  # tools/voice_tts.py</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">確認の質問。「신라」を[실라]と読む規則は？</div>
+    <div class="opts"><button>連音</button><button>流音化</button><button>鼻音化</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>ㄴとㄹが出会ってㄹㄹと発音されるのが流音化です。</template>
+  </div>
+</section>
+
+<!-- ===== 발음 기호와 혀 ===== -->
+<section class="step" id="mouth">
+  <span class="badge tag">もっと見る</span><span class="badge">発話：音声記号 ↔ 口の中の動き（調音）</span>
+  <h2>音声記号と舌 — 口の中では何が起きるか</h2>
+  <img class="part-img" src="../../assets/img/mouth_cutaway.webp" width="1200" height="675" alt="博士が口の中の断面模型の舌を指し、X2が喉から口まで息の道筋を描き、ハルが舌の位置をまねる" loading="lazy">
+  <p>博士が尋ねます。「[i]と[u]という記号を見ると、舌はどこにあるべきでしょう？」音声記号は音の名札にすぎません。その名札の後ろには、舌・唇・顎・軟口蓋が作る<b>口の中の形</b>があります。形が変わると音が響く部屋（声道）が変わり、だからフォルマント（F1・F2）が変わるのです。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜ口の中も一緒に見るのか</h4>
+      <p>問題：ステップ2の母音地図は数字（F1・F2）しか見せません。「舌を上げろ」という言葉が F1 とどうつながるかが掴めません。</p>
+      <p>解決：記号を押すと横から切った口の中の絵が、その音の形に動くようにしました。絵の舌の高さと前後は、合成器が使うフォルマントの数字から直接計算します。だから絵と音が同じ数字で動きます。</p>
+      <p><b>簡単にいうと：</b>笛の穴をふさぐ指（舌・唇）を見ながら音を聞くことです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">フォルマントの数字から舌の位置をどう逆算するのですか？</p></div>
+      <p class="note" style="margin:0">学校の数学でいえば：一次関数、値を0〜1の間に切り詰める</p>
+      <div class="eq">舌の高さ =（820 − F1）÷ 520 · 舌の前側 =（F2 − 750）÷ 1,650（どちらも0〜1に切り詰め）</div>
+      <table>
+        <tr><td>F1</td><td>第一フォルマント。口を大きく開き舌を下げるほど大きくなります。</td></tr>
+        <tr><td>F2</td><td>第二フォルマント。舌が前に出るほど大きくなります。</td></tr>
+        <tr><td>820, 520</td><td>「ア」（F1 約800）を0、「イ」（F1 約300）を1付近に置くための値です。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b>「イ」（F1 300、F2 2,300）：高さ =（820 − 300）÷ 520 = <b>1.0</b>、前 =（2,300 − 750）÷ 1,650 ≈ <b>0.94</b> → 舌が高く前。</p>
+        <p>「ウ」（F1 320、F2 800）：高さ ≈ <b>0.96</b>、前 = 50 ÷ 1,650 ≈ <b>0.03</b> → 舌が高く後ろ、そして唇を丸める。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">母音の地図を裏返して読むと口の中の絵になるのですね！</p></div>
+    </div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/x2_think.webp" alt="X2"><p><b>X2</b>発話の側から見ると、舌を上げて前に出す動きがそのまま「イ」を作る仕事です。記号を押して絵と音を一緒に確認してみてください。</p></div>
+    <div class="line"><img src="../../assets/chars/x1_think.webp" alt="X1"><p><b>X1</b>聴取の側では同じ動きが F1 が小さく F2 が大きい音として入ってきます。ステップ2の地図の左上の点がそれです。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>絵があるなら、もう実際の舌の形とそっくりですね！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>本当に同じ？人によって口の大きさは違うし、この絵は数字いくつかで描いた単純な模型だよ。「どちらに動くか」だけ信じて、正確な形はMRIの資料と照らし合わせてね。</p></div>
+    <div class="line"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p><b>X3</b>つまり記号 → 口の形 → フォルマント → 音、この流れが発話で、逆に読めば聴取です。</p></div>
+  </div>
+  <div class="panel">
+    <h4>音声記号を押すと口の中がその音の形に動き、音が鳴ります</h4>
+    <div class="mo-wrap">
+      <div><div id="moBox" class="mo-box"></div>
+        <figure class="mo-face" id="moFace"><img src="../../assets/img/mouth_a.webp" width="600" height="600" alt="ハルが母音「ア」を発音するときの口の形" loading="lazy"><figcaption>ハルの口の形（正面）— ア・エ・イ・オ・ウ</figcaption></figure></div>
+      <div class="mo-keys">
+        <div class="mo-row"><span>韓国語母音</span><span id="moV"></span></div>
+        <div class="mo-row"><span>韓国語子音</span><span id="moC"></span></div>
+        <div class="mo-row"><span>英語</span><span id="moE"></span></div>
+        <p class="note" style="margin:6px 0 0">このパネルの声は8回目で確定した現在の値（v7、作画先生を含む）です。上のステップの ハル 1.08倍・モア 0.95倍などの数字は6回目当時の値です。絵の見方：左が唇、右が喉です。ピンクの塊が舌、上の灰色の線が口蓋、右上のピンクの舌の形が軟口蓋（下がると鼻に息が抜ける）、下の緑の波線が声帯（振動すると揺れる）、青い点線が息の道です。</p>
+      </div>
+    </div>
+    <h4 style="margin-top:14px">文を話しながら口の中を見る</h4>
+    <input id="moText" type="text" value="안녕하세요, 하루예요." aria-label="口の中の動きを見る文">
+    <div class="ctl"><span>話す</span><button data-ml="ko" class="on">한국어</button><button data-ml="en">English</button>
+      <span>誰が</span><button data-mw="haru" class="on">ハル</button><button data-mw="sia">シア</button><button data-mw="moa">モア</button><button data-mw="teacher">作画先生</button>
+      <button id="moGo">▶ 話しながら見る</button><button id="moSlow">ゆっくり話しながら見る</button></div>
+    <div class="mo-strip" id="moStrip" aria-live="off"></div>
+  </div>
+  <p><b>解説。</b>母音は、舌の塊の高さと前後、唇の丸さで分かれます。「이」は舌が高くて前、「우」は高くて後ろで、唇まで丸くなります。「아」はあごが下がって舌が最も低くなります。子音は、<b>どこをふさぐか</b>（両唇のㅂ・ㅁ、舌先と歯茎のㄷ・ㄴ・ㅅ、舌の後ろと軟口蓋のㄱ・ㅇ）と、<b>鼻から息が出るか</b>（ㅁ・ㄴ・ㅇは軟口蓋が下がる）で分かれます。文をゆっくり話させると、舌が休まず次の位置へ滑っていくのが見えます。この滑りが、段階3の短い瞬間（VOT）とフォルマント遷移です。</p>
+  <p class="limit">この図の限界：舌の側面の形（ㄹの横から漏れる息）、舌根、声帯の正確な動きは描いていません。人によって口の中の大きさが違うので、本物のMRI断面とは差があります。図は「どちらへ動くか」を示す単純化したモデルです。</p>
+  <div class="quiz" data-answer="1">
+    <div class="qq">確認の質問。ㅁ・ㄴ・ㅇが他の子音と違う点は？</div>
+    <div class="opts"><button>舌をまったく使わない</button><button>軟口蓋が下がり鼻に息が抜ける</button><button>声帯が振動しない</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>ㅁ・ㄴ・ㅇは鼻音です。口の中のどこかをふさいだまま軟口蓋を下げ、鼻から息を出します。声帯は震えます。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">ステップ5</span><span class="badge">方法：長さの規則 · イントネーションの規則（韻律）</span>
+  <h2>長さと高さ — 韻律</h2>
+  <p>博士が尋ねます。「『ハルが来ました。』と『ハルが来ましたか？』は、音の記号がまったく同じです。何が違うでしょう？」語尾の高低です。音ごとの<b>長さ</b>と<b>高低</b>、そして休む位置をひとまとめにして<b>韻律</b>と呼びます。規則合成器では、人らしさの半分は韻律から生まれます。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこのルールを使うのか</h4>
+      <p>問題：すべての音を同じ長さ、同じ高さで話すと棒読みのロボットになります。文の種類（平叙・疑問）も伝わりません。</p>
+      <p>解決：このページの規則は四つです。① 母音の基本は110ms、分かち書きの前では1.15倍、文末では1.6倍 ② 分かち書きの塊ごとに最初の音節は低く、二つ目の音節で上がる ③ 文全体が少しずつ下がる ④ 終わりが「.」なら0.8倍に下げ、「?」なら1.3倍に上げる。</p>
+      <p><b>簡単にいうと：</b>同じ歌詞に違うメロディとリズムを付けるのが作曲です。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">終わりを1.3倍に上げると何Hzですか？</p></div>
+      <p class="note" style="margin:0">学校の数学でいえば：比、線形補間（二点の間を直線で結ぶ）</p>
+      <div class="eq">高さ(t) = 基準の高さ × 倍率(t)、倍率は音節ごとに決めた点を直線で結ぶ</div>
+      <table>
+        <tr><td>基準の高さ</td><td>キャラクターの f0（ハル 250Hz）。</td></tr>
+        <tr><td>倍率</td><td>音節ごとに決めた値。その間は直線で結んで滑らかに。</td></tr>
+        <tr><td>高低の幅</td><td>キャラクターごとに倍率の揺れを広げる（ハル）か狭める（シア）。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> 基準250Hz（幅の調整前）：平叙文の終わり 0.8倍 = <b>200Hz</b>、疑問文の終わり 1.3倍 = <b>325Hz</b>。二つの差は125Hz、約8.4半音です（12 × log₂(325/200)）。</p>
+        <p>文末の母音は 110ms × 1.6 = <b>176ms</b>。ハルは1.12倍速く話すので 176 ÷ 1.12 ≈ 157ms です。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">疑問符が一つで半オクターブ以上も高さを変えるのですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>文字で「うん。」と「うん？」は一文字違いですが、声に出すと意味が正反対になることもあります。韻律が句読点の役割をします。</div>
+    <div><b>音作りでは</b>ナビゲーションの案内音声が不自然に聞こえる場所は、たいてい発音ではなく韻律（どこで休み、どこに力を入れるか）が原因です。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>平叙文と疑問文、そして「抑揚オフ」を交互に聴いてみてください。上は音の単位の長さ、下は高さの曲線です。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>音の記号さえ合っていれば、話は全部通じます！高低はおまけですよ！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>「抑揚オフ」で疑問文を聴いてみて。問いかけに聞こえる？</p></div>
+  </div>
+  <div class="panel">
+    <h4>「ハルが来ました」— 音の単位の長さ（上）と高さの曲線（下）</h4>
+    <canvas id="prCv" width="900" height="320" aria-label="韻律：長さのバーと高さの曲線"></canvas>
+    <div class="ctl"><button data-pe="." class="on">平叙文 (.)</button><button data-pe="?">疑問文 (?)</button><button data-pe="!">感嘆文 (!)</button><button id="prFlat">抑揚オフ：オフ</button><button id="prPlay">ハルの声で聴く</button></div>
+    <div class="out" id="prOut"></div>
+  </div>
+  <p><b>解説。</b>音の記号と長さが同じでも、文末の高さを変えると問いかけになります。抑揚をオフにすると発音は同じでも、平叙か疑問かわからず、単調な機械音になります。バーを見ると母音（緑）が時間のほとんどを占め、閉鎖・破裂（灰色・オレンジ）はとても短いです。それでもその短い断片がなければ子音は消えてしまいます。</p>
+  <p class="limit">この段階の限界：規則4つで作ったイントネーションは、どんな文にも同じ型を被せます。人間は強調したい語、感情、前後の文脈によって韻律を変えます。それをすべて規則で書くのはとても難しいです。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>keys, total = prosody(syl, units)                 # [(時刻, 倍率), ...]
+f0 = voice["f0_hz"] * np.interp(t, *zip(*keys))    # 点の間を直線でつなぐ</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">確認問題。基準の高さ200Hzで末尾を1.3倍に上げると？</div>
+    <div class="opts"><button>260Hz</button><button>230Hz</button><button>300Hz</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>200 × 1.3 = 260Hzです。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">ステップ6</span><span class="badge">方法：規則ベースTTS（Klatt 1980系）</span>
+  <h2>すべてまとめて文を話す</h2>
+  <p>博士が尋ねます。「材料がすべそろいました。どんな文を作ってみましょうか？」文字→音の記号（ステップ4）→長さ・高さ（ステップ5）→ソース・フィルタ合成（ステップ1〜3、第5回の息づかい）を順につなぐと<b>規則ベースTTS</b>になります。Klatt（1980）のフォルマント合成器がこの系統の代表です。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこうつなぐのか</h4>
+      <p>問題：ステップごとに別々に作った断片をつなぐと、境目で「カチッ」という音がして、フォルマントがぷつぷつ途切れます。</p>
+      <p>解決：フォルマントの目標値を12.5ms幅でなめらかにつなぎ（口の形が瞬時に移動しないように）、音量と鼻音の混ぜ方も数msかけて変えます。この「間をならす」処理が、なめらかに話す（調音の結合）を真似ています。</p>
+      <p><b>簡単に言えば：</b>写真を何枚もめくる代わりに、間の絵を描き足してアニメーションにするようなものです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">なめらかにつなぐ計算はどうするんですか？</p></div>
+      <p class="note" style="margin:0">学校の数学で見ると：平均、移動平均</p>
+      <div class="eq">なめらかな値(n) = 前後w個の目標値の平均</div>
+      <table>
+        <tr><td>目標値</td><td>音の単位ごとに決めたフォルマント（階段状）。</td></tr>
+        <tr><td>w</td><td>平均する幅。16kHzで12.5ms = 200個。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる。</b>F2が「ア」（1,200Hz）から「イ」（2,300Hz）に変わる境目で、前後半分ずつ平均すると、境目のすぐ上の値は (1,200 + 2,300) ÷ 2 = <b>1,750Hz</b>。</p>
+        <p>境目から6.25ms後は「イ」側が3/4なので 1,200 × 0.25 + 2,300 × 0.75 = <b>2,025Hz</b>。階段が坂道になります。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">第1回の移動平均を口の形に使ったのですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>1980〜90年代の電話の自動案内、スティーブン・ホーキング博士が長く使った音声装置は、こうしたフォルマント規則合成器でした。はっきりしていますが、人の声とはやはり違います。</div>
+    <div><b>音声の仕事では</b>規則合成器は今でも、とても小さな機器や、とても速い読み上げ（視覚障害者向け画面読み上げの高速読み上げ）に使われます。速くても明瞭で、メモリもほとんど使わないからです。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>箱に文を書いて、キャラクターを選んで聴いてみてください。スペクトログラムの上に音節の位置を表示します。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>これなら人の声ですね！これでTTS完成！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>2分間ずっと聴いてると想像してみて。どこが一番気になる？</p></div>
+  </div>
+  <div class="panel">
+    <h4>規則で話す — 入力した文のスペクトログラムと音節の位置</h4>
+    <input class="txtin" id="sayIn" value="안녕하세요. 오늘은 규칙으로 말해 볼게요." aria-label="読む文">
+    <div class="ctl"><button data-sw="haru" class="on">ハル</button><button data-sw="sia">シア</button><button data-sw="moa">モア</button><button id="sayGo">話す</button><button data-sx="모아야, 같이 노래할래?">例：歌う？</button><button data-sx="잡음에서 목소리를 만들어요.">例：ノイズの中で…</button></div>
+    <canvas id="sayCv" width="900" height="260" aria-label="合成した文のスペクトログラム"></canvas>
+    <div class="out" id="sayOut"></div>
+  </div>
+  <p><b>解説。</b>何を言っているかはだいたいわかりますが、すぐに「機械の声」だとわかります。気になるのは主に ① すべての母音が同じ長さ・同じ大きさで、リズムが一定なところ ② 倍音が規則的すぎてブーンと響くところ ③ 子音と母音のつながりが単純なところです。人の声には、パルスの形、フォルマントの帯域幅、息の量が音節ごとに少しずつ変わる細かい揺らぎがあります。それを規則で一つずつ書くには多すぎます。</p>
+  <p class="limit">この段階の限界：規則合成器の音質は、人が書いた規則の質を超えられません。そのため1990年代以降は人の録音の断片をつなぐ方式（連結合成）、2010年代後半からは録音から直接学ぶニューラルネットワーク方式が主流になりました。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>from voice_tts import speak, load_voices
+y, info = speak("こんにちは。今日はルールで話してみますね。", load_voices()["sia"], sr=22050)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">確認問題。規則合成器が機械的に聞こえる最大の理由は？</div>
+    <div class="opts"><button>サンプリング周波数が低いから</button><button>韓国語の規則が間違っているから</button><button>人の声の細かい変化を規則ですべて書けないから</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>音節ごとに少しずつ変わるパルスの形・帯域幅・息といった細かい変化が人らしさを生みますが、規則で全部書くのは難しいのです。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">ステップ7</span><span class="badge">方法：Griffin-Lim（1984）位相の復元</span>
+  <h2>Griffin-Lim — 大きさだけ残ったスペクトログラムから音を取り戻す</h2>
+  <p>博士が尋ねます。「スペクトログラムの絵一枚だけあれば、音を再現できるでしょうか？」スペクトログラムは周波数ごとの<b>大きさ</b>だけを持ち、波形を作り直すのに必要な<b>位相</b>（各成分がいつ始まるか）は捨てています。GriffinとLim（1984）は、位相を繰り返し計算で推定する方法を考えました。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの方法が必要か</h4>
+      <p>問題：ニューラルTTS（ステップ8）は普通、波形ではなくスペクトログラムを作ります。耳で聴くには波形に戻す必要がありますが、位相情報がありません。</p>
+      <p>解決：①位相を適当に決めて波形を作り、②その波形のスペクトログラムを再計算して位相だけ取り出し、③大きさは元のものに差し替えます。これを繰り返すと、大きさが合う波形にだんだん近づきます。毎回誤差が増えないことが証明されています。</p>
+      <p><b>簡単に言えば：</b>パズルのピースの色（大きさ）はわかっているけれど、向き（位相）がわからない時、合わせてみてずれた所の向きだけ直し、また合わせ直すことを繰り返すようなものです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">どれだけうまく取り戻せたかは数字でどう見るんですか？</p></div>
+      <p class="note" style="margin:0">学校の数学で見ると：ベクトルの大きさ、割合</p>
+      <div class="eq">SC = ‖ 元の大きさ − 復元した大きさ ‖ ÷ ‖ 元の大きさ ‖</div>
+      <table>
+        <tr><td>‖ ‖</td><td>すべての成分の二乗を足して平方根をとる（ピタゴラスの長さ）。</td></tr>
+        <tr><td>SC</td><td>スペクトルの収束誤差。0なら大きさが完全に一致。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる。</b>元の大きさ (3, 4)、復元した大きさ (2, 4) → 差 (1, 0) の長さは1、元の長さは √(9 + 16) = 5 → SC = 1 ÷ 5 = <b>0.2</b>。</p>
+        <p>誤差が20%という意味です。繰り返すほどこの値は減ります。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">0回目はベクトルの長さで誤差を測っているのですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>楽譜に音符（高さ・強さ）はあるのに、各楽器がちょうど何ミリ秒に弓を引くかは書かれていないようなものです。演奏者はそれらしく合わせて演奏します。</div>
+    <div><b>音声の仕事では</b>初期のTacotron（2017）は作ったスペクトログラムを、Griffin-Limを50回繰り返して音に変えていました。独特の「金属的」な響きが残り、のちにニューラルボコーダ（第7回）に置き換わりました。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>シアが「シア」と言った音の、大きさのスペクトログラムだけを残して位相を捨てました。繰り返し0回、10回、100回の音を聴いてみてください。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>大きさが同じなら、耳には同じに聞こえます！耳は位相を聴き取れないんですよ！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>まず繰り返し0回（位相ランダム）を聴いてみて。本当に元の音と同じ？</p></div>
+  </div>
+  <div class="panel">
+    <h4>Griffin-Lim：繰り返し回数に応じたSC（上）と復元した音の波形（下）</h4>
+    <canvas id="glCv" width="900" height="300" aria-label="Griffin-Lim 収束曲線と波形"></canvas>
+    <div class="ctl"><button id="glRun">100回繰り返す</button><button data-gl="orig">元の音</button><button data-gl="0">0回（位相ランダム）</button><button data-gl="10">10回</button><button data-gl="100">100回</button></div>
+    <div class="out" id="glOut"></div>
+  </div>
+  <p><b>解説。</b>0回は大きさが同じなのに「シー」というノイズ混じりの音に聞こえます。耳は位相をかなり聴き取っています。繰り返すほどSCは速く減ってからゆっくり減り、10回ほどで話し声がよみがえり、100回で元とよく似ていますが、少し響く感じが残ります。誤差は増えませんが0にはなりません。もっともらしい位相の一つにとどまるからです。</p>
+  <p class="limit">この段階の限界：スペクトログラムから音を作る方法はできました。残る問題は、文字からスペクトログラムを作ることです。規則の代わりに録音から学ばせられるでしょうか？</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>S = np.abs(librosa.stft(y, n_fft=512, hop_length=128))
+y_hat = librosa.griffinlim(S, n_iter=100, hop_length=128)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">確認問題。スペクトログラム（大きさ）から捨てられてしまう情報は？</div>
+    <div class="opts"><button>周波数</button><button>位相</button><button>時間</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>スペクトログラムは大きさだけを残して位相を捨てます。Griffin-Limはその位相を繰り返し計算で推定します。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">ステップ8</span><span class="badge">方法：Tacotron（2017）・アテンションの整列</span><span class="badge">第4回ステップ4と関連</span>
+  <h2>Tacotron — 規則の代わりに学ぶ</h2>
+  <p>博士が尋ねます。「ステップ4〜6の規則を人が書かず、文字と録音のペアだけ与えて機械に学ばせられるでしょうか？」Tacotron（2017）は文字の列を入れるとスペクトログラムの列を出すニューラルネットワークです。第4回のWhisperと同じ<b>エンコーダ–アテンション–デコーダ</b>構造で、向きを逆にしたものです。このとき、アテンションが「今どの文字を読んでいるか」を自分で見つけ、これがステップ5の長さの規則を代わりにします。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこのモデルを使うのか</h4>
+      <p>問題：規則合成器は、人が書いた規則の分だけ自然です（ステップ6）。特に韻律の規則は書くのが難しいです（ステップ5）。</p>
+      <p>解決：文字→スペクトログラムを丸ごと学ばせます。発音の規則、長さ、高さを録音から一緒に学びます。原論文は英語の録音約24.6時間で学習し、人の評価点（MOS）3.82を得ました。</p>
+      <p><b>簡単に言えば：</b>文法書を暗記させる代わりに、本を読み上げた録音をたくさん聴かせて、まねして読ませるようなものです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">2秒の話なら、デコーダは何回動きますか？</p></div>
+      <p class="note" style="margin:0">学校の数学で見ると：割り算、単位の換算</p>
+      <div class="eq">デコーダの歩数 = (音の長さ ÷ フレーム間隔) ÷ r</div>
+      <table>
+        <tr><td>フレーム間隔</td><td>12.5ms（Tacotronのスペクトログラムの間隔）。</td></tr>
+        <tr><td>r</td><td>一歩で出すフレーム数。原論文は r = 2。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> 2秒 ÷ 0.0125秒 = <b>160断片</b> → r = 2なら 160 ÷ 2 = <b>80ステップ</b>。</p>
+        <p>文字が20個なら、1文字につき平均4ステップ（8断片、100ms）ずつ留まります。アテンションの図では、これが対角線の傾きになります。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">rを大きくすると歩数が減って速くなるのですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>本を声に出して読むときに、指で文字を追っていくのと同じです。指（アテンション）は一列に順番に動かなければなりません。飛ばしたり戻ったりすると、読みが壊れます。</div>
+    <div><b>音声の仕事では</b>Tacotron系の有名な失敗が、まさに「単語の飛ばし」と「同じ言葉の繰り返し」です。アテンションが対角線から外れると起きます。のちのモデル（FastSpeechなど）は、第3回のように長さを別に予測して、この問題を減らしました。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>正常な整列と壊れた整列を比べてみてください。図はこのページの合成器の長さで作った「正解の整列」で、壊れた2つはTacotronが実際に見せる失敗を真似たものです。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>ニューラルネットが自分で学ぶんだから、規則より絶対いいですよ！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>飛ばしを聴いてみて。音そのものはなめらかなのに、何か抜けてる。</p></div>
+  </div>
+  <div class="panel">
+    <h4>アテンションの整列図（縦：文字、下ほど後ろ・横：スペクトログラムのフレーム、12.5ms）</h4>
+    <canvas id="tcCv" width="900" height="300" aria-label="アテンションの整列行列"></canvas>
+    <div class="ctl"><button data-tc="ok" class="on">正常</button><button data-tc="skip">飛ばし</button><button data-tc="rep">繰り返し</button><button id="tcPlay">モアの声で聴く</button></div>
+    <div class="out" id="tcOut"></div>
+  </div>
+  <p><b>解説。</b>正常な整列は左上から右下へ途切れのない階段（対角線）です。飛ばしでは帯が一度に複数のマスを飛び降り、その分の言葉（「シアと」）が音から抜けます。繰り返しでは帯が上に戻って同じ言葉を二度言います。どちらも一つ一つの音はなめらかなので、聴き手が元の文を知らないと気づきにくいです。第4回のWhisperで書き起こして原文と比べる検査（WER）が、このような失敗を見つけるのに使われます。</p>
+  <p class="limit">この段階の限界：Tacotronはスペクトログラムまでしか学ばず、音に戻す作業はGriffin-Lim（ステップ7）に任せました。あの「金属的」な響きを消すには、スペクトログラムから波形を作る部分もニューラルネットワークに学ばせる必要があります。第7回のWaveNetとHiFi-GANです。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>A = attention_weights                     # [デコーダの歩, 文字] の行列
+monotonic = np.all(np.diff(A.argmax(axis=1)) &gt;= 0)    # 戻りがないか
+skips = np.diff(A.argmax(axis=1)).max() &gt; 1             # 一度に二マス以上飛ぶか</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">確認問題。アテンションの整列図で帯が上に戻ると、音にはどんなことが起きる？</div>
+    <div class="opts"><button>同じ言葉を繰り返す</button><button>話すのが速くなる</button><button>声が高くなる</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>読んだ文字をもう一度たどるので、同じ言葉が繰り返されます。</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>今日の声 — 三人のキャラクターの最初の自己紹介</h2>
+  <p>三人のキャラクターが初めて文を話します。第5回の息づかいの値に<b>話す速さ</b>と<b>文末の結び</b>を加えて、<a href="../../voices/voice_design.json">voice_design.json</a> v4として保存しました。雰囲気の仮案（ハル：明るさ・活気、シア：落ち着き・はっきり、モア：やわらかさ・はにかみ）に合わせた値です。</p>
+  <div class="scroll"><table class="t">
+    <tr><th>キャラクター</th><th>高さ f0</th><th>高低の幅</th><th>話す速さ</th><th>文末</th><th>自己紹介の文</th></tr>
+    <tr><td style="color:#0f8f84"><b>ハル</b></td><td>250Hz</td><td>広く (0.25)</td><td>1.12倍</td><td>はっきり下げる</td><td>こんにちは！ハルです。今日もはりきっていきましょう！</td></tr>
+    <tr><td style="color:#d6336c"><b>シア</b></td><td>230Hz</td><td>狭く (0.10)</td><td>1.0倍</td><td>きっぱり下げる</td><td>こんにちは。シアです。ひとつずつ説明しますね。</td></tr>
+    <tr><td style="color:#5f3dc4"><b>モア</b></td><td>200Hz</td><td>少し (0.12)</td><td>0.88倍</td><td>下げ切らずぼかす</td><td>こんにちは…モアです。よろしくお願いします。</td></tr>
+  </table></div>
+  <div class="panel">
+    <h4>ブラウザですぐ作って聴く</h4>
+    <div class="ctl"><button data-iv="haru">ハルの自己紹介</button><button data-iv="sia">シアの自己紹介</button><button data-iv="moa">モアの自己紹介</button></div>
+    <canvas id="ivCv" width="900" height="200" aria-label="自己紹介の高さの曲線"></canvas>
+    <div class="out" id="ivOut">ボタンを押すと、その場で作った音を聴かせ、高さの曲線を描きます。</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep06/haru_intro.wav" data-label="하루 자기소개 (파이썬으로 만든 파일)"></div>
+    <div class="clip" data-src="../../audio/ep06/sia_intro.wav" data-label="시아 자기소개 (파이썬으로 만든 파일)"></div>
+    <div class="clip" data-src="../../audio/ep06/moa_intro.wav" data-label="모아 자기소개 (파이썬으로 만든 파일)"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p><b>ハル</b>やっと文を話せました！少しロボットっぽいけど、私の声です。</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="シア"><p><b>シア</b>発音ははっきりしていますが、リズムが一定すぎますね。人はこんなふうに話しませんから。</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="モア"><p><b>モア</b>私は語尾をぼかしたので、少し照れた感じが出ています。でももっとやわらかくなってほしいです。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>今日作った規則の声は、7・8回でニューラルネットワークが学ぶ<b>材料</b>になります。人の録音の代わりにこの音で学ぶので、著作権の心配はありません。ただし、ニューラルネットは材料より良くなるのが難しいという点も、あわせて確かめておきましょう。</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>ahnboat.xyzでさらに読む</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>今日の段階</th><th>続けて読む解説</th><th>ほかに何が見られるか</th></tr>
+    <tr><td>ステップ4</td><td><a href="https://adminmrobo.github.io/nlp20_five_floor_map/">言葉を数字に変える20の方法</a></td><td>文字を機械が扱う記号に変えるいろいろな方法</td></tr>
+    <tr><td>ステップ4</td><td><a href="https://adminmrobo.github.io/data_to_numbers_lab/">すべてのデータは数になる</a></td><td>文字コードと番号付け</td></tr>
+    <tr><td>8段階</td><td><a href="https://adminmrobo.github.io/inference_engineering_study/week_02_article_01/">2章論文・Transformer</a></td><td>アテンションは何を見て重みを決めるのか</td></tr>
+    <tr><td>8段階</td><td><a href="https://adminmrobo.github.io/ai-nlp-data-analysis/">自然言語分析研究室</a></td><td>行を行に変えるモデルの流れ</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>まとめ — 次の回への橋</h2>
+  <div class="box soft">
+    <p style="margin-top:0">今日の問いは<b>「規則だけで韓国語の文を話させられるか？」</b>でした。</p>
+    <ol>
+      <li>材料：ソース・フィルタ、母音7つ、破裂音（ステップ1〜3）</li>
+      <li>規則：文字→音の記号、長さ・高さ（ステップ4・5）</li>
+      <li>組み立て：規則ベースTTSで文を話す（ステップ6）</li>
+      <li>橋渡し：大きさだけで音を取り戻す（Griffin-Lim）、規則の代わりに学ぶ（Tacotron）（ステップ7・8）</li>
+    </ol>
+    <p style="margin-bottom:0">第7回「ニューラルネットワークで話す」では、音を一標本ずつ作るWaveNetと、スペクトログラムを一気に波形へ変えるHiFi-GANの原理を見ます。そして今日作った規則の声を材料に、小さなニューラルネットワークを直接学習させ、三人の声を「声の空間」の点として扱います。</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p><b>ハル</b>文字→音の記号→長さ・高さ→音、この四つだけ覚えればいいんですね！</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="アバボット"><p><b>アバボット</b>「人の声の完成」と言ったのに…2分聴くのは大変でした。</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>なめらかに聞こえることと、正しく読めていることは別の問題だよ。両方別々に確かめて。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="博士"><p><b>博士</b>規則が多く見えたら、ステップ4の例のボタンを数個もう一度押してみてください。規則一つが音一つを変えるのを見れば、残りはその繰り返しです。</p></div>
+  </div>
+  <p><a href="../../index.html">← シリーズ目次へ</a> · <a href="../05_noise/index.html">← 第5回</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/06_rule_based_speech.ipynb">第6回の実習ノートブック</a> · <a href="../07_neural_speech/index.html">第7回 →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__06_rule_based_speech__index", "nodes": [{"id": "lab:concept/spectrogram", "type": "Term", "label": {"ko": "스펙트로그램", "en": "Spectrogram"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "소리를 시간×높낮이로 펼친 그림"}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/attention", "type": "Concept", "label": {"ko": "어텐션", "en": "attention", "ja": "アテンション"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "llm", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "질의와 키의 맞음 정도로 가중치를 정해 값들을 가중 평균하는 계산.", "ja": "クエリとキーの合い具合で重みを決め、値を加重平均する計算。"}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "ja": "平均"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/rule-based", "type": "Concept", "label": {"ko": "규칙 기반", "en": "Rule-based system"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "neuro"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#g2pOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "ja": "雑音"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:method/encoder", "type": "Method", "label": {"ko": "인코더", "en": "Encoder"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "art", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "입력 64칸을 병목 값으로 줄이는 쪽. 이 편은 64-128-32-k 구조다."}}, {"id": "lab:method/gan", "type": "Method", "label": {"ko": "GAN", "en": "Generative adversarial network"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#tcOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["crime", "genai", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "생성자와 판별자가 겨루며 학습하는 구조"}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:topic/audio-signal", "type": "Topic", "label": {"ko": "소리 신호의 수치화", "en": "Digitizing audio"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/attention-mechanism", "type": "Topic", "label": {"ko": "어텐션 메커니즘", "en": "Attention mechanism"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/rule-vs-learning", "type": "Topic", "label": {"ko": "규칙 기반 vs 학습 기반", "en": "Rule-based vs learned systems"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/autoencoder", "type": "Topic", "label": {"ko": "오토인코더", "en": "Autoencoder"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/deepfake-crime", "type": "Topic", "label": {"ko": "딥페이크 범죄", "en": "Deepfake crime"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["crime"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}], "edges": [{"s": "lab:concept/spectrogram", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/attention", "p": "lab:broader", "o": "lab:topic/attention-mechanism", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/rule-based", "p": "lab:broader", "o": "lab:topic/rule-vs-learning", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#g2pOut", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:method/encoder", "p": "lab:broader", "o": "lab:topic/autoencoder", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:method/gan", "p": "lab:broader", "o": "lab:topic/deepfake-crime", "anchor": "#tcOut", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#s7", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"6회차 · 규칙으로 말하기 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/spectrogram"},{"@id":"lab:concept/token"},{"@id":"lab:concept/attention"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/rule-based"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/spectrogram","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"스펙트로그램","@language":"ko"},{"@value":"Spectrogram","@language":"en"}],"skos:definition":[{"@value":"소리를 시간×높낮이로 펼친 그림","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/attention","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"어텐션","@language":"ko"},{"@value":"attention","@language":"en"}],"skos:definition":[{"@value":"질의와 키의 맞음 정도로 가중치를 정해 값들을 가중 평균하는 계산.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/attention-mechanism"}],"skos:broader":[{"@id":"lab:topic/attention-mechanism"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/rule-based","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반","@language":"ko"},{"@value":"Rule-based system","@language":"en"}],"skos:definition":[{"@value":"사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/rule-vs-learning"}],"skos:broader":[{"@id":"lab:topic/rule-vs-learning"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#g2pOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:method/encoder","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"인코더","@language":"ko"},{"@value":"Encoder","@language":"en"}],"skos:definition":[{"@value":"입력 64칸을 병목 값으로 줄이는 쪽. 이 편은 64-128-32-k 구조다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/autoencoder"}],"skos:broader":[{"@id":"lab:topic/autoencoder"}]},{"@id":"lab:method/gan","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GAN","@language":"ko"},{"@value":"Generative adversarial network","@language":"en"}],"skos:definition":[{"@value":"생성자와 판별자가 겨루며 학습하는 구조","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#tcOut","lab:broader":[{"@id":"lab:topic/deepfake-crime"}],"skos:broader":[{"@id":"lab:topic/deepfake-crime"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}]},{"@id":"lab:topic/audio-signal","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"소리 신호의 수치화","@language":"ko"},{"@value":"Digitizing audio","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/attention-mechanism","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"어텐션 메커니즘","@language":"ko"},{"@value":"Attention mechanism","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/rule-vs-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반 vs 학습 기반","@language":"ko"},{"@value":"Rule-based vs learned systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/autoencoder","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"오토인코더","@language":"ko"},{"@value":"Autoencoder","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/deepfake-crime","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"딥페이크 범죄","@language":"ko"},{"@value":"Deepfake crime","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "6回目・ルールで話す — 音を聞く機械、音を作る機械", "number": "07", "series": "音を聞く機械、音を作る機械 — 音声 × 人工知能", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/spectrogram", "lab:concept/token", "lab:concept/attention", "lab:concept/mean", "lab:concept/rule-based"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/06_rule_based_speech/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 6회차 · 규칙으로 말하기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "6회차 · 규칙으로 말하기 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 6회차 · 규칙으로 말하기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["ja"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>文 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a>） · 株式会社M-Robo 代表</p>
+  <p>このページの音はすべてコードで作りました（<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep06.py">tools/make_audio_ep06.py</a>、<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_tts.py">tools/voice_tts.py</a>、CC0）。人の録音は使っていません。</p>
+  <p>参考：Fant, G. (1960). <i>Acoustic Theory of Speech Production</i>. Mouton. · Klatt, D. H. (1980). Software for a cascade/parallel formant synthesizer. <i>JASA</i>, 67(3), 971–995. · Griffin, D. &amp; Lim, J. (1984). Signal Estimation from Modified Short-Time Fourier Transform. <i>IEEE Trans. ASSP</i>, 32(2), 236–243. · Wang, Y. ほか (2017). Tacotron: Towards End-to-End Speech Synthesis. <i>Interspeech</i>. · 国立国語院「標準発音法」。</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="../../assets/js/voice-tts.js"></script>
+<script src="../../assets/js/voice-en.js"></script>
+<script src="../../assets/js/voice-mouth.js"></script>
+<script src="ep06.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5-qism · Shovqin — ovozning xom ashyosi: ovozni eshitadigan mashina, ovoz yaratadigan mashina</title>
+<meta name="description" content="Yo‘qotish kerak bo‘lgan shovqin ovoz materialiga aylanadi. Kompyuter tasodifiy sonlari, Box-Muller va Ziggurat bilan normal tasodifiy sonlar, Kasdin filtri bilan rangli shovqin, nafas va «s» tovushi, diffuzion modelning birinchi qadamigacha — hammasini o‘zingiz eshitib, harakatlantirib ko‘rasiz.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="5-qism · Shovqin — ovozning xom ashyosi">
+<meta property="og:description" content="Box-Muller·Ziggurat·Kasdin bilan shovqin yaratamiz va Haru, Sia, Moa ning nafas rangini belgilaymiz.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep05.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="5-qism · Shovqin — ovozning xom ashyosi: ovozni eshitadigan mashina, ovoz yaratadigan mashina">
+<meta name="dc.title" content="5-qism · Shovqin — ovozning xom ashyosi: ovozni eshitadigan mashina, ovoz yaratadigan mashina">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Ovozni eshituvchi mashina, ovoz yaratuvchi mashina — nutq × sun'iy intellekt">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Ovozni eshitadigan mashina, ovoz yaratadigan mashina</a> · 5-qism · <a href="../04_whisper/index.html">← 4-qism</a></div>
+  <h1>Shovqin — ovozning xom ashyosi</h1>
+  <p class="sub">1-pardada shovqin tanib olishga to‘siq edi. 2-pardadan boshlab strelkani teskari aylantirib, ovoz yaratamiz. Uning birinchi materiali shovqin. Nafas, «s» ning shamol tovushi va 8-darsdagi diffuzion modelning boshlanish nuqtasi — hammasi shovqin.</p>
+  <p class="by">Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · M-Robo kompaniyasi rahbari · v0.1 (2026-12-19) · Asosiy maqolalar: Box &amp; Muller (1958), Marsaglia &amp; Tsang (2000), Kasdin (1995)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep05.webp" width="1600" height="900" alt="Oq, pushti va jigarrang shovqin shishalarini ushlagan X1, X2, X3 va nafas chiqarayotgan Moa">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>Birinchi marta kirganlar uchun — bu sahifa 3 qatorda</h3>
+    <ol class="three">
+      <li><b>Nima:</b> Kompyuter tasodifiy sonlarini qanday yaratishi, tekis tasodifiy sonlarni qo‘ng‘iroq shakliga (normal taqsimot) aylantirishning ikki usuli va shovqinga "rang" berishni o‘zingiz eshitib, ko‘rasiz.</li>
+      <li><b>Nega muhim:</b> ovozdagi nafas va «ㅅ·ㅎ» kabi tovushlar shovqinni silliqlash orqali yaratiladi. 8-darsdagi diffuzion model esa butunlay sof shovqindan boshlanib, ovoz yaratadi.</li>
+      <li><b>Amalda:</b> Shovqinning "shakli" (taqsimoti) va "rangi" (chastotalar bo‘yicha kuchi) noto‘g‘ri tanlansa, ovoz qo‘pol yoki xira chiqadi. Bugun Haru, Sia, Moa ning nafas rangini belgilaymiz.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">Kod va formulalarni bilish shart emas. Har bir shovqinni shu sahifa o‘sha joyda yaratib eshittiradi. Avval ovozni past qiling.</p>
+    <details><summary>Bu sahifadagi ingliz qisqartmalari izohi</summary>
+      <p style="margin:0">PRNG (psevdotasodifiy sonlar generatori) · LCG (chiziqli kongruent generator) · HNR (garmonika-shovqin nisbati) · SNR (signal-shovqin nisbati) · 1/f (chastotaga teskari kuch) · dB/oct (har oktavada kamayadigan desibel)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Tinglash va nutqqa bo‘lib ko‘rish <span class="badge">Nutq tomondagi qism (tinglashni bog‘lovchi ko‘prik)</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Eshitish — tovushni tinglab tushunish</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Shovqin ichida eshitish qanchalik qiyinlashishini (signal-shovqin nisbati) tekshiramiz.</p></div></div>
+    <div class="side speak"><h4>Nutq — tovushni yaratib gapirish</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> shovqinni <b>material</b> sifatida ishlatadi. Nafas, ㅅ va ㅎ ning asosi, 8-darsdagi diffuzion modelning boshlanish nuqtasi.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> Tinglashda yo‘qotishni istagan shovqin, nutqda zarur material bo‘ladi.</p></div>
+</section>
+
+<section id="why">
+  <h2>Nega shovqindan boshlaymiz</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b>Moa ovozida biroz nafas aralashgan, shunday emasmi? 2-qismdan beri qo‘yilgan qiymat. O‘sha nafas nimadan yaratilgan bo‘lishi mumkin?</p></div>
+    <div class="line"><img src="../../assets/chars/moa_smile.webp" alt="Moa"><p><b>Moa</b>Hmm… haqiqiy nafasni yozib olganmisiz? Yozuvni ishlatmaymiz-ku.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>To‘g‘ri. Kompyuter yaratgan tasodifiy son. Lekin kompyuter oldindan belgilangan hisob-kitobni bajaradigan mashina, u qanday qilib "tasodifiy" yaratadi? Shu yerdan boshlaymiz.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>Katta rasm — bugun ketma-ketlikni yigʻamiz</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① Kompyuterning tekis tasodifiy sonlari → ② Box-Muller: tekis sonlarni qo‘ng‘iroq shakliga → ③ Ziggurat: tezroq → ④ Shovqin rangi (oq, pushti, jigarrang) → ⑤ Kasdin filtri bilan rang berish → ⑥ Nafas = silliqlangan shovqin → ⑦ «ㅅ»·«ㅎ» = silliqlangan shovqin → ⑧ Ovozga shovqinni asta-sekin qo‘shish (diffuziyaning birinchi qadami)</p>
+    <p style="margin-bottom:0">0-qismdagi <b>Box-Muller·normal taqsimot</b> (7-bosqich) va <b>desibel·Furye</b> (2–3-bosqichlar) bu qismning poydevori. 1-qismdagi kuchaytirishda (9-bosqich) ishlatilgan oq shovqin bu yerda xom ashyoga aylanadi.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Bosqichlar mundarijasi">
+    <b>Bugungi bosqichlar</b>
+    <ol>
+      <li><a href="#s1">Kompyuterning "tasodifiy"ligi</a></li>
+      <li><a href="#s2">Box-Muller — tekis sonni qo‘ng‘iroq shakliga</a></li>
+      <li><a href="#s3">Ziggurat — tez bo‘lishi uchun zinalar</a></li>
+      <li><a href="#s4">Shovqin ranglari</a></li>
+      <li><a href="#s5">Kasdin filtri — kerakli rangni berish</a></li>
+      <li><a href="#s6">Nafas — silliqlangan shovqin</a></li>
+      <li><a href="#s7">«ㅅ» va «ㅎ» ham silliqlangan shovqin</a></li>
+      <li><a href="#s8">Ovozga shovqin oz-ozdan — diffuziyaning birinchi qadami</a></li>
+    </ol>
+    <a href="#voice">→ Bugungi ovoz</a> · <a href="#links">→ ahnboat.xyz da ko‘proq o‘qish</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">1-bosqich</span><span class="badge">Usul: psevdotasodifiy sonlar generatori</span>
+  <h2>Kompyuterning "tasodifiy"ligi</h2>
+  <p>Doktor so‘raydi: "Tangani tashlamasdan, faqat hisob-kitob bilan tasodifiy son yaratish mumkinmi?" Kompyuter tasodifiy sonlari oldindan belgilangan formulani takrorlab hosil qilinadigan <b>psevdotasodifiy</b> sonlar. Bir xil boshlang‘ich qiymat (urug‘) berilsa, har doim bir xil qator chiqadi. Shuning uchun bu seriyadagi ovozlar kim, qachon yaratmasin, bir xil bo‘ladi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: haqiqiy tasodifiylik (elektr shovqini, radioaktivlik) sekin va natijani qayta hosil qilib bo‘lmaydi.</p>
+      <p>Yechim: oldingi sondan keyingisini hisoblaymiz, lekin natija tekis taqsimlanadi va qoida ko‘zga tashlanmaydigan formuladan foydalanamiz. Faqat urug‘ni yozib qo‘ysak, tajribani aynan takrorlay olamiz.</p>
+      <p><b>Oddiy tilda:</b> Juda uzun tasodifiy sonlar jadvali kitobi bor, urug‘ esa "qaysi sahifadan o‘qishni" belgilaydi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Eng oddiy tasodifiy son formulasi qanday ko‘rinadi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasida: qoldiq amali, rekurrent formula</p>
+      <div class="eq">x<sub>n+1</sub> = (a · x<sub>n</sub> + c) mod m, &nbsp; u<sub>n</sub> = x<sub>n</sub> / m</div>
+      <table>
+        <tr><td>mod m</td><td>m ga bo‘lgandagi qoldiq. Natija doim 0 dan m−1 gacha.</td></tr>
+        <tr><td>a, c</td><td>Ko‘paytiruvchi va qo‘shiluvchi. Yaxshi tanlansa, sonlar tekis tarqaladi.</td></tr>
+        <tr><td>u</td><td>0 dan katta yoki teng, 1 dan kichik tekis tasodifiy son.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlar bilan bir marta sinab ko‘ring</b> a = 5, c = 3, m = 16, urug‘ x₀ = 7.</p>
+        <p>5×7+3 = 38 → 38 mod 16 = <b>6</b>, 5×6+3 = 33 → <b>1</b>, 5×1+3 = <b>8</b>, 5×8+3 = 43 → <b>11</b>, 5×11+3 = 58 → <b>10</b>. u = 6/16, 1/16, 8/16 … = 0.375, 0.0625, 0.5, 0.6875, 0.625. m = 16 bo‘lsa, har 16 ta sondan keyin qator takrorlanadi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">m juda katta qilinsa, takrorlanish deyarli sezilmaydi, shunday emasmi?</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> o‘yindagi "xarita urug‘i" raqamini do‘stingizga aytsangiz, u ham xuddi o‘sha xaritani oladi.</div>
+    <div><b>Ovoz ishida</b> yaratuvchi modellar urug‘ o‘zgarsa, bir xil gapni ham biroz boshqacha ovoz bilan o‘qiydi. Yoqqan natijaning urug‘ini yozib qo‘yish kerak, aks holda uni qayta yaratib bo‘lmaydi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>m = 16 li kichik formula bilan bu seriyada ishlatiladigan 32 bitli generatorni solishtiraylik. Ustun diagramma va ovozni birga ko‘ring.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Ikkalasi ham hisob-kitob bilan yaratilgan tasodifiy sonlar, eshitganda bir xil bo‘lishi kerak!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>m = 16 li variantni tinglab ko‘r. "Shiyy" emas, "bip" chiqsa, bu takrorlanish sababli.</p></div>
+  </div>
+  <div class="panel">
+    <h4>10 000 ta tekis tasodifiy son gistogrammasi (yuqorida) va dastlabki 200 tasi chizig‘i (pastda)</h4>
+    <canvas id="rngCv" width="900" height="300" aria-label="Tekis tasodifiy sonlar ustun diagrammasi va ketma-ketlik"></canvas>
+    <div class="ctl"><button data-rng="lcg" class="on">Kichik formula (m = 16)</button><button data-rng="mul">32 bitli generator</button><button data-seed="1">Urug‘ 1</button><button data-seed="2">Urug‘ 2</button><button id="rngPlay">1 soniya tinglash</button></div>
+    <div class="out" id="rngOut"></div>
+  </div>
+  <p><b>Izoh.</b> Kichik formula (m = 16) da ustunlar faqat 16 ta katakda turadi, qator har 16 tada aynan takrorlanadi. Eshitganda sekundiga 1 000 marta (16 000 / 16) takrorlanuvchi "bip" aralashadi. 32 bitli generatorda ustunlar tekis, qatorda qonuniyat ko‘rinmaydi. Urug‘ o‘zgarsa butun qator o‘zgaradi, lekin bir xil urug‘ bilan qayta boshlansa, avvalgi qator yana chiqadi.</p>
+  <p class="limit">Bu bosqichning chegarasi: tekis tasodifiy sonlarda har bir qiymatning ehtimoli bir xil. Tabiiy shovqinning ko‘pchiligi o‘rtasi ko‘p, chetlari kam bo‘lgan qo‘ng‘iroq shaklida (normal taqsimot).</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>rng = np.random.default_rng(seed=1)   # urug‘ni yozib qo‘ysangiz qayta yaratish mumkin
+u = rng.random(16000)                  # 0~1 tekis tasodifiy sonlar, 1 soniyalik</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Savol. Bir xil urug‘ bilan tasodifiy son generatorini ikki marta ishga tushirsak nima bo‘ladi?</div>
+    <div class="opts"><button>Har safar boshqa qator</button><button>Yarmi bir xil qator</button><button>Bir xil qator</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Formula oldindan belgilangan va takrorlanadi, shuning uchun urug‘ bir xil bo‘lsa, qator ham bir xil bo‘ladi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">2-bosqich</span><span class="badge">Usul: Box-Muller o‘zgartirishi</span><span class="badge">0-qismdagi 7-bosqich bilan bog‘liq</span>
+  <h2>Box-Muller — tekis sonni qo‘ng‘iroq shakliga</h2>
+  <p>Doktor so‘raydi: "0 dan 1 gacha ikkita tekis tasodifiy son bilan normal taqsimot sonlarini yaratish mumkinmi?" Box va Muller (1958) ikkita tekis sonni <b>radius va burchak</b> deb qarab, koordinataga aylantirganda normal taqsimot sonlari chiqishini ko‘rsatdi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: normal taqsimotning integralini teskari hisoblaydigan oddiy formula yo‘q.</p>
+      <p>Yechim: ikkita normal sonni tekislikka nuqta qilib qo‘ysak, barcha yo‘nalishlar bir xil (burchak tekis). Koordinata boshidan masofa kvadrati ko‘rsatkichli taqsimotga bo‘ysunadi. Shuning uchun burchak tekis tasodifiy son, masofa esa logarifm orqali olinadi.</p>
+      <p><b>Oddiy tilda:</b> nishonga o‘q otishni "qaysi yo‘nalishga (burchak)" va "qancha uzoqqa (radius)" deb alohida tanlashga o‘xshaydi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Bitta formulani ko‘rsating, raqamlar bilan birga takrorlab ko‘raman.</p></div>
+      <p class="note" style="margin:0">Maktab matematikasida: logarifm, trigonometriya</p>
+      <div class="eq">R = √(−2 ln u₁), &nbsp; θ = 2π u₂, &nbsp; z₀ = R cos θ, &nbsp; z₁ = R sin θ</div>
+      <table>
+        <tr><td>u₁, u₂</td><td>Ikkita tekis tasodifiy son (0 dan katta, 1 gacha).</td></tr>
+        <tr><td>R</td><td>Radius. u₁ kichik bo‘lsa, uzoqroq chiqadi.</td></tr>
+        <tr><td>z₀, z₁</td><td>O‘rtacha 0, standart og‘ish 1 bo‘lgan ikkita normal son.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlar bilan bir marta sinab ko‘ring</b> u₁ = 0.5, u₂ = 0.25.</p>
+        <p>R = √(−2 × ln 0.5) = √1.386 ≈ <b>1.177</b>, θ = 2π × 0.25 = π/2(90°). z₀ = 1.177 × cos 90° = <b>0</b>, z₁ = 1.177 × sin 90° = <b>1.177</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Ikkita tekis son ikkita normal songa aylandi, hech biri tashlanmadi.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> bo‘yning yoki imtihon ballarining kabi ko‘p kichik omillar qo‘shilgan qiymatlar qo‘ng‘iroq shaklini oladi. Mikrofondagi elektr shovqini ham shunday.</div>
+    <div><b>Ovoz ishida</b> diffuziya modeli (8-qism) har bosqichda qo‘shadigan va ayiradigan shovqin aynan shu normal sonlar. Haru ovozining bir soniyasini yaratish uchun millionlab son kerak bo‘lishi mumkin.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>Chapdagi kvadrat ichidagi tekis nuqtalar o‘ngda qanday tarqalishini animatsiyada kuzating.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Tekis sepilgan nuqtalar, demak o‘ng tomon ham kvadrat bo‘ylab tekis tarqalishi kerak-da!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>O‘ng tomondagi ustun diagrammani qo‘ng‘iroq egri chizig‘i bilan solishtir. Keyin tekis va normal shovqinni navbatma-navbat eshit.</p></div>
+  </div>
+  <div class="panel">
+    <h4>(u₁, u₂) tekis nuqta → (z₀, z₁) normal nuqta. Pastda: z ning ustun diagrammasi va normal taqsimot egri chizig‘i</h4>
+    <canvas id="bmCv" width="900" height="420" aria-label="Box-Muller o‘zgartirish animatsiyasi va ustun diagramma"></canvas>
+    <div class="ctl"><button id="bmGo">2 000 ta nuqtani ko‘chirish</button><button id="bmPlayU">Tekis shovqinni tinglash</button><button id="bmPlayN">Normal shovqinni tinglash</button></div>
+    <div class="out" id="bmOut"></div>
+  </div>
+  <p><b>Izoh.</b> Kvadrat ichida tekis joylashgan nuqtalar koordinata boshi atrofida yumaloq bulutga aylanadi. O‘rtasi zich, chetga qarab kamayadi. Ustun diagramma qo‘ng‘iroq egri chizig‘i bilan ustma-ust tushadi. Eshitganda ikki shovqinning kuchini (standart og‘ishini) tenglashtirsak, quloq bilan farqlash qiyin. Lekin normal shovqinda ba’zan juda katta qiymatlar chiqadi. Bu farq ehtimol hisoblashda (8-qism) muhim.</p>
+  <p class="limit">Bu bosqichning chegarasi: har bir tasodifiy son uchun logarifm, ildiz va trigonometriya hisoblanadi. Millionlab son kerak bo‘lsa, sekin.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>u1, u2 = 1 - rng.random(n), rng.random(n)
+R = np.sqrt(-2 * np.log(u1)); z0, z1 = R * np.cos(2*np.pi*u2), R * np.sin(2*np.pi*u2)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Savol. u₁ = 1 bo‘lsa, R nechaga teng?</div>
+    <div class="opts"><button>0</button><button>1</button><button>Cheksiz</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>ln 1 = 0, shuning uchun R = 0. Nuqta koordinata boshiga tushadi. Aksincha, u₁ nolga yaqin bo‘lsa R juda katta bo‘ladi, shuning uchun u₁ = 0 dan qochamiz.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">3-bosqich</span><span class="badge">Usul: Ziggurat rad etish namunasi</span>
+  <h2>Ziggurat — tez bo‘lishi uchun zinalar</h2>
+  <p>Doktor so‘raydi: "Qo‘ng‘iroq egri chizig‘i ostiga nuqtalarni tekis sepsak, ularning gorizontal koordinatasi normal son bo‘ladi. Egri chiziq ostini tez topish uchun nima qilamiz?" Marsaglia va Tsang (2000) egri chiziqni <b>yuzi teng zinalar (qatlamlar)</b> bilan qopladi. Ko‘pchilik nuqta egri chiziq ichidagi to‘rtburchakka tushadi, shunda bitta ko‘paytirish va bitta solishtirish yetarli.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: Box-Muller har safar logarifm, ildiz va trigonometriya talab qiladi.</p>
+      <p>Yechim: bitta qatlamni tanlaymiz (butun son tasodifiy), so‘ng o‘sha qatlam ichida gorizontal o‘rinni tanlaymiz. Agar nuqta yuqori qatlam kengligidan kichik bo‘lsa, egri chiziq ostida ekani aniq, darhol qabul qilinadi. Faqat chekka hollarda egri chiziq qiymatini hisoblab, qabul yoki rad qilamiz.</p>
+      <p><b>Oddiy tilda:</b> zinali piramida (zigguratdan) qurib, tog‘ shaklini qoplaymiz; ko‘pchilik nuqta "aniq tog‘ ichida" bo‘lgan zina ichida, shuning uchun faqat shu joyni tekshiramiz.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Darhol qabul qilinadigan ulush qanday hisoblanadi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasida: yuzlar nisbati, ehtimol</p>
+      <div class="eq">Tez yo‘l ulushi = (1/N) Σ<sub>i</sub> x<sub>i+1</sub> / x<sub>i</sub></div>
+      <table>
+        <tr><td>N</td><td>Qatlamlar soni. Amalda 128 yoki 256.</td></tr>
+        <tr><td>x<sub>i</sub></td><td>i-qatlamning o‘ng chegarasi (kengligi). Qatlamlar yuzi teng bo‘lishi uchun tanlanadi.</td></tr>
+        <tr><td>x<sub>i+1</sub> / x<sub>i</sub></td><td>i-qatlamda "aniq egri chiziq ichida" bo‘lgan qism ulushi.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlar bilan bir marta sinab ko‘ring</b> Bitta qatlam kengligi x<sub>i</sub> = 1.0, yuqoridagi qatlam kengligi x<sub>i+1</sub> = 0.9 bo‘lsa, shu qatlamga tushgan nuqtalarning 90% ini hisoblamasdan qabul qilamiz.</p>
+        <p>Bu sahifa hisoblagan jadvalga ko‘ra 4 ta qatlamda tez yo‘l taxminan <b>56%</b>, 128 ta qatlamda taxminan <b>97%</b>. Qatlamlar ko‘paygan sari zinalar egri chiziqqa yaqinlashadi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">100 tadan 97 tasi bitta solishtirish bilan tugaydi, demak!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> aeroportdagi xavfsizlik tekshiruvida ko‘pchilik faqat detektordan o‘tadi, signal bergan bir necha kishi chuqur tekshiruvdan o‘tkaziladi, shunga o‘xshash.</div>
+    <div><b>Ovoz ishida</b> NumPy ning normal sonlari (<span class="mono">default_rng().standard_normal</span>) Ziggurat turkumidagi usuldan foydalanadi. 2-qismdan beri ishlatib kelayotgan tasodifiy sonlarimiz ham shu tufayli tez.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>Qatlamlar sonini o‘zgartirib, yashil nuqtalar (tez yo‘l) va to‘q sariq nuqtalar (chuqur tekshiruv) nisbatini kuzating. Ikki usulning tezlik poygasini ham o‘tkazamiz.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Ziggurat har doim necha marta tez bo‘ladi! Maqola shunday deydi-ku!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Maqoladagi tezlik C tilidagi gap. Bu brauzerda o‘zing o‘lcha.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Ziggurat qatlamlari va namuna nuqtalari (faqat o‘ng yarmi, chap tomon belgisi almashtirib ko‘rsatiladi)</h4>
+    <canvas id="zigCv" width="900" height="360" aria-label="Ziggurat qatlamlari va namuna nuqtalari"></canvas>
+    <div class="ctl"><span>Qatlamlar soni</span><button data-zn="4" class="on">4</button><button data-zn="8">8</button><button data-zn="16">16</button><button data-zn="128">128</button><button id="zigRace">Tezlik poygasi (har biri 2 million)</button></div>
+    <div class="out" id="zigOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI hakam burchagi — "Bu usul necha marta tez" degan javob eshitilganda</h4>
+    <p style="margin:0">AbaBot maqoladagi raqamni shundayligicha ko‘chirgan. Tezlik tilga, kompyuterga, qancha tasodifiy son yaratilishiga, jadval oldindan tayyorlanganmi-yo‘qmi, shunga bog‘liq. So‘rash kerak: "Qaysi muhitda o‘lchangan?", "Bir xil sonda solishtirilganmi?", "Taqsimot (o‘rtacha 0, standart og‘ish 1) ham to‘g‘rimi, tekshirilganmi?" Tez, lekin noto‘g‘ri tasodifiy son hech narsaga yaramaydi. Bu sahifa tezlik bilan birga standart og‘ishni ham ko‘rsatadi.</p>
+  </div>
+  <p><b>Izoh.</b> 4 ta qatlamda to‘q sariq nuqtalar (chuqur tekshiruv) ko‘p, 128 ta bo‘lganda deyarli hamma nuqta yashil. Tezlik poygasi natijasi brauzer va kompyuterga qarab farq qiladi. JavaScript da logarifm va trigonometriya allaqachon tez, jadvalni o‘qish xarajati nisbatan katta, shuning uchun farq kichik yoki teskari chiqishi mumkin. "Tez" degan so‘zga doim "qayerda o‘lchangan" degan savol qo‘shilishi kerak.</p>
+  <p class="limit">Bu bosqichning chegarasi: endi normal shovqinni tez yaratish mumkin, lekin bu shovqin hamma chastotada bir xil kuchga ega "oq" shovqin. Tabiiy ovozda esa har bir chastotaning kuchi turlicha.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>i = rng.integers(N); x = rng.random() * X[i]
+if x &lt; X[i+1]: return x                 # tez yo‘l (ko‘pincha)
+y = f(X[i]) + rng.random() * (f(X[i+1]) - f(X[i]))
+if y &lt; np.exp(-x*x/2): return x          # chuqur tekshiruvdan o‘tdi</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Savol. Qatlamlar sonini oshirsak, tez yo‘l ulushi qanday o‘zgaradi?</div>
+    <div class="opts"><button>Kamayadi</button><button>Ortadi</button><button>Oʻzgarmaydi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Qatlamlar zich bo‘lsa, zinalar egri chiziqqa yopishadi va chuqur tekshiruv kerak bo‘lgan chekka qismlar kamayadi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">4-bosqich</span><span class="badge">Tushuncha: shovqin rangi (spektr qiyaligi)</span><span class="badge">0-qismdagi 3-bosqich bilan bog‘liq</span>
+  <h2>Shovqin ranglari — oq, pushti, jigarrang</h2>
+  <p>Doktor so‘raydi: "Yomg‘ir shovqini, sharshara ovozi va televizor shitirlashi — hammasi shovqin, lekin nega boshqacha eshitiladi?" Shovqinni Furye bo‘yicha tahlil qilsak, har bir chastotaning kuchi ko‘rinadi. Hammasi bir xil bo‘lsa <b>oq shovqin</b>, chastota ikki barobar bo‘lganda kuch yarmiga tushsa <b>pushti shovqin</b> (1/f), to‘rtdan bir bo‘lsa <b>jigarrang shovqin</b> (1/f²) deyiladi. Bu nomlar yorug‘lik rangiga o‘xshatib berilgan.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu farq kerak</h4>
+      <p>Muammo: oq shovqinda baland tovushlar kuchli, shuning uchun "shiyy" deb o‘tkir eshitiladi. Nafas yoki uzoqdagi shamol kabi yumshoq shovqinlarda past chastotalar kuchli.</p>
+      <p>Yechim: shovqin kuchini chastotaga qarab og‘diramiz. Qiyalik α (alfa) 0 bo‘lsa oq, 1 bo‘lsa pushti, 2 bo‘lsa jigarrang.</p>
+      <p><b>Oddiy tilda:</b> bir xil qum ovozi bo‘lsa ham, mayda qum (baland tovush) yoki yirik toshlar (past tovush) ko‘pligiga qarab his o‘zgaradi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">"Chastota ikki barobar bo‘lsa kuch yarmi" degani desibelda qanday bo‘ladi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasida: darajalar, logarifm</p>
+      <div class="eq">Kuch P(f) ∝ 1 / f<sup>α</sup>, &nbsp; har oktavada o‘zgarish = −10 log₁₀(2<sup>α</sup>) dB</div>
+      <table>
+        <tr><td>α = 0</td><td>Oq shovqin: qiyalik 0 dB/oktava.</td></tr>
+        <tr><td>α = 1</td><td>Pushti shovqin: −3 dB/oktava.</td></tr>
+        <tr><td>α = 2</td><td>Jigarrang shovqin: −6 dB/oktava (tasodifiy yurishga o‘xshash).</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlar bilan bir marta sinab ko‘ring</b> α = 1 bo‘lsa, chastota ikki barobar bo‘lganda kuch 2<sup>−1</sup> = 1/2 → 10 log₁₀ 0.5 = <b>−3.01 dB</b>.</p>
+        <p>α = 2 bo‘lsa 1/4 → <b>−6.02dB</b>. 1000Hz dan 4000Hz gacha (ikki oktava) pushti −6dB, jigarrang −12dB.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">0-bosqichning desibeli shovqin "rangi"ni o‘lchaydigan o‘lchovga aylandi.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> uxlashda eshitiladigan "oq shovqin" ilovalarining ko‘pchiligi aslida pushti yoki jigarrang shovqin. Oq shovqin quloqqa yoqimsiz tuyuladi.</div>
+    <div><b>Ovoz ishida</b> audio uskunalarining chastota javobini o‘lchashda pushti shovqin ishlatiladi. Har oktavada quvvat teng bo‘lgani uchun inson quloqqa yaqin his qiladi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>uch shovqinni tinglab, spektr qiyaligini solishtiring.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>oq shovqin eng "tekis" shovqin, shuning uchun eng yoqimli eshitiladi deb o‘ylayman!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>uchalasini bir xil balandlikka keltirdim. Qaysi biri quloqqa eng yoqimsiz ekanini o‘zing eshitib ko‘r.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Uch shovqinning o‘rtacha spektri (gorizontal: logarifmik chastota, vertikal: dB) va qiyaligi</h4>
+    <canvas id="colCv" width="900" height="300" aria-label="Oq, pushti, jigarrang shovqin spektri"></canvas>
+    <div class="ctl"><button data-col="0">Oq shovqinni tinglash</button><button data-col="1">Pushti shovqinni tinglash</button><button data-col="2">Jigarrang shovqinni tinglash</button></div>
+    <div class="out" id="colOut"></div>
+  </div>
+  <p><b>Izoh.</b> Logarifmik chastota o‘qida uch shovqinning spektri deyarli to‘g‘ri chiziq, qiyaliklari mos ravishda taxminan 0, −3, −6 dB/oktava. Oq shovqin "shshsh", pushti "shuush", jigarrang "uvvv"ga yaqin eshitiladi. Uchalasining umumiy kuchi (RMS) tenglashtirilgan bo‘lsa ham oq shovqin eng o‘tkir eshitiladi, chunki quloq 2–5kHz ga ayniqsa sezgir.</p>
+  <p class="limit">Bu bosqichning chegarasi: 0, 1, 2 dan tashqari oraliq rang (masalan α = 1.3) yoki kerakli rangni aniq hosil qilish uchun usul kerak.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>f, P = scipy.signal.welch(noise, fs=16000, nperseg=1024)
+slope = np.polyfit(np.log2(f[1:]), 10*np.log10(P[1:]), 1)[0]   # dB/oktava</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Tekshiruv savoli. Pushti shovqinda 500Hz va 2000Hz dagi quvvat farqi qancha?</div>
+    <div class="opts"><button>0dB</button><button>−3dB</button><button>−6dB</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>500 → 2000Hz ikki oktava, shuning uchun −3dB × 2 = −6dB.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">5-bosqich</span><span class="badge">Usul: Kasdin kasr-ayirma filtri</span><span class="badge">Kasdin (1995)</span>
+  <h2>Kasdin filtri — kerakli rang berish</h2>
+  <p>Doktor so‘raydi: "Oq shovqinga filtr qo‘llab α = 1.3 kabi oraliq rang hosil qilsa bo‘ladimi?" Kasdin (1995) 1/f<sup>α</sup> shovqin filtri koeffitsientlarini oddiy rekurrent formula bilan bergan. Oq shovqinni bu koeffitsientlar bilan <b>og‘irlikli o‘rtacha</b> (konvolyutsiya) qilsangiz kerakli rang chiqadi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: jigarrang shovqin (α = 2) oq shovqinni ketma-ket qo‘shish (tasodifiy yurish) bilan olinadi, lekin α = 1 yoki 1.3 bunday oson emas.</p>
+      <p>Yechim: "oq shovqinni α/2 marta qo‘shish" kasr sonli qo‘shishni koeffitsientlar ketma-ketligiga aylantiradi. O‘tgan qiymatlarga asta-sekin kamayuvchi og‘irlik berib qo‘shsangiz, og‘irlik qancha sekin kamaysa, past tovush shuncha kuchayadi.</p>
+      <p><b>Oddiy qilib aytganda:</b> bugungi kayfiyatingiz kechagi, avvalgi kunlar kayfiyatidan ozgina meros olsa, qancha uzoq meros olishi shovqin rangini belgilaydi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Koeffitsientlar qanday topiladi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bo‘yicha: rekurrent formula, ko‘paytmalar ketma-ketligi</p>
+      <div class="eq">h₀ = 1, &nbsp; h<sub>k</sub> = h<sub>k−1</sub> × (k − 1 + α/2) / k, &nbsp; y<sub>n</sub> = Σ<sub>k</sub> h<sub>k</sub> w<sub>n−k</sub></div>
+      <table>
+        <tr><td>w</td><td>oq normal shovqin (2 va 3-bosqichlar).</td></tr>
+        <tr><td>h<sub>k</sub></td><td>k qadam oldingi shovqinga beriladigan og‘irlik.</td></tr>
+        <tr><td>y</td><td>rang berilgan shovqin.</td></tr>
+      </table>
+      <div class="calc"><p><b>Qo‘lda hisoblab ko‘ring</b> α = 1 (pushti): h₁ = 1 × (0 + 0.5) / 1 = <b>0.5</b>, h₂ = 0.5 × 1.5 / 2 = <b>0.375</b>, h₃ = 0.375 × 2.5 / 3 = <b>0.3125</b>.</p>
+        <p>α = 2 (jigarrang): h<sub>k</sub> = h<sub>k−1</sub> × k / k = 1 → barcha og‘irliklar 1, ya’ni o‘tgan shovqinlarning hammasini qo‘shadigan tasodifiy yurish. α = 0 bo‘lsa h₁ dan boshlab 0, ya’ni oq shovqinning o‘zi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Bitta α bilan oqdan jigarranggacha silliq o‘tiladi!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> daryo sathi, aksiya narxi, yurak urish oralig‘i kabi "o‘tmishni uzoq eslaydigan" ma’lumotlar 1/f ga yaqin xususiyat ko‘rsatadi.</div>
+    <div><b>Ovoz ishida</b> bu filtr bilan ovozning nafas rangi, ovoz balandligidagi juda kichik titrash (jitter) rangini belgilash mumkin. Bugungi ovozda ishlatiladi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>α tugmasini siljitib og‘irlik tayoqchalari va spektr qiyaligi birga o‘zgarishini kuzating.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>α = 1.5 bo‘lsa qiyalik aniq −4.5dB/oktava chiqadi, ishonaman!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>og‘irlik 512 tadan kesilgan, juda past tomonda farq qiladi. O‘lchangan va maqsadli qiymatni birga ko‘r.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Kasdin og‘irliklari h<sub>k</sub> (yuqorida, dastlabki 40 tasi) va hosil qilingan shovqin spektri (pastda)</h4>
+    <canvas id="kasCv" width="900" height="380" aria-label="Kasdin filtr koeffitsientlari va spektr"></canvas>
+    <div class="slid"><span>Rang α</span><input type="range" id="kasA" min="0" max="2" step="0.1" value="1" aria-label="Shovqin rangi alfa"><b id="kasAo">1.0</b></div>
+    <div class="ctl"><button id="kasPlay">Bu rangni tinglash</button></div>
+    <div class="out" id="kasOut"></div>
+  </div>
+  <p><b>Izoh.</b> α katta bo‘lsa og‘irlik sekin kamayadi (o‘tmishni uzoq eslaydi), past tovush kuchayadi, spektr qiyaligi tikroq bo‘ladi. O‘lchangan qiyalik maqsadiy qiymatga (−3α dB/oktava) yaqin, lekin aynan teng emas. Sababi: og‘irlik 512 tadan kesilgan, shu sababli juda past chastotalarni (taxminan 30Hz dan pastini) yetarli darajada kuchaytirmaydi va o‘rtachalangan bo‘laklar soni chekli bo‘lgani uchun tebranish bor.</p>
+  <p class="limit">Bu bosqichning chegarasi: rang belgilansa ham shovqin hali "oddiy shovqin". Ovozga o‘xshashi uchun ovozning shakli (formantlar) va vaqt oqimini qo‘shish kerak.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>h = np.ones(512)
+for k in range(1, 512): h[k] = h[k-1] * (k - 1 + alpha/2) / k
+colored = np.convolve(rng.standard_normal(n), h)[:n]</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Tekshiruv savoli. α = 0 bo‘lsa Kasdin filtri og‘irliklari qanday?</div>
+    <div class="opts"><button>h₀ = 1, qolganlari 0</button><button>Hammasi 1</button><button>Hammasi 0.5</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>h₁ = 1 × (0 + 0) / 1 = 0, keyingilari ham 0. Shovqin o‘zgarmay o‘tadi, ya’ni oq shovqin.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">6-bosqich</span><span class="badge">Usul: nafas aralashtirish · HNR</span>
+  <h2>Nafas — silliqlangan shovqin</h2>
+  <p>Doktor so‘raydi: "Pichirlab gapiradigan ovozda bo‘g‘iz tebranishi yo‘q. Shunga qaramay nega "a" deb eshitiladi?" Pichirlashda bo‘g‘iz o‘rniga <b>nafas (shovqin)</b> og‘iz shakli (formant)dan o‘tib tovush chiqaradi. Odatdagi ovozga ham ozgina nafas aralashadi va uning miqdori ovozning yumshoqligini yoki xirilligini belgilaydi. Garmonikalar va shovqin quvvati nisbati (HNR) bilan o‘lchanadi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: 1-bosqichdan beri ishlatilgan sintetik ovoz faqat bo‘g‘iz impulslaridan hosil qilingan, shuning uchun juda toza va mexanik.</p>
+      <p>Yechim: impulslar (garmonikalar) ga rangli shovqin (nafas) aralashtirilib, bir xil formant filtridan o‘tkaziladi. Nafas ko‘paysa yumshoq, pichirlovchi, kamaysa aniq tuyuladi.</p>
+      <p><b>Oddiy qilib aytganda:</b> nay tovushiga shamol ovozi qanchalik aralashishiga qarab sozning xarakteri o‘zgaradi, xuddi shunga o‘xshash.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">HNR qancha bo‘lsa ovoz toza hisoblanadi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bo‘yicha: logarifm, nisbat</p>
+      <div class="eq">HNR = 10 log₁₀(garmonika quvvati / shovqin quvvati) dB</div>
+      <table>
+        <tr><td>garmonika</td><td>bo‘g‘iz impulslaridan chiqqan muntazam qism.</td></tr>
+        <tr><td>shovqin</td><td>nafasdan chiqqan tartibsiz qism.</td></tr>
+      </table>
+      <div class="calc"><p><b>Qo‘lda hisoblab ko‘ring</b> garmonika quvvati shovqinnikidan 100 marta katta bo‘lsa 10 log₁₀ 100 = <b>20dB</b>, 10 marta bo‘lsa <b>10dB</b>, teng bo‘lsa 0dB.</p>
+        <p>Sog‘lom kattalarning cho‘zma unlilarida taxminan 20dB atrofi ma’lum, nafasi ko‘p ovozlar undan past chiqadi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">SNR bilan bir xil hisob, lekin bu yerda shovqin ovozning bir qismi.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> shamollab ovoz xirillasa nafas aralashadi va HNR pasayadi. Radio ertaboshi ravshan ovozi HNR yuqori.</div>
+    <div><b>Ovoz ishida</b> nafas miqdori personajning xarakterini ifodalashda to‘g‘ridan-to‘g‘ri ishlatiladi. Kayfiyat loyihasidagi "Moa: yumshoqlik, uyatchanlik → nafas ozgina" aynan shu tugma.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>"a" unlisiga nafas miqdori va rangini o‘zgartirib aralashtiring. HNR qanday o‘zgaradi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>nafas shovqin, shuning uchun 0 eng yaxshi! Qanchalik toza bo‘lsa shuncha yaxshi ovoz!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>nafas 0 va 0.1 ni navbatma-navbat tinglab ko‘r. Qaysi biri odamga o‘xshaydi?</p></div>
+  </div>
+  <div class="panel">
+    <h4>"a" unlisining spektrogrammasi — nafas miqdori va rangi</h4>
+    <canvas id="brCv" width="900" height="280" aria-label="Nafas aralashtirilgan a unlisining spektrogrammasi"></canvas>
+    <div class="slid">
+      <span>Nafas miqdori</span><input type="range" id="brAmt" min="0" max="1" step="0.05" value="0.1" aria-label="Nafas miqdori"><b id="brAmto">0.10</b>
+      <span>Nafas rangi α</span><input type="range" id="brAl" min="0" max="2" step="0.1" value="1" aria-label="Nafas rangi"><b id="brAlo">1.0</b>
+    </div>
+    <div class="ctl"><button id="brPlay">Tinglash</button><button id="brWhisper">Pichirlash (impulssiz, faqat nafas)</button></div>
+    <div class="out" id="brOut"></div>
+  </div>
+  <p><b>Izoh.</b> Nafas ko‘paysa garmonika chiziqlari orasi shovqin bilan to‘ladi va HNR pasayadi. Nafas 0 bo‘lsa toza, lekin mexanik; 0.05–0.3 oralig‘ida (HNR taxminan 10–25dB) inson ovoziga yaqin. 1 ga yaqin bo‘lsa HNR 0dB atrofiga tushadi va xirilladi. Nafas rangi α oshirilsa yuqori "sh" tovush kamayib, yumshoq bo‘ladi. Pichirlash tugmasi impulsni o‘chirib faqat nafasni formantdan o‘tkazadi. Balandlik (F0) yo‘qolsa ham "a" deb eshitiladi. Unlini formant belgilashini isbotlaydi.</p>
+  <p class="limit">Bu bosqichning chegarasi: unlilarga aralashadigan nafas ishlandi, lekin undoshlar orasida shovqinning o‘zi asosiy tovush bo‘lganlari ("s", "h") bor.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>exc = pulses + breath * kasdin_noise(len(pulses), alpha)   # impulslar + rangli nafas
+y = formant_filter(exc, F=(800, 1200, 2500, 3500))</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Tekshiruv savoli. Garmonika quvvati shovqinnikidan 1000 marta katta bo‘lsa HNR nechaga teng?</div>
+    <div class="opts"><button>3dB</button><button>30dB</button><button>1,000dB</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>10 log₁₀ 1000 = 30dB.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">7-bosqich</span><span class="badge">Usul: tor o‘tkazuvchi shovqin</span>
+  <h2>"s" va "h" ham silliqlangan shovqin</h2>
+  <p>Doktor so‘raydi: ""sa"dagi "s" va "ha"dagi "h" ikkalasi ham shamol tovushi, nega boshqacha eshitiladi?" "s" tilning uchi va milk orasidagi tor yoriqdan chiqadigan shamol, shuning uchun kuchi <b>juda baland tor diapazon</b>da (taxminan 4–8kHz) to‘planadi. "h" bo‘g‘izdan chiqqan nafas <b>keyingi unlining og‘iz shaklidan</b> o‘tadi va unlining formantini olgan shovqinga aylanadi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bunday qilinadi</h4>
+      <p>Muammo: bir xil oq shovqin ham qaysi tor diapazonni qoldirishga qarab "s", "sh", "h", "f" shamol tovushiga aylanadi.</p>
+      <p>Yechim: oq shovqinga tor o‘tkazuvchi filtr qo‘llab markaziy chastota va kengligi belgilanadi. "h" uchun tor diapazon o‘rniga keyingi unlining formant filtri ishlatiladi (2-bosqich sintezatorida shunday qilingan).</p>
+      <p><b>Oddiy qilib aytganda:</b> bir xil shamol tor yoriqdan esganda "ss", og‘iz ochib chiqarilganda "ha" tovushi chiqadi, xuddi shunga o‘xshash.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Diapazon kengligi qanday ko‘rsatiladi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bo'yicha: nisbat</p>
+      <div class="eq">Q = markaziy chastota / diapazon kengligi</div>
+      <table>
+        <tr><td>Markaziy chastota</td><td>shovqin eng kuchli bo‘lgan balandlik.</td></tr>
+        <tr><td>Diapazon kengligi</td><td>kuchi yarmiga (−3dB) tushadigan ikki nuqta orasidagi masofa.</td></tr>
+        <tr><td>Q</td><td>katta bo‘lsa tor va o‘tkir diapazon (hushtakka yaqin).</td></tr>
+      </table>
+      <div class="calc"><p><b>Qo‘lda hisoblab ko‘ring</b> markaziy 5,500Hz, kenglik 2,500Hz → Q = 5500 / 2500 = <b>2.2</b>. Bu seriyadagi "s" sozlamasi.</p>
+        <p>Kenglikni 250Hz ga kamaytirsak Q = 22. Shovqin deyarli bitta balandlikda to‘planib, "hiiii" degan hushtakka o‘xshab eshitiladi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Q katta bo‘lsa shovqin ham balandlikka ega bo‘lar ekan-da.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> telefonda "s" va "f" ni adashtirish telefon 3.4kHz dan yuqorini kesgani uchun "s"ning yuqori diapazoni yo‘qoladi.</div>
+    <div><b>Ovoz ishida</b> 1-bosqichda 16kHz (Nayquist 8kHz) ishlatilishining sabablaridan biri aynan shu "s" diapazonini saqlash.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>markaziy chastota va kenglikni siljitib "s" qachon "h" yoki hushtakka aylanishini toping.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>faqat markaziy chastotani belgilash kifoya! Kenglik farq qilmaydi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>markaziy 5,500Hz da qoldirib faqat kenglikni kamaytirib ko‘r. Hali ham "s" deb eshitiladimi?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Tor o‘tkazuvchi shovqin spektri va "s+a"</h4>
+    <canvas id="frCv" width="900" height="260" aria-label="Tor o‘tkazuvchi shovqin spektri"></canvas>
+    <div class="slid">
+      <span>Markaziy chastota</span><input type="range" id="frF" min="500" max="7500" step="100" value="5500" aria-label="Markaziy chastota"><b id="frFo">5500Hz</b>
+      <span>Diapazon kengligi</span><input type="range" id="frB" min="100" max="4000" step="100" value="2500" aria-label="Diapazon kengligi"><b id="frBo">2500Hz</b>
+    </div>
+    <div class="ctl"><button id="frPlay">Faqat shovqinni tinglash</button><button id="frSa">Shovqin + "a" tinglash</button><button id="frHa">Solishtirish: "ha" (nafas "a" formantidan o‘tadi)</button></div>
+    <div class="out" id="frOut"></div>
+  </div>
+  <p><b>Izoh.</b> Markaziy chastotani 4kHz dan yuqoriga qo‘yib kenglikni kengaytirsak "s"ga o‘xshaydi. 2kHz dan pastga tushirsak "h" yoki "f" tomonga xiralashadi, kengligini juda tor qilsak (Q katta) balandlik paydo bo‘lib hushtakka aylanadi. "ha" solishtirish tugmasi bir xil shovqinni "a" formantidan o‘tkazgan, shuning uchun shamol tovushi ichida allaqachon "a" rangi eshitiladi.</p>
+  <p class="limit">Bu bosqichning chegarasi: hozirgacha shovqinni silliqlab tovushning bir qismi qilib ishlatdik. 8-seriyada aksincha, faqat shovqindan boshlab butun tovushni qayta tiklaymiz.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>s = resonator(rng.standard_normal(n), freq=5500, bw=2500, sr=16000)   # 's'
+h = formant_filter(rng.standard_normal(n), F=(800, 1200, 2500, 3500))  # 'h' (keyingi 'a' unlisi)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Tekshiruv savoli. Telefon (3.4kHz dan yuqorini kesadi) da eng tushunarsiz eshitiladigan tovush qaysi?</div>
+    <div class="opts"><button>"a"</button><button>"m"</button><button>"s"</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>"s" ning kuchi 4kHz dan yuqorida to‘plangani uchun kesilib ketadi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">8-bosqich</span><span class="badge">Oldindan ko‘rish: diffuziyaning oldingi jarayoni</span><span class="badge">8-seriyaga davom</span>
+  <h2>Tovushga shovqin ozgina-ozgina — diffuziyaning birinchi qadami</h2>
+  <p>Doktor so‘raydi: "Bugungi ovozga shovqinni juda oz-ozdan, o‘nlab marta qo‘shsak oxirida nima qoladi?" Oxirida faqat toza shovqin qoladi. Diffuziya modeli (DiffWave, 8-seriya) bu jarayonni <b>teskari</b> o‘rganadi. Bugun faqat oldingi (qo‘shish) jarayonni ko‘ramiz. Signalni ozgina kamaytirib shovqinni ozgina qo‘shish formulasi kifoya.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega shunday qo‘shiladi</h4>
+      <p>Muammo: shovqinni shunchaki qo‘shsak butun tovush asta-sekin kattalashadi.</p>
+      <p>Yechim: har bosqichda signalni √ᾱ marta kamaytirib, shovqinni √(1−ᾱ) marta qo‘shamiz, shunda umumiy kattalik (dispersiya) 1 bo‘lib qoladi. ᾱ (alfa bar) 1 bo‘lsa asl tovush, 0 bo‘lsa toza shovqin.</p>
+      <p><b>Oddiy qilib aytganda:</b> bir stakan bo‘yoqdan ozginasini to‘kib, shuncha toza suv quyishni takrorlash kabi. Stakan hajmi o‘zgarmaydi, rang esa xiralashadi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">ᾱ = 0.64 bo‘lsa tovushdan qancha qoladi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bo‘yicha: kvadrat ildiz, dispersiyalar yig‘indisi</p>
+      <div class="eq">x<sub>t</sub> = √ᾱ<sub>t</sub> · x₀ + √(1 − ᾱ<sub>t</sub>) · ε</div>
+      <table>
+        <tr><td>x₀</td><td>asl tovush (kattaligi moslangan).</td></tr>
+        <tr><td>ε (epsilon)</td><td>normal shovqin (2 va 3-bosqichlar).</td></tr>
+        <tr><td>ᾱ<sub>t</sub></td><td>t bosqichgacha qolgan signal ulushi. Bosqich ortgani sari kamayadi.</td></tr>
+      </table>
+      <div class="calc"><p><b>Qo‘lda hisoblab ko‘ring</b> ᾱ = 0.64 → x = √0.64 · x₀ + √0.36 · ε = <b>0.8 x₀ + 0.6 ε</b>.</p>
+        <p>Signal/shovqin quvvat nisbati = 0.64 / 0.36 ≈ 1.78 → 10 log₁₀ 1.78 ≈ <b>2.5dB</b>. 0.8² + 0.6² = 1 bo‘lgani uchun umumiy kattalik o‘zgarmaydi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">1-seriyadagi SNR qo‘shish bilan o‘xshash, lekin bu yerda kattalik saqlanadi.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> suratni nusxalash apparatida o‘nlab marta qayta ko‘chirsangiz oxirida faqat kulrang dog‘ qoladi. Diffuziya modeli dog‘dan suratni qaytarishni o‘rganadi.</div>
+    <div><b>Ovoz ishida</b> DiffWave bunday qadamlarni 50 marta (o‘rganish) bosib o‘tadi, teskari qaytarishda esa 6 marta tezlashtirilgan usul ham ishlatiladi. 8-seriyada bevosita ko‘rasiz.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>qadam tugmasini 0 dan 50 gacha siljitib, "Bugun"ning shovqin ichida yo‘qolish jarayonini tinglang va ko‘ring.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>50-qadamga borganda tovush butunlay yo‘qoladi! 25-qadamda esa yarmi allaqachon yo‘qolgan bo‘lishi kerak!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>ᾱ tekis kamaymaydi. 25 va 50-qadamdagi √ᾱ ni o‘zing o‘qib ko‘r.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Oldingi jarayon: bugungi ovozdagi "bugun"ga bosqichma-bosqich shovqin aralashtirish (DiffWave standart jadvali, 50 bosqich)</h4>
+    <canvas id="difCv" width="900" height="300" aria-label="Diffuziyaning oldingi jarayoni: to‘lqin va signal ulushi egri chizig‘i"></canvas>
+    <div class="slid"><span>Bosqich t</span><input type="range" id="difT" min="0" max="50" step="1" value="10" aria-label="Diffuziya bosqichi"><b id="difTo">10</b></div>
+    <div class="ctl"><button id="difPlay">Bu bosqichni tinglash</button><button id="difAnim">0 → 50 animatsiya</button></div>
+    <div class="out" id="difOut"></div>
+  </div>
+  <p><b>Izoh.</b> DiffWave standart jadvalida (β 0.0001 dan 0.05 gacha teng o‘sadi) dastlabki 10 bosqichda tovush deyarli o‘zgarmaydi (signal ulushi √ᾱ ≈ 0.98). Yarmi bo‘lgan 25-bosqichda ham √ᾱ ≈ 0.86, SNR ≈ +4dB, "bugun" aniq eshitiladi. Tovush shovqindan kuchsizroq bo‘ladi taxminan 40-bosqichda (SNR ≈ −1dB), 50-bosqichda ham √ᾱ ≈ 0.53 (SNR ≈ −4dB), ya’ni hali toza shovqin emas. Shunga qaramay DiffWave yaratishda to‘liq shovqindan boshlaydi, chunki oxirgi bosqich bilan toza shovqin orasidagi farq kichik va neyron tarmoq uni to‘ldira oladi. Bu yerda soddalashtirilgan, rasm uchun diffuziya modellari 1000 bosqich bilan ᾱ ni 0.0001 dan pastga tushiradi.</p>
+  <p class="limit">Bu bosqichning chegarasi: oldingi jarayon bir formula bilan bajariladi, lekin teskari yurish uchun "bu shovqin ichida qanday tovush bo‘lgan bo‘lishi mumkin"ni taxmin qiladigan neyron tarmoq kerak (7 va 8-seriyalar).</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>beta = np.linspace(1e-4, 0.05, 50); alpha_bar = np.cumprod(1 - beta)
+x_t = np.sqrt(alpha_bar[t]) * x0 + np.sqrt(1 - alpha_bar[t]) * rng.standard_normal(len(x0))</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Tekshiruv savoli. ᾱ = 0.36 bo‘lsa signal va shovqinga qanday ko‘paytuvchilar qo‘llanadi?</div>
+    <div class="opts"><button>0.6 va 0.8</button><button>0.36 va 0.64</button><button>0.5 va 0.5</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>√0.36 = 0.6, √(1 − 0.36) = √0.64 = 0.8.</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>Bugungi ovoz — personajlarning nafas rangi</h2>
+  <p>Kayfiyat loyihasi (Bugun: yorqinlik, faollik; Sia: xotirjamlik, ravshanlik; Moa: yumshoqlik, uyatchanlik) ga mos ravishda uch personajning <b>nafas miqdori</b> va <b>nafas rangi α</b> belgilanadi. Bugungi qiymatlar <a href="../../voices/voice_design.json">voice_design.json</a> ga v3 sifatida saqlandi va 6-seriyadan boshlab sintezator shu qiymatlarni ishlatadi.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Xarakter</th><th>Nafas miqdori</th><th>Nafas rangi α</th><th>Sabab</th></tr>
+    <tr><td style="color:#0f8f84"><b>Haru</b></td><td>0.08</td><td>0.6 (oq va pushti orasida)</td><td>Yorqin, faol: nafas kam, yuqori tomonini ozgina qoldirib jonli</td></tr>
+    <tr><td style="color:#d6336c"><b>Sia</b></td><td>0.05</td><td>1.0 (pushti)</td><td>Xotirjam va ravshan: nafas eng kam</td></tr>
+    <tr><td style="color:#5f3dc4"><b>Moa</b></td><td>0.28</td><td>1.5 (pushti va jigarrang orasida)</td><td>Yumshoq, uyatchan: nafas ko‘p, yuqori tomonni kamaytirib iliq</td></tr>
+  </table></div>
+  <div class="panel">
+    <h4>Uch personajning "a" si — nafassiz (2-seriya qiymati) va bugungi nafas solishtirish</h4>
+    <div class="ctl"><button data-vw="haru" class="on">Haru</button><button data-vw="sia">Sia</button><button data-vw="moa">Moa</button><button id="vwOld">2-seriya qiymatini tinglash</button><button id="vwNew">Bugungi qiymatni tinglash</button></div>
+    <canvas id="vwCv" width="900" height="240" aria-label="Personajlar nafasini solishtirish spektrogrammasi"></canvas>
+    <div class="out" id="vwOut"></div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep05/haru_aa_breath.wav" data-label="하루 '아' (오늘의 숨)"></div>
+    <div class="clip" data-src="../../audio/ep05/sia_aa_breath.wav" data-label="시아 '아' (오늘의 숨)"></div>
+    <div class="clip" data-src="../../audio/ep05/moa_aa_breath.wav" data-label="모아 '아' (오늘의 숨)"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Bugun</b>Men nafasim kam, lekin yuqori "sh" ozgina bor, shuning uchun porlab turgandek.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>Mening HNR eng yuqori, chunki aniq eshitilishi kerak.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b>Mening nafasim jigarrang tomonda, shuning uchun "hu" deb iliq. 2-seriyadagiga qaraganda ancha odamga o‘xshayman!</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b>Bu qiymatlar ham loyiha. 6-seriyada gap aytdirib, keyin qayta silliqlaymiz.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>ahnboat.xyz da yana o'qish</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Bugungi bosqichlar</th><th>Davom etib o'qish uchun sharhlar</th><th>Yana nimani ko'rish mumkin</th></tr>
+    <tr><td>1-2-bosqichlar</td><td><a href="https://adminmrobo.github.io/probability_distribution_dictionary/">Ehtimollik taqsimoti lug‘ati</a></td><td>Tekis, normal va ko‘rsatkichli taqsimotlarning shakli</td></tr>
+    <tr><td>2 va 3-bosqichlar</td><td><a href="https://adminmrobo.github.io/statistics_note/">Tasodifning ilmiy statistikasi</a></td><td>Normal taqsimot tabiatda nega keng tarqalgan</td></tr>
+    <tr><td>4 va 5-bosqichlar</td><td><a href="https://adminmrobo.github.io/timeseries/">Vaqt qatorlari laboratoriyasi</a></td><td>O‘tmishni uzoq eslaydigan ma’lumotlar, avtokorrelyatsiya</td></tr>
+    <tr><td>8-bosqich</td><td><a href="https://adminmrobo.github.io/character_x_ai_generate/">Yaratish qismi · chizuvchi qo‘l</a></td><td>Rasm yaratuvchi diffuziya modeli (tovush bilan bir xil printsip)</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Xulosa — keyingi darsga ko'prik</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Bugungi savol: <b>"Shovqinni qanday yaratamiz va ovoz materiali sifatida qanday ishlatamiz?"</b> edi.</p>
+    <ol>
+      <li>Yaratish: psevdo-tasodifiy sonlar → Box-Muller·Ziggurat bilan normal shovqin (1–3 bosqichlar)</li>
+      <li>Rang berish: 1/f<sup>α</sup>, Kasdin filtri (4 va 5-bosqichlar)</li>
+      <li>Ishlatish: nafas, "s" va "h" (6 va 7-bosqichlar)</li>
+      <li>Oldindan ko‘rish: tovushni shovqinga eritadigan diffuziyaning oldingi jarayoni (8-bosqich)</li>
+    </ol>
+    <p style="margin-bottom:0">6-seriya "Qoidalar bilan gapirish"da impulslar, shovqin va formant filtrlarini yig‘ib, Bugun, Sia va Moa <b>gap</b> aytadi. Shuningdek, faqat spektrogramma berilganda tovushni qayta tiklaydigan Griffin-Lim va matndan spektrogramma yaratadigan Tacotron g‘oyasini ko‘ramiz.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Bugun</b>Shovqin dushman emas, material ekan-ku!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b>Nafas 0 eng yaxshi deyishgan edi… Demak odam ovozida nafas kerak ekan.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Pashsha"><p><b>Meva pashshasi</b>"Tez" degan so‘zda qayerdan o‘lchanganini, "toza" degan so‘zda esa bu yaxshimi-yo‘qmi, so‘rayman.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Doktor"><p><b>Doktor</b>Kasdin rekurrentsiyasi qiyin tuyulsa, α = 0, 1, 2 uchta holatni qo‘lda hisoblab ko‘ring. Qolgani shu orasini bog‘lash.</p></div>
+  </div>
+  <p><a href="../../index.html">← Seriya mundarijasiga</a> · <a href="../04_whisper/index.html">← 4-seriya</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/05_noise.ipynb">5-seriya amaliy daftar</a> · <a href="../06_rule_based_speech/index.html">6-seriya →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__05_noise__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "uz": "shovqin"}, "page": "episodes__05_noise__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "episodes__05_noise__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/normal-distribution", "type": "Concept", "label": {"ko": "정규분포", "en": "normal distribution"}, "page": "episodes__05_noise__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다."}}, {"id": "lab:concept/diffusion", "type": "Concept", "label": {"ko": "확산 모델", "en": "Diffusion model"}, "page": "episodes__05_noise__index", "anchor": "#lp", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터"}}, {"id": "lab:concept/spectrogram", "type": "Term", "label": {"ko": "스펙트로그램", "en": "Spectrogram"}, "page": "episodes__05_noise__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "소리를 시간×높낮이로 펼친 그림"}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "uz": "O'rtacha"}, "page": "episodes__05_noise__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/shuffling", "type": "Concept", "label": {"ko": "섞기", "en": "Shuffling"}, "page": "episodes__05_noise__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "에포크마다 순서를 섞어 묶음. 경로는 달라도 같은 답 근처에 도착한다."}}, {"id": "lab:concept/recurrence", "type": "Concept", "label": {"ko": "점화식", "en": "Recurrence relations"}, "page": "episodes__05_noise__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__05_noise__index", "anchor": "#zigOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/weighted-mean", "type": "Concept", "label": {"ko": "가중평균", "en": "weighted mean"}, "page": "episodes__05_noise__index", "anchor": "#s5", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "항목마다 중요도(가중치)를 곱해 더한 뒤 가중치 합으로 나눈 평균."}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/continuous-distributions", "type": "Topic", "label": {"ko": "연속분포", "en": "Continuous distributions"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/diffusion", "type": "Topic", "label": {"ko": "확산 모델", "en": "Diffusion models"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/audio-signal", "type": "Topic", "label": {"ko": "소리 신호의 수치화", "en": "Digitizing audio"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/sgd-minibatch", "type": "Topic", "label": {"ko": "확률적 경사하강·미니배치", "en": "SGD and mini-batches"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/recurrence", "type": "Topic", "label": {"ko": "점화식", "en": "Recurrence relations"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/normal-distribution", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/diffusion", "p": "lab:broader", "o": "lab:topic/diffusion", "anchor": "#lp", "confidence": "medium"}, {"s": "lab:concept/spectrogram", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/shuffling", "p": "lab:broader", "o": "lab:topic/sgd-minibatch", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/recurrence", "p": "lab:broader", "o": "lab:topic/recurrence", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#zigOut", "confidence": "medium"}, {"s": "lab:concept/weighted-mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s5", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/gradient"},{"@id":"lab:concept/normal-distribution"},{"@id":"lab:concept/diffusion"},{"@id":"lab:concept/spectrogram"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/normal-distribution","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정규분포","@language":"ko"},{"@value":"normal distribution","@language":"en"}],"skos:definition":[{"@value":"종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:concept/diffusion","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion model","@language":"en"}],"skos:definition":[{"@value":"섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#lp","lab:broader":[{"@id":"lab:topic/diffusion"}],"skos:broader":[{"@id":"lab:topic/diffusion"}]},{"@id":"lab:concept/spectrogram","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"스펙트로그램","@language":"ko"},{"@value":"Spectrogram","@language":"en"}],"skos:definition":[{"@value":"소리를 시간×높낮이로 펼친 그림","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/shuffling","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"섞기","@language":"ko"},{"@value":"Shuffling","@language":"en"}],"skos:definition":[{"@value":"에포크마다 순서를 섞어 묶음. 경로는 달라도 같은 답 근처에 도착한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/sgd-minibatch"}],"skos:broader":[{"@id":"lab:topic/sgd-minibatch"}]},{"@id":"lab:concept/recurrence","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"점화식","@language":"ko"},{"@value":"Recurrence relations","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/recurrence"}],"skos:broader":[{"@id":"lab:topic/recurrence"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#zigOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/weighted-mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중평균","@language":"ko"},{"@value":"weighted mean","@language":"en"}],"skos:definition":[{"@value":"항목마다 중요도(가중치)를 곱해 더한 뒤 가중치 합으로 나눈 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s5","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/continuous-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"연속분포","@language":"ko"},{"@value":"Continuous distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion models","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/audio-signal","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"소리 신호의 수치화","@language":"ko"},{"@value":"Digitizing audio","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/sgd-minibatch","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확률적 경사하강·미니배치","@language":"ko"},{"@value":"SGD and mini-batches","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/recurrence","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"점화식","@language":"ko"},{"@value":"Recurrence relations","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "5-qism · Shovqin — ovozning xom ashyosi: ovozni eshitadigan mashina, ovoz yaratadigan mashina", "number": "06", "series": "Ovozni eshituvchi mashina, ovoz yaratuvchi mashina — nutq × sun'iy intellekt", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/gradient", "lab:concept/normal-distribution", "lab:concept/diffusion", "lab:concept/spectrogram"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/05_noise/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · M-Robo kompaniyasi rahbari</p>
+  <p>Bu sahifadagi barcha tovushlar kod bilan yaratilgan (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep05.py">tools/make_audio_ep05.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>, CC0). Odam yozuvi ishlatilmagan.</p>
+  <p>Manba: Box, G. E. P. &amp; Muller, M. E. (1958). A Note on the Generation of Random Normal Deviates. <i>Ann. Math. Statist.</i>, 29(2), 610–611. · Marsaglia, G. &amp; Tsang, W. W. (2000). The Ziggurat Method for Generating Random Variables. <i>J. Statistical Software</i>, 5(8). · Kasdin, N. J. (1995). Discrete Simulation of Colored Noise and Stochastic Processes and 1/f<sup>α</sup> Power Law Noise Generation. <i>Proc. IEEE</i>, 83(5), 802–827. · Kong, Z. va boshq. (2021). DiffWave. <i>ICLR</i>.</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="ep05.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

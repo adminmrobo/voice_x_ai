@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 5 · Tiếng ồn là nguyên liệu của âm thanh — máy nghe âm thanh, máy tạo âm thanh</title>
+<meta name="description" content="Tiếng ồn cần loại bỏ trở thành nguyên liệu của giọng nói. Bạn sẽ tự nghe và thao tác: số ngẫu nhiên của máy tính, số ngẫu nhiên chuẩn bằng Box-Muller và Ziggurat, tiếng ồn có màu bằng bộ lọc Kasdin, hơi thở và âm &quot;ㅅ&quot;, cho đến bước đầu tiên của mô hình khuếch tán.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Bài 5 · Tiếng ồn là nguyên liệu của âm thanh">
+<meta property="og:description" content="Tạo tiếng ồn bằng Box-Muller·Ziggurat·Kasdin, rồi chọn màu tiếng thở cho Haru·Sia·Moa.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep05.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Bài 5 · Tiếng ồn là nguyên liệu của âm thanh — máy nghe âm thanh, máy tạo âm thanh">
+<meta name="dc.title" content="Bài 5 · Tiếng ồn là nguyên liệu của âm thanh — máy nghe âm thanh, máy tạo âm thanh">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Máy nghe âm thanh, máy tạo âm thanh — Giọng nói × Trí tuệ nhân tạo">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Máy nghe âm thanh, máy tạo âm thanh</a> · Bài 5 · <a href="../04_whisper/index.html">← Bài 4</a></div>
+  <h1>Tiếng ồn là nguyên liệu của âm thanh</h1>
+  <p class="sub">Ở Phần 1, tiếng ồn là kẻ thù cản trở nhận dạng. Từ Phần 2, bạn lật ngược mũi tên để tạo ra âm thanh. Nguyên liệu đầu tiên chính là tiếng ồn: hơi thở, tiếng gió của âm "ㅅ", và điểm xuất phát của mô hình khuếch tán ở lần 8 đều là tiếng ồn.</p>
+  <p class="by">Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu tác giả</a>) · Giám đốc điều hành M-Robo · v0.1(2026-12-19) · Bài báo tham chiếu: Box &amp; Muller (1958), Marsaglia &amp; Tsang (2000), Kasdin (1995)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep05.webp" width="1600" height="900" alt="X1·X2·X3 cầm lọ tiếng ồn trắng, hồng, nâu và Moa đang thở">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>Gửi người mới đọc — trang này trong 3 dòng</h3>
+    <ol class="three">
+      <li><b>Cái gì:</b> cách máy tính tạo số ngẫu nhiên, hai cách biến số đều thành số ngẫu nhiên hình chuông (phân phối chuẩn), và cách tô "màu" cho tiếng ồn — bạn sẽ tự nghe và xem.</li>
+      <li><b>Vì sao quan trọng:</b> hơi thở của giọng nói và các âm như "ㅅ·ㅎ" được tạo ra bằng cách tinh chỉnh tiếng ồn. Mô hình khuếch tán ở lần 8 bắt đầu hoàn toàn từ tiếng ồn thuần để tạo ra giọng nói.</li>
+      <li><b>Trên thực tế:</b> chọn sai "hình dạng" (phân phối) hoặc "màu" (cường độ theo tần số) của tiếng ồn thì giọng nói sẽ thô hoặc đục. Hôm nay ta chọn màu tiếng thở cho Haru·Sia·Moa.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">Không cần biết code hay công thức. Mọi tiếng ồn đều được trang này tạo ra ngay tại chỗ và phát cho bạn nghe. Lần đầu hãy vặn nhỏ âm lượng.</p>
+    <details><summary>Giải thích các chữ viết tắt tiếng Anh trong trang này</summary>
+      <p style="margin:0">PRNG (bộ sinh số giả ngẫu nhiên) · LCG (bộ sinh đồng dư tuyến tính) · HNR (tỷ số hài–nhiễu) · SNR (tỷ số tín hiệu–nhiễu) · 1/f (cường độ tỷ lệ nghịch với tần số) · dB/oct (số dB giảm trên mỗi quãng tám)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Chia thành nghe và nói <span class="badge">Bài nói (cầu nối với bài nghe)</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Nghe — nghe âm thanh và hiểu</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Kiểm tra việc nghe khó đi thế nào khi có tiếng ồn (tỷ số tín hiệu–nhiễu).</p></div></div>
+    <div class="side speak"><h4>Phát âm — tạo âm thanh và nói ra</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> Tiếng ồn được dùng làm <b>nguyên liệu</b>. Là nền của hơi thở, "ㅅ", "ㅎ", và là điểm xuất phát của mô hình khuếch tán ở lần 8.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> Khi nghe, tiếng ồn là thứ muốn xóa đi; khi nói, nó lại là nguyên liệu không thể thiếu.</p></div>
+</section>
+
+<section id="why">
+  <h2>Vì sao phải tạo tiếng ồn trước</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Giọng của Moa có hơi tiếng thở đúng không? Đó là giá trị đã cài từ bài 2. Tiếng thở đó được tạo ra từ gì nhỉ?</p></div>
+    <div class="line"><img src="../../assets/chars/moa_smile.webp" alt="Moa"><p><b>Moa</b>Ừm… Không phải ghi âm hơi thở thật đâu nhỉ? Chúng ta đâu có dùng ghi âm.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Đúng vậy. Đó là số ngẫu nhiên do máy tính tạo ra. Nhưng máy tính chỉ làm phép tính đã định sẵn, vậy làm sao nó tạo ra "ngẫu nhiên"? Chúng ta bắt đầu từ đó.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>Bức tranh lớn — thứ tự hôm nay</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① Số ngẫu nhiên đều của máy tính → ② Box-Muller: biến số đều thành hình chuông → ③ Ziggurat: nhanh hơn → ④ Màu của tiếng ồn (trắng·hồng·nâu) → ⑤ Tạo màu bằng bộ lọc Kasdin → ⑥ Hơi thở = tiếng ồn đã tinh chỉnh → ⑦ "ㅅ"·"ㅎ" = tiếng ồn đã tinh chỉnh → ⑧ Thêm dần tiếng ồn vào âm thanh (bước đầu của khuếch tán)</p>
+    <p style="margin-bottom:0"><b>Box-Muller·phân phối chuẩn</b> (bước 7 của lượt 0) và <b>decibel·Fourier</b> (bước 2·3) nâng đỡ toàn bộ lượt này. Tiếng ồn trắng dùng trong phần tăng cường dữ liệu (bước 9) của lượt 1 nay trở thành nguyên liệu ở đây.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Mục lục các bước">
+    <b>Các bước hôm nay</b>
+    <ol>
+      <li><a href="#s1">"Ngẫu nhiên" của máy tính</a></li>
+      <li><a href="#s2">Box-Muller — biến số đều thành hình chuông</a></li>
+      <li><a href="#s3">Ziggurat — xếp bậc thang để nhanh hơn</a></li>
+      <li><a href="#s4">Màu của tiếng ồn</a></li>
+      <li><a href="#s5">Bộ lọc Kasdin — tô màu theo ý muốn</a></li>
+      <li><a href="#s6">Tiếng thở là tiếng ồn đã làm mịn</a></li>
+      <li><a href="#s7">"ㅅ"và "ㅎ" cũng là tiếng ồn đã tinh chỉnh</a></li>
+      <li><a href="#s8">Thêm dần tiếng ồn vào âm thanh — bước đầu của khuếch tán</a></li>
+    </ol>
+    <a href="#voice">→ Giọng nói hôm nay</a> · <a href="#links">→ Đọc thêm trên ahnboat.xyz</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Bước 1</span><span class="badge">Cách: bộ sinh số giả ngẫu nhiên</span>
+  <h2>"Ngẫu nhiên" của máy tính</h2>
+  <p>Tiến sĩ hỏi: "Không tung xúc xắc mà chỉ bằng tính toán thì có tạo được số ngẫu nhiên không?" Số ngẫu nhiên của máy tính là <b>số giả ngẫu nhiên</b> được tạo bằng cách lặp lại một công thức đã định sẵn. Nếu cho cùng hạt giống (giá trị khởi đầu) thì luôn ra cùng dãy số. Nhờ vậy âm thanh trong loạt bài này ai tạo, lúc nào cũng giống nhau.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: ngẫu nhiên thật (nhiễu điện, phóng xạ) thì chậm và không tái tạo lại đúng kết quả.</p>
+      <p>Giải pháp: dùng số trước để tính số sau, với công thức làm cho kết quả trải đều và quy luật không lộ ra. Chỉ cần ghi lại hạt giống là có thể lặp lại đúng thí nghiệm.</p>
+      <p><b>Nói dễ hiểu:</b> như có một cuốn bảng số ngẫu nhiên rất dài, còn hạt giống là "đọc từ trang nào".</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Công thức số ngẫu nhiên đơn giản nhất trông thế nào?</p></div>
+      <p class="note" style="margin:0">Nhìn theo toán học phổ thông: phép chia lấy dư, công thức truy hồi</p>
+      <div class="eq">x<sub>n+1</sub> = (a · x<sub>n</sub> + c) mod m, &nbsp; u<sub>n</sub> = x<sub>n</sub> / m</div>
+      <table>
+        <tr><td>mod m</td><td>Phần dư khi chia cho m. Kết quả luôn nằm trong 0 ~ m−1.</td></tr>
+        <tr><td>a, c</td><td>Số nhân và số cộng. Phải chọn khéo thì mới trải đều.</td></tr>
+        <tr><td>u</td><td>Số đều từ 0 (kể cả) đến 1 (không kể).</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> a = 5, c = 3, m = 16, hạt giống x₀ = 7.</p>
+        <p>5×7+3 = 38 → 38 mod 16 = <b>6</b>, 5×6+3 = 33 → <b>1</b>, 5×1+3 = <b>8</b>, 5×8+3 = 43 → <b>11</b>, 5×11+3 = 58 → <b>10</b>. u = 6/16, 1/16, 8/16 … = 0.375, 0.0625, 0.5, 0.6875, 0.625. Nếu m = 16 thì cứ 16 số là dãy lặp lại.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Nếu m rất lớn thì gần như không thấy lặp lại nhỉ.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> giống như bạn đưa mã hạt giống bản đồ trong game cho bạn bè: họ sẽ có đúng bản đồ đó.</div>
+    <div><b>Trong công việc âm thanh</b> mô hình sinh giọng sẽ đọc cùng một câu bằng giọng hơi khác nếu hạt giống khác. Kết quả ưng ý thì phải ghi lại hạt giống để tái tạo.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>So sánh một công thức nhỏ với m = 16 và bộ sinh số 32 bit của loạt bài này. Hãy nhìn biểu đồ cột và nghe âm thanh cùng lúc.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Cả hai đều là số tính toán ra nên nghe chắc giống nhau thôi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Nghe cái m = 16 đi. Nếu nghe tiếng "bíp" chứ không phải "ư ư" thì là do lặp lại đấy.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Biểu đồ cột của 10.000 số đều (trên) và 200 số đầu của dãy (dưới)</h4>
+    <canvas id="rngCv" width="900" height="300" aria-label="Biểu đồ cột và dãy số đều"></canvas>
+    <div class="ctl"><button data-rng="lcg" class="on">Công thức nhỏ (m = 16)</button><button data-rng="mul">Bộ sinh 32 bit</button><button data-seed="1">Hạt giống 1</button><button data-seed="2">Hạt giống 2</button><button id="rngPlay">Nghe 1 giây</button></div>
+    <div class="out" id="rngOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Công thức nhỏ (m = 16) chỉ có cột ở 16 ô, và dãy lặp lại y hệt cứ 16 số. Nghe sẽ thấy xen tiếng "bíp" lặp 1.000 lần mỗi giây (16.000 / 16). Bộ sinh 32 bit có cột đều và không thấy quy luật trong dãy. Đổi hạt giống thì cả dãy đổi, nhưng nếu quay lại đúng hạt giống cũ thì dãy ban đầu lại xuất hiện.</p>
+  <p class="limit">Giới hạn của bước này: số đều có xác suất như nhau ở mọi giá trị. Tiếng ồn tự nhiên phần lớn có dạng hình chuông (phân phối chuẩn), giá trị giữa xuất hiện nhiều.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>rng = np.random.default_rng(seed=1)   # Ghi lại hạt giống để tái tạo
+u = rng.random(16000)                  # 1 giây số đều từ 0~1</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Câu hỏi kiểm tra: nếu chạy bộ sinh số ngẫu nhiên hai lần với cùng hạt giống thì sao?</div>
+    <div class="opts"><button>Mỗi lần một dãy khác</button><button>Một nửa giống nhau</button><button>Hoàn toàn giống nhau</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Vì lặp lại công thức đã định sẵn nên cùng hạt giống thì dãy cũng giống hệt.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Bước 2</span><span class="badge">Cách: biến đổi Box-Muller</span><span class="badge">Liên hệ với bước 7 ở bài 0</span>
+  <h2>Box-Muller — biến số đều thành hình chuông</h2>
+  <p>Tiến sĩ hỏi: "Có thể tạo số phân phối chuẩn từ hai số đều trong khoảng 0~1 không?" Box và Muller (1958) đã chỉ ra rằng coi hai số đều là <b>bán kính và góc</b> rồi đổi sang tọa độ sẽ ra hai số phân phối chuẩn.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: không có công thức đơn giản để giải ngược hàm phân phối tích lũy của phân phối chuẩn.</p>
+      <p>Giải pháp: chấm hai số phân phối chuẩn lên mặt phẳng thì mọi hướng đều như nhau (góc đều). Bình phương khoảng cách tới gốc theo phân phối mũ. Vì thế góc lấy từ số đều, còn khoảng cách tính bằng logarit.</p>
+      <p><b>Nói dễ hiểu:</b> như ném phi tiêu vào bia, tách riêng "ném theo hướng nào (góc)" và "ném xa đến đâu (bán kính)".</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Cho tôi xem một công thức thôi, tôi sẽ thử tính bằng số.</p></div>
+      <p class="note" style="margin:0">Nhìn theo toán học phổ thông: hàm logarit, hàm lượng giác</p>
+      <div class="eq">R = √(−2 ln u₁), &nbsp; θ = 2π u₂, &nbsp; z₀ = R cos θ, &nbsp; z₁ = R sin θ</div>
+      <table>
+        <tr><td>u₁, u₂</td><td>Hai số đều (lớn hơn 0, đến 1).</td></tr>
+        <tr><td>R</td><td>Bán kính. u₁ càng nhỏ thì đi càng xa.</td></tr>
+        <tr><td>z₀, z₁</td><td>Hai số ngẫu nhiên chuẩn với trung bình 0, độ lệch chuẩn 1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> u₁ = 0.5, u₂ = 0.25.</p>
+        <p>R = √(−2 × ln 0.5) = √1.386 ≈ <b>1.177</b>, θ = 2π × 0.25 = π/2(90°). z₀ = 1.177 × cos 90° = <b>0</b>, z₁ = 1.177 × sin 90° = <b>1.177</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Hai số đều thành hai số chuẩn, mà không bỏ đi số nào.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> chiều cao con người hay điểm thi cũng là tổng của nhiều yếu tố nhỏ, nên tạo thành hình chuông. Nhiễu điện của micro cũng vậy.</div>
+    <div><b>Trong công việc âm thanh</b> ở mô hình khuếch tán (bài 8), mỗi bước cộng và trừ tiếng ồn chính là số chuẩn này. Để tạo 1 giây giọng của Haru có thể cần hàng triệu số.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Hãy xem các điểm đều trong ô vuông bên trái được trải ra bên phải thế nào qua hoạt hình.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Rải điểm đều thì bên phải cũng sẽ trải đều theo hình vuông nhỉ!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>So biểu đồ cột bên phải với đường cong hình chuông. Rồi nghe xen kẽ tiếng ồn đều và tiếng ồn chuẩn nhé.</p></div>
+  </div>
+  <div class="panel">
+    <h4>(u₁, u₂) điểm đều → (z₀, z₁) điểm chuẩn, dưới: biểu đồ cột của z và đường phân phối chuẩn</h4>
+    <canvas id="bmCv" width="900" height="420" aria-label="Hoạt hình biến đổi Box-Muller và biểu đồ cột"></canvas>
+    <div class="ctl"><button id="bmGo">Di chuyển 2.000 điểm</button><button id="bmPlayU">Nghe tiếng ồn đều</button><button id="bmPlayN">Nghe tiếng ồn chuẩn</button></div>
+    <div class="out" id="bmOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Các điểm đều trong ô vuông biến thành đám mây tròn quanh gốc. Ở giữa dày đặc, ra xa thì thưa. Biểu đồ cột khớp với đường cong hình chuông. Về âm thanh, nếu điều chỉnh độ lớn (độ lệch chuẩn) cho bằng nhau thì khó phân biệt bằng tai. Nhưng tiếng ồn chuẩn thỉnh thoảng có giá trị rất lớn. Khác biệt đó quan trọng trong tính xác suất ở bài 8.</p>
+  <p class="limit">Giới hạn của bước này: mỗi số ngẫu nhiên phải tính logarit, căn bậc hai, lượng giác. Cần hàng triệu số thì chậm.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>u1, u2 = 1 - rng.random(n), rng.random(n)
+R = np.sqrt(-2 * np.log(u1)); z0, z1 = R * np.cos(2*np.pi*u2), R * np.sin(2*np.pi*u2)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Câu hỏi kiểm tra: nếu u₁ = 1 thì R bằng bao nhiêu?</div>
+    <div class="opts"><button>0</button><button>1</button><button>Vô cực</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>ln 1 = 0 nên R = 0. Điểm rơi đúng gốc. Ngược lại, khi u₁ gần 0 thì R rất lớn, nên tránh u₁ = 0.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Bước 3</span><span class="badge">Cách: lấy mẫu loại bỏ Ziggurat</span>
+  <h2>Ziggurat — xếp bậc thang để nhanh hơn</h2>
+  <p>Tiến sĩ hỏi: "Nếu chấm điểm đều dưới đường cong hình chuông thì tọa độ ngang của điểm là số chuẩn. Làm sao để nhanh chóng trúng vùng dưới đường cong?" Marsaglia và Tsang (2000) phủ đường cong bằng các <b>bậc có diện tích bằng nhau</b>. Hầu hết điểm rơi vào hình vuông nằm trong đường cong, nên chỉ cần một phép nhân và một phép so sánh.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: Box-Muller luôn cần logarit, căn bậc hai, lượng giác.</p>
+      <p>Giải pháp: chọn ngẫu nhiên một bậc (số nguyên ngẫu nhiên), rồi chọn vị trí ngang trong bậc đó. Nếu nằm trong chiều rộng của bậc trên thì chắc chắn dưới đường cong, nên chấp nhận ngay. Chỉ trong trường hợp hiếm rơi vào rìa mới tính giá trị đường cong để quyết định chấp nhận hay bỏ (loại bỏ).</p>
+      <p><b>Nói dễ hiểu:</b> như xếp kim tự tháp bậc thang (ziggurat) phủ lên hình núi, phần lớn chỉ cần xem điểm nằm trong bậc có "chắc chắn trong núi" hay không.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Tỷ lệ chấp nhận ngay được tính thế nào?</p></div>
+      <p class="note" style="margin:0">Nhìn theo toán học phổ thông: tỷ lệ diện tích, xác suất</p>
+      <div class="eq">Tỷ lệ đường nhanh = (1/N) Σ<sub>i</sub> x<sub>i+1</sub> / x<sub>i</sub></div>
+      <table>
+        <tr><td>N</td><td>Số bậc. Thực tế thường là 128 hoặc 256.</td></tr>
+        <tr><td>x<sub>i</sub></td><td>Mép phải của bậc i (chiều rộng). Chọn sao cho diện tích mỗi bậc bằng nhau.</td></tr>
+        <tr><td>x<sub>i+1</sub> / x<sub>i</sub></td><td>Phần của bậc i nằm "chắc chắn trong đường cong".</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> nếu chiều rộng bậc x<sub>i</sub> = 1.0 và bậc trên x<sub>i+1</sub> = 0.9, thì 90% điểm rơi vào bậc này được chấp nhận ngay không cần tính.</p>
+        <p>Theo bảng tính của trang này, với 4 bậc tỷ lệ đường nhanh khoảng <b>56%</b>, với 128 bậc khoảng <b>97%</b>. Bậc càng nhiều thì bậc thang càng sát đường cong.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">97 trên 100 lần thì chỉ cần một phép so sánh là xong nhỉ!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> như kiểm tra an ninh sân bay: phần lớn hành khách chỉ qua máy dò kim loại, còn vài người có tiếng kêu thì mới bị kiểm tra kỹ.</div>
+    <div><b>Trong công việc âm thanh</b> hàm số ngẫu nhiên chuẩn của NumPy (<span class="mono">default_rng().standard_normal</span>) dùng họ thuật toán Ziggurat. Số ngẫu nhiên chúng ta dùng từ bài 2 cũng nhờ đó mà nhanh.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Thay đổi số bậc rồi xem tỷ lệ điểm xanh (đường nhanh) và điểm cam (kiểm tra kỹ). Và cùng đua tốc độ hai phương pháp nhé.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Ziggurat chắc chắn nhanh hơn vài lần! Bài báo nói vậy mà!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Con số tốc độ trong bài báo là nói về ngôn ngữ C. Hãy tự đo trên trình duyệt này đi.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Bậc Ziggurat và điểm lấy mẫu (chỉ vẽ nửa phải, nửa trái đổi dấu)</h4>
+    <canvas id="zigCv" width="900" height="360" aria-label="Bậc Ziggurat và điểm lấy mẫu"></canvas>
+    <div class="ctl"><span>Số bậc</span><button data-zn="4" class="on">4</button><button data-zn="8">8</button><button data-zn="16">16</button><button data-zn="128">128</button><button id="zigRace">Đua tốc độ (mỗi bên 2 triệu số)</button></div>
+    <div class="out" id="zigOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>Góc phán đoán AI — khi nghe câu "Phương pháp này nhanh hơn vài lần"</h4>
+    <p style="margin:0">AbaBot đã chép nguyên con số của bài báo. Tốc độ phụ thuộc vào ngôn ngữ, máy tính, số lượng số ngẫu nhiên tạo ra, và có làm sẵn bảng trước hay không. Câu hỏi cần đặt ra: "Đo ở môi trường nào?", "So sánh với cùng số lượng không?", "Đã kiểm tra phân phối (trung bình 0, độ lệch chuẩn 1) có đúng không?" Số ngẫu nhiên nhanh mà sai thì vô dụng. Trang này hiển thị cả độ lệch chuẩn cùng với tốc độ.</p>
+  </div>
+  <p><b>Giải thích.</b> Khi có 4 bậc thì có nhiều điểm cam (kiểm tra kỹ), nhưng với 128 bậc thì gần như tất cả là điểm xanh. Kết quả đua tốc độ khác nhau tùy trình duyệt và máy. JavaScript có logarit và lượng giác đã nhanh sẵn, còn chi phí đọc bảng tương đối lớn, nên khác biệt có thể nhỏ hoặc đảo ngược. Nói "nhanh" thì luôn phải kèm "đo ở đâu".</p>
+  <p class="limit">Giới hạn của bước này: bây giờ đã tạo được tiếng ồn chuẩn nhanh, nhưng tiếng ồn đó là "trắng" — cường độ như nhau ở mọi độ cao (tần số). Âm thanh tự nhiên có cường độ khác nhau ở từng độ cao.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>i = rng.integers(N); x = rng.random() * X[i]
+if x &lt; X[i+1]: return x                 # Đường nhanh (phần lớn)
+y = f(X[i]) + rng.random() * (f(X[i+1]) - f(X[i]))
+if y &lt; np.exp(-x*x/2): return x          # Qua kiểm tra kỹ</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Câu hỏi kiểm tra: khi tăng số bậc thì tỷ lệ đường nhanh thế nào?</div>
+    <div class="opts"><button>Giảm đi</button><button>Tăng lên</button><button>Không đổi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Bậc càng dày thì bậc thang càng dính sát đường cong, nên phần rìa cần kiểm tra kỹ giảm đi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Bước 4</span><span class="badge">Khái niệm: màu của tiếng ồn (độ dốc phổ)</span><span class="badge">Liên hệ với bước 3 ở bài 0</span>
+  <h2>Màu của tiếng ồn — trắng·hồng·nâu</h2>
+  <p>Tiến sĩ hỏi: "Tiếng mưa, tiếng thác, tiếng nhiễu tivi đều là tiếng ồn, sao nghe lại khác nhau?" Biến đổi Fourier tiếng ồn cho thấy cường độ theo độ cao (tần số). Nếu mọi độ cao có cùng cường độ thì là <b>tiếng ồn trắng</b>; nếu cứ tăng gấp đôi độ cao thì cường độ giảm một nửa là <b>tiếng ồn hồng</b> (1/f); nếu giảm còn một phần tư là <b>tiếng ồn nâu</b> (1/f²). Tên gọi lấy từ cách đặt tên màu ánh sáng.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao cần phân loại này</h4>
+      <p>Vấn đề: tiếng ồn trắng có âm cao mạnh nên nghe "xì" chói tai. Tiếng ồn mềm như tiếng thở hay tiếng gió xa thì phần thấp mạnh hơn.</p>
+      <p>Giải pháp: nghiêng cường độ theo tần số. Độ nghiêng α (anpha) là 0 thì trắng, 1 là hồng, 2 là nâu.</p>
+      <p><b>Nói dễ hiểu:</b> cùng là tiếng cát, nhưng nhiều cát mịn (âm cao) hay nhiều sỏi thô (âm thấp) thì cảm giác khác hẳn.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">"Độ cao gấp đôi thì cường độ giảm một nửa" thì tính theo decibel thế nào?</p></div>
+      <p class="note" style="margin:0">Nhìn theo toán học phổ thông: lũy thừa, logarit</p>
+      <div class="eq">Công suất P(f) ∝ 1 / f<sup>α</sup>, &nbsp; thay đổi mỗi quãng tám = −10 log₁₀(2<sup>α</sup>) dB</div>
+      <table>
+        <tr><td>α = 0</td><td>Tiếng ồn trắng: độ nghiêng 0 dB/quãng tám.</td></tr>
+        <tr><td>α = 1</td><td>Tiếng ồn hồng: −3 dB/quãng tám.</td></tr>
+        <tr><td>α = 2</td><td>Tiếng ồn nâu: −6 dB/quãng tám (giống bước đi ngẫu nhiên).</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> với α = 1, khi độ cao gấp đôi thì công suất là 2<sup>−1</sup> = 1/2 → 10 log₁₀ 0.5 = <b>−3.01 dB</b>.</p>
+        <p>Với α = 2 thì 1/4 → <b>−6,02 dB</b>. Đi từ 1000 Hz lên 4000 Hz (hai quãng tám) thì tiếng hồng giảm −6 dB, tiếng nâu giảm −12 dB.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Số đo dB ở lượt 0 đã trở thành thước đo "màu" của tiếng ồn rồi nhé.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> nhiều ứng dụng "tiếng ồn trắng" để ngủ thật ra là tiếng hồng hoặc tiếng nâu. Tiếng trắng nghe chói tai.</div>
+    <div><b>Trong làm âm thanh</b> khi đo đáp ứng tần số của thiết bị âm thanh người ta dùng tiếng hồng, vì mỗi quãng tám có năng lượng bằng nhau, gần với cảm nhận của tai người.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Hãy nghe ba loại tiếng ồn và so độ nghiêng của phổ.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Tiếng trắng là loại "đều" nhất nên chắc nghe sẽ dễ chịu nhất đấy!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Ba cái đã chỉnh cùng độ to. Nghe thử xem cái nào chói tai nhất.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Phổ trung bình của ba loại tiếng ồn (ngang: tần số log, dọc: dB) và độ nghiêng</h4>
+    <canvas id="colCv" width="900" height="300" aria-label="Phổ tiếng trắng, hồng, nâu"></canvas>
+    <div class="ctl"><button data-col="0">Nghe tiếng trắng</button><button data-col="1">Nghe tiếng hồng</button><button data-col="2">Nghe tiếng nâu</button></div>
+    <div class="out" id="colOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Trên trục tần số log, phổ của ba loại tiếng ồn gần như là đường thẳng, độ nghiêng lần lượt khoảng 0, −3, −6 dB/quãng tám. Tiếng trắng nghe như "ssss", tiếng hồng như "sòaaa", tiếng nâu như "ừm". Dù đã cân bằng tổng độ lớn (RMS) của ba loại, tiếng trắng vẫn nghe sắc nhất vì tai người đặc biệt nhạy với 2–5 kHz.</p>
+  <p class="limit">Giới hạn của bước này: ngoài 0, 1, 2 thì những màu trung gian (ví dụ α = 1,3) hay màu tùy ý cần một phương pháp khác để tạo chính xác.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>f, P = scipy.signal.welch(noise, fs=16000, nperseg=1024)
+slope = np.polyfit(np.log2(f[1:]), 10*np.log10(P[1:]), 1)[0]   # dB/quãng tám</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Câu hỏi kiểm tra. Ở tiếng hồng, chênh lệch năng lượng giữa 500 Hz và 2000 Hz là bao nhiêu?</div>
+    <div class="opts"><button>0dB</button><button>−3dB</button><button>−6dB</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>500 → 2000 Hz là hai quãng tám nên −3 dB × 2 = −6 dB.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">Bước 5</span><span class="badge">Phương pháp: bộ lọc sai phân phân số Kasdin</span><span class="badge">Kasdin (1995)</span>
+  <h2>Bộ lọc Kasdin — tạo màu tùy ý</h2>
+  <p>Tiến sĩ hỏi: "Có thể lọc tiếng trắng để tạo màu trung gian như α = 1,3 không?" Kasdin (1995) đã gom các hệ số của bộ lọc tạo tiếng 1/f<sup>α</sup> thành một công thức truy hồi đơn giản. Lấy <b>trung bình có trọng số</b> (tích chập) tiếng trắng với các hệ số này thì ta được màu mong muốn.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: tiếng nâu (α = 2) có thể tạo bằng cách cộng dồn tiếng trắng (bước đi ngẫu nhiên), nhưng α = 1 hay 1,3 thì không đơn giản như vậy.</p>
+      <p>Cách giải: "cộng tiếng trắng α/2 lần" được chuyển thành dãy hệ số cho số lần cộng phân số. Cộng các giá trị quá khứ với trọng số giảm dần, trọng số giảm càng chậm thì âm trầm càng mạnh.</p>
+      <p><b>Nói đơn giản:</b> nếu tâm trạng hôm nay kế thừa tâm trạng hôm qua, hôm kia, tuần trước một chút, thì việc kế thừa được bao lâu sẽ quyết định màu của tiếng ồn.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Tính hệ số thế nào?</p></div>
+      <p class="note" style="margin:0">Theo toán học trường học: công thức truy hồi, tích dãy số</p>
+      <div class="eq">h₀ = 1, &nbsp; h<sub>k</sub> = h<sub>k−1</sub> × (k − 1 + α/2) / k, &nbsp; y<sub>n</sub> = Σ<sub>k</sub> h<sub>k</sub> w<sub>n−k</sub></div>
+      <table>
+        <tr><td>w</td><td>Tiếng ồn trắng Gauss (bước 2·3).</td></tr>
+        <tr><td>h<sub>k</sub></td><td>Trọng số cho tiếng ồn cách k bước.</td></tr>
+        <tr><td>y</td><td>Tiếng ồn đã nhuộm màu.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> α = 1 (hồng): h₁ = 1 × (0 + 0,5) / 1 = <b>0,5</b>, h₂ = 0,5 × 1,5 / 2 = <b>0,375</b>, h₃ = 0,375 × 2,5 / 3 = <b>0,3125</b>.</p>
+        <p>α = 2 (nâu): h<sub>k</sub> = h<sub>k−1</sub> × k / k = 1 → mọi trọng số bằng 1, tức bước đi ngẫu nhiên cộng toàn bộ tiếng ồn trước đó. α = 0 thì từ h₁ trở đi bằng 0, giữ nguyên tiếng trắng.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Chỉ một α mà nối được từ trắng đến nâu!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> các dữ liệu "nhớ quá khứ lâu" như mực nước sông, giá cổ phiếu, khoảng nhịp tim cho tính chất gần 1/f.</div>
+    <div><b>Trong làm âm thanh</b> bộ lọc này dùng để chọn màu tiếng thở của giọng nói và màu của độ rung rất nhỏ của cao độ (jitter). Hôm nay ta dùng nó cho giọng nói.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Hãy kéo núm α và xem thanh trọng số và độ nghiêng phổ có đổi cùng lúc không.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>α = 1,5 thì độ nghiêng sẽ đúng −4,5 dB/quãng tám đấy!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Cắt trọng số ở 512 cái nên ở vùng rất trầm chắc sẽ lệch đó. So giá trị đo với giá trị đích nhé.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Trọng số Kasdin h<sub>k</sub> (trên, 40 cái đầu) và phổ của tiếng ồn tạo ra (dưới)</h4>
+    <canvas id="kasCv" width="900" height="380" aria-label="Hệ số lọc Kasdin và phổ"></canvas>
+    <div class="slid"><span>Màu α</span><input type="range" id="kasA" min="0" max="2" step="0.1" value="1" aria-label="Màu tiếng ồn alpha"><b id="kasAo">1.0</b></div>
+    <div class="ctl"><button id="kasPlay">Nghe màu này</button></div>
+    <div class="out" id="kasOut"></div>
+  </div>
+  <p><b>Giải thích.</b> α càng lớn thì trọng số giảm càng chậm (nhớ quá khứ lâu hơn) nên âm trầm càng mạnh và độ nghiêng phổ càng dốc. Độ nghiêng đo được gần giá trị đích (−3α dB/quãng tám) nhưng không đúng hết, vì cắt trọng số ở 512 làm chưa đủ mạnh các tần số rất thấp (dưới khoảng 30 Hz) và số đoạn trung bình là hữu hạn nên có dao động.</p>
+  <p class="limit">Giới hạn của bước này: dù đã chọn màu, tiếng ồn vẫn chỉ là "tiếng ồn". Muốn nghe như giọng nói thì phải thêm hình dạng nguyên âm (formant) và dòng thời gian.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>h = np.ones(512)
+for k in range(1, 512): h[k] = h[k-1] * (k - 1 + alpha/2) / k
+colored = np.convolve(rng.standard_normal(n), h)[:n]</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Câu hỏi kiểm tra. Với α = 0, trọng số của bộ lọc Kasdin là bao nhiêu?</div>
+    <div class="opts"><button>h₀ = 1, các cái còn lại bằng 0</button><button>Tất cả bằng 1</button><button>Tất cả bằng 0,5</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>h₁ = 1 × (0 + 0) / 1 = 0 và các cái sau cũng bằng 0. Tiếng ồn đi qua nguyên vẹn nên là tiếng trắng.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">Bước 6</span><span class="badge">Phương pháp: trộn tiếng thở · HNR</span>
+  <h2>Tiếng thở là tiếng ồn đã nhuộm</h2>
+  <p>Tiến sĩ hỏi: "Giọng thì thầm không có rung dây thanh. Vậy tại sao vẫn nghe ra âm 'a'?" Thì thầm là âm do <b>hơi thở (tiếng ồn)</b> đi qua hình dạng miệng (formant) tạo ra thay vì dây thanh. Giọng bình thường cũng trộn một chút hơi thở, và lượng hơi quyết định độ mượt hay nhám của giọng. Đo bằng tỉ lệ năng lượng hài âm và tiếng ồn (HNR).</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: giọng tổng hợp từ bước 1 chỉ dùng xung dây thanh nên quá trong và máy móc.</p>
+      <p>Cách giải: trộn tiếng ồn có màu (hơi thở) vào xung (hài âm) rồi cho đi qua cùng bộ lọc formant. Tăng lượng hơi thì giọng mềm và thì thầm hơn, giảm thì rõ ràng hơn.</p>
+      <p><b>Nói đơn giản:</b> giống như cây sáo có tiếng gió xì pha vào nhiều hay ít sẽ đổi tính cách của nhạc cụ.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">HNR bao nhiêu thì giọng trong?</p></div>
+      <p class="note" style="margin:0">Theo toán học trường học: logarit, tỉ lệ</p>
+      <div class="eq">HNR = 10 log₁₀(năng lượng hài âm / năng lượng tiếng ồn) dB</div>
+      <table>
+        <tr><td>Hài âm</td><td>Phần đều đặn phát ra từ xung dây thanh.</td></tr>
+        <tr><td>Tiếng ồn</td><td>Phần bất thường phát ra từ hơi thở.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> Nếu năng lượng hài âm gấp 100 lần tiếng ồn thì 10 log₁₀ 100 = <b>20 dB</b>, gấp 10 lần thì <b>10 dB</b>, bằng nhau thì 0 dB.</p>
+        <p>Giọng kéo dài nguyên âm của người trưởng thành khỏe mạnh được biết là khoảng 20 dB, giọng nhiều hơi thì thấp hơn.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Cách tính giống SNR, nhưng ở đây tiếng ồn lại là một phần của giọng nói.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> khi bị cảm và khàn giọng, hơi thở xen vào làm HNR giảm. Giọng rõ ràng của phát thanh viên có HNR cao.</div>
+    <div><b>Trong làm âm thanh</b> lượng hơi thở được dùng trực tiếp để thể hiện tính cách nhân vật. Dòng "Moa: mềm mại, e thẹn → tiếng thở ít" trong bản phác thảo không khí chính là núm này.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Hãy trộn nguyên âm "a" với lượng và màu hơi thở khác nhau. HNR thay đổi thế nào?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Tiếng thở là tiếng ồn nên 0 là tốt nhất! Càng sạch càng tốt!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Nghe lần lượt 0 và 0,1 thử xem. Cái nào giống người hơn?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Phổ đồ nguyên âm "a" — lượng và màu hơi thở</h4>
+    <canvas id="brCv" width="900" height="280" aria-label="Phổ đồ nguyên âm a trộn tiếng thở"></canvas>
+    <div class="slid">
+      <span>Lượng hơi thở</span><input type="range" id="brAmt" min="0" max="1" step="0.05" value="0.1" aria-label="Lượng hơi thở"><b id="brAmto">0,10</b>
+      <span>Màu hơi thở α</span><input type="range" id="brAl" min="0" max="2" step="0.1" value="1" aria-label="Màu hơi thở"><b id="brAlo">1.0</b>
+    </div>
+    <div class="ctl"><button id="brPlay">Nghe</button><button id="brWhisper">Thì thầm (chỉ hơi, không xung)</button></div>
+    <div class="out" id="brOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Tăng hơi thở thì các vạch ngang (hài âm) bị lấp đầy bởi tiếng ồn và HNR giảm. Khi hơi bằng 0 thì trong nhưng giống tiếng máy, từ 0,05 đến 0,3 (HNR khoảng 10–25 dB) nghe gần giọng người. Gần 1 thì HNR xuống gần 0 dB và thành giọng khàn. Tăng màu α làm giảm tiếng "xì" ở tần số cao nên mềm hơn. Nút thì thầm tắt xung và chỉ cho hơi đi qua formant. Dù không còn cao độ (F0) vẫn nghe như "a" — đó là bằng chứng formant quyết định nguyên âm.</p>
+  <p class="limit">Giới hạn của bước này: chúng ta đã xử lý hơi thở ẩn trong nguyên âm, nhưng trong phụ âm có những âm mà tiếng ồn là thành phần chính ("ㅅ", "ㅎ").</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>exc = pulses + breath * kasdin_noise(len(pulses), alpha)   # xung + hơi thở có màu
+y = formant_filter(exc, F=(800, 1200, 2500, 3500))</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Câu hỏi kiểm tra. Nếu năng lượng hài âm gấp 1000 lần tiếng ồn thì HNR là bao nhiêu?</div>
+    <div class="opts"><button>3dB</button><button>30dB</button><button>1,000dB</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>10 log₁₀ 1000 = 30 dB.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">Bước 7</span><span class="badge">Phương pháp: tiếng ồn dải thông</span>
+  <h2>"ㅅ" và "ㅎ" cũng là tiếng ồn đã được tinh chỉnh</h2>
+  <p>Tiến sĩ hỏi: "Âm 'ㅅ' trong '사' và 'ㅎ' trong '하' đều là tiếng gió, vậy tại sao nghe khác nhau?" "ㅅ" là luồng gió đi qua khe hẹp giữa đầu lưỡi và lợi, nên năng lượng dồn vào <b>dải rất cao</b> (khoảng 4–8kHz). "ㅎ" là hơi thở từ cổ họng đi qua đúng <b>hình dạng miệng của nguyên âm theo sau</b>, nên trở thành tiếng ồn mang cùng formant với nguyên âm đó.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao làm thế này</h4>
+      <p>Vấn đề: cùng một tiếng ồn trắng, tùy vào dải tần nào được giữ lại mà ta có tiếng gió "ㅅ", "ㅆ", "ㅎ" hay "ㅍ".</p>
+      <p>Cách giải: cho tiếng ồn trắng đi qua bộ lọc thông dải để chọn tần số trung tâm và độ rộng. Với "ㅎ", thay vì dải, dùng bộ lọc formant của nguyên âm theo sau (ở bộ tổng hợp lần 2 ta đã làm như vậy).</p>
+      <p><b>Nói đơn giản:</b> cùng một luồng gió, thổi qua khe hẹp thì ra tiếng "xư", còn há miệng thở ra thì ra tiếng "ha".</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Độ rộng dải biểu diễn thế nào?</p></div>
+      <p class="note" style="margin:0">Theo toán học trường học: tỉ lệ</p>
+      <div class="eq">Q = tần số trung tâm / độ rộng dải</div>
+      <table>
+        <tr><td>Tần số trung tâm</td><td>Độ cao nơi tiếng ồn mạnh nhất.</td></tr>
+        <tr><td>Độ rộng dải</td><td>Khoảng cách giữa hai điểm mà năng lượng bằng một nửa (−3 dB).</td></tr>
+        <tr><td>Q</td><td>Càng lớn thì dải càng hẹp và nhọn (gần tiếng huýt sáo).</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử bằng con số</b> Tần số trung tâm 5.500Hz, độ rộng 2.500Hz → Q = 5500 / 2500 = <b>2,2</b>. Đây là thiết lập "ㅅ" của loạt bài này.</p>
+        <p>Thu hẹp độ rộng xuống 250 Hz thì Q = 22. Tiếng ồn gần như dồn vào một độ cao nên nghe như tiếng huýt "hiu".</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Q lớn thì tiếng ồn cũng có cao độ nhỉ.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> Nghe điện thoại mà nhầm "사" với "파" là vì máy điện thoại cắt phần trên 3,4kHz, nên dải cao của "ㅅ" biến mất.</div>
+    <div><b>Trong xử lý âm thanh</b> Một lý do dùng 16kHz (Nyquist 8kHz) ở lần 1 là để giữ được dải "ㅅ" này.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Thử dịch tần số trung tâm và độ rộng để tìm điểm mà "ㅅ" chuyển thành "ㅎ" hoặc tiếng huýt sáo.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Chỉ cần chọn tần số trung tâm là được! Độ rộng không quan trọng!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Đặt ở 5.500Hz rồi chỉ thu hẹp độ rộng thôi nhé. Vẫn nghe như "ㅅ" chứ?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Phổ của tiếng ồn qua dải và "ㅅ+아"</h4>
+    <canvas id="frCv" width="900" height="260" aria-label="Phổ tiếng ồn dải thông"></canvas>
+    <div class="slid">
+      <span>Tần số trung tâm</span><input type="range" id="frF" min="500" max="7500" step="100" value="5500" aria-label="Tần số trung tâm"><b id="frFo">5500 Hz</b>
+      <span>Độ rộng dải</span><input type="range" id="frB" min="100" max="4000" step="100" value="2500" aria-label="Độ rộng dải"><b id="frBo">2500Hz</b>
+    </div>
+    <div class="ctl"><button id="frPlay">Nghe chỉ tiếng ồn</button><button id="frSa">Nghe tiếng ồn + "a"</button><button id="frHa">So sánh: "ha" (hơi đi qua formant của "a")</button></div>
+    <div class="out" id="frOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Đặt tần số trung tâm trên 4kHz và mở rộng độ rộng thì nghe như "ㅅ". Hạ xuống dưới 2kHz thì mờ dần về phía "ㅎ" hay "ㅍ"; thu độ rộng rất hẹp (Q lớn) thì có cao độ và thành tiếng huýt sáo. Nút so sánh "하" cho tiếng ồn cùng đi qua formant của "아", nên trong tiếng gió đã nghe thấy màu của "아".</p>
+  <p class="limit">Giới hạn của bước này: cho đến giờ ta đã dùng tiếng ồn như một phần của âm thanh. Ở lượt 8 ta làm ngược lại: bắt đầu từ tiếng ồn và khôi phục toàn bộ âm thanh.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>s = resonator(rng.standard_normal(n), freq=5500, bw=2500, sr=16000)   # 'ㅅ'
+h = formant_filter(rng.standard_normal(n), F=(800, 1200, 2500, 3500))  # 'ㅎ' (nguyên âm sau '아')</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Câu hỏi kiểm tra. Qua điện thoại (cắt trên 3,4 kHz) âm nào khó nghe nhất?</div>
+    <div class="opts"><button>"a"</button><button>"ㅁ"</button><button>"ㅅ"</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>"ㅅ" có năng lượng dồn ở trên 4kHz nên bị cắt mất.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">Bước 8</span><span class="badge">Xem trước: giai đoạn đầu của khuếch tán</span><span class="badge">Tiếp nối ở lượt 8</span>
+  <h2>Thêm tiếng ồn vào âm thanh từng chút một — bước đầu của khuếch tán</h2>
+  <p>Tiến sĩ hỏi: "Nếu thêm tiếng ồn vào giọng hôm nay thật ít, hàng chục lần, cuối cùng sẽ còn lại gì?" Cuối cùng chỉ còn tiếng ồn thuần. Mô hình khuếch tán (DiffWave, bài 8) học quá trình này <b>theo chiều ngược lại</b>. Hôm nay ta chỉ xem phần thuận (thêm vào). Chỉ cần một công thức: giảm tín hiệu một chút và thêm một chút tiếng ồn.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao thêm như vậy</h4>
+      <p>Vấn đề: nếu cứ cộng tiếng ồn mãi thì toàn bộ âm thanh sẽ to dần.</p>
+      <p>Cách giải: ở mỗi bước nhân tín hiệu với √ᾱ và cộng tiếng ồn với √(1−ᾱ) để giữ tổng độ lớn (phương sai) bằng 1. ᾱ (alpha gạch) bằng 1 nghĩa là âm thanh gốc, bằng 0 nghĩa là tiếng ồn thuần.</p>
+      <p><b>Nói đơn giản:</b> giống như múc bớt một chút màu từ cốc nước màu rồi đổ thêm đúng lượng nước trong, lặp lại nhiều lần. Lượng nước trong cốc không đổi, chỉ có màu nhạt dần.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">ᾱ = 0,64 thì âm thanh còn lại bao nhiêu?</p></div>
+      <p class="note" style="margin:0">Theo toán học trường học: căn bậc hai, tổng phương sai</p>
+      <div class="eq">x<sub>t</sub> = √ᾱ<sub>t</sub> · x₀ + √(1 − ᾱ<sub>t</sub>) · ε</div>
+      <table>
+        <tr><td>x₀</td><td>Âm thanh gốc (đã chỉnh độ lớn).</td></tr>
+        <tr><td>ε (epsilon)</td><td>Tiếng ồn Gauss (bước 2·3).</td></tr>
+        <tr><td>ᾱ<sub>t</sub></td><td>Phần tín hiệu còn lại đến bước t. Càng nhiều bước thì càng nhỏ.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> ᾱ = 0,64 → x = √0,64 · x₀ + √0,36 · ε = <b>0,8 x₀ + 0,6 ε</b>.</p>
+        <p>Tỉ lệ năng lượng tín hiệu / tiếng ồn = 0,64 / 0,36 ≈ 1,78 → 10 log₁₀ 1,78 ≈ <b>2,5 dB</b>. Vì 0,8² + 0,6² = 1 nên tổng độ lớn không đổi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Giống tăng cường SNR ở lượt 1, nhưng khác ở chỗ giữ được độ lớn.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> như photocopy một bức ảnh hàng chục lần, cuối cùng chỉ còn vết xám. Mô hình khuếch tán học cách lấy lại bức ảnh từ vết xám đó.</div>
+    <div><b>Trong làm âm thanh</b> DiffWave đi qua các bước như thế này 50 lần (huấn luyện), và khi khôi phục có cách nhanh chỉ cần 6 lần. Lượt 8 sẽ xem trực tiếp.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Kéo núm bước từ 0 đến 50 để nghe và xem "하루" bị tiếng ồn che dần.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Đến 50 bước chắc âm thanh biến mất hoàn toàn! Còn 25 bước thì đã mất một nửa rồi nhỉ!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>ᾱ không giảm đều đâu. Hãy đọc trực tiếp √ᾱ ở bước 25 và bước 50.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Giai đoạn thuận: thêm tiếng ồn từng bước vào "Haru" của giọng Haru (lịch mặc định DiffWave, 50 bước)</h4>
+    <canvas id="difCv" width="900" height="300" aria-label="Dạng sóng giai đoạn đầu và đường phần tín hiệu"></canvas>
+    <div class="slid"><span>Bước t</span><input type="range" id="difT" min="0" max="50" step="1" value="10" aria-label="Bước khuếch tán"><b id="difTo">10</b></div>
+    <div class="ctl"><button id="difPlay">Nghe bước này</button><button id="difAnim">Hoạt hình 0 → 50</button></div>
+    <div class="out" id="difOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Với lịch mặc định của DiffWave (β tăng đều từ 0,0001 đến 0,05), trong 10 bước đầu âm thanh gần như nguyên vẹn (phần tín hiệu √ᾱ ≈ 0,98). Ở bước 25, tức một nửa, √ᾱ ≈ 0,86, SNR ≈ +4 dB nên "하루" vẫn nghe rõ. Khoảng bước 40 thì tín hiệu yếu hơn tiếng ồn (SNR ≈ −1 dB), và đến bước 50 √ᾱ ≈ 0,53 (SNR ≈ −4 dB), chưa hẳn là tiếng ồn thuần. Dù vậy, khi sinh âm DiffWave bắt đầu từ tiếng ồn thuần, vì khoảng cách giữa bước cuối và tiếng ồn thuần nhỏ nên mạng nơ-ron có thể bù lại. Ở đây ta xem đơn giản, còn mô hình khuếch tán cho hình ảnh dùng 1.000 bước và giảm ᾱ xuống dưới 0,0001.</p>
+  <p class="limit">Giới hạn của bước này: giai đoạn đầu làm được bằng một công thức, nhưng đi ngược lại cần mạng nơ-ron để đoán "âm thanh gốc trong tiếng ồn này là gì" (bước 7·8).</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>beta = np.linspace(1e-4, 0.05, 50); alpha_bar = np.cumprod(1 - beta)
+x_t = np.sqrt(alpha_bar[t]) * x0 + np.sqrt(1 - alpha_bar[t]) * rng.standard_normal(len(x0))</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Câu hỏi kiểm tra. Với ᾱ = 0,36, số nhân cho tín hiệu và tiếng ồn là bao nhiêu?</div>
+    <div class="opts"><button>0,6 và 0,8</button><button>0,36 và 0,64</button><button>0,5 và 0,5</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>√0,36 = 0,6, √(1 − 0,36) = √0,64 = 0,8.</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>Giọng nói hôm nay — màu tiếng thở của từng nhân vật</h2>
+  <p>Theo bản phác thảo không khí (Haru: sáng và năng động, Sia: điềm tĩnh và rõ ràng, Moa: mượt và e thẹn), ta định <b>lượng hơi thở</b> và <b>màu hơi thở α</b> cho ba nhân vật. Giá trị hôm nay đã lưu vào <a href="../../voices/voice_design.json">voice_design.json</a> dưới dạng v3, và bộ tổng hợp từ bài 6 sẽ dùng giá trị này.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Nhân vật</th><th>Lượng hơi thở</th><th>Màu hơi thở α</th><th>Lý do</th></tr>
+    <tr><td style="color:#0f8f84"><b>Haru</b></td><td>0.08</td><td>0,6 (giữa trắng và hồng)</td><td>Cảm giác sáng và năng động: ít hơi, giữ lại chút tần số cao để tươi tắn</td></tr>
+    <tr><td style="color:#d6336c"><b>Sia</b></td><td>0.05</td><td>1,0 (hồng)</td><td>Điềm tĩnh và rõ ràng: ít hơi nhất</td></tr>
+    <tr><td style="color:#5f3dc4"><b>Moa</b></td><td>0.28</td><td>1,5 (giữa hồng và nâu)</td><td>Mềm mại và e thẹn: nhiều hơi, giảm tần số cao để ấm áp</td></tr>
+  </table></div>
+  <div class="panel">
+    <h4>Nguyên âm "a" của ba nhân vật — không có hơi (giá trị lượt 2) và so với hôm nay</h4>
+    <div class="ctl"><button data-vw="haru" class="on">Haru</button><button data-vw="sia">Sia</button><button data-vw="moa">Moa</button><button id="vwOld">Nghe với giá trị lượt 2</button><button id="vwNew">Nghe với giá trị hôm nay</button></div>
+    <canvas id="vwCv" width="900" height="240" aria-label="Phổ đồ so sánh tiếng thở của các nhân vật"></canvas>
+    <div class="out" id="vwOut"></div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep05/haru_aa_breath.wav" data-label="하루 '아' (오늘의 숨)"></div>
+    <div class="clip" data-src="../../audio/ep05/sia_aa_breath.wav" data-label="시아 '아' (오늘의 숨)"></div>
+    <div class="clip" data-src="../../audio/ep05/moa_aa_breath.wav" data-label="모아 '아' (오늘의 숨)"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Tôi có ít hơi, nhưng có chút "ssh" ở phần cao nên nghe lấp lánh.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>Tôi có HNR cao nhất. Vì phải nghe rõ ràng mà.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b>Hơi thở của tôi thiên về nâu nên "hu" nghe ấm áp. Giống người hơn bài 2 nhiều!</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Đây cũng chỉ là bản phác thảo. Ở lượt 6 tôi sẽ cho các bạn nói câu và tinh chỉnh tiếp.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>Đọc thêm trên ahnboat.xyz</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Bước hôm nay</th><th>Bài giải thích để đọc tiếp</th><th>Có thể xem thêm gì</th></tr>
+    <tr><td>Bước 1·2</td><td><a href="https://adminmrobo.github.io/probability_distribution_dictionary/">Từ điển phân phối xác suất</a></td><td>Hình dạng của phân phối đều, chuẩn và mũ</td></tr>
+    <tr><td>Bước 2·3</td><td><a href="https://adminmrobo.github.io/statistics_note/">Thống kê khoa học của sự ngẫu nhiên</a></td><td>Vì sao phân phối chuẩn phổ biến trong tự nhiên</td></tr>
+    <tr><td>Bước 4·5</td><td><a href="https://adminmrobo.github.io/timeseries/">Phòng nghiên cứu chuỗi thời gian</a></td><td>Dữ liệu nhớ quá khứ lâu, tự tương quan</td></tr>
+    <tr><td>Bước 8</td><td><a href="https://adminmrobo.github.io/character_x_ai_generate/">Phần sinh ảnh · bàn tay vẽ</a></td><td>Mô hình khuếch tán tạo ảnh (cùng nguyên lý với âm thanh)</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Tổng kết — cầu nối sang hồi tiếp theo</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Câu hỏi hôm nay là <b>"Làm sao tạo tiếng ồn và dùng nó làm nguyên liệu cho giọng nói?"</b>.</p>
+    <ol>
+      <li>Tạo: số giả ngẫu nhiên → Box-Muller·Ziggurat để có tiếng ồn Gauss (bước 1~3)</li>
+      <li>Tô màu: 1/f<sup>α</sup>, bộ lọc Kasdin (bước 4·5)</li>
+      <li>Ghi: tiếng thở, "ㅅ"·"ㅎ" (bước 6·7)</li>
+      <li>Xem trước: giai đoạn đầu khuếch tán làm tan âm thanh trong tiếng ồn (bước 8)</li>
+    </ol>
+    <p style="margin-bottom:0">Ở bài 6 "Nói theo quy tắc", ta gom xung, tiếng ồn và bộ lọc formant để Haru·Sia·Moa <b>nói câu</b>. Sau đó ta xem Griffin-Lim, cách khôi phục âm thanh chỉ từ phổ đồ, và ý tưởng Tacotron tạo phổ đồ từ chữ.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Tiếng ồn không phải kẻ thù mà là chất liệu sao!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b>Tôi cứ tưởng 0 hơi là tốt nhất… hóa ra giọng người cần hơi thở.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Khi nghe "nhanh", hãy hỏi đo ở đâu; khi nghe "sạch", hỏi xem sạch có phải là tốt không.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nếu công thức truy hồi của Kasdin khó, hãy tính tay ba trường hợp α = 0, 1, 2. Phần còn lại là nối các điểm giữa chúng.</p></div>
+  </div>
+  <p><a href="../../index.html">← Mục lục loạt bài</a> · <a href="../04_whisper/index.html">← Lượt 4</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/05_noise.ipynb">Sổ tay thực hành lượt 5</a> · <a href="../06_rule_based_speech/index.html">Lượt 6 →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__05_noise__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "vi": "Tiếng ồn"}, "page": "episodes__05_noise__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "episodes__05_noise__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/normal-distribution", "type": "Concept", "label": {"ko": "정규분포", "en": "normal distribution"}, "page": "episodes__05_noise__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다."}}, {"id": "lab:concept/diffusion", "type": "Concept", "label": {"ko": "확산 모델", "en": "Diffusion model"}, "page": "episodes__05_noise__index", "anchor": "#lp", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터"}}, {"id": "lab:concept/spectrogram", "type": "Term", "label": {"ko": "스펙트로그램", "en": "Spectrogram"}, "page": "episodes__05_noise__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "소리를 시간×높낮이로 펼친 그림"}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "vi": "Trung bình"}, "page": "episodes__05_noise__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/shuffling", "type": "Concept", "label": {"ko": "섞기", "en": "Shuffling"}, "page": "episodes__05_noise__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "에포크마다 순서를 섞어 묶음. 경로는 달라도 같은 답 근처에 도착한다."}}, {"id": "lab:concept/recurrence", "type": "Concept", "label": {"ko": "점화식", "en": "Recurrence relations"}, "page": "episodes__05_noise__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__05_noise__index", "anchor": "#zigOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/weighted-mean", "type": "Concept", "label": {"ko": "가중평균", "en": "weighted mean"}, "page": "episodes__05_noise__index", "anchor": "#s5", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "항목마다 중요도(가중치)를 곱해 더한 뒤 가중치 합으로 나눈 평균."}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/continuous-distributions", "type": "Topic", "label": {"ko": "연속분포", "en": "Continuous distributions"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/diffusion", "type": "Topic", "label": {"ko": "확산 모델", "en": "Diffusion models"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/audio-signal", "type": "Topic", "label": {"ko": "소리 신호의 수치화", "en": "Digitizing audio"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/sgd-minibatch", "type": "Topic", "label": {"ko": "확률적 경사하강·미니배치", "en": "SGD and mini-batches"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/recurrence", "type": "Topic", "label": {"ko": "점화식", "en": "Recurrence relations"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/normal-distribution", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/diffusion", "p": "lab:broader", "o": "lab:topic/diffusion", "anchor": "#lp", "confidence": "medium"}, {"s": "lab:concept/spectrogram", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/shuffling", "p": "lab:broader", "o": "lab:topic/sgd-minibatch", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/recurrence", "p": "lab:broader", "o": "lab:topic/recurrence", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#zigOut", "confidence": "medium"}, {"s": "lab:concept/weighted-mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s5", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/gradient"},{"@id":"lab:concept/normal-distribution"},{"@id":"lab:concept/diffusion"},{"@id":"lab:concept/spectrogram"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/normal-distribution","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정규분포","@language":"ko"},{"@value":"normal distribution","@language":"en"}],"skos:definition":[{"@value":"종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:concept/diffusion","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion model","@language":"en"}],"skos:definition":[{"@value":"섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#lp","lab:broader":[{"@id":"lab:topic/diffusion"}],"skos:broader":[{"@id":"lab:topic/diffusion"}]},{"@id":"lab:concept/spectrogram","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"스펙트로그램","@language":"ko"},{"@value":"Spectrogram","@language":"en"}],"skos:definition":[{"@value":"소리를 시간×높낮이로 펼친 그림","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/shuffling","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"섞기","@language":"ko"},{"@value":"Shuffling","@language":"en"}],"skos:definition":[{"@value":"에포크마다 순서를 섞어 묶음. 경로는 달라도 같은 답 근처에 도착한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/sgd-minibatch"}],"skos:broader":[{"@id":"lab:topic/sgd-minibatch"}]},{"@id":"lab:concept/recurrence","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"점화식","@language":"ko"},{"@value":"Recurrence relations","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/recurrence"}],"skos:broader":[{"@id":"lab:topic/recurrence"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#zigOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/weighted-mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중평균","@language":"ko"},{"@value":"weighted mean","@language":"en"}],"skos:definition":[{"@value":"항목마다 중요도(가중치)를 곱해 더한 뒤 가중치 합으로 나눈 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s5","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/continuous-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"연속분포","@language":"ko"},{"@value":"Continuous distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion models","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/audio-signal","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"소리 신호의 수치화","@language":"ko"},{"@value":"Digitizing audio","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/sgd-minibatch","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확률적 경사하강·미니배치","@language":"ko"},{"@value":"SGD and mini-batches","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/recurrence","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"점화식","@language":"ko"},{"@value":"Recurrence relations","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Bài 5 · Tiếng ồn là nguyên liệu của âm thanh — máy nghe âm thanh, máy tạo âm thanh", "number": "06", "series": "Máy nghe âm thanh, máy tạo âm thanh — Giọng nói × Trí tuệ nhân tạo", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/gradient", "lab:concept/normal-distribution", "lab:concept/diffusion", "lab:concept/spectrogram"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/05_noise/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["vi"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu tác giả</a>) · Giám đốc điều hành M-Robo</p>
+  <p>Mọi âm thanh trên trang này đều được tạo bằng mã (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep05.py">tools/make_audio_ep05.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>, CC0). Không dùng bản ghi giọng người nào.</p>
+  <p>Tham khảo: Box, G. E. P. &amp; Muller, M. E. (1958). A Note on the Generation of Random Normal Deviates. <i>Ann. Math. Statist.</i>, 29(2), 610–611. · Marsaglia, G. &amp; Tsang, W. W. (2000). The Ziggurat Method for Generating Random Variables. <i>J. Statistical Software</i>, 5(8). · Kasdin, N. J. (1995). Discrete Simulation of Colored Noise and Stochastic Processes and 1/f<sup>α</sup> Power Law Noise Generation. <i>Proc. IEEE</i>, 83(5), 802–827. · Kong, Z. và cộng sự (2021). DiffWave. <i>ICLR</i>.</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="ep05.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

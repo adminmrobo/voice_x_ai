@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0-dars · Tovush o‘qiydigan matematika va statistika — tovushni eshitadigan mashina, tovushni yaratadigan mashina</title>
+<meta name="description" content="Sinusoida, desibel, kompleks sonlar, Furye, vektor, Bayes, normal taqsimot, avtokorrelyatsiya, Markov zanjiri, gradiyent tushish. Tovush bilan ishlaganda doim uchraydigan o‘nta matematika va statistika tushunchasini eshitib va harakatlantirib o‘rganasiz.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="0-dars · Tovush o‘qiydigan matematika va statistika">
+<meta property="og:description" content="O‘nta matematika va statistika tushunchasini tovushda eshitib, rasmda ko‘rib va qo‘lda harakatlantirib ko‘ring. Haru, Sia va Moa ovozlarini yaratishning birinchi qadami.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep00.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<!-- lab-kg:head -->
+<meta name="citation_title" content="0-dars · Tovush o‘qiydigan matematika va statistika — tovushni eshitadigan mashina, tovushni yaratadigan mashina">
+<meta name="dc.title" content="0-dars · Tovush o‘qiydigan matematika va statistika — tovushni eshitadigan mashina, tovushni yaratadigan mashina">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Ovozni eshituvchi mashina, ovoz yaratuvchi mashina — nutq × sun'iy intellekt">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Tovushni eshitadigan mashina, tovushni yaratadigan mashina</a> · 0-dars</div>
+  <h1>Tovush o‘qiydigan matematika va statistika</h1>
+  <p class="sub">Sinusoidadan gradiyent tushishgacha, tovush bilan ishlaganda doim uchraydigan o‘nta tushunchani eshitib va harakatlantirib o‘rganing.</p>
+  <p class="by">Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · M-Robo kompaniyasi rahbari · v0.1 (2026-12-18)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep00.webp" width="1600" height="900" alt="Doktor sinusoida va qo‘ng‘iroq shaklidagi taqsimotni chizmoqda; X1, X2 va X3 uch xil to‘lqin kartasini ushlab turibdi">
+</header>
+
+<section id="intro">
+  <div class="box key">
+    <h3>Birinchi marta kirganlar uchun — bu sahifa 3 qatorda</h3>
+    <ol class="three">
+      <li><b>Nima:</b> tovushni raqamlar bilan ishlaganda albatta uchraydigan o‘nta matematika va statistika tushunchasini avval formulalarsiz, tovush va rasm orqali tanishasiz.</li>
+      <li><b>Nega muhim:</b> ovozni tanish ham, ovoz sintez qilish ham aslida shu o‘nta tushunchaning birikmasidan iborat. Bu yerda bir marta tanishib olsangiz, 1–8 darslar ancha yengil bo‘ladi.</li>
+      <li><b>Amalda:</b> Haru, Sia va Moa ovozlarini yaratganda balandlik (sinusoida), baland-past (desibel), tembr (Furye, vektor) va nafas shovqini (normal taqsimot) to‘g‘ridan-to‘g‘ri boshqaruv tugmalari bo‘lib xizmat qiladi.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">Kod va formulalarni bilish shart emas. Tovushni quloqchin bilan eshitish eng yaxshi. Dastlab tovushni past qo‘ying.</p>
+    <details><summary>Bu sahifadagi ingliz qisqartmalari izohi</summary>
+      <p style="margin:0">Hz (gers, bir soniyada necha marta tebranadi) · dB (desibel, kattalikni logarifm bilan o‘lchash) · FFT (tez Furye almashtirishi) · DFT (diskret Furye almashtirishi, uzilgan raqamlar qatori uchun Furye) · F0 (asosiy chastota, ovoz balandligi) · PSD (quvvat spektral zichligi, chastotalar bo‘yicha kuch taqsimoti) · HMM (yashirin Markov modeli) · MFCC (mel chastota kepstral koeffitsientlari, tovushning qisqa raqamli xulosasi)</p>
+    </details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>Qahramonlar</h2>
+  <div class="cast">
+    <div class="who"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><b>Doktor</b> laboratoriya mas’uli. Bugun matematika o‘qituvchisi rolini ham o‘ynaydi.</div>
+    <div class="who"><img src="../../assets/chars/asst_smile.webp" alt="Haru"><b>Haru</b> yordamchi. Formula chiqsa, o‘quvchi o‘rniga savol beradi. Birinchi ovoz egasi.</div>
+    <div class="who"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><b>Sia</b> stajyor. Ikkinchi ovoz egasi.</div>
+    <div class="who"><img src="../../assets/chars/moa_smile.webp" alt="Moa"><b>Moa</b> stajyor. Uchinchi ovoz egasi.</div>
+    <div class="who"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><b>AbaBot</b> hisob-kitobda tez, lekin xulosani shoshilib chiqaradi. SI natijasi roli.</div>
+    <div class="who"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><b>Meva pashshasi</b> doim shubhalanadi va “buni bos-chi” deydi.</div>
+    <div class="who"><img src="../../assets/chars/x1_smile.webp" alt="X1"><b>X1</b> yangi oila a’zosi. Har darsda <b>eshitish</b> (tinglab tushunish) qismini tartiblaydi.</div>
+    <div class="who"><img src="../../assets/chars/x2_smile.webp" alt="X2"><b>X2</b> yangi oila a’zosi. Har darsda <b>nutq</b> (yaratib gapirish) qismini tartiblaydi.</div>
+    <div class="who"><img src="../../assets/chars/x3_smile.webp" alt="X3"><b>X3</b> yangi oila a’zosi. Tinglash va gapirish qanday bog‘lanishini bir qatorda birlashtiradi.</div>
+    <div class="who"><img src="../../assets/chars/teacher_smile.webp" alt="Rassom tanlovi"><b>Rassom ustoz</b> laboratoriyaning katta ustozi. 8-darsdagi ovoz ochilishida to‘rtinchi ovoz sifatida qo‘shiladi.</div>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Eshitish va nutqqa bo‘lib ko‘rish <span class="badge">Asos — eshitish va nutq uchun birgalikda ishlatiladigan vositalar</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Eshitish — tovushni tinglab tushunish</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> tovushni sinusoidalar yig‘indisi (Furye), desibel va taqsimot (normal taqsimot, Bayes) orqali <b>o‘qish</b> vositalarini tayyorlaydi. Keyingi darslardagi mashina quloqlari hammasi shu formulalar bilan eshitadi.</p></div></div>
+    <div class="side speak"><h4>Nutq — tovushni yaratib gapirish</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> bir xil sinusoidalarni <b>qo‘shib</b> tovush yaratadi va uch qahramon ovozining balandligini birinchi marta belgilaydi.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> o‘qiydigan matematika va yaratadigan matematika bir xil formula. Faqat yo‘nalish teskari.</p></div>
+</section>
+
+<section id="why">
+  <h2>Nega matematika va statistikadan boshlaymiz</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b> bu seriyaning oxirida Haru, Sia va Moa ovozlarini o‘zimiz yaratamiz. Lekin kompyuter uchun ovoz faqat raqamlar qatoridir.</p></div>
+    <div class="line"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p><b>Haru</b> raqamlar qatori? Mening ovozim ham shundaymi? Demak, matematikani yaxshi bilish kerakmi?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> hisoblashni kompyuter bir soniyada qiladi. Bizning vazifamiz — “bu raqam nimani anglatadi”ni bilish. Shuning uchun bugun formuladan oldin tovushni eshitamiz.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>Katta rasm — o‘nta tushuncha qayerda ishlatiladi</h2>
+  <p>Bu seriya uch bosqichda boradi. 1-bosqichda tovushni <b>tanib olamiz</b>, 2-bosqichda tovush xomashyosi bo‘lgan <b>shovqin</b>ni yasaymiz, 3-bosqichda tovushni <b>yaratamiz</b>. Chapdagi tushunchani bossangiz, u ishlatiladigan bosqich yorishadi, yana bossangiz o‘sha bosqichga o‘tasiz.</p>
+  <div class="panel">
+    <svg id="mapSvg" class="chart" viewBox="0 0 900 470" role="img" aria-label="Matematika va statistikaning o‘nta tushunchasi hamda 1-bosqich tanib olish, 2-bosqich shovqin, 3-bosqich yaratish bog‘lanish xaritasi"></svg>
+    <p class="note" id="mapNote" style="margin:8px 0 0">Tushuncha kartochkalarini bosib ko‘ring.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Bosqichlar mundarijasi">
+    <b>Bugungi bosqichlar</b>
+    <ol>
+      <li><a href="#s1">Sinusoida — tovush g‘ishti</a></li>
+      <li><a href="#s2">Logarifm va desibel — kattalik o‘lchagich</a></li>
+      <li><a href="#s3">Kompleks sonlar va Eyler formulasi — aylanuvchi strelka</a></li>
+      <li><a href="#s4">Furye almashtirishi — aralash tovushni ajratish</a></li>
+      <li><a href="#s5">Vektor va masofa — ovozning koordinatasi</a></li>
+      <li><a href="#s6">Shartli ehtimollik va Bayes — tushunishning hisobi</a></li>
+      <li><a href="#s7">Tekis va normal taqsimot — shovqin xomashyosi</a></li>
+      <li><a href="#s8">Avtokorrelyatsiya — takrorlanishni topadigan ko‘z</a></li>
+      <li><a href="#s9">Markov zanjiri — keyingi tovushni tanlash</a></li>
+      <li><a href="#s10">Maksimal ehtimollik va gradiyent tushish — xato qilib topish</a></li>
+    </ol>
+    <a href="#voice">→ Bugungi ovoz</a> · <a href="#links">→ ahnboat.xyz da ko‘proq o‘qish</a>
+  </nav>
+</section>
+
+<!-- ============ 단계 1 ============ -->
+<section class="step" id="s1">
+  <span class="badge tag">1-bosqich</span><span class="badge">Usul: sinusoidalarni qo‘shish</span><span class="badge">Qayerda ishlatiladi: 1-bosqich</span>
+  <h2>Sinusoida — tovush g‘ishti (davr, chastota, faza)</h2>
+  <p>Doktor so‘raydi: “Pianinodagi ‘la’ bilan Haruning aytgan ‘a’ bir xil balandlikda bo‘lsa ham, nega boshqacha eshitiladi?” Javob: tovush <b>bir nechta sinusoidaning yig‘indisi</b>dir. Qaysi sinusoidani qancha aralashtirganingiz tembrni belgilaydi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: haqiqiy tovush to‘lqini notekis bo‘lib, bir qarashda o‘qib bo‘lmaydi.</p>
+      <p>Yechim: eng silliq tebranish bo‘lgan sinusoidani g‘isht qilib olamiz va tovushni “qaysi g‘ishtdan qancha” deb tasvirlaymiz. Bitta sinusoidani uch raqam (chastota, amplituda, faza) bilan to‘liq yozish mumkin.</p>
+      <p><b>Oddiy qilib aytganda:</b> tovush bir vaqtning o‘zida bir nechta yelkanchini itarishga o‘xshaydi. Har bir yelkanchining tezligi va balandligi boshqacha.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">sin dan keyin qavs uzun ekan. Bir-bir tushuntirib bering!</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bo‘yicha: trigonometrik funksiya grafigi (davr va amplituda)</p>
+      <div class="eq">y(t) = A · sin(2π f t + φ)</div>
+      <table>
+        <tr><td>t</td><td>Vaqt (sekund). Hozir necha sekund o‘tganini bildiradi.</td></tr>
+        <tr><td>A</td><td>Amplituda. Yelkanchi qanchalik baland ko‘tarilishi = tovush kattaligi.</td></tr>
+        <tr><td>f</td><td>Chastota (Hz). Bir soniyada necha marta tebranish = tovush balandligi.</td></tr>
+        <tr><td>φ</td><td>“Fi” deb o‘qiladigan faza. Harakatni qancha oldinga surganingiz.</td></tr>
+        <tr><td>2π</td><td>To‘liq aylana (360°). Bir marta tebranish bir aylanaga teng degan ma’no.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlar bilan sinab ko‘ring:</b> A = 1, f = 440, φ = 0 bo‘lsa, t = 1/1760 soniyada (bir davrning 1/4 qismida) nima bo‘ladi?</p>
+        <p>2π × 440 × 1/1760 = 2π × 0.25 = π/2, va sin(π/2) = 1. Yelkanchi eng yuqori nuqtada turadi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Ha, demak f qancha katta bo‘lsa, yelkanchi o‘sha eng yuqori nuqtaga shuncha tez yetadi.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> gitara simini qisqaroq ushlasangiz, u tez tebranadi (f ortadi) va baland ovoz chiqadi.</div>
+    <div><b>Ovoz ishida</b> ovoz balandligini (F0) belgilash — eng past sinusoidaning f ni belgilash demakdir.</div>
+  </div>
+  <h3>Avval eshitib ko‘ring</h3>
+  <p>220 Hz, 440 Hz va 880 Hz chastotalari ikki barobardan oshib boradi. Musiqada bunga bir oktava deyiladi. Rasmdagi naqshlar ikki barobar zichlashishini kuzatib tinglang.</p>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep00/sine_220.wav" data-label="순음 220Hz (라3)"></div>
+    <div class="clip" data-src="../../audio/ep00/sine_440.wav" data-label="순음 440Hz (라4)"></div>
+    <div class="clip" data-src="../../audio/ep00/sine_880.wav" data-label="순음 880Hz (라5)"></div>
+    <div class="clip" data-src="../../audio/ep00/sum_220_440_880.wav" data-label="세 사인파의 합"></div>
+    <div class="clip" data-src="../../audio/ep00/chord_a_major.wav" data-label="라장조 화음"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> uchta sinusoidani qo‘shsak, qanday tovush chiqadi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> hisob tayyor! Uchtasini qo‘shdik, demak uchta tovush alohida-alohida eshitiladi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> rostmi? Chastotalarni 220·440·880 ga qo‘yib, “Yig‘indini ijro etish” ni bosib ko‘r. Akkord bilan solishtirib ko‘r.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Sinusoida sintezatori — uchta yelkanchini o‘zingiz itaring</h4>
+    <canvas id="synthCv" width="900" height="300" aria-label="Uchta sinusoida va ularning yig‘indisi to‘lqini"></canvas>
+    <div class="ctl" id="synthCtl"></div>
+    <div class="ctl">
+      <button id="synthPlay">Yig‘indini ijro etish</button>
+      <button id="synthStop">To‘xtatish</button>
+      <button id="synthAnim">Ustma-ust tushish jarayonini ko‘rish</button>
+      <button data-preset="oct">Garmonikalar (220·440·880)</button>
+      <button data-preset="chord">Akkord (220·277·330)</button>
+      <button data-preset="beat">Urish (220·223)</button>
+    </div>
+    <div class="out" id="synthOut"></div>
+  </div>
+  <p><b>Izoh.</b> Chastotalar butun karrali bo‘lsa (220·440·880), uchta sinusoida bir butunga qo‘shilib, “boyroq 220 Hz” bo‘lib eshitiladi. Bunday butun karrali tashkil etuvchilar <b>garmonikalar</b> deyiladi. Butun karrali bo‘lmasa (akkord), alohida eshitiladi; juda yaqin bo‘lsa (220·223), har soniyada 3 marta pulsatsiyalanadigan <b>urish</b> hosil bo‘ladi. AbaBot xulosasi yarim to‘g‘ri chiqdi.</p>
+  <p class="limit">Bu bosqichning chegarasi: haqiqiy ovozda sinusoidalar o‘nlab, ularning kattaligi esa doim o‘zgaradi. Shuning uchun 4-bosqichda “aralash tovushni teskari ajratish” usuli kerak bo‘ladi.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>y = np.sin(2*np.pi*440*t)   # 440 Hz bitta sinusoida
+y = s1 + 0.5*s2 + 0.25*s3    # turli amplitudali uchtasini qo‘shish</code></pre>
+    <p class="note" style="margin:0">Birinchi qator yuqoridagi formulaning o‘zi, ikkinchi qator “g‘ishtlarni belgilangan miqdorda qo‘shish” degani.</p>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Savol. Chastotani 440 Hz dan 880 Hz ga o‘zgartirsak, nima o‘zgaradi?</div>
+    <div class="opts"><button>Tovush ikki barobar kattalashadi</button><button>Tovush bir oktava balandlashadi</button><button>Faqat tembr o‘zgaradi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Chastota (f) balandlikni belgilaydi. Ikki barobar bo‘lsa, bir oktava balandlashadi. Kattalikni amplituda (A) belgilaydi.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 2 ============ -->
+<section class="step" id="s2">
+  <span class="badge tag">2-bosqich</span><span class="badge">Usul: logarifm bilan o‘lchash</span><span class="badge">Qayerda ishlatiladi: 1-bosqich</span>
+  <h2>Logarifm va desibel — kattalik o‘lchagich</h2>
+  <p>박사가 묻습니다. "속삭임과 비행기 소리는 힘이 100억 배쯤 차이 납니다. 이걸 한 눈금자에 어떻게 올릴까요?" 1단계가 높이를 다뤘다면, 이번에는 <b>크기</b>입니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: quloq tovush quvvati ikki barobar bo‘lganda ham “ikki barobar baland” demaydi. Har ko‘paytirilganda bir pog‘ona ko‘tarilganday his qiladi.</p>
+      <p>Yechim: “necha marta” ni “necha pog‘ona” ga aylantiradigan hisob — logarifm. Desibel (dB) — logarifm bilan o‘lchangan kattalik.</p>
+      <p><b>Oddiy qilib aytganda:</b> zinadan chiqayotganda necha qavat ekanini sanaganingizdek, tovush ham necha marta ortganini qavat bilan sanaydi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">log ko‘rsam boshim qotadi. Bu nima degani?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bo‘yicha: logarifm funksiyasi (10 ni necha marta ko‘paytirsak shu son chiqadi)</p>
+      <div class="eq">dB = 20 · log<sub>10</sub>(A / A<sub>0</sub>)</div>
+      <table>
+        <tr><td>A</td><td>Hozirgi tovush amplitudasi.</td></tr>
+        <tr><td>A<sub>0</sub></td><td>Asosiy amplituda. Raqamli tovushda odatda maksimum 1.</td></tr>
+        <tr><td>log<sub>10</sub></td><td>“10 ni necha marta ko‘paytirsak shu qiymat chiqadi?” degan savol.</td></tr>
+        <tr><td>20</td><td>Amplitudani quvvatga (kvadratga) aylantiruvchi 2 va desi (1/10 birlik) uchun 10 ko‘paytmasi.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlar bilan sinab ko‘ring:</b> amplitudani yarimga (A/A<sub>0</sub> = 0.5) kamaytirsak?</p>
+        <p>log<sub>10</sub>0.5 ≈ −0.301, unga 20 ko‘paytirilsa taxminan <b>−6.0 dB</b> chiqadi. Amplituda yarimga tushganda har safar 6 dB pasayadi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Ko‘paytirish ayirishga aylangani uchun o‘lchagich teng bo‘lib qolar ekan-da.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> telefon ovoz chizig‘ining bir bo‘lagi “necha marta ko‘proq”ga yaqin. Shuning uchun past bo‘limlarda ham farq yaxshi seziladi.</div>
+    <div><b>Ovoz ishida</b> 1-darsdagi logarifmik mel spektrogramma aynan shu logarifmni ishlatadi. Whisper ham, Tacotron ham tovushni shu o‘lchagich bilan ko‘radi.</div>
+  </div>
+  <div class="clips"><div class="clip" data-src="../../audio/ep00/db_steps_440.wav" data-label="440Hz를 0 → −6 → −12 → −18dB로"></div></div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> bu tovush amplitudasi har safar yarimga tushdi. Qaysi qadamda deyarli eshitilmay qoladi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> amplituda 0.125 bo‘lsa, boshlang‘ichning 8 dan biri! Deyarli eshitilmasligi kerak!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> quloq ko‘paytirish bilan emas, pog‘ona bilan eshitadi deysanmi? Pastdagi tugma bilan o‘zing kamaytirib ko‘r.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Amplituda tugmasi va desibel shkalasi</h4>
+    <canvas id="dbCv" width="900" height="260" aria-label="Amplituda va desibel orasidagi egri chiziq"></canvas>
+    <div class="ctl">
+      <label>Amplituda A <input type="range" id="dbA" min="0.001" max="1" step="0.001" value="0.5"><output id="dbAo"></output></label>
+      <button id="dbPlay">Shu kattalikda eshitish</button>
+    </div>
+    <div class="out" id="dbOut"></div>
+  </div>
+  <p><b>Izoh.</b> Amplituda 0.125 bo‘lsa −18 dB bo‘lib, kichik bo‘lsa-da aniq eshitiladi. Quloq sezadigan kattalik ko‘paytma emas, pog‘ona soni (logarifm)ga yaqin. Bu tajriba natijasini “bu raqam quloqqa shunday eshitiladi” degan izoh bilan yozish mumkin. <b>Amplituda yarimga tushsa, 6 dB past eshitiladi.</b></p>
+  <p class="limit">Bu bosqichning chegarasi: desibel faqat umumiy kattalikni aytadi. Qaysi balandlikdagi tovush kattaroq ekanini bilib bo‘lmaydi, shuning uchun chastotalar bo‘yicha ajratadigan 4-bosqich kerak.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>db = 20 * np.log10(np.abs(y).max())   # eng katta amplitudani dB ga</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Savol. Amplitudani 1/4 ga kamaytirsak, necha dB bo‘ladi?</div>
+    <div class="opts"><button>−4dB</button><button>−25dB</button><button>Taxminan −12 dB</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Yarimga ikki marta: −6 dB ikki marta, taxminan −12 dB. (20 × log₁₀0.25 ≈ −12.04)</template>
+  </div>
+</section>
+
+<!-- ============ 단계 3 ============ -->
+<section class="step" id="s3">
+  <span class="badge tag">3-bosqich</span><span class="badge">Usul: aylanuvchi strelka</span><span class="badge">Qayerda ishlatiladi: 1 va 3-bosqichlar</span>
+  <h2>Kompleks sonlar va Eyler formulasi — aylanuvchi strelka</h2>
+  <p>Doktor so‘raydi: “1-bosqichdagi faza φ — ‘harakatni qancha oldinga surgan’ edi. Uni hisoblash uchun qulayroq ushlash usuli yo‘qmi?” Javob: sinusoidani <b>aylana bo‘ylab aylanadigan strelkaning soyasi</b> sifatida ko‘rish.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: sinusoidani qo‘shish yoki kechiktirishda trigonometrik formulalar uzun bo‘lib ketadi.</p>
+      <p>Yechim: strelka uzunligi (kattalik) va burchagi (faza)ni bitta songa joylashtiradigan kompleks son ishlatiladi. Kechiktirish — “aylantirish”, kuchaytirish — “cho‘zish” bo‘ladi.</p>
+      <p><b>Oddiy qilib aytganda:</b> soat strelkasining uchini yon tomondan chiroq bilan yoritsangiz, devordagi soya sinusoidadek yuqoriga-pastga harakat qiladi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">i kvadrati −1 bo‘ladi deyishadi, bunday son haqiqatanmi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bo‘yicha: kompleks sonlar, trigonometriya va birlik aylana</p>
+      <div class="eq">e<sup>iθ</sup> = cos θ + i · sin θ</div>
+      <table>
+        <tr><td>θ</td><td>“Teta” deb o‘qiladigan burchak. Strelka qancha aylanganini bildiradi.</td></tr>
+        <tr><td>i</td><td>“Yon yo‘nalish”ni ko‘rsatuvchi belgi. Gorizontal o‘q — haqiqiy son, vertikal o‘q — i.</td></tr>
+        <tr><td>cos θ</td><td>Strelka uchining gorizontal o‘rni.</td></tr>
+        <tr><td>sin θ</td><td>Strelka uchining vertikal o‘rni = sinusoida.</td></tr>
+        <tr><td>e<sup>iθ</sup></td><td>Uzunligi 1, burchagi θ bo‘lgan strelkani bitta harf bilan yozish.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlar bilan sinab ko‘ring:</b> θ = π/2 (90°) bo‘lsa?</p>
+        <p>cos(π/2) = 0, sin(π/2) = 1, demak e<sup>iπ/2</sup> = 0 + i·1 = <b>i</b>. Strelka tik yuqoriga qaraydi. i — “90° burilgan yo‘nalish” degani.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">i g‘alati son emas ekan, “yon tomonga 90 gradus” degan yo‘nalish belgisi ekan-da.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> katta charxpalak (ferris) chiqqan bir kabinasining balandligini vaqt bo‘yicha chizsangiz, sinusoida hosil bo‘ladi.</div>
+    <div><b>Ovoz ishida</b> 4-bosqich Furye almashtirishining natijasi shu strelkalar. 3-bosqichdagi Griffin-Lim esa tashlab yuborilgan strelka burchaklarini (fazani) qayta tiklash hisobidir.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> strelka ikki barobar tez aylansa, soyasi qanday bo‘ladi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> soya ikki barobar kattalashadi! Tez aylangani uchun-ku!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> tezlik bilan uzunlik boshqa tugmalar ekan. Ularni alohida-alohida harakatlantirib ko‘r.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Aylanuvchi strelka va uning soyasi</h4>
+    <canvas id="phCv" width="900" height="300" aria-label="Aylana bo‘ylab aylanadigan strelka va uning vertikal soyasi chizadigan sinusoida animatsiyasi"></canvas>
+    <div class="ctl">
+      <label>Aylanish tezligi <input type="range" id="phF" min="0.25" max="3" step="0.25" value="1"><output id="phFo"></output></label>
+      <label>Strelka uzunligi <input type="range" id="phA" min="0.2" max="1" step="0.05" value="0.8"><output id="phAo"></output></label>
+      <label>Boshlang‘ich burchak φ <input type="range" id="phP" min="0" max="360" step="15" value="0"><output id="phPo"></output></label>
+      <button id="phRun">To‘xtatish</button>
+    </div>
+  </div>
+  <p><b>Izoh.</b> Tezlikni ikki barobar qilsak, soya to‘lqinlari ikki barobar zichlashadi (chastota), uzunlikni o‘zgartirsak to‘lqin balandligi (amplituda) o‘zgaradi. Boshlang‘ich burchakni 90° qilsak, to‘lqin 1/4 davr oldinga suriladi (faza). Bitta strelka sinusoidaning uchta raqamini birga ushlab turadi.</p>
+  <p class="limit">Bu bosqichning chegarasi: bitta strelka bitta sinusoida. Aralash tovushdan strelkalarni ajratib olish usuli keyingi bosqichda.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>z = A * np.exp(1j * (2*np.pi*f*t + phi))   # aylanuvchi strelka
+y = z.imag                                   # vertikal soya = sinusoida</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Savol. Strelkaning “burchagi” sinusoidaning qaysi xususiyatiga to‘g‘ri keladi?</div>
+    <div class="opts"><button>Faza (boshlanish nuqtasi)</button><button>Amplituda (kattalik)</button><button>Namuna olish chastotasi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Burchak — faza. Uzunlik — amplituda, aylanish tezligi — chastota.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 4 ============ -->
+<section class="step" id="s4">
+  <span class="badge tag">4-bosqich</span><span class="badge">Usul: Furye almashtirishi</span><span class="badge">Qayerda ishlatiladi: 1-bosqich</span>
+  <h2>Furye almashtirishi — aralash tovushni ajratish</h2>
+  <p>Doktor so‘raydi: “Sharbatni ichib, qaysi meva solinganini topa olasizmi?” 1-bosqichda sinusoidalarni <b>qo‘shgan</b>edik, endi aralash tovushdan sinusoidalarni <b>ajratib olamiz</b>. Bu barcha tovushni tanib olishning birinchi qadami.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: faqat to‘lqinni qarasak, qaysi balandlikdagi tovush qancha aralashganini bilib bo‘lmaydi (2-bosqichning chegarasi).</p>
+      <p>Yechim: har bir nomzod chastota uchun “shu chastotali strelka bilan qanchalik mos tushadi”ni o‘lchab ball beramiz. Mos tushgan chastota katta ball oladi.</p>
+      <p><b>Oddiy qilib aytganda:</b> bir-biridan turli tezlikdagi metronomlarni ketma-ket yoqib, ovozga aynan mos keladiganini topish.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Σ (sigma) ichida e va i ham bir vaqtda chiqyapti!</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bo‘yicha: sonlar ketma-ketligi yig‘indisi Σ, 3-bosqichdagi aylanuvchi strelka</p>
+      <div class="eq">X[k] = Σ<sub>n</sub> x[n] · e<sup>−i2πkn/N</sup></div>
+      <table>
+        <tr><td>x[n]</td><td>Tovushni o‘lchagan n-chi son.</td></tr>
+        <tr><td>N</td><td>O‘lchangan sonlar soni.</td></tr>
+        <tr><td>k</td><td>Nomzod chastota raqami. “N ta o‘lchov davomida k marta aylanadigan strelka”.</td></tr>
+        <tr><td>e<sup>−i2πkn/N</sup></td><td>k-nomzod strelkaning n-chi lahzadagi yo‘nalishi.</td></tr>
+        <tr><td>Σ</td><td>“Sigma”. Ko‘paytmalarni hammasini qo‘shing degan belgi.</td></tr>
+        <tr><td>|X[k]|</td><td>Natija strelkasining uzunligi = k-chastota qancha aralashganligi.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlar bilan sinab ko‘ring:</b> x = [1, 0, −1, 0] (N = 4, 4 ta katakda bir marta aylanadigan tovush) va k = 1 bo‘lsa?</p>
+        <p>k = 1 strelkaning yo‘nalishi: 1, −i, −1, i. Ko‘paytirib qo‘shsak: 1·1 + 0 + (−1)(−1) + 0 = <b>2</b>. k = 0 bo‘lsa: 1 + 0 − 1 + 0 = <b>0</b>. Demak, faqat bir marta aylanadigan tashkil etuvchi bor.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Mos kelganda bir tomonga to‘planib boradi, mos kelmasa bir-birini o‘chiradi ekan-da.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> musiqa ilovasining ekvalayzer ustunlari — aynan Furye almashtirishining natijasi.</div>
+    <div><b>Ovoz ishida</b> tovushning qisqa bo‘laklarida Furye almashtirishini bajarib, ularni ketma-ket qo‘ysangiz spektrogramma hosil bo‘ladi (1-dars). FFT — bu hisobni tez bajaradigan usul.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> 1-bosqichdagi sintezatorning tovushini Furye almashtirishidan o‘tkazsak, nechta ustun chiqadi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> to‘lqin shunchalik murakkab, ustunlar ham o‘nlab bo‘ladi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> materiallar uch edi-ku. Pastdagi tugma bilan o‘zgartirib, sanab ko‘r.</p></div>
+  </div>
+  <div class="panel">
+    <h4>To‘lqin (yuqorida) va spektr (pastda) — 1-bosqich sintezatori bilan bog‘langan</h4>
+    <canvas id="specCv" width="900" height="340" aria-label="Sintezator tovushining to‘lqini va Furye ustunli diagrammasi"></canvas>
+    <div class="ctl">
+      <button data-preset="oct">Garmonikalar (220·440·880)</button>
+      <button data-preset="chord">Akkord (220·277·330)</button>
+      <button data-preset="beat">Urish (220·223)</button>
+      <button id="specNoise">Shovqin aralashtirish</button>
+      <button id="specPlay">Tinglash</button>
+    </div>
+    <div class="out" id="specOut"></div>
+  </div>
+  <p><b>Izoh.</b> Murakkab ko‘rinadigan to‘lqin ham faqat uchta ustunga ega. Ustunlar sonini to‘lqinning shakli emas, materiallarning soni belgilaydi. Urish (220·223 Hz)da ikkita ustun deyarli yonma-yon turadi; bunday yaqin ikki tovushni ajratish uchun uzoqroq tinglash kerak bo‘ladi. Bu almashinuv 1-darsdagi “oyna uzunligi” tajribasiga olib keladi.</p>
+  <p class="limit">Bu bosqichning chegarasi: Furye almashtirishi “nima aralashgan”ni aytadi, lekin “bu kimning ovozi”ni aytmaydi. Solishtirish uchun raqamlar to‘plami orasidagi masofa kerak bo‘ladi (5-bosqich).</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>X = np.fft.rfft(y)            # tez Furye almashtirishi
+mag = np.abs(X)               # strelka uzunligi = aralashgan miqdor</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Savol. Spektrda uchta ustun chiqdi. Bu nimani anglatadi?</div>
+    <div class="opts"><button>Tovush uch soniya davom etadi</button><button>Uchta sinusoida aralashgan</button><button>Tovush kattaligi uchga teng</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Har bir ustun bitta sinusoida. Gorizontal o‘rni — chastota, balandligi — aralashgan miqdor.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 5 ============ -->
+<section class="step" id="s5">
+  <span class="badge tag">5-bosqich</span><span class="badge">Usul: masofani o‘lchash</span><span class="badge">Qayerda ishlatiladi: 1 va 3-bosqichlar</span>
+  <h2>Vektor va masofa — ovozning koordinatasi</h2>
+  <p>Doktor so‘raydi: “Bitta yozuvni eshittirib ‘bu Haruning ovozi’ deb aniqlash uchun nimani solishtirish kerak?” Tovushni bir nechta raqam (vektor) bilan xulosalasak, ovozlar orasidagi <b>masofa</b>ni o‘lchash mumkin.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: bir kishining ovozi ham har safar boshqa to‘lqin bo‘ladi. To‘lqinlarni bevosita solishtirsak, deyarli har doim “farq bor” chiqadi.</p>
+      <p>Yechim: balandlik (F0), yorqinlik kabi xususiyat raqamlari bilan xulosalab, koordinata tekisligidagi nuqta hosil qilamiz va eng yaqin nuqtani topamiz.</p>
+      <p><b>Oddiy qilib aytganda:</b> xaritada o‘zingizga eng yaqin metro bekatini topish kabi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Vektor so‘zi qiyin. Bu strelkami yoki raqammi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bo‘yicha: Pifagor teoremasi (ikki nuqta orasidagi masofa)</p>
+      <div class="eq">d = √((x₁ − x₂)² + (y₁ − y₂)²)</div>
+      <table>
+        <tr><td>(x, y)</td><td>Vektor. Tartibli raqamlar to‘plami = xaritadagi nuqta.</td></tr>
+        <tr><td>x₁ − x₂</td><td>Gorizontal farq.</td></tr>
+        <tr><td>²</td><td>Kvadrat. Manfiy ishorani yo‘qotadi va katta farqni yanada kattalashtiradi.</td></tr>
+        <tr><td>√</td><td>Kvadrat ildiz. Kvadratga ko‘tarilgan birlikni qaytaradi.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlar bilan sinab ko‘ring:</b> (0, 0) va (3, 4) nuqtalar orasidagi masofa?</p>
+        <p>√(3² + 4²) = √(9 + 16) = √25 = <b>5</b>. To‘g‘ri burchakli uchburchakning gipotenuzasi bilan bir xil.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Vektor — raqamlar to‘plami ekan, uni nuqta qilib belgilasak masofani o‘lchash mumkin ekan-da.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> do‘kondagi “o‘xshash mahsulotlar” — mahsulotni raqamlar to‘plamiga aylantirib, eng yaqinini tanlash natijasi.</div>
+    <div><b>Ovoz ishida</b> 1-bosqichdagi MFCC 13 ta vektor, 7-darsdagi spiker embedding esa yuzlab o‘lchamli vektor. Masofa hisobi bir xil.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> xaritaga noma’lum ovozni qo‘ydik. Kim bilan eng yaqin?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> masofa hisobi tayyor! Balandlik raqami yaqin bo‘lsa, albatta bir kishi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> gorizontal — Hz, vertikal — yorqinlik. Birliklar boshqacha, to‘g‘ridan-to‘g‘ri qo‘shsak bo‘ladimi? “Shkalani tekislash”ni yoqib, o‘chirib ko‘r.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Ovoz xaritasi — bo‘sh joyni bosib, noma’lum ovozni qo‘ying</h4>
+    <canvas id="vecCv" width="900" height="380" aria-label="Balandlik va yorqinlik ikki o‘qidagi Haru, Sia, Moa nuqtalari va noma’lum ovoz nuqtasi"></canvas>
+    <div class="ctl">
+      <button id="vecScale">Shkalani tekislash: o‘chiq</button>
+      <span class="note">Gorizontal: balandlik F0(Hz) · Vertikal: yorqinlik (yuqori garmonikalar qanchalik tirik, 0~1)</span>
+    </div>
+    <div class="out" id="vecOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>SI hukmi burchagi — AbaBot javobiga ishonsa bo‘ladimi?</h4>
+    <p style="margin:0">AbaBot shkalani tekislamasdan masofani o‘lchadi. Gorizontal o‘qda bir necha o‘n Hz farq bor, vertikal o‘qda esa 0.1–0.3 farq bor, shuning uchun masofa deyarli <b>faqat balandlik</b> bilan belgilanadi. Shkalani tekislash (har bir o‘qni “odatdagi tarqalish”ga bo‘lish)ni yoqsangiz, yorqinlik ham o‘z ulushini qo‘shadi. SI “eng yaqin ovoz” degan javobni berganda, avval <b>har bir o‘qning birligi bir xilmi</b> deb so‘rang.</p>
+  </div>
+  <p><b>Izoh.</b> Shkalani tekislasangiz, bir xil nuqtalar bo‘lsa ham eng yaqin qahramon o‘zgarib qolishi mumkin. Masofa hisobida natijani hisoblash emas, <b>nimani, qaysi birlikda o‘lchaganingiz</b> belgilaydi. Bu yerda nuqta joyi tushuntirish uchun soddalashtirilgan.</p>
+  <p class="limit">Bu bosqichning chegarasi: masofa faqat “yaqin”ni aytadi, “qanchalik ishonch bilan” ni aytmaydi. Ishonchni raqam bilan ifodalash uchun ehtimollik kerak bo‘ladi (6-bosqich).</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>d = np.linalg.norm(a - b)          # ikki vektor orasidagi masofa
+z = (x - x.mean()) / x.std()       # shkalani tekislash (standartlashtirish)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Savol. O‘qlarning birliklari har xil bo‘lsa, masofani o‘lchashdan oldin nima qilish kerak?</div>
+    <div class="opts"><button>To‘g‘ridan-to‘g‘ri o‘lchash</button><button>Katta o‘qni o‘chirish</button><button>Har bir o‘qning shkalasini tekislash (standartlashtirish)</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Har bir o‘qdan o‘rtacha ayirib, tarqalish darajasiga bo‘lsak, barcha o‘qlar masofaga bir xil og‘irlik bilan kiradi.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 6 ============ -->
+<section class="step" id="s6">
+  <span class="badge tag">6-bosqich</span><span class="badge">Usul: Bayes teoremasi</span><span class="badge">Qayerda ishlatiladi: 1-bosqich</span>
+  <h2>Shartli ehtimollik va Bayes teoremasi — tushunishning hisobi</h2>
+  <p>Doktor so‘raydi: “‘s’ tovushi shamol chiqqandek shovqin naqshini beradi. Demak, shovqin naqshini ko‘rsak, bu ‘s’ bo‘ladimi?” Nutqni tanish — <b>“bu tovush eshitilganda qaysi so‘z bo‘lish ehtimoli eng katta”</b>ni hisoblashdir.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: bizda ma’lum bo‘lgan narsa — “s bo‘lsa, shovqin naqshi chiqish ehtimoli”, lekin bizga kerak bo‘lgani teskari: “shovqin naqshi bo‘lsa, s bo‘lish ehtimoli”.</p>
+      <p>Yechim: Bayes teoremasi yo‘nalishni teskari qiladi. Bunda “s asli qanchalik tez-tez uchraydi (oldindan ehtimollik)” ham albatta hisobga olinadi.</p>
+      <p><b>Oddiy qilib aytganda:</b> yong‘in signali chalindi, lekin bu har doim olov bo‘lmaydi. Olov kamdan-kam, tost kuyishi esa tez-tez uchraydi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">P(A|B) dagi vertikal chiziq nima? Bo‘lishmi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bo‘yicha: shartli ehtimollik</p>
+      <div class="eq">P(s | shovqin) = P(shovqin | s) · P(s) / P(shovqin)</div>
+      <table>
+        <tr><td>P(s)</td><td>Oldindan ehtimollik. Tovush bo‘laklari orasida asli s ning ulushi.</td></tr>
+        <tr><td>P(shovqin | s)</td><td>“s bo‘lganda shovqin naqshi chiqish ehtimoli”. Vertikal chiziq — “…bo‘lganda”.</td></tr>
+        <tr><td>P(shovqin)</td><td>Qanday bo‘lmasin, shovqin naqshi chiqishining umumiy ehtimoli.</td></tr>
+        <tr><td>P(s | shovqin)</td><td>Orqa (keyingi) ehtimollik. Shovqin naqshini ko‘rganda s bo‘lish ehtimoli.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlar bilan sinab ko‘ring:</b> P(s) = 0.1, P(shovqin|s) = 0.9, s bo‘lmaganda shovqin naqshi chiqish ehtimoli = 0.2.</p>
+        <p>P(shovqin) = 0.9 × 0.1 + 0.2 × 0.9 = 0.09 + 0.18 = 0.27.</p>
+        <p>P(s|shovqin) = 0.09 / 0.27 ≈ <b>0.33</b>. Shovqin naqshini ko‘rsak ham, s bo‘lish ehtimoli uchdan bir.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">s asli kam uchraydi, shuning uchun faqat naqshga qarab ishonib bo‘lmas ekan-da.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> spam filtri “bu so‘z bo‘lganda spam bo‘lish ehtimoli”ni Bayes teoremasi bilan hisoblaydi.</div>
+    <div><b>Ovoz ishida</b> 2-darsdagi HMM tanuvchisi shu hisobni butun gapga kengaytirgan. “Eng ehtimolli gapni topish” — tanish jarayonining o‘zi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> shovqin naqshi chiqdi. s bo‘lish ehtimoli qancha?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> s bo‘lsa, 90% shovqin naqshi! Demak, 90% s!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Drosofila</b>yo'nalish teskari-ku. 1000 ta ovoz bo'lagi bilan o'zing sanab ko'r.</p></div>
+  </div>
+  <div class="panel">
+    <h4>1000 ta ovoz bo'lagi bilan sanab ko'riladigan Bayes</h4>
+    <canvas id="bayesCv" width="900" height="250" aria-label="1000 ta tovush boʻlagʻini ʼs va qolganlarga, shovqin naqshi bor-yoʻqligiga qarab boʻlgan rasm"></canvas>
+    <div class="ctl">
+      <label>Asl ʼs ulushi <input type="range" id="bP" min="0.01" max="0.5" step="0.01" value="0.1"><output id="bPo"></output></label>
+      <label>ʼs boʻlganda shovqin naqshi <input type="range" id="bS" min="0.5" max="1" step="0.01" value="0.9"><output id="bSo"></output></label>
+      <label>ʼs boʻlmaganda shovqin naqshi <input type="range" id="bF" min="0" max="0.5" step="0.01" value="0.2"><output id="bFo"></output></label>
+    </div>
+    <div class="out" id="bayesOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI hukm burchagi — "90%" qayerdan chiqdi</h4>
+    <p style="margin:0">AbaBot "ʼs boʻlganda shovqin naqshi boʻlish ehtimoli"ni "shovqin naqshi boʻlganda ʼs boʻlish ehtimoli"ga aylantirib aytdi. AI bergan ehtimolga qaraganda har doim <b>"qaysi shart boʻlganda ehtimol?"</b> va <b>"asli qanchalik tez-tez uchraydi?"</b> deb soʻrang. 'h' tovushi, nafas va shamol ovozi ham shovqin naqshi beradi.</p>
+  </div>
+  <p><b>Yechim.</b> Shovqin shakli chiqqan 270 boʻlakdan faqat 90 tasi „s“ ga tegishli, ya’ni taxminan 33%. Asl ulushni 0.3 ga koʻtarsak, taxminan 66% ga sakraydi. Dalil bir xil boʻlsa ham, <b>oldindan ehtimollik</b>ka qarab xulosa katta oʻzgaradi.</p>
+  <p class="limit">Bu bosqichning chegarasi: haqiqiy tovushda "shovqin naqshi" ha/yo'q emas, uzluksiz raqamdir. Uzluksiz qiymat ehtimolini hisoblash uchun taqsimot kerak (7-bosqich).</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>post = sens*prior / (sens*prior + fa*(1-prior))   # Bayes teoremasi</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Tekshiruv savoli. Boshqa shartlar oʻsha boʻlsa-yu ʼs asli kamroq uchrasa, shovqin naqshini koʻrganda ʼs boʻlish ehtimoli qancha?</div>
+    <div class="opts"><button>Kamayadi</button><button>Ortadi</button><button>O'zgarmaydi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Oldindan ehtimol kamaysa, keyingi ehtimol ham kamayadi. Yuqoridagi tugmalar bilan tekshirib ko'ring.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 7 ============ -->
+<section class="step" id="s7">
+  <span class="badge tag">7-bosqich</span><span class="badge">usul: tasodifiy sonlar</span><span class="badge">qayerda ishlatiladi: 2-pardа</span>
+  <h2>Tekis va normal taqsimot, matematik kutilma va dispersiya — shovqinning materiali</h2>
+  <p>Doktor soraydi: "'Shsh—' degan tovushni kompyuterda yasash uchun nima kerak?" Javob: <b>tasodifiy tanlangan raqamlar (tasodifiy sonlar)</b>. Ularni tovushga aylantirsak oq shovqin chiqadi va nafas, shivirlash, 'ʼs' tovushining asosi boʻladi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: 6-bosqich ehtimoli faqat ha/yo'q bilan ishlagan. Shovqin uzluksiz qiymat, shuning uchun "qiymat qanchalik tez-tez chiqadi"ni chizish kerak.</p>
+      <p>Yechim: qiymat qanday taqsimlanishini taqsimot bilan chizamiz. 0 dan 1 gacha teng chiqsa tekis taqsimot, o'rtasi qo'ng'iroq shaklida bo'lsa normal taqsimot. Box-Muller usuli ikkita tekis tasodifiy sonni ikkita normal tasodifiy songa aylantiradi.</p>
+      <p><b>Oddiy qilib aytsak:</b> bitta zar tekis taqsimot beradi, bir nechta zarni tashlab yig'sangiz qo'ng'iroq shakliga yaqinlashadi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Matematik kutilma o'rtacha bilan bir narsami?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: taqsimotning o'rtachasi va dispersiyasi</p>
+      <div class="eq">E[X] = o'rtacha,&nbsp;&nbsp; Var[X] = E[(X − E[X])²]</div>
+      <table>
+        <tr><td>E[X]</td><td>Matematik kutilma. Juda ko'p olinganda o'rtacha.</td></tr>
+        <tr><td>Var[X]</td><td>Dispersiya. O'rtachadan qanchalik tarqalgan (masofa kvadratining o'rtachasi).</td></tr>
+        <tr><td>σ</td><td>"Sigma". Dispersiyaning kvadrat ildizi = standart og'ish.</td></tr>
+        <tr><td>U</td><td>0 dan 1 gacha tekis tasodifiy son.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta bajarib ko'ring</b> 2, 4, 6 qiymatlarining o'rtachasi va dispersiyasi?</p>
+        <p>O'rtacha = (2 + 4 + 6) / 3 = 4. Dispersiya = ((2−4)² + 0² + (6−4)²) / 3 = 8 / 3 ≈ <b>2.67</b>.</p>
+        <p>0 dan 1 gacha tekis tasodifiy son o'rtachasi 0.5, dispersiyasi 1/12 ≈ 0.083. Quyidagi tajribadagi sonlar bilan solishtiring.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">O'rtacha markazda, dispersiya tarqalishda ekan. Tovush tilida dispersiya shovqin kuchi bo'ladi-da.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> bo'y yoki imtihon ballari odatda qo'ng'iroq shaklida tarqaladi. Ko'p kichik tasodif yig'ilsa qo'ng'iroq shakli hosil bo'ladi.</div>
+    <div><b>Ovoz ishida</b> 5-darsda Box-Muller bilan oq shovqin yasaladi, 8-darsdagi DiffWave esa normal shovqindan ovozni shakllantiradi.</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep00/noise_uniform.wav" data-label="균등 난수 잡음"></div>
+    <div class="clip" data-src="../../audio/ep00/noise_gauss.wav" data-label="정규 난수 잡음 (Box-Muller)"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>tekis shovqin va normal shovqinni quloq bilan ajratish mumkinmi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>taqsimot shakli butunlay boshqa, demak tovushi ham butunlay boshqa bo'ladi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Drosofila</b>eshitib ko'r, ikkalasi ham "Shh—". Shakli ustunli diagrammada, tovushini quloq bilan alohida tekshir.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Tasodifiy son chiqaruvchi mashina — ustunli diagramma qanday to'planishi</h4>
+    <canvas id="histCv" width="900" height="280" aria-label="Olingan tasodifiy sonlarning ustunli diagrammasi"></canvas>
+    <div class="ctl">
+      <button data-dist="uni" class="on">Tekis tasodifiy son</button>
+      <button data-dist="sum">12 ta tekis tasodifiy sonning yig'indisi</button>
+      <button data-dist="bm">Box-Muller normal tasodifiy son</button>
+      <button id="histRun">2000 ta olish</button>
+      <button id="histPlay">Olingan sonlarni tovush qilish</button>
+    </div>
+    <div class="out" id="histOut"></div>
+  </div>
+  <p><b>Izoh.</b> Tekis tasodifiy sonlarda ustunlar tekis, 12 tasini qo'shsangiz yoki Box-Muller bilan o'zgartirsangiz qo'ng'iroq shakli hosil bo'ladi. Lekin tovush qilib eshitsangiz ikkalasi ham o'xshash "Shh—". Quloq qiymat taqsimotiga emas, <b>chastotalar bo'yicha kuch teng-tengmi</b>ga sezgir. Bu xususiyat keyingi bosqichdagi avtokorrelyatsiya bilan bog'liq.</p>
+  <p class="limit">Bu bosqichning chegarasi: taqsimot har bir qiymat qanday tarqalishini aytadi, qo'shni qiymatlar bir-biriga o'xshashmi-yo'qmi esa aytmaydi.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>r = np.sqrt(-2*np.log(u1)); z = r*np.cos(2*np.pi*u2)   # Box-Muller
+x.mean(), x.var()                                     # matematik kutilma va dispersiyani baholash</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Tekshiruv savoli. Dispersiya ortsa, shovqin tovushi qanday bo'ladi?</div>
+    <div class="opts"><button>Balandroq bo'ladi</button><button>Kattaroq bo'ladi (kuchayadi)</button><button>Yo'qoladi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Dispersiya — tarqalish, ya'ni amplituda kattaligi. Dispersiya katta bo'lsa shovqin kuchayadi. Balandlik bilan bog'liq emas.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 8 ============ -->
+<section class="step" id="s8">
+  <span class="badge tag">8-bosqich</span><span class="badge">usul: o'zini o'ziga solishtirish</span><span class="badge">qayerda ishlatiladi: 2-parda, 2-dars F0 topish</span>
+  <h2>Avtokorrelyatsiya va quvvat spektral zichligi — takrorlanishni topadigan ko'z</h2>
+  <p>Doktor so'raydi: "'a' unlisida takrorlanuvchi naqsh bor, 's' unda yo'q. Takrorlanish borligini raqamda qanday bilamiz?" Signalni biroz siljitib <b>o'z-o'ziga ustma-ust qo'yib ko'rish</b> usuli avtokorrelyatsiyadir.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: 7-bosqich taqsimoti qo'shni qiymatlar bir-biriga o'xshashmi-yo'qmi aytmaydi.</p>
+      <p>Yechim: signalni k qadam siljitib, asl signal bilan ko'paytirib yig'amiz. Takrorlanish davriga siljitsak, yana to'g'ri tushib katta qiymat chiqadi. Bu davr ovoz balandligi (F0).</p>
+      <p><b>Oddiy qilib aytsak:</b> ikki qog'oz devor qog'ozini ustma-ust surib ko'rsangiz, naqshlar to'g'ri tushadigan joy bor. Shu oraliq naqshning takrorlanish davri.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">O'ziga o'zini solishtirish nimani anglatadi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: qatorlar yig'indisi, ikki qator ko'paytmasining yig'indisi</p>
+      <div class="eq">r[k] = Σ<sub>n</sub> x[n] · x[n + k]</div>
+      <table>
+        <tr><td>k</td><td>qadamlar soni (vaqt kechikishi).</td></tr>
+        <tr><td>x[n]·x[n+k]</td><td>Hozirgi qiymat bilan k qadam keyingi qiymatning ko'paytmasi. Ishorasi bir xil bo'lsa +.</td></tr>
+        <tr><td>r[k]</td><td>k qadam siljitganda qanchalik o'xshash.</td></tr>
+        <tr><td>PSD</td><td>r[k] ning Furye almashtirishi = chastotalar bo'yicha kuch. Ikkisi juft.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta bajarib ko'ring</b> x = [1, −1, 1, −1] da r[0] va r[1] qancha?</p>
+        <p>r[0] = 1+1+1+1 = 4. r[1] = (1)(−1) + (−1)(1) + (1)(−1) = <b>−3</b>. Bir qadam siljitsak teskari bo'ladi, ikki qadamda yana to'g'ri tushadi. Davr 2 qadam.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Qayta katta mos tushadigan joygacha bo'lgan qadamlar soni davr ekan-da!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> yurak urishini o'lchaydigan asbob puls oralig'ini shu tarzda topadi.</div>
+    <div><b>Ovoz ishida</b> 2-darsda avtokorrelyatsiya bilan Doktor, yordamchi va Moaning F0 topiladi, 5-darsda oq, pushti, jigarrang shovqin PSD qiyaligi bilan ajratiladi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>oq shovqinni bir qadam siljitsak, qanchalik o'xshash bo'ladi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>bir qadamda deyarli o'sha-o'sha, demak 99% o'xshash!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Drosofila</b>oq shovqin har safar yangi tanlangan sonlar. Pastda signalni o'zgartirib ko'r.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Signal (yuqorida) va avtokorrelyatsiya (pastda)</h4>
+    <canvas id="acCv" width="900" height="340" aria-label="Signal to'lqini va uning avtokorrelyatsiya grafigi"></canvas>
+    <div class="ctl">
+      <button data-ac="sine" class="on">Sinusoida 220Hz</button>
+      <button data-ac="voice">Garmonikali ovoz 220Hz</button>
+      <button data-ac="noise">Oq shovqin</button>
+      <button data-ac="mix">Ovoz + shovqin</button>
+    </div>
+    <div class="out" id="acOut"></div>
+  </div>
+  <p><b>Izoh.</b> Sinusoida va garmonikali ovozda cho'qqilar taxminan 4.5 ms (1/220 soniya) da qayta chiqadi. Oq shovqinda 0-qadamda katta, 1 qadam siljitsangiz ham deyarli 0. Bu qo'shnilari bir-biriga o'xshamasligini va "barcha chastotalarda kuch teng (PSD tekis)" degani. Shovqin aralashsa ham cho'qqi qoladi, shovqinli joyda ham balandlikni topish mumkin.</p>
+  <p class="limit">Bu bosqichning chegarasi: avtokorrelyatsiya takrorlanishni topadi, lekin keyin qanday tovush kelishini aytmaydi. Ketma-ketlikni ishlaydigan vosita 9-bosqichda.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>r = np.correlate(x, x, mode="full")[len(x)-1:]   # avtokorrelyatsiya
+f0 = sr / (r[40:].argmax() + 40)                # birinchi cho'qqi bilan balandlikni baholash</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Tekshiruv savoli. Avtokorrelyatsiya cho'qqisi har 5 ms da chiqdi. Bu tovushning balandligi qancha?</div>
+    <div class="opts"><button>5Hz</button><button>50Hz</button><button>200Hz</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Davr 0.005 soniyaning teskarisi, 1 / 0.005 = 200Hz.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 9 ============ -->
+<section class="step" id="s9">
+  <span class="badge tag">9-bosqich</span><span class="badge">usul: holatlarni almashtirish</span><span class="badge">qayerda ishlatiladi: 1-parda, 3-parda</span>
+  <h2>Markov zanjiri — keyingi tovushni tanlash</h2>
+  <p>Doktor so'raydi: "Nutqda sukut(pauza)dan keyin ko'pincha nima keladi?" Nutq sukut, unli va undosh holatlari <b>tartibli ravishda almashinib</b> boradigan oqimdir. Faqat hozirgi holatga qarab keyingi holat ehtimolini belgilaydigan model Markov zanjiridir.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: 8-bosqichgacha faqat bir lahzalik tovushga qaradik. Nutqda tartib bor: oldingi tovush keyingisini cheklaydi.</p>
+      <p>Yechim: "hozir unli bo'lsa, keyingisi unli 70%, undosh 20%, sukut 10%" kabi bitta jadval (o'tish ehtimoli) bilan tartibni boshqaramiz. Faqat oldingi holatni ko'rishni taxmin qilamiz, shuning uchun hisob oson.</p>
+      <p><b>Oddiy qilib aytsak:</b> bugungi ob-havoga qarab ertangi ob-havoni taxmin qilish kabi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">s pastida t, t+1, t−1 yozilgani chalkashtiradi.</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: rekurrent formula, mustaqil sinovlar va ehtimollar ko'paytmasi</p>
+      <div class="eq">P(s<sub>t+1</sub> | s<sub>t</sub>, s<sub>t−1</sub>, …) = P(s<sub>t+1</sub> | s<sub>t</sub>)</div>
+      <table>
+        <tr><td>s<sub>t</sub></td><td>t-lahzadagi holat (sukut, unli, undosh).</td></tr>
+        <tr><td>s<sub>t+1</sub></td><td>Keyingi lahzadagi holat.</td></tr>
+        <tr><td>= o'ngda</td><td>"Uzoq o'tmishni unutib, faqat hozirgini ko'rish mumkin" degan taxmin.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta bajarib ko'ring</b> Hozir unli. Unli→unli 0.7, unli→undosh 0.2 bo'lsa, "unli, unli, undosh" bo'lish ehtimoli?</p>
+        <p>0.7 × 0.2 = <b>0.14</b>. Ketma-ketlik ehtimoli har bir qadam ehtimolini ko'paytiriladi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Bitta jadval bilan cheksiz davom etadigan ketma-ketlik yasash mumkin ekan.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> telefon klaviaturasining keyingi so'zni taklif qilishi "hozirgi so'zdan keyin ko'pincha keladigan so'z"ni tanlaydi.</div>
+    <div><b>Ovoz ishida</b> 2-darsdagi HMM bu zanjirga "ko'rinmas holat"ni qo'shgan, 7-darsdagi WaveNet ham keyingi namunani oldingi namunalardan bashorat qiladi (avtoregressiya).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>unlida qolish ehtimolini 0.95 ga oshirsak, qanday eshitiladi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>faqat unlilar cheksiz chiqadi! Undoshlar yo'qoladi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Drosofila</b>5% nol emas. Zanjirni bir necha marta tortib, tovush qilib eshit.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Sukut, unli, undosh zanjiri — tortib tovush qilib eshitish</h4>
+    <canvas id="mkCv" width="900" height="200" aria-label="Markov zanjiri bilan olingan 40 kataklik holat tasmasi"></canvas>
+    <div class="ctl">
+      <label>Unlida qolish ehtimoli <input type="range" id="mkV" min="0.3" max="0.95" step="0.05" value="0.7"><output id="mkVo"></output></label>
+      <button id="mkRun">Qayta tortish</button>
+      <button id="mkPlay">Tovush qilib eshitish</button>
+    </div>
+    <div class="out" id="mkOut"></div>
+  </div>
+  <p><b>Izoh.</b> Qolish ehtimoli p bo'lsa, o'sha holatda o'rtacha 1 / (1 − p) qadam turiladi. 0.7 da taxminan 3.3 qadam, 0.95 da 20 qadam. Undoshlar kamayadi, lekin yo'qolmaydi va unlilar cho'zilgan "nutqqa o'xshash ritm" o'zgaradi. Tovush unli = 220Hz garmonika, undosh = shovqin, sukut = jimlik deb soddalashtirilgan.</p>
+  <p class="limit">Bu bosqichning chegarasi: o'tish ehtimollarini odam belgiladi. Haqiqiy ma'lumotda ehtimollarni moslashtirish uchun "ma'lumotni eng yaxshi tushuntiruvchi qiymatni topish" kerak (10-bosqich).</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>s = rng.choice(3, p=P[s])    # hozirgi holat qatoridan keyingi holatni tanlash</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Tekshiruv savoli. Qolish ehtimoli 0.8 bo'lsa, o'rtacha necha qadam qoladi?</div>
+    <div class="opts"><button>0.8 qadam</button><button>5 qadam</button><button>8 qadam</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>1 / (1 − 0.8) = 1 / 0.2 = 5 qadam.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 10 ============ -->
+<section class="step" id="s10">
+  <span class="badge tag">10-bosqich</span><span class="badge">usul: gradiyent tushish</span><span class="badge">qayerda ishlatiladi: 1-parda, 3-parda umumiy</span>
+  <h2>Maksimal ehtimollik va hosila, gradiyent tushish — xato qilib to'g'rilash</h2>
+  <p>Doktor so'raydi: "Yozib olingan tovushning amplitudasini bilmaymiz deylik. Qanday topamiz?" Bitta qiymatni taxmin qilamiz, qancha xato ekanini o'lchaymiz va <b>kamroq xato qiladigan tomonga</b> ozgina-ozgina tuzatamiz. 1-pardadan 3-pardagacha barcha o'qish shu usul bilan.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: 9-bosqichdagi o'tish ehtimoli kabi, model sonlarini odam belgilasa, ma'lumotga mos kelmaydi.</p>
+      <p>Yechim: "bu sonlarda hozirgi ma'lumot chiqish ehtimoli (ehtimollik)i qancha"ni o'lchab, eng katta sonni tanlaymiz (maksimal ehtimollik). Shovqin normal taqsimotda bo'lsa, bu "xato darajasining kvadratlari yig'indisini eng kichik qilish"ga teng. Eng kichik nuqtaga hosila (gradiyent) bo'yicha pastga tushib boramiz.</p>
+      <p><b>Oddiy qilib aytsak:</b> tumanli tog'da oyoq ostidagi pastlik tomon bir qadamdan yursangiz, vodiyga yetasiz.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">a ustida o'q bor va η ni birinchi marta ko'ryapman.</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: hosila (urinma burchagi), kvadrat funksiyaning uchi</p>
+      <div class="eq">a ← a − η · dL/da</div>
+      <table>
+        <tr><td>a</td><td>Topmoqchi bo'lgan son (bu yerda amplituda).</td></tr>
+        <tr><td>L(a)</td><td>Yo'qotish. Hozirgi a ma'lumotdan qancha xato ekani.</td></tr>
+        <tr><td>dL/da</td><td>Hosila = qiyalik. a ni ozgina oshirsak L qancha o'zgaradi.</td></tr>
+        <tr><td>η</td><td>"Eta" deb o'qiladigan o'rganish tezligi. Bir qadam kattaligi.</td></tr>
+        <tr><td>←</td><td>"O'ng tomondagi qiymat bilan almashtiramiz".</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta bajarib ko'ring</b> L(a) = (a − 3)², qiyalik 2(a − 3), η = 0.25, boshlang'ich a = 1.</p>
+        <p>1-qadam: qiyalik 2(1 − 3) = −4, a = 1 − 0.25 × (−4) = <b>2</b>.</p>
+        <p>2-qadam: qiyalik 2(2 − 3) = −2, a = 2 − 0.25 × (−2) = <b>2.5</b>. To'g'ri javob 3 ga har safar yarmiga yaqinlashadi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Qiyalik manfiy bo'lsa o'ngga, musbat bo'lsa chapga borar ekan-da.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> dush suvining haroratini ozgina-ozgina sozlashga o'xshaydi. Juda katta burilsa, issiq-sovuq bo'lib turadi.</div>
+    <div><b>Ovoz ishida</b> 2-darsdagi HMM ning Baum-Welch usuli maksimal ehtimollikni, 3-darsdan boshlab neyron tarmoqlar gradiyent tushishni ishlatadi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>o'rganish tezligi η ni katta qilsak, tezroq moslashtira olamizmi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>qadam katta bo'lsa, albatta tezroq yetadi! Eng katta qilib qo'ying!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Drosofila</b>vodiyni sakrab o'tib ketishi ham mumkin-ku. 1.1 ga qo'yib, bir qadamdan bosib ko'r.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Shovqinli tovush amplitudasini topish — chapda: ma'lumotga mos sinusoida, o'ngda: yo'qotish egri chizig'i va qadamlar</h4>
+    <canvas id="gdCv" width="900" height="300" aria-label="Shovqinli ma'lumotga sinusoida amplitudasini moslashtirish rasmi va yo'qotish egri chizig'idagi gradiyent qadamlari"></canvas>
+    <div class="ctl">
+      <label>O'rganish tezligi η <input type="range" id="gdLr" min="0.05" max="1.2" step="0.05" value="0.3"><output id="gdLro"></output></label>
+      <button id="gdStep">Bir qadam</button>
+      <button id="gdAuto">10 qadam</button>
+      <button id="gdReset">Boshidan</button>
+    </div>
+    <div class="out" id="gdOut"></div>
+  </div>
+  <p><b>Izoh.</b> O'rganish tezligi kichik bo'lsa sekin, lekin aniq yaqinlashadi; 0.5 bo'lsa deyarli bir qadamda yetadi. 0.5 va 1 orasida vodiyning ikki tomoni o'rtasida tebranib yaqinlashadi, 1 dan oshsa har tebranishda aksincha uzoqlashadi. Qadam kattaligi "tezlik" va "barqarorlik" orasidagi almashinuv. Bu tajribadagi yo'qotish bitta amplitudaga nisbatan kvadrat funksiya bo'lgani uchun chegaralar (0.5 va 1) aniq ko'rinadi. Neyron tarmoqda bunday toza emas.</p>
+  <p class="limit">Bu bosqichning chegarasi: bitta amplituda oson, lekin neyron tarmoq yuz minglab sonni bir vaqtda moslaydi. Bu haqda ahnboat.xyz dagi "Neyron tarmoq xato qilib o'rganadi" maqolasida davom etadi.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>grad = -2*np.mean((y - a*s) * s)   # yo'qotishning gradiyenti
+a = a - lr*grad                    # bir qadam</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Tekshiruv savoli. Gradiyent dL/da +3 bo'lsa, a ni qaysi tomonga siljitamiz?</div>
+    <div class="opts"><button>Kamaytiramiz</button><button>Oshiramiz</button><button>O'z holicha qoldiramiz</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Gradiyent musbat bo'lsa, a oshgan sari yo'qotish ortadi, shuning uchun teskari — kamaytirish tomoniga boramiz.</template>
+  </div>
+</section>
+
+<!-- ============ 오늘의 목소리 ============ -->
+<section id="voice">
+  <h2>Bugungi ovoz — Doktor, yordamchi va Moaning balandligini belgilab ko'ramiz</h2>
+  <p>Bugun o'rgangan 1-bosqich (sinusoida) va 4-bosqich (garmonika) bilan uch ovozning <b>balandligini</b> belgilaymiz. Hali gapirmaydi, "mm—" deydi, lekin bu sonlar 8-darsdagi tayyor ovozning boshlanishi bo'ladi. Balandlik (F0) va yorqinlikni tugmalar bilan o'zgartirib eshitib ko'ring.</p>
+  <div class="voice-cards" id="voiceCards"></div>
+  <p class="note">Hozirgi qiymatlar personaj sozlamalarini olishdan oldingi <b>qoralama</b> (<a href="../../voices/voice_design.json">voices/voice_design.json</a>). Tayyor tovush fayli ham shu qiymatlar bilan kodda yasalgan. 2-darsda formantlar, 5-darsda nafas shovqini, 6-darsda tembr loyihasi qo'shiladi.</p>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Doktor</b>mening balandligim 220Hz dan boshlanibdi. Moa biroz pastroq, yordamchi biroz balandroq ekan.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b>men yorqinlikni pasaytirdim, shunda yumshoqroq bo'ldi. Baland garmonikalar kamroq seziladi.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b>bu sonlar "ovozning skeleti". Bugun belgilangan balandlik qanday eshitilishi keyingi darslarning asosiy chizig'i bo'ladi.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>ahnboat.xyz da yana o'qish</h2>
+  <p>Mashinali o'qitish, chuqur o'rganish va matematikaning umumiy tushunchalari laboratoriyamizning boshqa sharhlarida davom etadi. Bu seriya esa shu tushunchalar <b>tovushda</b> qanday ishlatilishiga e'tibor beradi.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Bugungi bosqichlar</th><th>Davom etib o'qish uchun sharhlar</th><th>Yana nimani ko'rish mumkin</th></tr>
+    <tr><td>Hammasi</td><td><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/">Matematika lug'ati — sun'iy intellekt uchun matematik asos</a></td><td>Funksiyalar, vektor va matritsalar, ehtimollik, hosila — bir kitobda</td></tr>
+    <tr><td>Hammasi</td><td><a href="https://adminmrobo.github.io/math_for_ai_lab/">Sun'iy intellekt uchun matematik asos</a></td><td>Formulalarni o'qish va asosiy mashqlar</td></tr>
+    <tr><td>1-, 4-, 8-bosqichlar</td><td><a href="https://adminmrobo.github.io/numpy_basic_lab/">Ko'rib-o'rganib NumPy</a></td><td>Amaliy noutbukdagi raqamlar to'plamini boshqarish</td></tr>
+    <tr><td>5-bosqich</td><td><a href="https://adminmrobo.github.io/data_to_numbers_lab/">Barcha ma'lumotlar raqamga aylanadi</a></td><td>Tovush, matn va rasm vektorga aylanadigan katta rasm</td></tr>
+    <tr><td>6-, 10-bosqichlar</td><td><a href="https://adminmrobo.github.io/likelihood_vs_probability/">Ehtimollik va ehtimollik (likelihood)</a></td><td>Ehtimollik bilan ehtimollik (likelihood) farqi, maksimal ehtimollik</td></tr>
+    <tr><td>6-, 7-bosqichlar</td><td><a href="https://adminmrobo.github.io/statistics_note/">Tasodifning ilmiy statistikasi</a></td><td>Shartli ehtimollik, matematik kutilma va dispersiya</td></tr>
+    <tr><td>7-bosqich</td><td><a href="https://adminmrobo.github.io/probability_distribution_dictionary/">Ehtimollik taqsimoti lug'ati va taqsimot jadvali laboratoriyasi</a></td><td>Tekis va normal taqsimot hamda boshqa taqsimotlar shakli</td></tr>
+    <tr><td>9-bosqich</td><td><a href="https://adminmrobo.github.io/timeseries-trilogy/">Vaqt qatorlari uch qismi · ARIMA va LSTM</a></td><td>Avtoregressiya, oldingi qiymat bilan keyingisini bashorat qilish</td></tr>
+    <tr><td>10-bosqich</td><td><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/">Neyron tarmoq xato qilib o'rganadi</a></td><td>Gradiyent tushishning butun neyron tarmoqqa kengayishi</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Xulosa — keyingi darsga ko'prik</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Bugungi o'n bosqich bitta savolga javob beradi: <b>"Tovushni raqamga aylantirsak, o'sha raqamlardan nimani o'qiy olamiz?"</b></p>
+    <ol>
+      <li>Balandlik va kuch: sinusoidaning f va A, shuningdek desibel (1- va 2-bosqich)</li>
+      <li>Aralashgan materiallar: aylanuvchi strelka va Furye almashtirishi (3- va 4-bosqich)</li>
+      <li>Kimning ovozi: vektor va masofa, Bayes (5- va 6-bosqich)</li>
+      <li>Shovqin va takrorlanish: taqsimot va avtokorrelyatsiya (7- va 8-bosqich)</li>
+      <li>Tartib va o'rganish: Markov zanjiri va gradiyent tushish (9- va 10-bosqich)</li>
+    </ol>
+    <p style="margin-bottom:0">1-darsdagi "Tovush — bu raqamlar"da haqiqiy yozuv namuna olinadi, qisqa bo'laklarga bo'linib Furye almashtirishi qo'llanadi va spektrogramma chiziladi. Bugungi 1-, 2- va 4-bosqichlar aynan shu yerda ishlatiladi.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Doktor</b>formulalarning hammasini yodlay olmadim, lekin har bir raqam tovushda nimani anglatishini eshitib ko'rdim.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b>bugun men o'n marta shoshqaloqlik qildim…. Keyingi safar Drosofila kabi avval bosib ko'raman.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Pashsha"><p><b>Drosofila</b>hisob-kitobni menga qoldir, faqat "qaysi holatdagi qiymat?" deb so'rayver.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Doktor"><p><b>Doktor</b>qiyin joylari bo'lgan bo'lsa ham xafa bo'lmang. Keyingi darsda o'sha tushunchani haqiqiy tovushda qayta uchratamiz.</p></div>
+  </div>
+  <p><a href="../../index.html">← Seriya mundarijasiga</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/00_math_stats.ipynb">0-darsning amaliy noutbuki</a> · <a href="../01_sound_is_numbers/index.html">1-dars "Tovush — bu raqamlar" →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__00_math_stats__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "uz": "shovqin"}, "page": "episodes__00_math_stats__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "episodes__00_math_stats__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "episodes__00_math_stats__index", "anchor": "#s5", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:concept/autocorrelation", "type": "Concept", "label": {"ko": "자기상관(ACF·PACF)", "en": "autocorrelation (ACF, PACF)"}, "page": "episodes__00_math_stats__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "현재 값이 자기 자신의 과거 값과 얼마나 닮았는지."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance"}, "page": "episodes__00_math_stats__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "uz": "O'rtacha"}, "page": "episodes__00_math_stats__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:method/gradient-descent", "type": "Method", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "episodes__00_math_stats__index", "anchor": "#s10", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "fin", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "예측 → 오차 → 책임 나누기 → 반대 방향으로 조금 옮기기를 반복한다."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "episodes__00_math_stats__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "uz": "Holat"}, "page": "episodes__00_math_stats__index", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/normal-distribution", "type": "Concept", "label": {"ko": "정규분포", "en": "normal distribution"}, "page": "episodes__00_math_stats__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__00_math_stats__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/derivative", "type": "Concept", "label": {"ko": "미분", "en": "Derivative"}, "page": "episodes__00_math_stats__index", "anchor": "#s10", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "곡선 위 한 점에서의 기울기를 극한으로 다루는 개념이다."}}, {"id": "lab:concept/conditional-probability", "type": "Concept", "label": {"ko": "조건부확률", "en": "conditional probability"}, "page": "episodes__00_math_stats__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "B가 일어났다는 조건 아래에서 A가 일어날 확률. P(A|B) = P(A∩B)/P(B)."}}, {"id": "lab:term/maximum-likelihood", "type": "Term", "label": {"ko": "최대우도", "en": "maximum likelihood"}, "page": "episodes__00_math_stats__index", "anchor": "#s10", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "관측한 데이터가 나올 확률(우도)을 가장 크게 만드는 모수를 고르는 방법."}}, {"id": "lab:concept/expectation", "type": "Concept", "label": {"ko": "기댓값과 분산", "en": "expectation and variance"}, "page": "episodes__00_math_stats__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "결과가 우연에 달린 수와, 값 × 확률을 모두 더한 긴 평균."}}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "loss"}, "page": "episodes__00_math_stats__index", "anchor": "#s10", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균."}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/autocorrelation", "type": "Topic", "label": {"ko": "자기상관", "en": "Autocorrelation"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/gradient-descent", "type": "Topic", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "uz": "rekurrent neyron tarmoq"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/continuous-distributions", "type": "Topic", "label": {"ko": "연속분포", "en": "Continuous distributions"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/conditional-probability", "type": "Topic", "label": {"ko": "조건부확률", "en": "Conditional probability"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/maximum-likelihood", "type": "Topic", "label": {"ko": "최대우도", "en": "Maximum likelihood"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/expectation-variance", "type": "Topic", "label": {"ko": "기댓값·분산", "en": "Expectation and variance"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#s5", "confidence": "medium"}, {"s": "lab:concept/autocorrelation", "p": "lab:broader", "o": "lab:topic/autocorrelation", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:method/gradient-descent", "p": "lab:broader", "o": "lab:topic/gradient-descent", "anchor": "#s10", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:concept/normal-distribution", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/derivative", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s10", "confidence": "medium"}, {"s": "lab:concept/conditional-probability", "p": "lab:broader", "o": "lab:topic/conditional-probability", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:term/maximum-likelihood", "p": "lab:broader", "o": "lab:topic/maximum-likelihood", "anchor": "#s10", "confidence": "medium"}, {"s": "lab:concept/expectation", "p": "lab:broader", "o": "lab:topic/expectation-variance", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#s10", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:prerequisiteOf", "o": "lab:concept/gradient", "anchor": "#s10", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/gradient", "p": "lab:partOf", "o": "lab:method/gradient-descent", "anchor": "#s8", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/gradient-descent", "p": "lab:relatedTo", "o": "lab:concept/gradient", "anchor": "#s10", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/expectation", "p": "lab:prerequisiteOf", "o": "lab:concept/variance", "anchor": "#s7", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"0회차 · 소리를 읽는 수학·통계 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/vector-2d"},{"@id":"lab:concept/vector"},{"@id":"lab:concept/autocorrelation"},{"@id":"lab:concept/variance"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s5","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}]},{"@id":"lab:concept/autocorrelation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"자기상관(ACF·PACF)","@language":"ko"},{"@value":"autocorrelation (ACF, PACF)","@language":"en"}],"skos:definition":[{"@value":"현재 값이 자기 자신의 과거 값과 얼마나 닮았는지.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/autocorrelation"}],"skos:broader":[{"@id":"lab:topic/autocorrelation"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:method/gradient-descent","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"skos:definition":[{"@value":"예측 → 오차 → 책임 나누기 → 반대 방향으로 조금 옮기기를 반복한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s10","lab:broader":[{"@id":"lab:topic/gradient-descent"}],"skos:broader":[{"@id":"lab:topic/gradient-descent"}],"lab:relatedTo":[{"@id":"lab:concept/gradient"}],"skos:related":[{"@id":"lab:concept/gradient"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"lab:partOf":[{"@id":"lab:method/gradient-descent"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/normal-distribution","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정규분포","@language":"ko"},{"@value":"normal distribution","@language":"en"}],"skos:definition":[{"@value":"종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/derivative","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"미분","@language":"ko"},{"@value":"Derivative","@language":"en"}],"skos:definition":[{"@value":"곡선 위 한 점에서의 기울기를 극한으로 다루는 개념이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s10","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/conditional-probability","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조건부확률","@language":"ko"},{"@value":"conditional probability","@language":"en"}],"skos:definition":[{"@value":"B가 일어났다는 조건 아래에서 A가 일어날 확률. P(A|B) = P(A∩B)/P(B).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/conditional-probability"}],"skos:broader":[{"@id":"lab:topic/conditional-probability"}]},{"@id":"lab:term/maximum-likelihood","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"최대우도","@language":"ko"},{"@value":"maximum likelihood","@language":"en"}],"skos:definition":[{"@value":"관측한 데이터가 나올 확률(우도)을 가장 크게 만드는 모수를 고르는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s10","lab:broader":[{"@id":"lab:topic/maximum-likelihood"}],"skos:broader":[{"@id":"lab:topic/maximum-likelihood"}]},{"@id":"lab:concept/expectation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기댓값과 분산","@language":"ko"},{"@value":"expectation and variance","@language":"en"}],"skos:definition":[{"@value":"결과가 우연에 달린 수와, 값 × 확률을 모두 더한 긴 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/expectation-variance"}],"skos:broader":[{"@id":"lab:topic/expectation-variance"}],"lab:prerequisiteOf":[{"@id":"lab:concept/variance"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"loss","@language":"en"}],"skos:definition":[{"@value":"그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s10","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}],"lab:prerequisiteOf":[{"@id":"lab:concept/gradient"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/autocorrelation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"자기상관","@language":"ko"},{"@value":"Autocorrelation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/gradient-descent","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/continuous-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"연속분포","@language":"ko"},{"@value":"Continuous distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/conditional-probability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"조건부확률","@language":"ko"},{"@value":"Conditional probability","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/maximum-likelihood","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"최대우도","@language":"ko"},{"@value":"Maximum likelihood","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/expectation-variance","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"기댓값·분산","@language":"ko"},{"@value":"Expectation and variance","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "0-dars · Tovush o‘qiydigan matematika va statistika — tovushni eshitadigan mashina, tovushni yaratadigan mashina", "number": "01", "series": "Ovozni eshituvchi mashina, ovoz yaratuvchi mashina — nutq × sun'iy intellekt", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/vector-2d", "lab:concept/vector", "lab:concept/autocorrelation", "lab:concept/variance"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/00_math_stats/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 0회차 · 소리를 읽는 수학·통계 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "0회차 · 소리를 읽는 수학·통계 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 0회차 · 소리를 읽는 수학·통계 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · M-Robo kompaniyasi rahbari</p>
+  <p>Bu sahifadagi tovushlarning hammasi kod bilan yasalgan (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep00.py">tools/make_audio_ep00.py</a>, CC0). Yozilgan odam ovozi ishlatilmagan. Grafiklar va animatsiyalar tashqi kutubxonasiz shu sahifada hisoblanadi.</p>
+  <p>Manba: Box, G. E. P. &amp; Muller, M. E. (1958). A Note on the Generation of Random Normal Deviates. <i>Annals of Mathematical Statistics</i>, 29(2), 610–611. · Rabiner, L. R. (1989). A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition. <i>Proceedings of the IEEE</i>, 77(2), 257–286.</p>
+</footer>
+</div>
+<script src="ep00.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

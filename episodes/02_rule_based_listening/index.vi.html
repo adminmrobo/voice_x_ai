@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 2 · Nghe bằng quy tắc người viết — máy nghe âm, máy tạo âm</title>
+<meta name="description" content="DTW căn các câu nói khác tốc độ, và HMM với Forward·Viterbi·Baum-Welch nghe bằng xác suất. Ngay trên trang bạn sẽ tự làm một nhận dạng nhỏ nhận ra tên Haru·Sia·Moa.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Bài 2 · Nghe bằng quy tắc người viết">
+<meta property="og:description" content="Tự làm nhận dạng dựa trên quy tắc, dùng DTW và HMM để nhận ra tên Haru·Sia·Moa.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep02.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.grid-toy{display:inline-grid;gap:3px;margin:8px 0;user-select:none}
+.grid-toy button{width:44px;height:38px;padding:0;font-size:13px;border-radius:6px;border:1px solid var(--line);color:var(--ink);background:#fff}
+.grid-toy button.path{background:var(--teal);color:#fff;border-color:var(--teal)}
+.grid-toy button.best{box-shadow:inset 0 0 0 3px var(--amber)}
+.grid-toy .hd{font-size:12px;color:var(--muted);display:grid;place-items:center}
+@media (max-width:520px){.grid-toy{gap:2px}.grid-toy button{width:32px;height:32px;font-size:12px}}
+.obs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.obs button{min-width:46px}
+table.alpha td,table.alpha th{text-align:center;font-variant-numeric:tabular-nums}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Bài 2 · Nghe bằng quy tắc người viết — máy nghe âm, máy tạo âm">
+<meta name="dc.title" content="Bài 2 · Nghe bằng quy tắc người viết — máy nghe âm, máy tạo âm">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Máy nghe âm thanh, máy tạo âm thanh — Giọng nói × Trí tuệ nhân tạo">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Máy nghe âm, máy tạo âm</a> · Bài 2 · <a href="../01_sound_is_numbers/index.html">← Bài 1</a></div>
+  <h1>Nghe bằng quy tắc người viết</h1>
+  <p class="sub">DTW căn các câu nói khác tốc độ, HMM nghe bằng xác suất. Tự làm một nhận dạng nhỏ nhận ra tên Haru·Sia·Moa.</p>
+  <p class="by">Viết bởi An Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu tác giả</a>) · Giám đốc điều hành M-Robo · v0.1(2026-12-18) · Bài báo gốc: Rabiner (1989)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep02.webp" width="1600" height="900" alt="Tiến sĩ và X1·X2 nối hai dải âm thanh trước máy nghe bằng quy tắc">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>Gửi người mới đọc — trang này trong 3 dòng</h3>
+    <ol class="three">
+      <li><b>Làm gì:</b> Tự chạy hai phương pháp dựa trên quy tắc (DTW, HMM) để phán đoán "âm này là chữ gì" từ số MFCC đã làm ở bài 1.</li>
+      <li><b>Vì sao quan trọng:</b> Nhận dạng giọng nói 1970~2000 gần như chỉ dùng cách này, và bộ nhận dạng học sâu hiện nay (CTC·Whisper) vẫn kế thừa đúng cách đặt bài toán này.</li>
+      <li><b>Thực tế:</b> Với âm sạch thì đoán đúng, nhưng yếu với nhiễu. Thí nghiệm cuối hôm nay là kiểm chứng điểm yếu đó bằng số.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">Không cần biết mã hay công thức. "Haru"·"Sia"·"Moa" trên trang đều là âm do mã tạo ra, và ba nhân vật nói bằng bản nháp giọng (v2).</p>
+    <details><summary>Giải thích các chữ viết tắt tiếng Anh trong trang này</summary>
+      <p style="margin:0">DTW (căn thời gian động, căn hai đường có tốc độ khác nhau) · HMM (mô hình Markov ẩn) · MFCC (hệ số cepstrum tần số mel) · CMN (trừ trung bình đặc trưng) · SNR (tỉ số tín hiệu trên nhiễu) · F0 (tần số cơ bản, cao độ giọng) · EM (cực đại kỳ vọng, học bằng cách đoán giá trị ẩn)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Chia theo nghe và phát âm <span class="badge">Các hồi phía nghe</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Nghe — nghe âm thanh và hiểu</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Nghe tên bằng quy tắc người viết (DTW căn độ dài, HMM).</p></div></div>
+    <div class="side speak"><h4>Phát âm — tạo âm thanh và nói ra</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> Đặt tiêu chuẩn phân biệt ba giọng theo cao độ (F0). Sau này nó là thước đo để xem giọng tạo ra có khác nhau thật không.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> Quy tắc nghe sẽ trở thành bảng kiểm tra cho việc nói.</p></div>
+</section>
+
+<section id="why">
+  <h2>Vì sao bắt đầu từ quy tắc</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Ở bài 1 ta đã đổi âm thành dãy số MFCC. Hôm nay nhìn dãy số đó để đoán là "Haru", "Sia" hay "Moa".</p></div>
+    <div class="line"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p><b>Haru</b> Máy đoán được tên tôi sao? Còn nếu tôi nói nhanh thì sao?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Đó chính là vấn đề đầu tiên. Ta sẽ xem người ta đã giải bằng quy tắc nào, theo thứ tự. Phải hiểu giới hạn của quy tắc thì mới thấy vì sao bài 3 cần học sâu.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>Bức tranh lớn — thứ tự hôm nay</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① Cùng một câu nói có độ dài khác nhau → ② đo khoảng cách giữa các khung → ③ <b>DTW</b> căn bằng cách kéo và co → ④ làm nhận dạng tên → ⑤ xem lời nói như chuỗi <b>trạng thái ẩn</b> (HMM) → ⑥ xác suất phát ra âm này (Forward) → ⑦ chuỗi trạng thái hợp lý nhất (Viterbi) → ⑧ học xác suất từ dữ liệu (Baum-Welch) → ⑨ giới hạn của quy tắc</p>
+    <p style="margin-bottom:0"><b>Vector và khoảng cách</b> của bài 0 (bước 5) đỡ cho ①~④, còn <b>Bayes·chuỗi Markov·hợp lý cực đại</b> (bước 6·9·10) đỡ cho ⑤~⑧. Rabiner (1989) tóm tắt ba bài toán của HMM là đánh giá, giải mã và học, và ⑥⑦⑧ trên trang này chính là ba bài toán đó.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Mục lục các bước">
+    <b>Các bước hôm nay</b>
+    <ol>
+      <li><a href="#s1">Cùng câu nói, độ dài khác</a></li>
+      <li><a href="#s2">Bảng khoảng cách giữa các khung</a></li>
+      <li><a href="#s3">DTW — căn bằng kéo và co</a></li>
+      <li><a href="#s4">Nhận dạng tên bằng DTW</a></li>
+      <li><a href="#s5">HMM — chuỗi trạng thái ẩn</a></li>
+      <li><a href="#s6">Đánh giá: thuật toán Forward</a></li>
+      <li><a href="#s7">Giải mã: thuật toán Viterbi</a></li>
+      <li><a href="#s8">Học: thuật toán Baum-Welch</a></li>
+      <li><a href="#s9">Giới hạn của quy tắc — nhiễu</a></li>
+    </ol>
+    <a href="#voice">→ Giọng nói hôm nay</a> · <a href="#links">→ Đọc thêm trên ahnboat.xyz</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Bước 1</span><span class="badge">Vấn đề: tốc độ nói</span>
+  <h2>Cùng câu nói, độ dài khác</h2>
+  <p>Tiến sĩ hỏi: "Haru nói 'haru' một lần nhanh, một lần chậm. Ghép hai dãy MFCC từng khung một để so sánh có được không?" Nói nhanh thì số khung ít đi, nói chậm thì nhiều lên. <b>Số ô khác nhau thì không ghép được.</b></p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao đây là vấn đề</h4>
+      <p>Vấn đề: người ta nói cùng một câu với tốc độ khác nhau mỗi lần, và còn kéo co từng đoạn khác nhau. Nguyên âm bị kéo dài còn phụ âm gần như giữ nguyên.</p>
+      <p>Cách ngây thơ: kéo đều đoạn ngắn hơn cho bằng độ dài. Nhưng nếu chỉ nguyên âm bị kéo thì vị trí phụ âm sẽ lệch.</p>
+      <p><b>Nói dễ hiểu:</b> như ghép hai bản ghi cùng một bài hát nhưng hát với nhịp khác nhau theo từng giây, thì lời sẽ lệch.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Số khung khác nhau bao nhiêu?</p></div>
+      <p class="note" style="margin:0">Theo toán học trường học: tỉ lệ thức</p>
+      <div class="eq">Số khung ≈ độ dài âm thanh / 10ms</div>
+      <table>
+        <tr><td>10ms</td><td>Khoảng dịch chuyển khung của bài 1.</td></tr>
+        <tr><td>Tốc độ</td><td>Nói nhanh 1.4 lần thì độ dài là 1/1.4, chậm 0.7 lần thì là 1/0.7.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> "Haru" nói tốc độ bình thường mất 0.5 giây, khoảng <b>50 khung</b>.</p>
+        <p>Nhanh 1.4 lần: 0.5 / 1.4 ≈ 0.36 giây → khoảng <b>36 khung</b>, chậm 0.7 lần: 0.5 / 0.7 ≈ 0.71 giây → khoảng <b>71 khung</b>. 36 và 71 khung không thể ghép từng khung một.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Chênh nhau gần gấp đôi. Không thể chỉ chồng lên nhau.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> chữ ký viết chậm và viết nhanh hình dạng giống nhau nhưng thời gian từng nét khác.</div>
+    <div><b>Trong công việc giọng nói</b> bộ tổng hợp ở bài 3 cũng giải vấn đề tương tự theo chiều ngược. Với mỗi chữ, bao nhiêu khung âm thanh (dự đoán độ dài) là trung tâm của tổng hợp.</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep02/haru_says_haru_fast.wav" data-label="하루가 '하루' (1.4배 빠르게)"></div>
+    <div class="clip" data-src="../../audio/ep02/haru_says_haru.wav" data-label="하루가 '하루' (보통)"></div>
+    <div class="clip" data-src="../../audio/ep02/haru_says_haru_slow.wav" data-label="하루가 '하루' (0.7배 느리게)"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Nếu kéo đều đoạn ngắn rồi ghép thì sao?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Kéo đều thì khớp hoàn hảo! Cùng một câu mà!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Nhìn chỗ 'ㄹ' trong hình này đi. Nó có thật sự nằm đúng ở vị trí của vạch đều đã kéo giãn không?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Dải MFCC của "Haru" nhanh (trên) và "Haru" chậm (dưới) — đường xám chấm: cặp kéo đều, đường cam: cặp căn theo âm thanh (DTW bước 3)</h4>
+    <canvas id="lenCv" width="900" height="320" aria-label="Bản đồ nhiệt MFCC của Haru nhanh và Haru chậm với cặp kéo đều"></canvas>
+    <div class="out" id="lenOut"></div>
+  </div>
+  <p><b>Giải.</b> Đường cam (cặp căn theo âm thanh) lệch dần khỏi đường xám chấm (cặp kéo đều). Bộ tổng hợp này co mọi âm vị cùng tỉ lệ, nhưng vì cắt im lặng hai đầu và làm mượt chỗ nối nên vẫn có lệch. Người thật khi nói nhanh thường co nguyên âm nhiều hơn phụ âm, nên lệch còn lớn hơn. Phải <b>nhìn vào âm thanh</b> để quyết định kéo ở đâu và bao nhiêu.</p>
+  <p class="limit">Giới hạn của bước này: để quyết định cách ghép cặp, trước hết phải biết bằng số "hai khung giống nhau bao nhiêu".</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>a = mfcc(fast); b = mfcc(slow)       # (số khung, 12)
+print(len(a), len(b))                # độ dài khác nhau</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Câu hỏi kiểm tra. Nói cùng câu với tốc độ chậm gấp đôi, số khung MFCC khoảng bao nhiêu?</div>
+    <div class="opts"><button>Không đổi</button><button>Tăng gấp đôi</button><button>Giảm còn một nửa</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Mỗi 10ms có một khung, nên độ dài gấp đôi thì số khung cũng gần gấp đôi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Bước 2</span><span class="badge">Phương pháp: khoảng cách giữa các khung</span><span class="badge">Liên kết với bước 5 bài 0</span>
+  <h2>Bảng khoảng cách giữa các khung — đo mọi cặp một lượt</h2>
+  <p>Tiến sĩ hỏi: "Nếu chưa biết khung nào ghép với khung nào, ta làm sao?" Đáp án là <b>lập bảng khoảng cách của mọi cặp có thể</b>. Hàng ngang là khung của một bản ghi, hàng dọc là khung của bản ghi kia, và giá trị ô là khoảng cách MFCC của hai khung.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: như ở bước 1, ghép trước sẽ có thể sai.</p>
+      <p>Cách giải: đo khoảng cách mọi tổ hợp trước khi chọn cặp. Cặp giống nhau thành ô sáng, và nếu là cùng một câu thì các ô sáng tạo thành dải nối từ dưới trái lên trên phải.</p>
+      <p><b>Nói dễ hiểu:</b> như lập trước bảng ghi khoảng cách giữa mọi cặp khu phố của hai thành phố.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Với các khung có 12 số thì khoảng cách tính thế nào?</p></div>
+      <p class="note" style="margin:0">Theo toán học trường học: mở rộng định lý Pythagoras</p>
+      <div class="eq">c(i, j) = √( Σ<sub>k</sub> (a<sub>i,k</sub> − b<sub>j,k</sub>)² )</div>
+      <table>
+        <tr><td>a<sub>i</sub></td><td>Khung thứ i của bản ghi thứ nhất (12 hệ số MFCC).</td></tr>
+        <tr><td>b<sub>j</sub></td><td>Khung thứ j của bản ghi thứ hai.</td></tr>
+        <tr><td>k</td><td>Số thứ tự MFCC (1~12). Bình phương các hiệu rồi cộng lại.</td></tr>
+        <tr><td>c(i, j)</td><td>Một ô của bảng khoảng cách. Càng nhỏ càng giống nhau.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> Hai khung (1, 2) và (4, 6) thì √((4−1)² + (6−2)²) = √(9 + 16) = <b>5</b>.</p>
+        <p>Có 12 số cũng vậy. Bình phương 12 hiệu rồi cộng lại và lấy căn.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Đây là khoảng cách đã dùng trên bản đồ giọng ở bài 0. Chỉ là số trục là 12.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> như so sánh lịch sinh hoạt của hai người theo từng khung giờ để tìm giờ làm cùng việc.</div>
+    <div><b>Trong công việc giọng nói</b> như ở bài 1 đã trừ trung bình, MFCC cũng được trừ trung bình từng bản ghi (CMN) trước khi đo khoảng cách. Chênh lệch micro được giảm.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Bảng khoảng cách "Haru"-"Haru" và "Haru"-"Moa" khác nhau thế nào?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Cả hai đều là bảng đầy số nên chắc trông giống nhau!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Xem các ô sáng có nối thành một hàng không. Thử đổi đối tượng so sánh.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Bảng khoảng cách: ngang = "Haru" chậm, dọc = từ cần so (càng sáng càng giống)</h4>
+    <canvas id="costCv" width="900" height="440" aria-label="Bảng khoảng cách giữa các khung của hai bản ghi và đường tối ưu"></canvas>
+    <div class="ctl">
+      <button data-cmp="haru" class="on">"Haru" nhanh</button>
+      <button data-cmp="sia">"Sia"</button>
+      <button data-cmp="moa">"Moa"</button>
+      <button id="costPath">Chồng đường đi DTW</button>
+    </div>
+    <div class="out" id="costOut"></div>
+  </div>
+  <p><b>Giải.</b> Với cùng một câu, các ô sáng nối từ dưới trái lên trên phải. Độ dốc không bằng 1 là vì tốc độ khác nhau. Với câu khác thì dải bị đứt hoặc mờ. Việc còn lại là tìm <b>đường đi theo dải</b>.</p>
+  <p class="limit">Giới hạn của bước này: đã có bảng nhưng chưa quyết định đi qua ô nào. Có hàng nghìn ô nên không thể thử mọi đường.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>C = np.linalg.norm(a[:, None] - b[None], axis=2)   # khoảng cách mọi cặp</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Câu hỏi kiểm tra. Nếu nói cùng một câu với cùng tốc độ thì dải sáng sẽ có hình gì?</div>
+    <div class="opts"><button>Đường chéo (độ dốc 1)</button><button>Đường ngang</button><button>Không có dải</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Khung thứ i của câu này giống khung thứ j = i, nên là đường chéo.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Bước 3</span><span class="badge">Phương pháp: DTW (căn thời gian động)</span>
+  <h2>DTW — căn bằng kéo và co</h2>
+  <p>Tiến sĩ hỏi: "Từ dưới trái đến trên phải của bảng khoảng cách, đường nào có tổng khoảng cách nhỏ nhất?" Đường chỉ đi được sang phải, lên trên hoặc chéo (vì thời gian không quay ngược). <b>Nếu ghi vào mỗi ô "giá trị nhỏ nhất để đến đây"</b> thì đáp án ra ngay.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: số đường đi có thể rất nhiều tùy số ô (giới hạn của bước 2).</p>
+      <p>Cách giải: giá trị nhỏ nhất để đến một ô là "ô nhỏ nhất trong ba ô lân cận (trái, dưới, chéo dưới-trái) + khoảng cách của ô này". Điền từ dưới trái theo thứ tự thì mỗi ô chỉ tính một lần (quy hoạch động).</p>
+      <p><b>Nói dễ hiểu:</b> như trên sơ đồ tàu điện ngầm, ghi cho từng ga "thời gian ngắn nhất để đến đây" rồi tính thời gian ngắn nhất đến đích.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Trong D lại có D nữa à? Tính được sao?</p></div>
+      <p class="note" style="margin:0">Theo toán học trường học: công thức truy hồi (tính số sau bằng số trước)</p>
+      <div class="eq">D(i, j) = c(i, j) + min{ D(i−1, j), D(i, j−1), D(i−1, j−1) }</div>
+      <table>
+        <tr><td>c(i, j)</td><td>Giá trị ô của bảng khoảng cách ở bước 2.</td></tr>
+        <tr><td>D(i, j)</td><td>Tổng nhỏ nhất của đường đi từ điểm xuất phát đến ô này.</td></tr>
+        <tr><td>min</td><td>Giá trị nhỏ nhất trong ba ô lân cận.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> a = [1, 3, 4], b = [1, 1, 3, 4], khoảng cách là |aᵢ − bⱼ|.</p>
+        <p>Hàng đầu D: 0, 0, 2, 5. Hàng hai: 2, 2, <b>0</b>, 1. Hàng ba: 5, 5, 1, <b>0</b>.</p>
+        <p>Ô cuối là <b>0</b> nên hai dãy là "cùng hình dạng, chỉ khác tốc độ". Đường là (1,1) → (1,2) → (2,3) → (3,4): giá trị đầu của a được kéo dài hai lần để khớp.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">D dùng D đã tính trước đó nên tính được đó!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> tìm đường ngắn nhất của bản đồ dẫn đường cũng theo đúng nguyên lý này (quy hoạch động).</div>
+    <div><b>Trong công việc giọng nói</b> chấm điểm karaoke canh nhịp, và canh thời gian phụ đề của hai bản đọc cũng dùng DTW.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Vẽ đường trực tiếp trên bảng nhỏ dưới này nhé? Bấm từ ô dưới trái đến ô trên phải.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Đi thẳng theo đường chéo là ngắn nhất! Vì đó là đường ngắn nhất mà!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Không phải đường ngắn, mà tổng giá trị ô phải nhỏ. Thử vẽ một lần theo đường chéo và một lần theo dải sáng rồi so tổng.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Vẽ đường DTW bằng tay — số trong ô là khoảng cách |aᵢ − bⱼ| của hai dãy</h4>
+    <div class="scroll"><div id="toyGrid" class="grid-toy" aria-label="Lưới vẽ DTW bằng tay"></div></div>
+    <div class="ctl">
+      <button id="toyUndo">Lùi một ô</button>
+      <button id="toyReset">Từ đầu</button>
+      <button id="toyBest">Xem đường đúng</button>
+    </div>
+    <div class="out" id="toyOut"></div>
+  </div>
+  <p><b>Giải.</b> Nếu chỉ đi chéo thì không đến được cuối hoặc đi qua ô đắt. Đường rẻ nhất là ở một dãy nó dừng nhiều ô (kéo dài) để đuổi kịp dãy kia. Tổng của đường đúng càng nhỏ thì càng gần với "cùng hình dạng, khác tốc độ". DTW dùng tổng này (chia cho độ dài) làm <b>khoảng cách</b> giữa hai bản ghi.</p>
+  <p class="limit">Giới hạn của bước này: đã có cách căn hai bản ghi. Để biết "nói gì" phải so với bản mẫu (câu chuẩn).</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>D = np.full((I+1, J+1), np.inf); D[0, 0] = 0
+for i in range(1, I+1):
+    for j in range(1, J+1):
+        D[i, j] = C[i-1, j-1] + min(D[i-1, j], D[i, j-1], D[i-1, j-1])</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Câu hỏi kiểm tra. Vì sao đường DTW không thể đi sang trái (ngược thời gian)?</div>
+    <div class="opts"><button>Vì tính toán sẽ chậm</button><button>Vì giá trị ô là số âm</button><button>Vì thứ tự âm thanh không bị đảo ngược</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Dù nói "Haru" nhanh cũng không thành "urah". Chỉ được giữ thứ tự và kéo co.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Bước 4</span><span class="badge">Phương pháp: so với bản mẫu (template matching)</span>
+  <h2>Nhận dạng tên bằng DTW — nhận ra Haru·Sia·Moa</h2>
+  <p>Tiến sĩ hỏi: "Nếu có ba bản mẫu giọng nói rồi chọn mẫu có khoảng cách DTW gần nhất với đoạn mới, có thành bộ nhận dạng không?" Đó là nguyên lý của bộ nhận dạng giọng nói sơ khai chỉ vài từ. Các bản mẫu là ba cái tên <b>Haru nói ở tốc độ bình thường</b>.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: bước 3 chỉ cho khoảng cách giữa hai đoạn ghi âm.</p>
+      <p>Giải pháp: mỗi từ có một bản mẫu, đo DTW giữa đoạn mới và tất cả bản mẫu, rồi trả lời từ gần nhất (láng giềng gần nhất).</p>
+      <p><b>Nói dễ hiểu:</b> lấy giọng của người lạ đối chiếu lần lượt với vài cách phát âm đã biết và chọn cái giống nhất.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">argmin là gì?</p></div>
+      <p class="note" style="margin:0">Theo toán học phổ thông: tìm giá trị nhỏ nhất</p>
+      <div class="eq">Đáp = argmin<sub>w</sub> DTW(đoạn mới, bản mẫu<sub>w</sub>)</div>
+      <table>
+        <tr><td>w</td><td>Các từ ứng viên (Haru, Sia, Moa).</td></tr>
+        <tr><td>argmin</td><td>Ký hiệu nghĩa là "chọn ứng viên làm giá trị nhỏ nhất". Nó trả về tên ứng viên, không phải giá trị.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử bằng số</b> Nếu khoảng cách là Haru 3.1, Sia 7.4, Moa 6.2 thì min là 3.1 và argmin là <b>"Haru"</b>.</p>
+        <p>Khoảng cách với Moa (ứng viên gần thứ hai): 6.2 − 3.1 = 3.1. Càng lớn thì đáp án càng đáng tin.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">min là "bao nhiêu", argmin là "ai".</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> "quay số bằng giọng nói" trên điện thoại đời cũ cũng nhận một lần ghi âm cho mỗi tên rồi so sánh như vậy.</div>
+    <div><b>Trong xử lý âm thanh</b> ở chủ đề 8, ta kiểm tra xem bộ nhận dạng có nghe lại đúng ba giọng nhân vật đã hoàn thiện hay không. Hôm nay là phiên bản đơn giản nhất của phép kiểm tra đó.</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep02/haru_says_haru.wav" data-label="본보기: 하루가 '하루'"></div>
+    <div class="clip" data-src="../../audio/ep02/haru_says_sia.wav" data-label="본보기: 하루가 '시아'"></div>
+    <div class="clip" data-src="../../audio/ep02/haru_says_moa.wav" data-label="본보기: 하루가 '모아'"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Bản mẫu chỉ có giọng Haru. Moa nói "Sia" chậm thì có đoán đúng không?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Giọng khác nhau nên chắc chắn sai!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Ở MFCC ta đã trừ trung bình rồi mà. Thử trực tiếp bằng cách đổi người nói và tốc độ đi.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Bộ nhận dạng tên — chọn đoạn ghi âm để thử</h4>
+    <div class="ctl">
+      <span>Người nói</span><button data-who="haru" class="on">Haru</button><button data-who="sia">Sia</button><button data-who="moa">Moa</button>
+    </div>
+    <div class="ctl">
+      <span>Từ</span><button data-wd="haru">Haru</button><button data-wd="sia" class="on">Sia</button><button data-wd="moa">Moa</button>
+      <label>Tốc độ <input type="range" id="recSp" min="0.6" max="1.6" step="0.1" value="1"><output id="recSpo"></output></label>
+    </div>
+    <canvas id="recCv" width="900" height="220" aria-label="Thanh khoảng cách DTW tới ba bản mẫu"></canvas>
+    <div class="ctl">
+      <button id="recPlay">Nghe đoạn thử</button>
+      <button id="recAll">Thử cả 27 trường hợp (3 người × 3 từ × tốc độ 0.7·1.0·1.4)</button>
+    </div>
+    <div class="out" id="recOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Dù chỉ có một bản mẫu giọng Haru, với ghi âm sạch bộ nhận dạng vẫn đoán đúng phần lớn tên của người khác và tốc độ khác. Vì MFCC giữ hình dáng miệng (formant) hơn là cao độ (F0), trừ trung bình làm giảm khác biệt giọng, và DTW hấp thụ chênh lệch tốc độ.</p>
+  <p class="limit">Giới hạn của bước này: mỗi từ phải có bản mẫu ghi riêng, và khi có hàng vạn từ thì cần hàng vạn bản mẫu để so sánh. Cũng không có tiêu chí để phân biệt các từ giống nhau như "Haru" và "Haruya".</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>scores = {w: dtw(query, tpl[w]) for w in tpl}
+answer = min(scores, key=scores.get)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Câu hỏi kiểm tra. Để bộ nhận dạng DTW hiểu thêm một từ nữa thì làm gì?</div>
+    <div class="opts"><button>Sửa công thức DTW</button><button>Thêm bản mẫu ghi âm cho từ đó</button><button>Tăng MFCC từ 13 lên 14 hệ số</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Đây là phương pháp so bản mẫu nên mỗi từ mới cần một bản mẫu. Điểm này là giới hạn khi từ vựng lớn.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">Chủ đề 5</span><span class="badge">Phương pháp: HMM (Mô hình Markov ẩn)</span><span class="badge">Liên kết với bước 6·9 của Chủ đề 0</span>
+  <h2>HMM — chuỗi trạng thái ẩn</h2>
+  <p>Tiến sĩ hỏi: "Thay vì một bản mẫu, nếu ta ghi bằng xác suất <b>từ "Haru" trông như thế nào</b> thì sao?" HMM coi lời nói là quá trình "trạng thái không nhìn thấy (âm vị) lần lượt đổi, và mỗi trạng thái đưa ra đặc trưng số theo xác suất".</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: bản mẫu của bước 4 dựa vào một đoạn ghi âm nên bắt chước cả thói quen ngẫu nhiên của đoạn đó.</p>
+      <p>Giải pháp: Từ nhiều bản ghi âm, học bằng xác suất rằng "trong trạng thái ㅏ thường xuất hiện MFCC như thế này" và "sau ㅏ thì ㄹ xuất hiện". Chỉ cần ba bộ số. ① Xác suất trạng thái ban đầu π ② Xác suất chuyển giữa các trạng thái A (chuyển tiếp) ③ Xác suất trạng thái phát ra đặc trưng B (phát xạ).</p>
+      <p><b>Nói dễ hiểu:</b> trong căn phòng không nhìn ra ngoài, chỉ thấy cây dù của người bước vào (quan sát) để đoán thời tiết bên ngoài (trạng thái ẩn).</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Ta có bộ ký hiệu λ = (π, A, B).</p></div>
+      <p class="note" style="margin:0">Theo toán học phổ thông: xác suất có điều kiện, nhân xác suất các lần độc lập</p>
+      <div class="eq">P(dãy trạng thái, quan sát) = π<sub>s₁</sub>·b<sub>s₁</sub>(o₁) · a<sub>s₁s₂</sub>·b<sub>s₂</sub>(o₂) · …</div>
+      <table>
+        <tr><td>λ</td><td>"Lambda". Tên gọi bộ mô hình (gói π, A, B).</td></tr>
+        <tr><td>π<sub>s</sub></td><td>Xác suất trạng thái đầu là s.</td></tr>
+        <tr><td>a<sub>ij</sub></td><td>Xác suất trạng thái i được theo sau bởi j (xác suất chuyển ở Chủ đề 0).</td></tr>
+        <tr><td>b<sub>j</sub>(o)</td><td>Xác suất trạng thái j phát ra quan sát o.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử bằng số</b> Với mô hình đồ chơi dưới đây (nguyên âm V, phụ âm C; quan sát tỷ lệ qua零 cao H, thấp L), xác suất dãy trạng thái C → V và quan sát H, L là bao nhiêu?</p>
+        <p>π<sub>C</sub> 0.6 × b<sub>C</sub>(H) 0.8 × a<sub>CV</sub> 0.6 × b<sub>V</sub>(L) 0.9 = <b>0.2592</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Mỗi bước chỉ là nhân "xác suất chuyển × xác suất phát ra".</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> điện thoại đoán "đang đi/đang chạy/đang ngồi" từ số bước chân cũng cùng cấu trúc này.</div>
+    <div><b>Trong xử lý âm thanh</b> bộ nhận dạng thật dùng 3 trạng thái trái→phải cho mỗi âm vị và phát xạ bằng hỗn hợp Gauss (GMM) trên MFCC. Hôm nay để thấy nguyên lý ta rút xuống 2 trạng thái và 2 loại quan sát.</div>
+  </div>
+  <div class="panel">
+    <h4>HMM từ trái sang phải của "Haru" (trên) và HMM đồ chơi dùng cho phép tính hôm nay (dưới)</h4>
+    <svg id="hmmSvg" class="chart" viewBox="0 0 900 430" role="img" aria-label="Sơ đồ chuyển trạng thái của HMM từ Haru và HMM đồ chơi hai trạng thái nguyên âm·phụ âm"></svg>
+    <p class="note" style="margin:8px 0 0">Trên: mỗi trạng thái có vòng quay về chính nó (ở lại), nên hấp thụ chênh lệch tốc độ. Đó là cách chuyển "kéo dài" của DTW thành xác suất. Các số chỉ là ví dụ minh họa.</p>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Nếu xác suất ở lại trạng thái "ㅏ" là 0.8, thì trung bình "ㅏ" kéo dài bao nhiêu khung?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> 0.8 nên là 0.8 khung! Lời giải chính xác: 1/(1−0.8)=5 khung.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Ở bước 9 Chủ đề 0 ta đã tính rồi. 1 / (1 − 0.8).</p></div>
+  </div>
+  <p><b>Lời giải.</b> Với xác suất ở lại 0.8, trung bình trạng thái kéo dài 1 / 0.2 = 5 khung (50ms). Độ dài trạng thái không cố định mà co giãn theo xác suất, nên dù tốc độ khác nhau, cùng một mô hình vẫn giải thích được.</p>
+  <p class="limit">Giới hạn của bước này: ta đã vẽ được mô hình, nhưng để tính xác suất một tín hiệu quan sát được sinh từ mô hình này phải cộng qua mọi dãy trạng thái có thể. Số dãy bùng nổ theo số đoạn.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>pi = np.array([0.4, 0.6])                  # V, C
+A  = np.array([[0.7, 0.3], [0.6, 0.4]])    # chuyển
+B  = np.array([[0.9, 0.1], [0.2, 0.8]])    # phát xạ: (L, H)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Câu hỏi kiểm tra. Trong HMM, cái gì là "ẩn"?</div>
+    <div class="opts"><button>Số MFCC</button><button>File ghi âm</button><button>Hiện đang là âm vị (trạng thái) nào</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Thứ ta quan sát là số đặc trưng (quan sát), còn trạng thái âm vị phía sau thì không trực tiếp nhìn thấy.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">Chủ đề 6</span><span class="badge">Bài toán HMM 1: đánh giá</span><span class="badge">Phương pháp: thuật toán Forward</span>
+  <h2>Đánh giá — xác suất tín hiệu này sinh ra từ mô hình này</h2>
+  <p>Tiến sĩ hỏi: "Có mô hình 'Haru', 'Sia', 'Moa', mô hình nào giải thích tín hiệu mới tốt nhất?" Ta tính <b>P(quan sát | mô hình)</b> cho từng mô hình và chọn cái lớn nhất. Vấn đề là phải cộng qua mọi dãy trạng thái, nhưng nếu điền bảng từng bước như DTW thì sẽ nhanh.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: 2 trạng thái, 100 đoạn thì có 2¹⁰⁰ dãy (giới hạn của Chủ đề 5).</p>
+      <p>Giải pháp: ghi "xác suất trước" α<sub>t</sub>(j) — xác suất đang ở trạng thái j tại thời điểm t. Ô tiếp theo lấy α của các ô trước nhân xác suất chuyển rồi cộng, sau đó nhân xác suất phát xạ. Không đếm từng đường đi, mà gộp theo từng ô.</p>
+      <p><b>Nói dễ hiểu:</b> ở mỗi ngã rẽ, ta ghi "tổng số cách có thể đến đây". DTW chỉ lấy đường rẻ nhất (min), còn Forward cộng tất cả đường (Σ).</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">α có tới hai chỉ số dưới!</p></div>
+      <p class="note" style="margin:0">Theo toán học phổ thông: công thức truy hồi, cộng và nhân xác suất</p>
+      <div class="eq">α<sub>t+1</sub>(j) = [ Σ<sub>i</sub> α<sub>t</sub>(i) · a<sub>ij</sub> ] · b<sub>j</sub>(o<sub>t+1</sub>)</div>
+      <table>
+        <tr><td>α<sub>t</sub>(i)</td><td>Xác suất đang ở trạng thái i tại thời điểm t, sau khi đã xét từ quan sát đầu đến quan sát thứ t.</td></tr>
+        <tr><td>Σ<sub>i</sub></td><td>Cộng theo mọi trạng thái i trước đó.</td></tr>
+        <tr><td>P(O | λ)</td><td>Tổng α của thời điểm cuối cùng.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử bằng số</b> Quan sát H, L, L.</p>
+        <p>t=1: α(V) = 0.4 × 0.1 = 0.04, α(C) = 0.6 × 0.8 = 0.48.</p>
+        <p>t=2: α(V) = (0.04 × 0.7 + 0.48 × 0.6) × 0.9 = <b>0.2844</b>, α(C) = (0.04 × 0.3 + 0.48 × 0.4) × 0.2 = <b>0.0408</b>.</p>
+        <p>t=3: α(V) = 0.201204, α(C) = 0.020328 → P = <b>0.221532</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Không đếm 8 đường mà chỉ tính 6 ô thôi!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> ứng dụng thời tiết tính "khả năng chiều nay có mưa" bằng cách gộp nhiều kịch bản cũng giống như vậy.</div>
+    <div><b>Trong xử lý âm thanh</b> ta tính P(quan sát | mô hình từ) cho từng mô hình từ, rồi nhân với xác suất tiên nghiệm của từ theo định lý Bayes ở Chủ đề 0 và chọn từ lớn nhất.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nếu thêm một quan sát nữa thì xác suất tăng hay giảm?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Thông tin tăng thì xác suất cũng tăng!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Nhân liên tục với số nhỏ hơn 1 mà? Hãy thêm quan sát và xem ô cuối.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Bảng Forward — bấm để đổi quan sát, dùng + / − để điều chỉnh độ dài</h4>
+    <div class="obs" id="fwObs"></div>
+    <div class="ctl"><button id="fwAdd">+ Thêm quan sát</button><button id="fwDel">− Bớt quan sát</button></div>
+    <div class="scroll"><table class="t alpha" id="fwTable"></table></div>
+    <div class="out" id="fwOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Càng nhiều quan sát thì P(O | λ) càng nhỏ, vì ta liên tục nhân với xác suất nhỏ hơn 1. Với vài trăm đoạn, số thu được nhỏ đến mức máy tính coi như 0, nên trong thực tế người ta lấy log và chuyển sang phép cộng, hoặc chuẩn hóa độ lớn ở từng ô. Điều quan trọng là đây là giá trị để so sánh các mô hình <b>trên cùng một quan sát</b>.</p>
+  <p class="limit">Giới hạn của bước này: P(O | λ) chỉ cho biết "có hợp lý đến mức nào". Nó không cho biết đoạn nào tương ứng âm vị nào (căn chỉnh).</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>alpha = pi * B[:, o[0]]
+for t in range(1, T):
+    alpha = (alpha @ A) * B[:, o[t]]
+P = alpha.sum()</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Câu hỏi kiểm tra. Khác biệt lớn nhất giữa Forward và DTW là gì?</div>
+    <div class="opts"><button>Forward cộng xác suất của mọi đường, còn DTW chỉ chọn đường rẻ nhất</button><button>Forward dùng khoảng cách, còn DTW dùng xác suất</button><button>Hai thuật toán hoàn toàn giống nhau</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Cách điền bảng giống nhau, nhưng Forward dùng Σ (tổng) còn DTW dùng min (giá trị nhỏ nhất).</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">Chủ đề 7</span><span class="badge">Bài toán HMM 2: giải mã</span><span class="badge">Phương pháp: thuật toán Viterbi</span>
+  <h2>Giải mã — thứ tự trạng thái có khả năng nhất</h2>
+  <p>Tiến sĩ hỏi: "Với quan sát H, L, L thì dãy trạng thái ẩn đằng sau là gì?" Thay Σ của Forward bằng <b>max</b>, ở mỗi ô ghi "đến từ đâu", rồi đi ngược từ cuối. Đó là thuật toán Viterbi, và là bước cho ra kết quả nhận dạng (dãy âm vị).</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: bước 6 chỉ cho tổng xác suất, không cho biết đoạn nào thuộc âm vị nào.</p>
+      <p>Giải pháp: ở mỗi ô ghi xác suất δ của "một đường có khả năng nhất đi đến đây" và trạng thái ngay trước đó. Từ ô lớn nhất ở cuối, lần ngược mũi tên sẽ ra thứ tự trạng thái tốt nhất.</p>
+      <p><b>Nói dễ hiểu:</b> như thám tử nhìn dấu chân rồi suy lại "một đường đi có khả năng nhất".</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Trong công thức Forward thì thay đổi gì?</p></div>
+      <p class="note" style="margin:0">Theo toán học phổ thông: giá trị lớn nhất, công thức truy hồi</p>
+      <div class="eq">δ<sub>t+1</sub>(j) = max<sub>i</sub> [ δ<sub>t</sub>(i) · a<sub>ij</sub> ] · b<sub>j</sub>(o<sub>t+1</sub>)</div>
+      <table>
+        <tr><td>δ<sub>t</sub>(j)</td><td>"Delta". Xác suất của một đường có khả năng nhất kết thúc ở trạng thái j tại thời điểm t.</td></tr>
+        <tr><td>max<sub>i</sub></td><td>Thay Σ bằng một giá trị lớn nhất duy nhất.</td></tr>
+        <tr><td>Truy ngược</td><td>Ghi lại i đã cho max, rồi đi ngược từ cuối.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử bằng số</b> Quan sát H, L, L.</p>
+        <p>t=1: δ(V) 0.04, δ(C) 0.48. t=2: δ(V) = max(0.04×0.7, <b>0.48×0.6</b>) × 0.9 = 0.2592 (đến từ C), δ(C) = 0.0384.</p>
+        <p>t=3: δ(V) = max(<b>0.2592×0.7</b>, 0.0384×0.6) × 0.9 = <b>0.163296</b> (đến từ V). Truy ngược được <b>C → V → V</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Kiểu "một phụ âm rồi nguyên âm kéo dài", tức là dạng như 'a' sau 'ㅅ' nhỉ.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> bàn phím điện thoại sửa lỗi gõ cũng dùng Viterbi để tìm dãy từ hợp lý nhất.</div>
+    <div><b>Trong xử lý âm thanh</b> khi tạo dữ liệu tổng hợp, người ta cũng dùng Viterbi để khớp chữ với đoạn âm (căn chỉnh cưỡng bức). Đó là "khớp câu với đoạn âm" đã nói ở chủ đề 1.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nếu ở mỗi thời điểm chỉ chọn trạng thái có xác suất lớn nhất rồi nối lại thì có giống Viterbi không?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Mỗi lúc đều chọn tốt nhất thì toàn cục cũng tốt nhất!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Phải xem đường đó có thật sự nối được không chứ. Đổi quan sát của bước 6 và chạy hoạt ảnh lưới thử xem.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Lưới Viterbi — dùng cùng quan sát với bước 6</h4>
+    <canvas id="vitCv" width="900" height="300" aria-label="Lưới Viterbi và dãy trạng thái tốt nhất đã truy ngược"></canvas>
+    <div class="ctl"><button id="vitRun">Hoạt ảnh điền lưới</button></div>
+    <div class="out" id="vitOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Mỗi ô chỉ giữ một mũi tên đậm, và đi ngược từ cuối là đáp án. Có khi trạng thái chọn riêng cho từng thời điểm (trạng thái có α lớn nhất ở thời điểm đó) khác với đường Viterbi, vì chọn rời rạc có thể ghép các chuyển tiếp khó xảy ra trong thực tế.</p>
+  <p class="limit">Giới hạn của bước này: π, A, B là do con người đặt. Con số hợp với ghi âm thật phải học từ dữ liệu.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>delta = pi * B[:, o[0]]; back = []
+for t in range(1, T):
+    s = delta[:, None] * A; back.append(s.argmax(0))
+    delta = s.max(0) * B[:, o[t]]</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Câu hỏi kiểm tra. Vì sao Viterbi phải ghi "đến từ đâu" ở mỗi ô?</div>
+    <div class="opts"><button>Để cộng xác suất</button><button>Để truy ngược từ cuối và khôi phục toàn bộ đường tốt nhất</button><button>Để tính hai lần</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Chỉ giá trị ô cuối thì không biết đường đi. Phải lần theo các mũi tên đã ghi mới ra thứ tự trạng thái.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">Chủ đề 8</span><span class="badge">Bài toán HMM 3: học</span><span class="badge">Phương pháp: Baum-Welch (EM)</span><span class="badge">Liên kết với bước 10 của Chủ đề 0</span>
+  <h2>Học — ước lượng xác suất từ dữ liệu</h2>
+  <p>Tiến sĩ hỏi: "Có nhiều ghi âm nhưng không có bảng ghi đoạn nào là âm vị nào. Vậy có học được π, A, B không?" Baum-Welch <b>đoán trạng thái ẩn bằng mô hình hiện tại</b> (kỳ vọng), rồi <b>đếm lại các con số theo cách đoán đó</b> (cực đại hóa). Lặp lại thì khả năng của dữ liệu không giảm.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: trạng thái không có nhãn nên không đếm trực tiếp được "từ nguyên âm sang phụ âm bao nhiêu lần" (giới hạn của Chủ đề 7).</p>
+      <p>Giải pháp: dùng xác suất Forward (từ trước) và Backward (từ sau) để tìm "xác suất ở trạng thái i tại thời điểm t", rồi đếm các xác suất đó như <b>số lần thập phân</b> (0.7 lần, 0.3 lần) và ước lượng lại tỉ lệ.</p>
+      <p><b>Nói dễ hiểu:</b> như chấm bài thi mà không có đáp án. Đoán đáp án theo trình độ hiện tại, học theo đoán đó, rồi đoán lại.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">ξ và γ là ký hiệu mới với tôi.</p></div>
+      <p class="note" style="margin:0">Theo toán học phổ thông: tỉ lệ, trung bình có trọng số</p>
+      <div class="eq">a<sub>ij</sub> mới = Σ<sub>t</sub> ξ<sub>t</sub>(i, j) / Σ<sub>t</sub> γ<sub>t</sub>(i),&nbsp;&nbsp; μ<sub>j</sub> mới = Σ<sub>t</sub> γ<sub>t</sub>(j)·o<sub>t</sub> / Σ<sub>t</sub> γ<sub>t</sub>(j)</div>
+      <table>
+        <tr><td>γ<sub>t</sub>(i)</td><td>"Gamma". Xác suất ở trạng thái i tại thời điểm t (một phần số lần thập phân).</td></tr>
+        <tr><td>ξ<sub>t</sub>(i, j)</td><td>"Xi". Xác suất ở trạng thái i tại t và j tại t+1.</td></tr>
+        <tr><td>μ<sub>j</sub></td><td>"Mu". Trung bình đặc trưng do trạng thái j phát ra.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử bằng số</b> Cộng các số lần ước lượng: rời nguyên âm 10 lần, trong đó sang nguyên âm 7 lần, thì a<sub>VV</sub> mới = 7 / 10 = <b>0.7</b>.</p>
+        <p>Các giá trị đặc trưng 0.1, 0.2, 0.6 kèm xác suất là nguyên âm 1, 1, 0.5 thì μ<sub>V</sub> mới = (0.1 + 0.2 + 0.3) / 2.5 = <b>0.24</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Đoạn không chắc thì chỉ tính một nửa nhỉ.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> như chủ tiệm chỉ nhìn hóa đơn để chia khách "quen/vãng lai", rồi dùng kết quả để sửa tiêu chí và chia lại.</div>
+    <div><b>Trong xử lý âm thanh</b> học sâu ở Chủ đề 1B cũng kế thừa "học khi đoán căn chỉnh ẩn". CTC ở chủ đề 3 chính là cách đưa Forward·Backward vào học của mạng nơ-ron.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Hãy học HMM hai trạng thái từ đường zero-crossing của "Sia" mà Sia đã nói. Số ban đầu cho ngẫu nhiên.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Ban đầu sai thì kết thúc cũng sai!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Thử bấm "học thêm một lần" vài lần và xem đường khả năng đi đâu.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Zero-crossing của "Sia" (chấm) và trạng thái đã học (màu) · bên phải: log khả năng qua từng vòng lặp</h4>
+    <canvas id="bwCv" width="900" height="320" aria-label="Phân chia trạng thái thay đổi khi học Baum-Welch và đường log khả năng"></canvas>
+    <div class="ctl"><button id="bwStep">Học thêm một lần</button><button id="bwAuto">Học 10 lần</button><button id="bwReset">Bằng số ban đầu</button></div>
+    <div class="out" id="bwOut"></div>
+  </div>
+  <p><b>Lời giải.</b> Ban đầu trung bình của hai trạng thái gần như bằng nhau nên khó phân biệt, nhưng lặp vài lần thì một trạng thái tách về 'ㅅ' có tỉ lệ qua 0 cao, trạng thái kia về nguyên âm có tỉ lệ thấp. Log-likelihood tăng sau mỗi lần lặp rồi dừng. Tuy nhiên Baum-Welch có thể dừng ở <b>đỉnh gần nhất</b>, nên việc đưa giá trị khởi tạo tốt cũng là kỹ năng.</p>
+  <p class="limit">Giới hạn của bước này: cấu trúc mô hình (số trạng thái, dạng phân bố phát xạ) và đặc trưng (MFCC) vẫn do con người chọn. Phần học chỉ là các con số bên trong.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>from hmmlearn import hmm
+m = hmm.GaussianHMM(n_components=2, n_iter=20).fit(zcr.reshape(-1, 1))</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Câu hỏi kiểm tra. Khi lặp Baum-Welch thì khả năng của dữ liệu thế nào?</div>
+    <div class="opts"><button>Luôn đạt giá trị tốt nhất</button><button>Lên xuống liên tục</button><button>Không giảm, tăng dần rồi dừng ở đâu đó</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>EM không làm khả năng giảm, nhưng có thể dừng ở một đỉnh gần thay vì đỉnh cao nhất.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 9 ===== -->
+<section class="step" id="s9">
+  <span class="badge tag">Chủ đề 9</span><span class="badge">Kiểm tra: nhận dạng trong tiếng ồn</span><span class="badge">Liên kết với bước 9 của Chủ đề 1</span>
+  <h2>Giới hạn của luật lệ — khi có tiếng ồn</h2>
+  <p>Tiến sĩ hỏi: "Bộ nhận dạng tên ở bước 4 gần như đoán đúng hết với ghi âm sạch. Còn trên tàu điện ngầm thì sao?" Như phép tăng cường ở chủ đề 1, ta trộn nhiễu trắng theo SNR và kiểm tra lại 27 trường hợp.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao phải kiểm tra việc này</h4>
+      <p>Vấn đề: bản mẫu và MFCC được tạo từ âm thanh sạch.</p>
+      <p>Xác nhận: Tiếng ồn làm đầy các ô mel tần số cao đều đặn, làm đổi hình dạng MFCC. Những âm trải rộng như 'ㅅ' bị che lấp trước. Kết quả đó được đo bằng tỉ lệ nhận dạng đúng.</p>
+      <p><b>Nói dễ hiểu:</b> như học sinh chỉ luyện chính tả trong lớp yên tĩnh rồi làm bài kiểm tra ở quán ăn ồn ào.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Tỉ lệ nhận dạng chỉ là số đoán đúng à?</p></div>
+      <p class="note" style="margin:0">Theo toán học phổ thông: tỉ lệ phần trăm</p>
+      <div class="eq">Tỉ lệ nhận dạng = số đúng / số lần thử × 100%</div>
+      <table>
+        <tr><td>27</td><td>3 người × 3 từ × 3 tốc độ.</td></tr>
+        <tr><td>Ngẫu nhiên</td><td>Nếu chọn bừa một trong ba thì khoảng 33%.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử bằng số</b> Đoán đúng 18 trên 27 thì 18 / 27 = <b>66.7%</b>. Gấp đôi 33.3% khi chọn bừa, nhưng vẫn sai một lần trên ba.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Cần xem thêm "tốt hơn ngẫu nhiên bao nhiêu" nữa nhỉ.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> trợ lý giọng nói hiểu tốt trong nhà yên tĩnh nhưng hay hỏi lại khi ở trong xe, cũng là chuyện này.</div>
+    <div><b>Trong xử lý âm thanh</b> Whisper ở chủ đề 4 đã vượt điểm yếu này nhờ 680.000 giờ dữ liệu có nhiễu. Kiểm tra ở chủ đề 8 cũng làm cả trên âm thanh sạch và âm thanh có nhiễu.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Hãy giảm SNR từ 40dB xuống 0dB và vẽ tỉ lệ nhận dạng.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Lúc sạch là 100% thì có nhiễu chắc vẫn trên 90%!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Bấm nút rồi xem trực tiếp thanh. Và xem từ nào bị nhầm thành gì nữa.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Tỉ lệ nhận dạng tên DTW theo độ nhiễu (mỗi mức 27 lần)</h4>
+    <canvas id="noiseCv" width="900" height="280" aria-label="Biểu đồ cột tỉ lệ nhận dạng theo SNR"></canvas>
+    <div class="ctl"><button id="noiseRun">Thử ở 40·20·10·5·0dB</button></div>
+    <div class="out" id="noiseOut">Bấm nút để tính 135 phép so DTW ngay trên trang này (mất vài giây).</div>
+  </div>
+  <div class="ai-judge">
+    <h4>Góc phán đoán AI — khi nghe thông báo "nhận dạng 100%"</h4>
+    <p style="margin:0">Cùng một bộ nhận dạng, tiếng sạch đạt 100% nhưng với nhiễu 10dB thì xuống dưới 70%. Khi xem con số tỉ lệ nhận dạng, hãy hỏi: <b>"Âm thanh thử có giống nơi thật sự sử dụng không?"</b>, <b>"Tốt hơn ngẫu nhiên (33%) bao nhiêu?"</b>, <b>"Người làm bản mẫu có nằm trong bài thử không?"</b>. Trong thử nghiệm này, giọng Haru cũng cùng người với bản mẫu nên có lợi.</p>
+  </div>
+  <p><b>Lời giải.</b> Khi tiếng ồn tăng, lỗi "시아" thành tên khác xảy ra trước tiên. 'ㅅ' là âm rộng giống tiếng ồn nên bị che lấp đầu tiên. Bộ nhận dạng dựa trên luật bị ràng buộc bởi đặc trưng do người chọn (MFCC) và cấu trúc do người định (mẫu, số trạng thái), nên khi tiếng ồn, ngữ điệu, người nói đổi thì dễ vỡ. <b>Đây chính là lý do giới hạn này dẫn đến học sâu ở vòng 3</b>.</p>
+  <p class="limit">Giới hạn của chủ đề này: bộ nhận dạng hôm nay chỉ biết ba từ. Chép câu, tiếng ồn đa dạng và nhiều người nói sẽ được xử lý ở chủ đề 3 và 4.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>for snr in [40, 20, 10, 5, 0]:
+    acc = np.mean([recognize(add_noise(x, snr)) == w for x, w in tests])</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Câu hỏi kiểm tra. Nếu bộ nhận dạng ba từ có tỉ lệ 35% thì sao?</div>
+    <div class="opts"><button>Gần bằng chọn bừa (khoảng 33%)</button><button>Khá dùng được</button><button>Đúng được một nửa</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Với ba ứng viên, chọn bừa cũng được 33%. Phải xem cùng với mức ngẫu nhiên.</template>
+  </div>
+</section>
+
+<!-- ===== 오늘의 목소리 ===== -->
+<section id="voice">
+  <h2>Giọng nhân vật hôm nay — đặt tiêu chí phân biệt ba giọng bằng F0</h2>
+  <p>Theo không khí lấy từ video tham khảo (Haru tươi sáng, năng động; Sia điềm tĩnh, rõ ràng; Moa nhẹ nhàng, e thẹn), đã chỉnh bản nháp giọng thành <b>v2</b>. Đo F0 ở từng đoạn của 9 từ (3 người × 3 tên) làm hôm nay và vẽ boxplot theo người. Nếu các hộp không chồng lên nhau thì chỉ F0 đã đủ tách ba giọng.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Nhân vật</th><th>Không khí</th><th>Cao độ trung bình</th><th>Độ rộng cao độ</th><th>Hệ số formant</th><th>Độ sáng · hơi thở</th></tr>
+    <tr><td style="color:#0f8f84"><b>Haru</b></td><td>Sáng · năng động · tinh nghịch</td><td>250Hz (v1 220)</td><td>±25% (rộng)</td><td>×1.08</td><td>Sáng hơn</td></tr>
+    <tr><td style="color:#d6336c"><b>Sia</b></td><td>Điềm tĩnh · rõ ràng · quyết đoán</td><td>230Hz (v1 262)</td><td>±10% (hẹp)</td><td>×1.00</td><td>Bình thường</td></tr>
+    <tr><td style="color:#5f3dc4"><b>Moa</b></td><td>Dịu dàng · e thẹn · ấm áp</td><td>200Hz (v1 196)</td><td>±12%</td><td>×0.95</td><td>Tối hơn, hơi thở nhẹ</td></tr>
+  </table></div>
+  <div class="clips" id="voiceClips"></div>
+  <div class="panel">
+    <h4>Boxplot F0 theo người và đường phân chia</h4>
+    <canvas id="boxCv" width="900" height="300" aria-label="Boxplot phân bố F0 của Haru, Sia, Moa"></canvas>
+    <div class="out" id="boxOut"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Hộp của tôi dài nhất, vì tôi nói sáng và lên xuống nhiều.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>Hộp của tôi ngắn và ở giữa, vì tôi nói điềm tĩnh.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b>Tôi ở thấp nhất, nhưng phần đầu hộp của tôi chồng lên Sia một chút nhỉ?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Vì vậy chỉ cao độ thì chưa đủ, cần thêm formant và hơi thở. Bảng thiết kế giọng ở chủ đề 6 sẽ sắp xếp ba núm chỉnh đó.</p></div>
+  </div>
+  <p class="note">Tất cả giá trị đều là <b>bản nháp</b> chờ xác nhận thiết lập nhân vật (<a href="../../voices/voice_design.json">voices/voice_design.json</a>, <a href="../../voices/README.md">bản nháp không khí</a>). Video tham khảo chỉ dùng để mô tả không khí bằng lời; âm thanh trong video không được lưu, phân tích hay dùng để học.</p>
+</section>
+
+<section id="links">
+  <h2>Đọc thêm trên ahnboat.xyz</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Bước hôm nay</th><th>Bài giải thích để đọc tiếp</th><th>Có thể xem thêm gì</th></tr>
+    <tr><td>Bước 5·6·7</td><td><a href="https://adminmrobo.github.io/statistics_note/">Thống kê khoa học của sự ngẫu nhiên</a></td><td>Xác suất có điều kiện, công thức nhân xác suất</td></tr>
+    <tr><td>Bước 8</td><td><a href="https://adminmrobo.github.io/likelihood_vs_probability/">Xác suất vs khả năng (likelihood)</a></td><td>Khả năng và khả năng cực đại, vì sao tăng khả năng</td></tr>
+    <tr><td>Sau bước 9</td><td><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/">Mạng nơ-ron học bằng cách sai</a></td><td>Chuẩn bị trước khi sang nhận dạng bằng học sâu chủ đề 3</td></tr>
+    <tr><td>Bước 2·4</td><td><a href="https://adminmrobo.github.io/data_to_numbers_lab/">Mọi dữ liệu đều thành số</a></td><td>Khoảng cách giữa vectơ và láng giềng gần nhất</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Tổng kết — cầu nối sang hồi tiếp theo</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Câu hỏi hôm nay là <b>"Chỉ bằng luật do con người đặt thì có nghe hiểu lời nói được không?"</b>.</p>
+    <ol>
+      <li>Khớp: hấp thụ chênh lệch tốc độ bằng bảng khoảng cách và DTW, nhận ra tên bằng so bản mẫu (bước 1~4)</li>
+      <li>Nhìn bằng xác suất: đánh giá (Forward), giải mã (Viterbi), học (Baum-Welch) của HMM (bước 5~8)</li>
+      <li>Giới hạn: độ nhận dạng giảm mạnh trong tiếng ồn (bước 9)</li>
+    </ol>
+    <p style="margin-bottom:0">Ở chủ đề 3 "Nghe bằng dữ liệu", mạng nơ-ron sẽ học các đặc trưng và quy tắc căn chỉnh mà con người đã chọn. CTC đưa Forward·Backward của hôm nay vào học của mạng nơ-ron, còn PANNs đọc phổ như ảnh để đoán tên âm thanh.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Máy đã nghe ra tên tôi. Với điều kiện không có tiếng ồn thôi.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b>Suýt nữa tôi đã hô 100% chỉ vì một bài thử sạch…</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Bên cạnh tỉ lệ nhận dạng luôn ghi "thử bằng âm thanh gì".</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nếu bảng Forward và Viterbi còn lạ, hãy bấm lại bước 6·7 với hai ba quan sát. Chỉ cần nắm cách điền bảng là phần còn lại là cùng một kiểu lặp lại.</p></div>
+  </div>
+  <p><a href="../../index.html">← Về mục lục chuỗi</a> · <a href="../01_sound_is_numbers/index.html">← Chủ đề 1</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/02_rule_based_listening.ipynb">Sổ tay thực hành chủ đề 2</a> · <a href="../03_learning_to_listen/index.html">Chủ đề 3 →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__02_rule_based_listening__index", "nodes": [{"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "vi": "Trạng thái"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "vi": "Tiếng ồn"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "vi": "Trung bình"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#voice", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/rule-based", "type": "Concept", "label": {"ko": "규칙 기반", "en": "Rule-based system"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "neuro"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#noiseOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:term/baseline", "type": "Term", "label": {"ko": "기준선", "en": "Baseline"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#voiceClips", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "biz", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "실험 결과가 나아졌는지 판단할 때 비교하는 기준 점수이다."}}, {"id": "lab:concept/connected", "type": "Concept", "label": {"ko": "연결", "en": "connected space"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:term/maximum-likelihood", "type": "Term", "label": {"ko": "최대우도", "en": "maximum likelihood"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "관측한 데이터가 나올 확률(우도)을 가장 크게 만드는 모수를 고르는 방법."}}, {"id": "lab:concept/validation", "type": "Concept", "label": {"ko": "검증", "en": "validation"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "biz", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "하이퍼파라미터를 고르기 위한 채점. 시험과 구분한다."}}, {"id": "lab:concept/recurrence", "type": "Concept", "label": {"ko": "점화식", "en": "Recurrence relations"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/candidate", "type": "Term", "label": {"ko": "후보", "en": "Candidate"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "이번 걸음에 셀 상태에 적을 새 내용. tanh로 −1~1 사이 값이다."}}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "vi": "mạng nơ-ron hồi quy"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/rule-vs-learning", "type": "Topic", "label": {"ko": "규칙 기반 vs 학습 기반", "en": "Rule-based vs learned systems"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/maximum-likelihood", "type": "Topic", "label": {"ko": "최대우도", "en": "Maximum likelihood"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/data-splitting", "type": "Topic", "label": {"ko": "훈련·검증·시험 분리", "en": "Train/validation/test split"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/recurrence", "type": "Topic", "label": {"ko": "점화식", "en": "Recurrence relations"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/human-in-the-loop-creation", "type": "Topic", "label": {"ko": "사람이 고르는 반복 제작", "en": "Human-in-the-loop creation"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}], "edges": [{"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#voice", "confidence": "medium"}, {"s": "lab:concept/rule-based", "p": "lab:broader", "o": "lab:topic/rule-vs-learning", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#noiseOut", "confidence": "medium"}, {"s": "lab:term/baseline", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#voiceClips", "confidence": "medium"}, {"s": "lab:concept/connected", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#map", "confidence": "medium"}, {"s": "lab:term/maximum-likelihood", "p": "lab:broader", "o": "lab:topic/maximum-likelihood", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/validation", "p": "lab:broader", "o": "lab:topic/data-splitting", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/recurrence", "p": "lab:broader", "o": "lab:topic/recurrence", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/candidate", "p": "lab:broader", "o": "lab:topic/human-in-the-loop-creation", "anchor": "#s4", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2회차 · 사람이 짠 규칙으로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/hidden-state"},{"@id":"lab:concept/token"},{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/rule-based"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#voice","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/rule-based","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반","@language":"ko"},{"@value":"Rule-based system","@language":"en"}],"skos:definition":[{"@value":"사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/rule-vs-learning"}],"skos:broader":[{"@id":"lab:topic/rule-vs-learning"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#noiseOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:term/baseline","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"기준선","@language":"ko"},{"@value":"Baseline","@language":"en"}],"skos:definition":[{"@value":"실험 결과가 나아졌는지 판단할 때 비교하는 기준 점수이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#voiceClips","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/connected","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연결","@language":"ko"},{"@value":"connected space","@language":"en"}],"skos:definition":[{"@value":"서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}]},{"@id":"lab:term/maximum-likelihood","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"최대우도","@language":"ko"},{"@value":"maximum likelihood","@language":"en"}],"skos:definition":[{"@value":"관측한 데이터가 나올 확률(우도)을 가장 크게 만드는 모수를 고르는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/maximum-likelihood"}],"skos:broader":[{"@id":"lab:topic/maximum-likelihood"}]},{"@id":"lab:concept/validation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"검증","@language":"ko"},{"@value":"validation","@language":"en"}],"skos:definition":[{"@value":"하이퍼파라미터를 고르기 위한 채점. 시험과 구분한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/data-splitting"}],"skos:broader":[{"@id":"lab:topic/data-splitting"}]},{"@id":"lab:concept/recurrence","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"점화식","@language":"ko"},{"@value":"Recurrence relations","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/recurrence"}],"skos:broader":[{"@id":"lab:topic/recurrence"}]},{"@id":"lab:concept/candidate","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"후보","@language":"ko"},{"@value":"Candidate","@language":"en"}],"skos:definition":[{"@value":"이번 걸음에 셀 상태에 적을 새 내용. tanh로 −1~1 사이 값이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/human-in-the-loop-creation"}],"skos:broader":[{"@id":"lab:topic/human-in-the-loop-creation"}]},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/rule-vs-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반 vs 학습 기반","@language":"ko"},{"@value":"Rule-based vs learned systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/maximum-likelihood","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"최대우도","@language":"ko"},{"@value":"Maximum likelihood","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/data-splitting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"훈련·검증·시험 분리","@language":"ko"},{"@value":"Train/validation/test split","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/recurrence","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"점화식","@language":"ko"},{"@value":"Recurrence relations","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/human-in-the-loop-creation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"사람이 고르는 반복 제작","@language":"ko"},{"@value":"Human-in-the-loop creation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Bài 2 · Nghe bằng quy tắc người viết — máy nghe âm, máy tạo âm", "number": "03", "series": "Máy nghe âm thanh, máy tạo âm thanh — Giọng nói × Trí tuệ nhân tạo", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/hidden-state", "lab:concept/token", "lab:concept/mc-noise", "lab:concept/mean", "lab:concept/rule-based"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/02_rule_based_listening/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 2회차 · 사람이 짠 규칙으로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "2회차 · 사람이 짠 규칙으로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 2회차 · 사람이 짠 규칙으로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["vi"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu tác giả</a>) · Giám đốc điều hành M-Robo</p>
+  <p>Mọi âm thanh trên trang này được tạo bằng mã (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep02.py">tools/make_audio_ep02.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>, CC0). Bảng thử nghiệm cũng tái tạo các từ 16kHz ngay trên trang theo cùng cách và phân tích chúng. Không dùng ghi âm người thật.</p>
+  <p>Tham khảo: Rabiner, L. R. (1989). A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition. <i>Proceedings of the IEEE</i>, 77(2), 257–286. · Sakoe, H. &amp; Chiba, S. (1978). Dynamic programming algorithm optimization for spoken word recognition. <i>IEEE Trans. ASSP</i>, 26(1), 43–49.</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="ep02.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 0 · Math and Statistics for Reading Sound — Machines That Hear Sound, Machines That Make Sound</title>
+<meta name="description" content="Sine waves, decibels, complex numbers, Fourier, vectors, Bayes, the normal distribution, autocorrelation, Markov chains, and gradient descent. Ten math and statistics ideas that keep coming up when you work with sound, learned by listening and moving things around.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Lesson 0 · Math and Statistics for Reading Sound">
+<meta property="og:description" content="Hear, see, and hand-operate ten math and statistics ideas. The first step toward building the voices of Haru, Sia, and Moa.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep00.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Lesson 0 · Math and Statistics for Reading Sound — Machines That Hear Sound, Machines That Make Sound">
+<meta name="dc.title" content="Lesson 0 · Math and Statistics for Reading Sound — Machines That Hear Sound, Machines That Make Sound">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Machines that hear sound, machines that make sound — speech × AI">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Machines That Hear Sound, Machines That Make Sound</a> · Lesson 0</div>
+  <h1>Math and Statistics for Reading Sound</h1>
+  <p class="sub">From a single sine wave to gradient descent: ten concepts that keep coming up when you work with sound, learned by listening and moving things around.</p>
+  <p class="by">Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">author profile</a>) · CEO, M-Robo Inc. · v0.1 (2026-12-18)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep00.webp" width="1600" height="900" alt="The Doctor drawing a sine wave and a bell-shaped distribution, with X1, X2, and X3 holding three kinds of wave cards in the lab">
+</header>
+
+<section id="intro">
+  <div class="box key">
+    <h3>For first-time readers — this page in three lines</h3>
+    <ol class="three">
+      <li><b>What:</b> Ten math and statistics ideas that show up whenever you handle sound as numbers. You meet them through sound and pictures before the formulas.</li>
+      <li><b>Why it matters:</b> Speech recognition and speech synthesis are both, in the end, combinations of these ten ideas. Meeting them here once makes Lessons 1–8 much lighter.</li>
+      <li><b>In practice:</b> When we build the voices of Haru, Sia, and Moa, we use pitch (sine waves), loudness (decibels), timbre (Fourier, vectors), and breath noise (the normal distribution) directly as handles.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">You don't need to know code or formulas. Sound is best heard on earphones. Please turn the volume down at first.</p>
+    <details><summary>Glossary of the English abbreviations on this page</summary>
+      <p style="margin:0">Hz (hertz, how many times per second something vibrates) · dB (decibel, loudness measured on a log scale) · FFT (fast Fourier transform) · DFT (discrete Fourier transform, the Fourier transform for sequences of sampled numbers) · F0 (fundamental frequency, the pitch of a voice) · PSD (power spectral density, how power is spread across frequencies) · HMM (hidden Markov model) · MFCC (mel-frequency cepstral coefficients, a summary of numbers describing sound)</p>
+    </details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>Characters</h2>
+  <div class="cast">
+    <div class="who"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><b>Doctor</b> Head of the lab. Today also takes on the role of math teacher.</div>
+    <div class="who"><img src="../../assets/chars/asst_smile.webp" alt="Haru"><b>Haru</b> Assistant. When formulas appear, asks on the reader's behalf. Owner of the first voice.</div>
+    <div class="who"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><b>Sia</b> Intern. Owner of the second voice.</div>
+    <div class="who"><img src="../../assets/chars/moa_smile.webp" alt="Moa"><b>Moa</b> Intern. Owner of the third voice.</div>
+    <div class="who"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><b>AbaBot</b> Calculates fast but jumps to conclusions. Plays the role of AI-produced results.</div>
+    <div class="who"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><b>Fruit Fly</b> Always suspicious, always says "press this and see."</div>
+    <div class="who"><img src="../../assets/chars/x1_smile.webp" alt="X1"><b>X1</b> New member. Each lesson tidies up the <b>listening</b> side (hearing and understanding).</div>
+    <div class="who"><img src="../../assets/chars/x2_smile.webp" alt="X2"><b>X2</b> New member. Each lesson tidies up the <b>speaking</b> side (producing and saying).</div>
+    <div class="who"><img src="../../assets/chars/x3_smile.webp" alt="X3"><b>X3</b> New member. Ties together in one line how listening and speaking connect.</div>
+    <div class="who"><img src="../../assets/chars/teacher_smile.webp" alt="Artwork teacher"><b>Sketch Teacher</b> The senior teacher of the lab. Joins as the fourth voice in the Lesson 8 voice reveal.</div>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Dividing into listening and speaking <span class="badge">Basics — tools shared by listening and speaking</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Listening — hearing sound and understanding it</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Prepares the tools for <b>reading</b> sound: as sums of sine waves (Fourier), in decibels, and by distribution (normal distribution, Bayes). Every machine ear in later lessons listens with these formulas.</p></div></div>
+    <div class="side speak"><h4>Speaking — making sound and talking</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> Makes sound by <b>adding</b> the same sine waves together, and sets the pitch of the three characters' voices for the first time.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> The math for reading and the math for making are the same formulas. Only the direction is reversed.</p></div>
+</section>
+
+<section id="why">
+  <h2>Why start with math and statistics</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> At the end of this series we will build the voices of Haru, Sia, and Moa ourselves. But to a computer, a voice is just a line of numbers.</p></div>
+    <div class="line"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p><b>Haru</b> Just a line of numbers? Even my voice? So do I have to be good at math?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> A computer does the calculating in a second. Our job is to understand what those numbers mean. So today we listen to sound first, rather than starting with formulas.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>The big picture — where the ten concepts are used</h2>
+  <p>This series flows in three acts. In Act 1 we <b>understand</b> sound, in Act 2 we make <b>noise</b>, the raw material of sound, and in Act 3 we <b>make</b> sound. Press a concept on the left and the act where it's used lights up; press again and you go to that step.</p>
+  <div class="panel">
+    <svg id="mapSvg" class="chart" viewBox="0 0 900 470" role="img" aria-label="A map connecting the ten math and statistics concepts to Act 1 recognition, Act 2 noise, and Act 3 generation"></svg>
+    <p class="note" id="mapNote" style="margin:8px 0 0">Press a concept box to try it.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Step contents">
+    <b>Today's steps</b>
+    <ol>
+      <li><a href="#s1">Sine waves — the bricks of sound</a></li>
+      <li><a href="#s2">Logarithms and decibels — a ruler for loudness</a></li>
+      <li><a href="#s3">Complex numbers and Euler's formula — rotating arrows</a></li>
+      <li><a href="#s4">The Fourier transform — separating mixed sounds</a></li>
+      <li><a href="#s5">Vectors and distance — coordinates of a voice</a></li>
+      <li><a href="#s6">Conditional probability and Bayes — the math of understanding</a></li>
+      <li><a href="#s7">Uniform and normal distributions — the material of noise</a></li>
+      <li><a href="#s8">Autocorrelation — an eye for repetition</a></li>
+      <li><a href="#s9">Markov chains — choosing the next sound</a></li>
+      <li><a href="#s10">Maximum likelihood and gradient descent — getting it right by being wrong</a></li>
+    </ol>
+    <a href="#voice">→ Today's voices</a> · <a href="#links">→ Read more at ahnboat.xyz</a>
+  </nav>
+</section>
+
+<!-- ============ 단계 1 ============ -->
+<section class="step" id="s1">
+  <span class="badge tag">Step 1</span><span class="badge">Method: adding sine waves</span><span class="badge">Used in: Act 1</span>
+  <h2>Sine waves — the bricks of sound (period, frequency, phase)</h2>
+  <p>The Doctor asks: "Why do a piano's 'A' and Haru saying 'ah' sound different even at the same pitch?" The answer is that sound is <b>the sum of several sine waves</b>. Which sine waves you mix, and how much of each, becomes the timbre.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: Real sound waves are lumpy, so they are hard to read at a glance.</p>
+      <p>Solution: Use the sine wave, the smoothest kind of vibration, as a brick, and describe sound as "which bricks, and how many." A single sine wave can be fully written with three numbers: frequency, amplitude, and phase.</p>
+      <p><b>Put simply:</b> Sound is like pushing several swings at once. Each swing has its own speed and height.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">There are long brackets after sin. Please explain them one at a time!</p></div>
+      <p class="note" style="margin:0">In school math: the graph of a trigonometric function (period and amplitude)</p>
+      <div class="eq">y(t) = A · sin(2π f t + φ)</div>
+      <table>
+        <tr><td>t</td><td>Time (seconds). What second we are at now.</td></tr>
+        <tr><td>A</td><td>Amplitude. How high the swing goes = loudness.</td></tr>
+        <tr><td>f</td><td>Frequency (Hz). How many back-and-forth trips per second = pitch.</td></tr>
+        <tr><td>φ</td><td>Phase, read as "phi." How far ahead the start was.</td></tr>
+        <tr><td>2π</td><td>One full turn (360°). One back-and-forth trip is one full turn.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers.</b> With A = 1, f = 440, φ = 0, what is it at t = 1/1760 seconds (a quarter of one period)?</p>
+        <p>2π × 440 × 1/1760 = 2π × 0.25 = π/2, and sin(π/2) = 1. The swing is at the very top.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So the higher f is, the faster it reaches that top.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> Pressing a guitar string short makes it vibrate faster (f gets larger), and the sound gets higher.</div>
+    <div><b>In sound work</b> Setting the voice pitch (F0) is the same as setting f of the lowest sine wave.</div>
+  </div>
+  <h3>Listen first</h3>
+  <p>220 Hz, 440 Hz, and 880 Hz double in frequency each time. In music, this is called one octave. Listen while watching the pattern grow twice as dense each time.</p>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep00/sine_220.wav" data-label="순음 220Hz (라3)"></div>
+    <div class="clip" data-src="../../audio/ep00/sine_440.wav" data-label="순음 440Hz (라4)"></div>
+    <div class="clip" data-src="../../audio/ep00/sine_880.wav" data-label="순음 880Hz (라5)"></div>
+    <div class="clip" data-src="../../audio/ep00/sum_220_440_880.wav" data-label="세 사인파의 합"></div>
+    <div class="clip" data-src="../../audio/ep00/chord_a_major.wav" data-label="라장조 화음"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> What kind of sound would you get by adding three sine waves together?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Done calculating! Three sounds added together means you'll hear three separate sounds!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> Really? Set the frequencies to 220, 440, and 880 and press "Play sum." Compare it with the chord.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Sine wave synthesizer — push three swings yourself</h4>
+    <canvas id="synthCv" width="900" height="300" aria-label="Three sine waves and their sum"></canvas>
+    <div class="ctl" id="synthCtl"></div>
+    <div class="ctl">
+      <button id="synthPlay">Play sum</button>
+      <button id="synthStop">Stop</button>
+      <button id="synthAnim">Watch the overlap</button>
+      <button data-preset="oct">Harmonics (220·440·880)</button>
+      <button data-preset="chord">Chord (220·277·330)</button>
+      <button data-preset="beat">Beats (220·223)</button>
+    </div>
+    <div class="out" id="synthOut"></div>
+  </div>
+  <p><b>Explanation.</b> When the frequencies are whole-number multiples (220·440·880), the three sine waves melt into a single, richer 220 Hz sound. Such whole-number components are called <b>harmonics</b>. When they are not whole-number multiples (a chord), they sound separate, and when they are nearly equal (220·223), you get <b>beats</b>, where the loudness wobbles three times a second. AbaBot's conclusion was only half right.</p>
+  <p class="limit">Limit of this step: Real voices have dozens of sine waves, and their loudness changes moment by moment. That is why, in Step 4, we need a method for "separating a mixed sound backwards."</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>y = np.sin(2*np.pi*440*t)   # one 440 Hz sine wave
+y = s1 + 0.5*s2 + 0.25*s3    # add three with different amplitudes</code></pre>
+    <p class="note" style="margin:0">The first line copies the formula above as is. The second line means "add the bricks in set amounts."</p>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Check question. If you change the frequency from 440 Hz to 880 Hz, what changes?</div>
+    <div class="opts"><button>The sound gets twice as loud</button><button>The sound goes up one octave</button><button>Only the timbre changes</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Frequency (f) sets the pitch. Doubling it raises the pitch by one octave. Loudness is set by the amplitude (A).</template>
+  </div>
+</section>
+
+<!-- ============ 단계 2 ============ -->
+<section class="step" id="s2">
+  <span class="badge tag">Step 2</span><span class="badge">Method: measuring on a log scale</span><span class="badge">Used in: Act 1</span>
+  <h2>Logarithms and decibels — a ruler for loudness</h2>
+  <p>The Doctor asks: "A whisper and an airplane differ in power by about 10 billion times. How do you put that on one ruler?" Step 1 dealt with pitch; this time it's <b>loudness</b>.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: The ear doesn't feel that a sound with twice the power is "twice as loud." It feels each multiplication as one step up.</p>
+      <p>Solution: The calculation that turns "how many times" into "how many steps" is the logarithm. The decibel (dB) is loudness measured on a log scale.</p>
+      <p><b>Put simply:</b> Just as you count floors when climbing stairs, you count the multiples of sound as steps.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">When I see log my head goes blank. What does it mean?</p></div>
+      <p class="note" style="margin:0">In school math: logarithm functions (how many times you multiply by 10)</p>
+      <div class="eq">dB = 20 · log<sub>10</sub>(A / A<sub>0</sub>)</div>
+      <table>
+        <tr><td>A</td><td>The amplitude of the current sound.</td></tr>
+        <tr><td>A<sub>0</sub></td><td>Reference amplitude. For digital sound, usually the maximum, 1.</td></tr>
+        <tr><td>log<sub>10</sub></td><td>The calculation asking "how many times do you multiply 10 to get this value?"</td></tr>
+        <tr><td>20</td><td>The 2 turns amplitude into power (a square), and the 10 is for the deci (1/10) unit.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers.</b> If we halve the amplitude (A/A<sub>0</sub> = 0.5), what happens?</p>
+        <p>log<sub>10</sub>0.5 ≈ −0.301, and multiplying by 20 gives about <b>−6.0 dB</b>. Each halving lowers the level by 6 dB.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Because multiplication turns into subtraction, the scale becomes even.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> One step of a phone's volume bar is close to "a certain multiple more." That's why differences are easy to hear even at low steps.</div>
+    <div><b>In sound work</b> The log mel spectrogram in Lesson 1 uses exactly this logarithm. Both Whisper and Tacotron look at sound on this scale.</div>
+  </div>
+  <div class="clips"><div class="clip" data-src="../../audio/ep00/db_steps_440.wav" data-label="440Hz를 0 → −6 → −12 → −18dB로"></div></div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> The amplitude halved each time. At roughly which step does it become almost inaudible?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> At 0.125 it's one-eighth of the original! It should be almost inaudible!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> You said the ear hears in steps, not multiples? Lower it yourself with the slider below.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Amplitude slider and decibel scale</h4>
+    <canvas id="dbCv" width="900" height="260" aria-label="Curve showing the relationship between amplitude and decibels"></canvas>
+    <div class="ctl">
+      <label>Amplitude A <input type="range" id="dbA" min="0.001" max="1" step="0.001" value="0.5"><output id="dbAo"></output></label>
+      <button id="dbPlay">Listen at this level</button>
+    </div>
+    <div class="out" id="dbOut"></div>
+  </div>
+  <p><b>Explanation.</b> An amplitude of 0.125 is −18 dB: small, but clearly audible. The loudness the ear feels is closer to a count of steps (a logarithm) than to a multiplication. We can write the result of this experiment as an interpretation sentence: <b>when the amplitude is halved, it sounds 6 dB quieter.</b></p>
+  <p class="limit">Limit of this step: A decibel gives only one overall loudness number. It can't tell which pitch is loud, so we need Step 4, which separates sound by frequency.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>db = 20 * np.log10(np.abs(y).max())   # maximum amplitude in dB</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Check question. If you reduce the amplitude to 1/4, how many dB is that?</div>
+    <div class="opts"><button>−4dB</button><button>−25dB</button><button>About −12 dB</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Halving twice gives −6 dB twice, so about −12 dB. (20 × log₁₀0.25 ≈ −12.04)</template>
+  </div>
+</section>
+
+<!-- ============ 단계 3 ============ -->
+<section class="step" id="s3">
+  <span class="badge tag">Step 3</span><span class="badge">Method: rotating arrows</span><span class="badge">Used in: Acts 1 and 3</span>
+  <h2>Complex numbers and Euler's formula — rotating arrows</h2>
+  <p>The Doctor asks: "The phase φ in Step 1 was 'how far ahead the start was.' Is there a way to hold it more conveniently for calculation?" The answer is to see a sine wave as <b>the shadow of an arrow turning around a circle</b>.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: When you add or shift sine waves, the trigonometric formulas get long.</p>
+      <p>Solution: Use complex numbers, which hold an arrow's length (magnitude) and angle (phase) in one number. Shifting becomes "turning," and scaling becomes "stretching."</p>
+      <p><b>Put simply:</b> If you shine a flashlight from the side on the tip of a clock hand, the shadow on the wall moves up and down like a sine wave.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">I heard that i squared is −1. Do such numbers really exist?</p></div>
+      <p class="note" style="margin:0">In school math: complex numbers, trigonometric functions and the unit circle</p>
+      <div class="eq">e<sup>iθ</sup> = cos θ + i · sin θ</div>
+      <table>
+        <tr><td>θ</td><td>The angle, read as "theta." How far the arrow has turned.</td></tr>
+        <tr><td>i</td><td>A marker for the "sideways" direction. The horizontal axis is the real part, and the vertical axis is i.</td></tr>
+        <tr><td>cos θ</td><td>The horizontal position of the arrowhead.</td></tr>
+        <tr><td>sin θ</td><td>The vertical position of the arrowhead = the sine wave.</td></tr>
+        <tr><td>e<sup>iθ</sup></td><td>An arrow of length 1 and angle θ, written with one symbol.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers.</b> If θ = π/2 (90°), what is it?</p>
+        <p>cos(π/2) = 0 and sin(π/2) = 1, so e<sup>iπ/2</sup> = 0 + i·1 = <b>i</b>. The arrow points straight up. i means "the direction turned by 90°."</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So i isn't a strange number; it's a direction marker meaning "90 degrees sideways."</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> If you plot the height of one seat on a Ferris wheel over time, you get a sine wave.</div>
+    <div><b>In sound work</b> The result of the Fourier transform in Step 4 is these arrows. The Griffin-Lim algorithm in Act 3 is a calculation that recovers the discarded arrow angles (phases).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> If the arrow turns twice as fast, how does the shadow change?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> The shadow doubles in size! Because it got faster!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> Speed and length are separate handles. Move them separately.</p></div>
+  </div>
+  <div class="panel">
+    <h4>A turning arrow and its shadow</h4>
+    <canvas id="phCv" width="900" height="300" aria-label="An animation of an arrow turning around a circle and the sine wave traced by its vertical shadow"></canvas>
+    <div class="ctl">
+      <label>Turning speed <input type="range" id="phF" min="0.25" max="3" step="0.25" value="1"><output id="phFo"></output></label>
+      <label>Arrow length <input type="range" id="phA" min="0.2" max="1" step="0.05" value="0.8"><output id="phAo"></output></label>
+      <label>Starting angle φ <input type="range" id="phP" min="0" max="360" step="15" value="0"><output id="phPo"></output></label>
+      <button id="phRun">Stop</button>
+    </div>
+  </div>
+  <p><b>Explanation.</b> Doubling the speed makes the shadow's waves twice as dense (frequency), and changing the length changes the wave height (amplitude). Setting the starting angle to 90° moves the waves ahead by a quarter period (phase). One arrow holds all three numbers of a sine wave.</p>
+  <p class="limit">Limit of this step: One arrow is one sine wave. How to pull arrows out of a mixed sound is covered in the next step.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>z = A * np.exp(1j * (2*np.pi*f*t + phi))   # rotating arrow
+y = z.imag                                   # vertical shadow = sine wave</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Check question. Which of these does the "angle" of the arrow correspond to in a sine wave?</div>
+    <div class="opts"><button>Phase (starting point)</button><button>Amplitude (size)</button><button>Sampling frequency</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>The angle is the phase. The length is the amplitude, and the speed of turning is the frequency.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 4 ============ -->
+<section class="step" id="s4">
+  <span class="badge tag">Step 4</span><span class="badge">Method: Fourier transform</span><span class="badge">Used in: Act 1</span>
+  <h2>The Fourier transform — separating mixed sounds</h2>
+  <p>The Doctor asks: "Can you tell which fruits went into a juice just by tasting it?" In Step 1 we <b>added</b> sine waves; this time we <b>pull out</b> sine waves from a mixed sound. This is the first step of all sound recognition.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: Looking at the waveform alone, you can't tell which pitches are present and how much of each (the limit of Step 2).</p>
+      <p>Solution: For each candidate frequency, measure "how well does it match an arrow turning at this frequency?" and score it. Only the frequencies that match well get a high score.</p>
+      <p><b>Put simply:</b> It's like turning on metronomes of different speeds one by one and finding the one that matches the sound exactly.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">There's a Σ (sigma) and even an e with an i all at once!</p></div>
+      <p class="note" style="margin:0">In school math: sums of sequences Σ, and the turning arrows from Step 3</p>
+      <div class="eq">X[k] = Σ<sub>n</sub> x[n] · e<sup>−i2πkn/N</sup></div>
+      <table>
+        <tr><td>x[n]</td><td>The nth number of the measured sound.</td></tr>
+        <tr><td>N</td><td>The number of measured values.</td></tr>
+        <tr><td>k</td><td>The candidate frequency number. "The arrow that turns k times over N samples."</td></tr>
+        <tr><td>e<sup>−i2πkn/N</sup></td><td>The direction the candidate arrow k points to at the nth moment.</td></tr>
+        <tr><td>Σ</td><td>"Sigma." A sign telling you to add up all the products.</td></tr>
+        <tr><td>|X[k]|</td><td>The length of the resulting arrow = how much of frequency k is in the sound.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers.</b> If x = [1, 0, −1, 0] (N = 4, a sound that turns once around in 4 steps), what is it for k = 1?</p>
+        <p>The direction of the arrow for k = 1: 1, −i, −1, i. Multiply and add: 1·1 + 0 + (−1)(−1) + 0 = <b>2</b>. For k = 0 it's 1 + 0 − 1 + 0 = <b>0</b>. That means there is only a component that turns once.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So when the rhythm matches, it keeps piling up in the same direction, and when it doesn't, things cancel out.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> The bars of a music app's equalizer are exactly the result of a Fourier transform.</div>
+    <div><b>In sound work</b> Doing a Fourier transform on short slices and joining them gives a spectrogram (Lesson 1). FFT is a fast way to do this calculation.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> If you Fourier-transform the sound from the Step 1 synthesizer, how many bars will appear?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> The waveform is that complicated, so there must be dozens of bars!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> You had three ingredients, right? Change them with the buttons below and count.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Waveform (top) and spectrum (bottom) — connected to the Step 1 synthesizer</h4>
+    <canvas id="specCv" width="900" height="340" aria-label="Waveform of the synthesizer sound and a bar chart of its Fourier transform"></canvas>
+    <div class="ctl">
+      <button data-preset="oct">Harmonics (220·440·880)</button>
+      <button data-preset="chord">Chord (220·277·330)</button>
+      <button data-preset="beat">Beats (220·223)</button>
+      <button id="specNoise">Add a little noise</button>
+      <button id="specPlay">Listen</button>
+    </div>
+    <div class="out" id="specOut"></div>
+  </div>
+  <p><b>Explanation.</b> Even a waveform that looks complicated has only three bars. The number of ingredients, not the shape of the waveform, sets the number of bars. The beats (220·223 Hz) look like two bars nearly merged; to tell two sounds this close apart, you have to listen longer. This trade-off leads to the "window length" experiment in Lesson 1.</p>
+  <p class="limit">Limit of this step: The Fourier transform tells you "what is mixed in," but not "whose voice it is." To compare, we need the distance between sets of numbers (Step 5).</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>X = np.fft.rfft(y)            # fast Fourier transform
+mag = np.abs(X)               # arrow length = how much is mixed in</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Check question. Three bars appeared in the spectrum. What does that mean?</div>
+    <div class="opts"><button>The sound is three seconds long</button><button>Three sine waves are mixed</button><button>The loudness of the sound is 3</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Each bar is one sine wave. Horizontal position is the frequency, and height is how much is mixed in.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 5 ============ -->
+<section class="step" id="s5">
+  <span class="badge tag">Step 5</span><span class="badge">Method: measuring distance</span><span class="badge">Used in: Acts 1 and 3</span>
+  <h2>Vectors and distance — coordinates of a voice</h2>
+  <p>The Doctor asks: "If I play a recording and ask you to tell whether it's Haru's voice, what should you compare?" If you summarize a sound as a few numbers (a vector), you can measure the <b>distance</b> between voices.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: Even the same person's waveform differs each time. Comparing waveforms directly almost always says "different."</p>
+      <p>Solution: Summarize them as feature numbers such as pitch (F0) and brightness, turn them into points on a coordinate plane, and find the nearest point.</p>
+      <p><b>Put simply:</b> It's like finding the subway station closest to you on a map.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">The word vector is hard. Is it an arrow or a number?</p></div>
+      <p class="note" style="margin:0">In school math: the Pythagorean theorem (distance between two points)</p>
+      <div class="eq">d = √((x₁ − x₂)² + (y₁ − y₂)²)</div>
+      <table>
+        <tr><td>(x, y)</td><td>Vector. A set of numbers in a fixed order = a point on the map.</td></tr>
+        <tr><td>x₁ − x₂</td><td>How far apart horizontally.</td></tr>
+        <tr><td>²</td><td>Squared. Removes the sign and makes big differences count more.</td></tr>
+        <tr><td>√</td><td>Square root. Returns the squared units to the original.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers.</b> What is the distance between the points (0, 0) and (3, 4)?</p>
+        <p>√(3² + 4²) = √(9 + 16) = √25 = <b>5</b>. It equals the hypotenuse of a right triangle.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So a vector is a set of numbers, and once you plot it as a point you can measure distance.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> The "similar products" in a shopping site are the result of turning products into sets of numbers and picking the closest ones.</div>
+    <div><b>In sound work</b> The MFCC in Act 1 is a 13-number vector, and the speaker embedding in Lesson 7 is a vector with hundreds of numbers. The distance calculation is the same.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> I put an unknown voice on the map. Which one is it closest to?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Distance calculated! If the pitch numbers are similar, it's definitely the same person!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> The horizontal is Hz and the vertical is brightness. Units are different, so can you add them as they are? Turn "match the scales" on and off and see.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Voice map — tap an empty spot to place an unknown voice</h4>
+    <canvas id="vecCv" width="900" height="380" aria-label="Points for Haru, Sia, and Moa and an unknown voice point on a plane of pitch and brightness"></canvas>
+    <div class="ctl">
+      <button id="vecScale">Match the scales: off</button>
+      <span class="note">Horizontal: pitch F0 (Hz) · Vertical: brightness (how much of the high harmonics remain, 0–1)</span>
+    </div>
+    <div class="out" id="vecOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI judgment corner — Can we trust AbaBot's answer?</h4>
+    <p style="margin:0">AbaBot measured distance without matching the scales. The horizontal axis varies by tens of Hz while the vertical varies by 0.1–0.3, so the distance is determined almost entirely by <b>pitch alone</b>. Turning on "match the scales" (dividing each axis by its typical spread) gives brightness its proper say. When you see AI's "closest voice," first ask whether <b>the units on each axis are the same</b>.</p>
+  </div>
+  <p><b>Explanation.</b> Even for the same points, matching the scales can change which character is closest. Distance is determined less by the calculation than by <b>what was measured and in what units</b>. Here we chose the point positions simply for explanation.</p>
+  <p class="limit">Limit of this step: Distance tells you "close" but not "how sure." To handle confidence as numbers, you need probability (Step 6).</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>d = np.linalg.norm(a - b)          # distance between two vectors
+z = (x - x.mean()) / x.std()       # match scales (standardize)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Check question. Before measuring distance when the axes have different units, what should you do?</div>
+    <div class="opts"><button>Just measure it</button><button>Delete the large axis</button><button>Match the scale of each axis (standardize)</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Subtract each axis's mean and divide by its spread, so every axis counts equally in the distance.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 6 ============ -->
+<section class="step" id="s6">
+  <span class="badge tag">Step 6</span><span class="badge">Method: Bayes' theorem</span><span class="badge">Used in: Act 1</span>
+  <h2>Conditional probability and Bayes' theorem — the math of understanding</h2>
+  <p>The Doctor asks: "The sound 'S' produces a noise pattern like breath escaping. So if you see the noise pattern, is it 'S'?" Sound recognition is, at its core, calculating <b>"given that I heard this sound, which word is most probable?"</b></p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: What we know is "the probability of a noise pattern if it's S," but what we want is the reverse: "the probability it's S given a noise pattern."</p>
+      <p>Solution: Flip the direction with Bayes' theorem. Here we always also use "how often S occurs in the first place" (the prior probability).</p>
+      <p><b>Put simply:</b> A smoke alarm going off doesn't always mean there's a fire. Fires are rare, while toast smoke is common.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">What is the vertical bar in P(A|B)? Is it division?</p></div>
+      <p class="note" style="margin:0">In school math: conditional probability</p>
+      <div class="eq">P(S | noise) = P(noise | S) · P(S) / P(noise)</div>
+      <table>
+        <tr><td>P(S)</td><td>Prior probability. The proportion of S among sound pieces in the first place.</td></tr>
+        <tr><td>P(noise | S)</td><td>"The probability of a noise pattern when it's S." The vertical bar means "given that."</td></tr>
+        <tr><td>P(noise)</td><td>The overall probability of a noise pattern appearing, whatever the sound.</td></tr>
+        <tr><td>P(S | noise)</td><td>Posterior probability. The probability it's S once you've seen the noise pattern.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers.</b> P(S) = 0.1, P(noise|S) = 0.9, and the probability of a noise pattern when it's not S = 0.2.</p>
+        <p>P(noise) = 0.9 × 0.1 + 0.2 × 0.9 = 0.09 + 0.18 = 0.27.</p>
+        <p>P(S|noise) = 0.09 / 0.27 ≈ <b>0.33</b>. Even after seeing the noise pattern, the chance it's S is only one in three.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Because S is rare to begin with, you shouldn't trust the pattern alone.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> Spam filters calculate "the probability that a message is spam when it contains this word" using Bayes' theorem.</div>
+    <div><b>In sound work</b> The HMM recognizer in Lesson 2 extends this exact calculation to whole sentences. "Finding the most likely sentence" is recognition.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> A noise pattern appeared. What is the probability that it's S?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> If it's S, there's a 90% chance of the noise pattern! So it's 90% S!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit fly</b> Wait, the direction is backwards. Count the 1,000 sound clips yourself.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Counting 1,000 sound clips for Bayes</h4>
+    <canvas id="bayesCv" width="900" height="250" aria-label="A diagram splitting 1000 sound pieces into ㅅ and the rest, and by whether they show a noise pattern"></canvas>
+    <div class="ctl">
+      <label>Original share of ㅅ <input type="range" id="bP" min="0.01" max="0.5" step="0.01" value="0.1"><output id="bPo"></output></label>
+      <label>Noise pattern when it's ㅅ <input type="range" id="bS" min="0.5" max="1" step="0.01" value="0.9"><output id="bSo"></output></label>
+      <label>Noise pattern when it's not ㅅ <input type="range" id="bF" min="0" max="0.5" step="0.01" value="0.2"><output id="bFo"></output></label>
+    </div>
+    <div class="out" id="bayesOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI judgment corner: where does the "90%" come from</h4>
+    <p style="margin:0">AbaBot swapped "the probability of a noise pattern given ㅅ" for "the probability of ㅅ given a noise pattern." When you read a probability from an AI, always ask <b>"probability given what?"</b> and <b>"how common is it to begin with?"</b> The 'ㅎ', breath sounds, and wind noise also produce noise patterns.</p>
+  </div>
+  <p><b>Solution.</b> Of the 270 pieces with a noise pattern, only 90 are ㅅ, which is about 33%. Raising the original share to 0.3 pushes it up to about 66%. Even with the same evidence, the conclusion changes a lot depending on the <b>prior probability</b>.</p>
+  <p class="limit">Limit of this step: in real sound, the "noise pattern" is not a yes/no but a continuous set of numbers. To handle probabilities of continuous values, you need distributions (Step 7).</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>post = sens*prior / (sens*prior + fa*(1-prior))   # Bayes' theorem</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Check question. If everything else stays the same but ㅅ becomes rarer to begin with, what is the probability of ㅅ when you see a noise pattern?</div>
+    <div class="opts"><button>It goes down</button><button>It goes up</button><button>It does not change</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>When the prior probability gets smaller, the posterior probability also gets smaller. Check it with the handle above.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 7 ============ -->
+<section class="step" id="s7">
+  <span class="badge tag">Step 7</span><span class="badge">Method: drawing random numbers</span><span class="badge">Used in: Act 2</span>
+  <h2>Uniform and normal distributions, expected value and variance: the material of noise</h2>
+  <p>The Doctor asks: "What do you need to make a 'shh' sound on a computer?" The answer is <b>randomly drawn numbers (random numbers)</b>. Played as sound, random numbers become white noise, the raw material for breath, whispers, and 'ㅅ'.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: the probabilities in Step 6 only dealt with yes/no. Noise is a continuous value, so we have to draw how often each value appears.</p>
+      <p>Solution: draw the shape in which values appear as a distribution. If values are spread evenly between 0 and 1, it is a uniform distribution; if it is a bell shape with a bulge in the middle, it is a normal distribution. The Box-Muller method turns two uniform random numbers into two normal random numbers.</p>
+      <p><b>Simply put:</b> one die is uniform; if you roll many dice and add them, the result approaches a bell shape.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Are expected value and variance different from the average?</p></div>
+      <p class="note" style="margin:0">In school math terms: the mean and variance of a probability distribution</p>
+      <div class="eq">E[X] = mean,&nbsp;&nbsp; Var[X] = E[(X − E[X])²]</div>
+      <table>
+        <tr><td>E[X]</td><td>Expected value. The average when you draw a very large number of samples.</td></tr>
+        <tr><td>Var[X]</td><td>Variance. How much it spreads from the mean (the average of squared distances).</td></tr>
+        <tr><td>σ</td><td>"Sigma". The square root of the variance = standard deviation.</td></tr>
+        <tr><td>U</td><td>Uniform random number from 0 to 1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> What are the mean and variance of the values 2, 4, 6?</p>
+        <p>Mean = (2 + 4 + 6) / 3 = 4. Variance = ((2−4)² + 0² + (6−4)²) / 3 = 8 / 3 ≈ <b>2.67</b>.</p>
+        <p>A uniform random number from 0 to 1 has mean 0.5 and variance 1/12 ≈ 0.083. Compare these with the numbers from the experiment below.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">The mean is the center, the variance is the spread. In sound terms, the variance is the strength of the noise, I guess.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> heights and test scores usually spread out in a bell shape. When many small chance effects add up, a bell shape results.</div>
+    <div><b>In our sound work</b> we make white noise with Box-Muller in Step 5, and in Step 8 DiffWave shapes a voice out of normally distributed noise.</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep00/noise_uniform.wav" data-label="균등 난수 잡음"></div>
+    <div class="clip" data-src="../../audio/ep00/noise_gauss.wav" data-label="정규 난수 잡음 (Box-Muller)"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Can you tell uniform noise from normal noise by ear?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> The distribution shapes are completely different, so the sounds must be completely different too!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit fly</b> Listen and you'll see both are "shhh." Check the shape with the bar graph and check the sound separately by ear.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Random number machine — watch the bar graph build up</h4>
+    <canvas id="histCv" width="900" height="280" aria-label="Bar graph of the drawn random numbers"></canvas>
+    <div class="ctl">
+      <button data-dist="uni" class="on">Uniform random number</button>
+      <button data-dist="sum">Sum of 12 uniform random numbers</button>
+      <button data-dist="bm">Box-Muller normal random number</button>
+      <button id="histRun">Draw 2,000</button>
+      <button id="histPlay">Hear the drawn numbers as sound</button>
+    </div>
+    <div class="out" id="histOut"></div>
+  </div>
+  <p><b>Explanation.</b> The uniform random numbers have a flat bar graph; adding 12 of them, or converting with Box-Muller, gives a bell shape. But when you listen to them, both sound like a similar "shhh." The ear responds to whether the <b>power is even across frequencies</b>, not to the distribution of values. That property connects to autocorrelation in the next step.</p>
+  <p class="limit">Limit of this step: a distribution only tells how individual values spread. It does not tell whether neighboring values resemble each other.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>r = np.sqrt(-2*np.log(u1)); z = r*np.cos(2*np.pi*u2)   # Box-Muller
+x.mean(), x.var()                                     # estimate mean and variance</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Check question. If the variance gets bigger, what happens to the noise sound?</div>
+    <div class="opts"><button>It gets higher</button><button>It gets louder</button><button>It disappears</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Variance is the spread, meaning the size of the amplitude. When the variance is large, the noise is louder. It has nothing to do with pitch.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 8 ============ -->
+<section class="step" id="s8">
+  <span class="badge tag">Step 8</span><span class="badge">Method: comparing with itself</span><span class="badge">Used in: Act 2, finding F0 in Step 2</span>
+  <h2>Autocorrelation and power spectral density — the eye that finds repetition</h2>
+  <p>The Doctor asks: "The vowel 'ah' has a repeating pattern and 'ㅅ' doesn't. How can you tell with numbers whether there is repetition?" Autocorrelation is the method of <b>overlaying a signal on itself</b> after sliding it a little.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: the distribution in Step 7 does not tell whether neighboring values resemble each other.</p>
+      <p>Solution: shift the signal by k steps, multiply it by the original, and add the results. Shifting by exactly one repetition period lines the pattern up again and gives a large value. That period is the voice pitch (F0).</p>
+      <p><b>Simply put:</b> when you slide two sheets of wallpaper over each other, there is a spot where the patterns line up exactly. The gap between those spots is the repeat period of the pattern.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">What does it mean to compare something with itself?</p></div>
+      <p class="note" style="margin:0">In school math terms: sums of sequences, sums of products of two sequences</p>
+      <div class="eq">r[k] = Σ<sub>n</sub> x[n] · x[n + k]</div>
+      <table>
+        <tr><td>k</td><td>The number of steps shifted (time lag).</td></tr>
+        <tr><td>x[n]·x[n+k]</td><td>The product of the current value and the value k steps later. Same sign gives +.</td></tr>
+        <tr><td>r[k]</td><td>How similar it is when shifted by k steps.</td></tr>
+        <tr><td>PSD</td><td>The Fourier transform of r[k] = power per frequency. The two are a pair.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> For x = [1, −1, 1, −1], what are r[0] and r[1]?</p>
+        <p>r[0] = 1+1+1+1 = 4. r[1] = (1)(−1) + (−1)(1) + (1)(−1) = <b>−3</b>. Shifted by one step it becomes the opposite, and shifted by two steps it matches again. The period is 2 steps.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So the number of steps until it matches strongly again is the period!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> it works like a heart-rate monitor measuring the interval between heartbeats.</div>
+    <div><b>In our sound work</b> in Step 2 we use autocorrelation to find the F0 of Haru, Sia, and Moa, and in Step 5 we tell white, pink, and brown noise apart by the slope of the PSD.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> If you shift white noise by one step, how similar will it be?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> One step is almost the same, so it's 99% similar!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit fly</b> White noise is a fresh set of numbers every time. Change the signal below.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Signal (top) and autocorrelation (bottom)</h4>
+    <canvas id="acCv" width="900" height="340" aria-label="Signal waveform and its autocorrelation graph"></canvas>
+    <div class="ctl">
+      <button data-ac="sine" class="on">Sine wave 220Hz</button>
+      <button data-ac="voice">Overtone voice 220Hz</button>
+      <button data-ac="noise">White noise</button>
+      <button data-ac="mix">Voice + noise</button>
+    </div>
+    <div class="out" id="acOut"></div>
+  </div>
+  <p><b>Explanation.</b> The sine wave and the overtone voice peak again about every 4.5 ms (1/220 second). White noise is large only at 0 steps and is almost 0 even when shifted by just one step. That means neighbors do not resemble each other, which is the same as saying "power is even across all frequencies (the PSD is flat)." Even with noise mixed in, the peaks remain, so the pitch can still be found in noisy places.</p>
+  <p class="limit">Limit of this step: autocorrelation finds repetition but does not say "what sound comes next." The tool for handling order is Step 9.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>r = np.correlate(x, x, mode="full")[len(x)-1:]   # autocorrelation
+f0 = sr / (r[40:].argmax() + 40)                # estimate pitch from the first peak</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Check question. The autocorrelation peaks appear every 5 ms. What is the pitch of this sound?</div>
+    <div class="opts"><button>5Hz</button><button>50Hz</button><button>200Hz</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>The reciprocal of the period 0.005 seconds, 1 / 0.005 = 200 Hz.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 9 ============ -->
+<section class="step" id="s9">
+  <span class="badge tag">Step 9</span><span class="badge">Method: changing states</span><span class="badge">Used in: Acts 1 and 3</span>
+  <h2>Markov chain — choosing the next sound</h2>
+  <p>The Doctor asks: "In speech, what often comes after silence?" Speech is a flow in which silence, vowels, and consonants change in a <b>regular order</b>. A model that decides the probability of the next state from only the current state is a Markov chain.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: up to Step 8 we only looked at a single moment of sound. Speech has order, and the previous sound constrains the next one.</p>
+      <p>Solution: handle the order with a single table of transition probabilities, such as "if it is a vowel now, the next is a vowel 70%, a consonant 20%, silence 10%." Assuming it looks only one step back keeps the calculation simple.</p>
+      <p><b>Simply put:</b> it is like predicting tomorrow's weather from only today's weather.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">The s with t, t+1, t−1 under it is confusing.</p></div>
+      <p class="note" style="margin:0">In school math terms: recurrence relations, independent trials and products of probabilities</p>
+      <div class="eq">P(s<sub>t+1</sub> | s<sub>t</sub>, s<sub>t−1</sub>, …) = P(s<sub>t+1</sub> | s<sub>t</sub>)</div>
+      <table>
+        <tr><td>s<sub>t</sub></td><td>The state at the t-th moment (silence, vowel, consonant).</td></tr>
+        <tr><td>s<sub>t+1</sub></td><td>The state at the very next moment.</td></tr>
+        <tr><td>= the right side</td><td>The assumption that "you can forget the distant past and only look at the present."</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> The current state is vowel. Vowel→vowel 0.7, vowel→consonant 0.2. What is the probability of getting "vowel, vowel, consonant"?</p>
+        <p>0.7 × 0.2 = <b>0.14</b>. The probability of a sequence is the product of the one-step probabilities.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">With a single table you can generate an endless sequence.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> the next-word suggestion on a phone keyboard picks "the word that often comes after the current word."</div>
+    <div><b>In our sound work</b> the HMM in Step 2 adds "hidden states" to this chain, and the WaveNet in Step 7 also predicts the next sample from the previous samples (autoregression).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> What will it sound like if we raise the probability of staying in vowels to 0.95?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Only vowels will keep coming! Consonants will disappear!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit fly</b> 5% is not zero. Draw the chain several times and listen to it as sound.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Silence, vowel, consonant chain — draw it and listen</h4>
+    <canvas id="mkCv" width="900" height="200" aria-label="A 40-step state strip drawn from the Markov chain"></canvas>
+    <div class="ctl">
+      <label>Probability of staying in vowels <input type="range" id="mkV" min="0.3" max="0.95" step="0.05" value="0.7"><output id="mkVo"></output></label>
+      <button id="mkRun">Draw again</button>
+      <button id="mkPlay">Listen as sound</button>
+    </div>
+    <div class="out" id="mkOut"></div>
+  </div>
+  <p><b>Explanation.</b> If the probability of staying is p, you stay in that state on average 1 / (1 − p) steps. At 0.7 that is about 3.3 steps; at 0.95 it is 20 steps. Consonants become less frequent but do not disappear, and the "speech-like rhythm" of long-drawn vowels changes. For sound we made it simple: vowel = 220 Hz overtones, consonant = noise, silence = no sound.</p>
+  <p class="limit">Limit of this step: the transition probabilities were set by a person. To fit the probabilities to real data, you need "finding the values that best explain the data" (Step 10).</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>s = rng.choice(3, p=P[s])    # draw the next state from the row of the current state</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Check question. If the probability of staying is 0.8, on average how many steps do you stay?</div>
+    <div class="opts"><button>0.8 steps</button><button>5 steps</button><button>8 steps</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>1 / (1 − 0.8) = 1 / 0.2 = 5 steps.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 10 ============ -->
+<section class="step" id="s10">
+  <span class="badge tag">Step 10</span><span class="badge">Method: gradient descent</span><span class="badge">Used in: throughout Acts 1 and 3</span>
+  <h2>Maximum likelihood, derivatives and gradient descent — getting it right by being wrong</h2>
+  <p>The Doctor asks: "Suppose we don't know the amplitude of a recorded sound. How do we find it?" We guess a value, measure how wrong it is, and <b>adjust it a little at a time toward being less wrong</b>. Every kind of learning from Acts 1 through 3 uses this method.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: as with the transition probabilities in Step 9, if a person sets the model's numbers, they will not match the data.</p>
+      <p>Solution: measure "how likely the current data is if the number were this" (likelihood), and pick the number that makes it highest (maximum likelihood). If the noise is normally distributed, this is the same as "make the sum of squared errors as small as possible." To find the smallest point, we walk down the slope (derivative).</p>
+      <p><b>Simply put:</b> walking one step at a time downhill on a foggy mountain brings you to the valley floor.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">There is an arrow over a, and I've never seen η before.</p></div>
+      <p class="note" style="margin:0">In school math terms: derivatives (slope of a tangent line), the vertex of a quadratic function</p>
+      <div class="eq">a ← a − η · dL/da</div>
+      <table>
+        <tr><td>a</td><td>The number we want to find (here, the amplitude).</td></tr>
+        <tr><td>L(a)</td><td>Loss. How wrong the current a is compared to the data.</td></tr>
+        <tr><td>dL/da</td><td>Derivative = slope. How much L changes when you increase a a little.</td></tr>
+        <tr><td>η</td><td>The learning rate, read as "eta." The size of one step.</td></tr>
+        <tr><td>←</td><td>"Replace it with the value on the right."</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> L(a) = (a − 3)², slope 2(a − 3), η = 0.25, starting a = 1.</p>
+        <p>Step 1: slope 2(1 − 3) = −4, a = 1 − 0.25 × (−4) = <b>2</b>.</p>
+        <p>Step 2: slope 2(2 − 3) = −2, a = 2 − 0.25 × (−2) = <b>2.5</b>. It halves the distance to the answer 3 each time.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So if the slope is negative you move right, and if it is positive you move left.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> it is like adjusting shower water temperature bit by bit. Turn it too far and you go from hot to cold and back.</div>
+    <div><b>In our sound work</b> Baum-Welch for the HMM in Step 2 uses maximum likelihood, and from Step 3 on, the neural networks use gradient descent.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> If we make the learning rate η large, can we get to the answer faster?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Big steps always arrive faster! Max it out!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit fly</b> You might skip over the valley. Raise it to 1.1 and press the steps one at a time.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Matching the amplitude of a noisy sound — left: the sine wave fitted to the data, right: loss curve and steps</h4>
+    <canvas id="gdCv" width="900" height="300" aria-label="A picture of fitting a sine amplitude to noisy data, and gradient-descent steps on the loss curve"></canvas>
+    <div class="ctl">
+      <label>Learning rate η <input type="range" id="gdLr" min="0.05" max="1.2" step="0.05" value="0.3"><output id="gdLro"></output></label>
+      <button id="gdStep">One step</button>
+      <button id="gdAuto">10 steps</button>
+      <button id="gdReset">From the start</button>
+    </div>
+    <div class="out" id="gdOut"></div>
+  </div>
+  <p><b>Explanation.</b> A small learning rate gets you there slowly and surely; at 0.5 you arrive in roughly one step. Between 0.5 and 1 you bounce across the valley while approaching; above 1, each bounce takes you farther away. Step size is a trade-off between "speed" and "stability." The loss in this experiment is a quadratic in a single amplitude, so the boundaries (0.5 and 1) are clear. In neural networks it is not this tidy.</p>
+  <p class="limit">Limit of this step: one amplitude is easy, but a neural network fits millions of numbers at once. That story continues in ahnboat.xyz's "Neural networks learn by being wrong."</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>grad = -2*np.mean((y - a*s) * s)   # gradient of the loss
+a = a - lr*grad                    # one step</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Check question. If the gradient dL/da is +3, which way do you move a?</div>
+    <div class="opts"><button>Decrease it</button><button>Increase it</button><button>Leave it as is</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>When the gradient is positive, the loss grows as a increases, so you go the opposite way, decreasing it.</template>
+  </div>
+</section>
+
+<!-- ============ 오늘의 목소리 ============ -->
+<section id="voice">
+  <h2>Today's voice — setting the pitches of Haru, Sia, and Moa</h2>
+  <p>Using only the sine wave from Step 1 and the overtones from Step 4, we set the <b>pitch</b> of the three voices. They still only say "ahh" and cannot speak yet, but these numbers become the starting point for the finished voices in Step 8. Use the handles to change pitch (F0) and brightness and listen.</p>
+  <div class="voice-cards" id="voiceCards"></div>
+  <p class="note">The current values are <b>provisional</b>, before receiving character settings (<a href="../../voices/voice_design.json">voices/voice_design.json</a>). The prebuilt sound files were also generated in code with the same values. We add formants in Step 2, breathing noise in Step 5, and a timbre design table in Step 6.</p>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b> My pitch starts at 220Hz. Moa is a bit lower, and Sia is a bit higher.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b> I lowered the brightness to make mine softer. The high overtones aren't as lively.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> These numbers are the "skeleton of the voice." How today's chosen pitches sound becomes the baseline for the episodes that follow.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>Read more on ahnboat.xyz</h2>
+  <p>For the general concepts of machine learning, deep learning, and mathematics, continue with other commentary from the lab. This series focuses on how those concepts are used <b>in sound</b>.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Today's steps</th><th>Commentary to read next</th><th>What else you can look at</th></tr>
+    <tr><td>All</td><td><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/">Math dictionary — mathematical foundations for AI</a></td><td>Functions, vectors and matrices, probability, and derivatives in one volume</td></tr>
+    <tr><td>All</td><td><a href="https://adminmrobo.github.io/math_for_ai_lab/">Mathematical foundations for AI</a></td><td>How to read formulas and basic practice</td></tr>
+    <tr><td>Steps 1, 4, 8</td><td><a href="https://adminmrobo.github.io/numpy_basic_lab/">Learning NumPy by doing</a></td><td>Handling number arrays in practice notebooks</td></tr>
+    <tr><td>Step 5</td><td><a href="https://adminmrobo.github.io/data_to_numbers_lab/">All data becomes numbers</a></td><td>The big picture of sound, text, and images becoming vectors</td></tr>
+    <tr><td>Steps 6, 10</td><td><a href="https://adminmrobo.github.io/likelihood_vs_probability/">Probability vs likelihood</a></td><td>The difference between probability and likelihood, maximum likelihood</td></tr>
+    <tr><td>Steps 6, 7</td><td><a href="https://adminmrobo.github.io/statistics_note/">The science of chance: statistics</a></td><td>Conditional probability, expected value and variance</td></tr>
+    <tr><td>Step 7</td><td><a href="https://adminmrobo.github.io/probability_distribution_dictionary/">Probability distribution dictionary and distribution tables lab</a></td><td>The shapes of uniform, normal, and other distributions</td></tr>
+    <tr><td>Step 9</td><td><a href="https://adminmrobo.github.io/timeseries-trilogy/">Time series trilogy · ARIMA and LSTM</a></td><td>Autoregression, predicting the next value from previous values</td></tr>
+    <tr><td>Step 10</td><td><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/">Neural networks learn by being wrong</a></td><td>How gradient descent extends to whole neural networks</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Summary — the bridge to the next episode</h2>
+  <div class="box soft">
+    <p style="margin-top:0">The ten steps of today answer one question that ties them together: <b>"Once we turn sound into numbers, what can we read from those numbers?"</b></p>
+    <ol>
+      <li>Height and loudness: f and A of the sine wave, and decibels (Steps 1, 2)</li>
+      <li>Mixed ingredients: rotating arrows and the Fourier transform (Steps 3, 4)</li>
+      <li>Whose voice is it: vectors, distance, and Bayes (Steps 5, 6)</li>
+      <li>Noise and repetition: distributions and autocorrelation (Steps 7, 8)</li>
+      <li>Order and learning: Markov chains and gradient descent (Steps 9, 10)</li>
+    </ol>
+    <p style="margin-bottom:0">In Episode 1, "Sound is numbers," we sample a real recording, cut it into short pieces, apply the Fourier transform to each, and draw a spectrogram. Today's steps 1, 2, and 4 are used directly.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b> I didn't memorize all the formulas, but I've heard what each number means in sound.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b> Today I was overeager ten times…. Next time I'll press first, like the fruit fly.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Fruit Fly"><p><b>Fruit fly</b> Leave the calculation to it, and just keep asking "the value given what?"</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Doctor"><p><b>Doctor</b> It's fine if you got stuck somewhere. In the next episode we'll meet the same concepts again in real sound.</p></div>
+  </div>
+  <p><a href="../../index.html">← To the series index</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/00_math_stats.ipynb">Episode 0 practice notebook</a> · <a href="../01_sound_is_numbers/index.html">Episode 1 "Sound is numbers" →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__00_math_stats__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise"}, "page": "episodes__00_math_stats__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "episodes__00_math_stats__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "episodes__00_math_stats__index", "anchor": "#s5", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:concept/autocorrelation", "type": "Concept", "label": {"ko": "자기상관(ACF·PACF)", "en": "autocorrelation (ACF, PACF)"}, "page": "episodes__00_math_stats__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "현재 값이 자기 자신의 과거 값과 얼마나 닮았는지."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance"}, "page": "episodes__00_math_stats__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "episodes__00_math_stats__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:method/gradient-descent", "type": "Method", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "episodes__00_math_stats__index", "anchor": "#s10", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "fin", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "예측 → 오차 → 책임 나누기 → 반대 방향으로 조금 옮기기를 반복한다."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "episodes__00_math_stats__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state"}, "page": "episodes__00_math_stats__index", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/normal-distribution", "type": "Concept", "label": {"ko": "정규분포", "en": "normal distribution"}, "page": "episodes__00_math_stats__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__00_math_stats__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/derivative", "type": "Concept", "label": {"ko": "미분", "en": "Derivative"}, "page": "episodes__00_math_stats__index", "anchor": "#s10", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "곡선 위 한 점에서의 기울기를 극한으로 다루는 개념이다."}}, {"id": "lab:concept/conditional-probability", "type": "Concept", "label": {"ko": "조건부확률", "en": "conditional probability"}, "page": "episodes__00_math_stats__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "B가 일어났다는 조건 아래에서 A가 일어날 확률. P(A|B) = P(A∩B)/P(B)."}}, {"id": "lab:term/maximum-likelihood", "type": "Term", "label": {"ko": "최대우도", "en": "maximum likelihood"}, "page": "episodes__00_math_stats__index", "anchor": "#s10", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "관측한 데이터가 나올 확률(우도)을 가장 크게 만드는 모수를 고르는 방법."}}, {"id": "lab:concept/expectation", "type": "Concept", "label": {"ko": "기댓값과 분산", "en": "expectation and variance"}, "page": "episodes__00_math_stats__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "결과가 우연에 달린 수와, 값 × 확률을 모두 더한 긴 평균."}}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "loss"}, "page": "episodes__00_math_stats__index", "anchor": "#s10", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균."}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/autocorrelation", "type": "Topic", "label": {"ko": "자기상관", "en": "Autocorrelation"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/gradient-descent", "type": "Topic", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/continuous-distributions", "type": "Topic", "label": {"ko": "연속분포", "en": "Continuous distributions"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/conditional-probability", "type": "Topic", "label": {"ko": "조건부확률", "en": "Conditional probability"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/maximum-likelihood", "type": "Topic", "label": {"ko": "최대우도", "en": "Maximum likelihood"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/expectation-variance", "type": "Topic", "label": {"ko": "기댓값·분산", "en": "Expectation and variance"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#s5", "confidence": "medium"}, {"s": "lab:concept/autocorrelation", "p": "lab:broader", "o": "lab:topic/autocorrelation", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:method/gradient-descent", "p": "lab:broader", "o": "lab:topic/gradient-descent", "anchor": "#s10", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:concept/normal-distribution", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/derivative", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s10", "confidence": "medium"}, {"s": "lab:concept/conditional-probability", "p": "lab:broader", "o": "lab:topic/conditional-probability", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:term/maximum-likelihood", "p": "lab:broader", "o": "lab:topic/maximum-likelihood", "anchor": "#s10", "confidence": "medium"}, {"s": "lab:concept/expectation", "p": "lab:broader", "o": "lab:topic/expectation-variance", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#s10", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:prerequisiteOf", "o": "lab:concept/gradient", "anchor": "#s10", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/gradient", "p": "lab:partOf", "o": "lab:method/gradient-descent", "anchor": "#s8", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/gradient-descent", "p": "lab:relatedTo", "o": "lab:concept/gradient", "anchor": "#s10", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/expectation", "p": "lab:prerequisiteOf", "o": "lab:concept/variance", "anchor": "#s7", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"0회차 · 소리를 읽는 수학·통계 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/vector-2d"},{"@id":"lab:concept/vector"},{"@id":"lab:concept/autocorrelation"},{"@id":"lab:concept/variance"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s5","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}]},{"@id":"lab:concept/autocorrelation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"자기상관(ACF·PACF)","@language":"ko"},{"@value":"autocorrelation (ACF, PACF)","@language":"en"}],"skos:definition":[{"@value":"현재 값이 자기 자신의 과거 값과 얼마나 닮았는지.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/autocorrelation"}],"skos:broader":[{"@id":"lab:topic/autocorrelation"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:method/gradient-descent","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"skos:definition":[{"@value":"예측 → 오차 → 책임 나누기 → 반대 방향으로 조금 옮기기를 반복한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s10","lab:broader":[{"@id":"lab:topic/gradient-descent"}],"skos:broader":[{"@id":"lab:topic/gradient-descent"}],"lab:relatedTo":[{"@id":"lab:concept/gradient"}],"skos:related":[{"@id":"lab:concept/gradient"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"lab:partOf":[{"@id":"lab:method/gradient-descent"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/normal-distribution","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정규분포","@language":"ko"},{"@value":"normal distribution","@language":"en"}],"skos:definition":[{"@value":"종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/derivative","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"미분","@language":"ko"},{"@value":"Derivative","@language":"en"}],"skos:definition":[{"@value":"곡선 위 한 점에서의 기울기를 극한으로 다루는 개념이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s10","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/conditional-probability","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조건부확률","@language":"ko"},{"@value":"conditional probability","@language":"en"}],"skos:definition":[{"@value":"B가 일어났다는 조건 아래에서 A가 일어날 확률. P(A|B) = P(A∩B)/P(B).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/conditional-probability"}],"skos:broader":[{"@id":"lab:topic/conditional-probability"}]},{"@id":"lab:term/maximum-likelihood","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"최대우도","@language":"ko"},{"@value":"maximum likelihood","@language":"en"}],"skos:definition":[{"@value":"관측한 데이터가 나올 확률(우도)을 가장 크게 만드는 모수를 고르는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s10","lab:broader":[{"@id":"lab:topic/maximum-likelihood"}],"skos:broader":[{"@id":"lab:topic/maximum-likelihood"}]},{"@id":"lab:concept/expectation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기댓값과 분산","@language":"ko"},{"@value":"expectation and variance","@language":"en"}],"skos:definition":[{"@value":"결과가 우연에 달린 수와, 값 × 확률을 모두 더한 긴 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/expectation-variance"}],"skos:broader":[{"@id":"lab:topic/expectation-variance"}],"lab:prerequisiteOf":[{"@id":"lab:concept/variance"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"loss","@language":"en"}],"skos:definition":[{"@value":"그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s10","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}],"lab:prerequisiteOf":[{"@id":"lab:concept/gradient"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/autocorrelation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"자기상관","@language":"ko"},{"@value":"Autocorrelation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/gradient-descent","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/continuous-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"연속분포","@language":"ko"},{"@value":"Continuous distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/conditional-probability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"조건부확률","@language":"ko"},{"@value":"Conditional probability","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/maximum-likelihood","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"최대우도","@language":"ko"},{"@value":"Maximum likelihood","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/expectation-variance","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"기댓값·분산","@language":"ko"},{"@value":"Expectation and variance","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Lesson 0 · Math and Statistics for Reading Sound — Machines That Hear Sound, Machines That Make Sound", "number": "01", "series": "Machines that hear sound, machines that make sound — speech × AI", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/vector-2d", "lab:concept/vector", "lab:concept/autocorrelation", "lab:concept/variance"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/00_math_stats/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 0회차 · 소리를 읽는 수학·통계 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "0회차 · 소리를 읽는 수학·통계 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 0회차 · 소리를 읽는 수학·통계 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["en"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">about the author</a>) · CEO, M-Robo Inc.</p>
+  <p>All sounds on this page were generated in code (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep00.py">tools/make_audio_ep00.py</a>, CC0). No recorded human voices are used. The graphs and animations are computed on this page without external libraries.</p>
+  <p>Reference: Box, G. E. P. &amp; Muller, M. E. (1958). A Note on the Generation of Random Normal Deviates. <i>Annals of Mathematical Statistics</i>, 29(2), 610–611. · Rabiner, L. R. (1989). A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition. <i>Proceedings of the IEEE</i>, 77(2), 257–286.</p>
+</footer>
+</div>
+<script src="ep00.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第8回 · 从噪声到声音 — 听声音的机器，造声音的机器</title>
+<meta name="description" content="倒转扩散模型（DDPM·DiffWave），从纯噪声中找回小春、西娅、小茉的元音周期，并实验步数与死记硬背的问题。最后确定并检验三个角色的最终声音。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第8回 · 从噪声到声音">
+<meta property="og:description" content="从噪声中找回声音的扩散模型，以及小春、西娅、小茉的最终声音。">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep08.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
+.reveal{background:linear-gradient(135deg,#f3fbfa,#fbf5ff);border:2px solid var(--line);border-radius:18px;padding:22px 22px 18px;margin:8px 0 28px}
+.reveal h2{margin-top:0}
+.vc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.vc{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.vc .top{display:flex;gap:10px;align-items:center}
+.vc img{width:64px;height:64px;object-fit:contain;border-radius:12px;background:#f4f6f9}
+.vc .nm{font-size:20px;font-weight:700}
+.vc .md{font-size:13px;color:var(--muted)}
+.vc .big{font-size:16px;padding:10px 12px;font-weight:700}
+.emo{display:flex;flex-wrap:wrap;gap:6px}
+.emo button{font-size:13px;padding:5px 9px}
+.vc .lg{font-size:12px;font-weight:700;color:var(--muted);margin-top:4px;letter-spacing:.04em}
+.trio{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.trio button{font-size:17px;padding:12px 16px;font-weight:700}
+#sayText{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+@media(max-width:1100px){.vc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.vc-grid{grid-template-columns:1fr}}
+.say-wrap{display:grid;grid-template-columns:1fr minmax(220px,300px);gap:14px;align-items:start}
+@media(max-width:760px){.say-wrap{grid-template-columns:1fr}}
+#fvText{width:100%;max-width:620px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第8回 · 从噪声到声音 — 听声音的机器，造声音的机器">
+<meta name="dc.title" content="第8回 · 从噪声到声音 — 听声音的机器，造声音的机器">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="听声音的机器，做声音的机器 —— 语音 × 人工智能">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">听声音的机器，造声音的机器</a> · 第8回 · <a href="../07_neural_speech/index.html">← 第7回</a></div>
+  <h1>从噪声到声音</h1>
+  <p class="sub">第5回中，我们看过把噪声一点点混入声音、最后只剩下“嘶嘶”声的前向过程。今天把这个过程倒过来。能否从噪声出发，一步步去掉噪声，让小春、西娅、小茉的声音浮现出来？然后完成本系列的最后一件事：确定并检验三个角色的最终声音。</p>
+  <p class="by">文 · 安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a>）· M-Robo 公司 CEO · v0.1（2026-12-19）· 参考论文：Ho 等 DDPM (2020)、Kong 等 DiffWave (2021)、Song 等 DDIM (2021)、Carlini 等 (2023)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep08.webp" width="1600" height="900" alt="噪声云散开，声音丝带连到小春、西娅、小茉身上，由作画老师指挥的舞台">
+</header>
+
+
+<section class="reveal" id="reveal" aria-label="公开四人的声音">
+  <h2>声音公开 — 小春、西娅、小茉、作画老师</h2>
+  <p style="margin-top:0">从第0回的一个正弦波出发的声音，已经走到了这里。小茉对齐了参考视频（研究室自己生成的角色视频，非真实人物）声音中测得的音高与共鸣，小春的语调比她更成熟，西娅则是三人中最有大人感的语调。作画老师以成年老师的声音作为第四人加入。语言有英语和韩语两种，两者不混用。请先听听看。</p>
+  <div class="trio">
+    <button type="button" class="pl" data-src="../../audio/v7/trio_hello_en.wav">▶ 四人的问候（English）</button>
+    <button type="button" class="pl" data-src="../../audio/v7/trio_hello_ko.wav">▶ 四人的问候（한국어）</button>
+  </div>
+  <div class="vc-grid">
+    <div class="vc" style="border-color:#0f8f84">
+      <div class="top"><img src="../../assets/chars/asst_smile.webp" alt="小夏"><div><div class="nm" style="color:#0f8f84">小夏</div><div class="md">助手 · 比小茉更成熟的语调 · 277Hz</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/haru_hello_en.wav">▶ "Hello! I'm Haru."</button>
+      <div class="emo" data-who="haru" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/haru_hello_ko.wav">▶ “你好，我是小春。”</button>
+      <div class="emo" data-who="haru" data-lang="ko"></div>
+    </div>
+    <div class="vc" style="border-color:#d6336c">
+      <div class="top"><img src="../../assets/chars/sia_smile.webp" alt="莉亚"><div><div class="nm" style="color:#d6336c">莉亚</div><div class="md">实习生 · 三人中最成熟的语调 · 233Hz</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/sia_hello_en.wav">▶ "Hello. I'm Sia."</button>
+      <div class="emo" data-who="sia" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/sia_hello_ko.wav">▶ “你好。我是西娅。”</button>
+      <div class="emo" data-who="sia" data-lang="ko"></div>
+    </div>
+    <div class="vc" style="border-color:#5f3dc4">
+      <div class="top"><img src="../../assets/chars/moa_smile.webp" alt="茉雅"><div><div class="nm" style="color:#5f3dc4">茉雅</div><div class="md">实习生 · 参考视频语调 · 329Hz</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/moa_hello_en.wav">▶ "Hello... I'm Moa."</button>
+      <div class="emo" data-who="moa" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/moa_hello_ko.wav">▶ “你好，我是小茉。”</button>
+      <div class="emo" data-who="moa" data-lang="ko"></div>
+    </div>
+    <div class="vc" style="border-color:#495057">
+      <div class="top"><img src="../../assets/chars/teacher_smile.webp" alt="作画先生"><div><div class="nm" style="color:#495057">作画先生</div><div class="md">成年老师 · 最低沉平稳的语调 · 200Hz</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/teacher_hello_en.wav">▶ "Hello. I'm the drawing teacher."</button>
+      <div class="emo" data-who="teacher" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/teacher_hello_ko.wav">▶ “你好。我是作画老师。”</button>
+      <div class="emo" data-who="teacher" data-lang="ko"></div>
+    </div>
+  </div>
+    <h3 style="margin-bottom:6px">让角色自己说 — 配合口腔动作</h3>
+  <div class="say-wrap">
+    <div>
+  <input id="sayText" type="text" value="Hello! Let's make some sounds together." aria-label="给三个角色的台词">
+  <div class="ctl"><span>说</span><button data-sl="en" class="on">English</button><button data-sl="ko">한국어</button></div>
+  <div class="ctl"><span>谁</span><button data-sw="haru" class="on">小夏</button><button data-sw="sia">莉亚</button><button data-sw="moa">茉雅</button><button data-sw="teacher">作画先生</button>
+    <span>情绪</span><button data-se="기본" class="on">基本</button><button data-se="기쁨">喜悦</button><button data-se="놀람">惊讶</button><button data-se="슬픔">悲伤</button><button data-se="화남">生气</button><button data-se="속삭임">耳语</button>
+    <button id="sayGo" style="font-weight:700">▶ 开口说</button></div>
+  <p class="note" style="margin:10px 0 0">英语使用CMU发音词典（卡内基梅隆大学，自由使用许可）将单词转换为语音符号，并依据英语元音、辅音单位与重音语调规则发声。词典会在首次发声时下载一次（约3MB）。这是规则合成，而非学习真人录音的模型，所以是清晰但机械的语调。六种情绪是暂定方案，并非针对各情绪测量的数值。如果在iPhone上声音很小或没有声音，请检查静音开关和音量。</p>
+    </div>
+    <div><div id="sayMouth"></div><p class="note" style="margin:4px 0 0">说话时舌头、嘴唇、下颌会动，当前声音的发音符号显示在下方（与第6回“发音符号与舌头”中的图相同）。</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="box key">
+    <h3>写给初次来访的你——三行看懂本页</h3>
+    <ol class="three">
+      <li><b>做什么：</b>由一个学习“噪声本身”的小型神经网络，从纯噪声中一步步找回三个角色的元音波形。然后确定三个角色的最终声音，并制作检验表。</li>
+      <li><b>为什么重要：</b>现在许多图像、声音生成AI都建立在这种“去除噪声”（扩散模型）之上。理解原理，就能判断它为什么慢，以及为什么有时会原样吐出训练材料。</li>
+      <li><b>实际上：</b>我们的扩散模型是为原理实验而做的。最终声音是在第6回的规则合成器上加入“人声感旋钮”确定的，并且会用数字说明理由。</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">不需要懂代码和公式。预训练模型会随页面一起下载，点击按钮即可从噪声直接生成声音。</p>
+    <details><summary>本页出现的英文缩写注释</summary>
+      <p style="margin:0">DDPM（去噪扩散概率模型）· DDIM（跳步的扩散生成方法）· SNR（信噪比）· DTW（动态时间规整，第2回）· MFCC（梅尔频率倒谱系数，第1回）· TTS（文字转语音）</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>分别听与发声 <span class="badge">发声方向的回（系列收尾）</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>听懂——听声音并理解</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> 用检验表（音高、词语可懂度、仅凭声音猜是谁）听结果并判断。</p></div></div>
+    <div class="side speak"><h4>发声——制作声音并说出来</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> 经过从噪声中找回声音周期的扩散模型，确定小春、西娅、小茉的最终声音。</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> 第一回的听觉工具为最后一回的声音打分。</p></div>
+</section>
+
+<section id="why">
+  <h2>为什么从噪声出发</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>第7回的GAN是对抗式的，所以训练容易摇摆；自回归神经网络逐个样本生成，所以很慢。扩散模型走的是另一条路：只学“把噪声稍微去掉一点”这一件事，然后重复很多次。</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="莉亚"><p><b>西娅</b>去掉噪声我懂，可为什么去掉的地方偏偏会出现声音？</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>好问题。那是因为神经网络学会了“朝向声音去除噪声”。今天我们还要看这种学习记住了什么、又凭空编造了什么。刚开始可能会有点陌生，每一步都停下来看看也没关系。</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>大图 — 今天要搭建的顺序</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① 重看加噪计划 → ② 预测噪声的神经网络 → ③ 一步步倒着走 → ④ 是谁的哪个元音？加上条件 → ⑤ 减少步数 → ⑥ 死记硬背的问题 → ⑦ 确定最终声音 → ⑧ 检验表</p>
+    <p style="margin-bottom:0">第5回的<b>正态分布随机数与扩散前向过程</b>、第7回的<b>神经网络训练·声音空间·说话人相似度</b>、第2回的<b>DTW</b>、第6回的<b>规则TTS</b>，是今天的基础。</p>
+  </div>
+  <nav class="toc box soft" aria-label="步骤目录">
+    <b>今天的步骤</b>
+    <ol>
+      <li><a href="#s1">加噪计划 — 重看前向过程</a></li>
+      <li><a href="#s2">预测噪声的神经网络</a></li>
+      <li><a href="#s3">一步步倒着走</a></li>
+      <li><a href="#s4">是谁的哪个元音？— 加上条件</a></li>
+      <li><a href="#s5">减少步数</a></li>
+      <li><a href="#s6">死记硬背的问题</a></li>
+      <li><a href="#s7">最终声音 — 人声感旋钮</a></li>
+      <li><a href="#s8">检验表 — 音高·听懂度·相似度</a></li>
+    </ol>
+    <a href="#voice">→ 三个角色的最终声音</a> · <a href="#links">→ 在 ahnboat.xyz 继续阅读</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">第1步</span><span class="badge">方法：扩散前向过程（DDPM）</span><span class="badge">与第5回第8步相连</span>
+  <h2>加噪计划 — 重看前向过程</h2>
+  <p>博士问道：“要倒着走，是不是得先准确知道它是怎么一步步加噪的？”扩散模型的前向过程会按照预定的计划（β）混入噪声。今天用的材料不是句子，而是<b>元音的一个周期</b>。它是小春、小茉、西娅发出“啊、诶、伊、哦、乌”时，声带开合一次期间的波形，用48个点来表示。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么要用这个计划</h4>
+      <p>问题：倒着走时要从纯噪声出发。但如果前向过程的最后一步还残留大量原始信号，那么出发点（纯噪声）和前向过程的终点就会不一致。</p>
+      <p>解法：DiffWave 的默认时间表（β 终点 0.05）在 50 步后，原始信号仍保留 √ᾱ = 0.53 的比例。DiffWave 有梅尔频谱图这一很强的条件，所以这样也没问题。我们的小玩具的条件只有“角色、元音标签”，比较弱，因此把 β 终点提高到 0.2，使最后只剩 0.07。</p>
+      <p><b>简单说：</b>要沿原路返回，出发点必须真正是地图的终点。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">走25步之后，原来的声音还剩多少？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：乘积的累积（数列）、勾股定理</p>
+      <div class="eq">x_t = √ᾱ_t × x₀ + √(1 − ᾱ_t) × ε, &nbsp; ᾱ_t = (1 − β₁)(1 − β₂)…(1 − β_t)</div>
+      <table>
+        <tr><td>x₀, x_t</td><td>原始周期，经过t步混合后的周期。</td></tr>
+        <tr><td>ε（epsilon）</td><td>均值0、标准差1的正态分布噪声（第5回Box-Muller）。</td></tr>
+        <tr><td>β_t（贝塔）</td><td>第t步混入的噪声比例。从0.0001均匀增加到0.2。</td></tr>
+        <tr><td>ᾱ_t（阿尔法 bar）</td><td>经过t步后原始信号存留的比例（1 − β 的累积乘积）。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字算一下</b> 本页计划中 ᾱ₂₅ = 0.281 → 原始比例 √0.281 = <b>0.53</b>，噪声比例 √0.719 = 0.85。两个比例的平方相加 0.281 + 0.719 = 1，所以声音的总强度保持不变。</p>
+        <p>SNR = 10 log₁₀(0.281 ÷ 0.719) ≈ <b>−4.1dB</b>。DiffWave默认计划在同样的25步时 ᾱ = 0.733，SNR为 +4.4dB。50步末尾，本页为 −23.3dB，DiffWave为 −4.1dB。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">也就是说，要分配比例使平方和为1。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>就像把墨水一滴一滴滴在纸上，直到字迹看不清。每滴的量（β）和次数是事先定好的。</div>
+    <div><b>在声音工作中</b>计划对模型质量影响很大。计划末尾残留信号太多，生成会偏向一边；噪声变得太快，前面的步骤又白费了。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>移动步数t，比较两种计划。也可以通过“听加噪后的声音”用耳朵确认。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>DiffWave也是50步，我们也是50步！步数一样，终点也一样吧！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>在t = 50时换个计划试试。看看灰色曲线的末端在哪里。</p></div>
+  </div>
+  <div class="panel">
+    <h4>加噪后的周期（左）与原始信号残留比例（右）</h4>
+    <canvas id="fwCv" width="900" height="300" aria-label="扩散前向过程的加噪周期与计划曲线"></canvas>
+    <div class="slid"><span>步数 t</span><input type="range" id="fwT" min="0" max="50" step="1" value="25" aria-label="步数 t"><b id="fwTo">25</b></div>
+    <div class="ctl"><span>角色</span><button data-fwc="0">小夏</button><button data-fwc="1" class="on">莉亚</button><button data-fwc="2">茉雅</button><span>计划</span><button data-fws="ours" class="on">本页（β终点 0.2）</button><button data-fws="dw">DiffWave默认（0.05）</button><button id="fwPlay">听加噪后的声音</button></div>
+    <div class="out" id="fwOut"></div>
+  </div>
+  <p><b>解读。</b>在本页的时间表下，t = 25 左右原始信号与噪声的强度接近（SNR −4dB），t = 50 时原始成分只剩 0.07，用耳朵听几乎就是“嘶嘶”声。DiffWave 的默认时间表即使到 50 步结束，SNR 仍为 −4dB，所以能听出元音。步数相同，时间表不同，结尾就完全不同。第 5 轮步骤 8 中看到的数字（t = 25 时为 +4dB）是 DiffWave 默认时间表的值。</p>
+  <p class="limit">本步骤的局限：前向过程只需计算，是比较容易的一侧。要倒着走，就必须知道“加噪后的东西里哪部分是噪声”，而这需要神经网络来学习。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>beta = np.linspace(1e-4, 0.2, 50); abar = np.cumprod(1 - beta)
+xt = np.sqrt(abar[t-1]) * x0 + np.sqrt(1 - abar[t-1]) * np.random.randn(48)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">确认问题：当 ᾱ_t 接近0时，x_t 是怎样的？</div>
+    <div class="opts"><button>与原始周期几乎相同</button><button>几乎是纯噪声</button><button>声音变为0</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>原始份量 √ᾱ 趋近于 0，噪声份量趋近于 1。强度本身不变。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">步骤 2</span><span class="badge">方法：预测噪声的学习（DDPM 目标）</span><span class="badge">与第 7 讲步骤 4 相连</span>
+  <h2>预测噪声的神经网络</h2>
+  <p>博士问："把混合后的周期给它看，让它预测原来的周期；还是让它预测混进去的噪声？"DDPM（2020）选择了<b>噪声这一侧</b>。学习很简单：挑一个样本，任意挑一个步数 t，把噪声 ε 混进去后交给神经网络，然后缩小神经网络预测的噪声 ε̂ 与真实 ε 之间的差距。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：第 7 讲的 GAN 因为两个网络相互较劲，学习容易抖动，只看损失数字也很难判断它是否学得好。</p>
+      <p>解法：预测噪声是答案（混入的噪声）始终明确的普通回归问题。损失下降，就说明确实在学。此外所有步数 t 都由同一个网络负责，所以还要把"现在是第几步"也告诉网络。</p>
+      <p><b>简单地说：</b>就是看着沾了污渍的照片，练习"只把污渍画出来"。知道了污渍，只要减掉就行。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">损失是怎么算的？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：误差平方的平均（方差）</p>
+      <div class="eq">损失 = (ε − ε̂(x_t, t, 条件))² 的平均</div>
+      <table>
+        <tr><td>ε</td><td>实际混入的噪声，48 个点。</td></tr>
+        <tr><td>ε̂（epsilon hat）</td><td>神经网络预测的噪声。输入是混合后的周期 48 个点 + 条件 8 格 + 步数 8 格 = 64 格。</td></tr>
+        <tr><td>条件</td><td>角色 3 格 + 元音 5 格（只把对应格设为 1）。步骤 4 中详细说明。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字算一遍</b>只看两个点：ε = (0.5, −1.0)，ε̂ = (0.3, −0.6) → 差 (0.2, −0.4) → 平方 0.04、0.16 → 平均 <b>0.10</b>。</p>
+        <p>如果什么都不知道、永远回答 0，损失就是噪声的方差 <b>1</b>。预先训练的模型最终损失是 0.085。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">从 1 下降了多少，就是实力。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>手机相机的"夜景模式"或降噪功能，很多也是用类似的回归学习做出来的。</div>
+    <div><b>在声音工作中</b>扩散模型的学习损失，每个步数 t 的大小都不同（t 小时噪声少，很难预测）。所以损失数字只在相同设置之间比较。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>用 360 个样本，亲自训练一个小神经网络（隐藏 64 格）40 轮。灰色曲线是用 3,282 个样本预先训练 250 轮的模型（隐藏 256 格）。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>损失 0.2 就是猜对 80%！快到了！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>右边看两个模型从噪声生成的"啊"周期，和样本平均重叠起来看。损失差距在形状上是怎么体现的。</p></div>
+  </div>
+  <div class="panel">
+    <h4>损失曲线（左）和各模型从噪声生成的茉雅"啊"周期（右）</h4>
+    <canvas id="trCv" width="900" height="300" aria-label="噪声预测学习的损失曲线"></canvas>
+    <div class="ctl"><button id="trRun">直接学习（样本 360 个 × 40 轮，一秒左右）</button></div>
+    <div class="out" id="trOut"></div>
+  </div>
+  <p><b>解读。</b>亲自训练的小模型一秒左右，损失就从 1 附近降到 0.25 左右。不过它生成的周期与样本平均相差不小（距离约 0.9）。预先训练的模型损失 0.085，生成的周期更接近样本平均（距离约 0.5，每个样本本身也因为气息声的原因，与平均相差 0.2～0.3 左右）。损失 0.2 并不是"猜对 80%"，而是"在噪声方差 1 中有 0.2 没猜对"。这些残留误差在 50 步中累积，形状就会乱掉。</p>
+  <p class="limit">这一步的局限：我们学会了预测噪声，但还没展示如何从纯噪声生成东西。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>t = rng.integers(1, 51, B); eps = rng.standard_normal((B, 48))
+xt = np.sqrt(abar[t-1])[:, None] * x0 + np.sqrt(1 - abar[t-1])[:, None] * eps
+loss = np.mean((net(xt, cond, t) - eps) ** 2)        # tools/diffusion_toy.py train()</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">确认问题。这个神经网络预测的是什么？</div>
+    <div class="opts"><button>混入的噪声</button><button>角色名字</button><button>下一个样本</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>从混合周期中预测噪声 ε。"预测下一个样本"是第 7 讲的自回归方式。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">步骤 3</span><span class="badge">方法：逆过程采样（DDPM）</span>
+  <h2>一步一步倒着走</h2>
+  <p>博士问："如果能预测噪声，那从纯噪声一次减掉，不就完成了吗？"一次减掉只会得到模糊的平均形状。所以只减掉预测噪声的<b>一部分</b>，再加回一点点新的噪声，然后在下一步再预测。这样重复 50 次。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：t = 50 时，噪声大约是原始信号的十四倍。此时神经网络猜中的噪声只是“各种可能性的平均”，一次性减掉的话，只会剩下没有特征的平均周期。</p>
+      <p>解法：少减一点、再看一眼，下一步信号会更清晰，神经网络就能预测得更具体。中途加入的小噪声让每次走不同的路，即使条件相同，也能得到略有不同的周期。</p>
+      <p><b>简单地说：</b>不是一口气冲过雾中的小路，而是走几步、回头看看，如此反复。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">一步减掉多少？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：一次函数计算、递推式</p>
+      <div class="eq">x_{t−1} = (x_t − β_t ÷ √(1 − ᾱ_t) × ε̂) ÷ √(1 − β_t) + σ_t × z</div>
+      <table>
+        <tr><td>ε̂</td><td>神经网络现在预测的噪声。</td></tr>
+        <tr><td>β_t ÷ √(1 − ᾱ_t)</td><td>这一步减掉的比例。</td></tr>
+        <tr><td>σ_t × z</td><td>要加回的一点点新噪声（z 是正态随机数）。最后一步不加。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字算一遍</b>t = 50（β = 0.2，ᾱ = 0.0046），一个点 x = 1.0，预测 ε̂ = 0.9：减掉比例 0.2 ÷ √0.9954 = 0.200 → 1.0 − 0.200 × 0.9 = 0.820 → ÷ √0.8 = <b>0.916</b>。</p>
+        <p>再乘以随机数 σ₅₀ ≈ 0.447 加上去。前几步新噪声也大，所以路径会大幅分岔。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">减掉，稍微再混合，再预测，50 次就是这样。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>就像雕刻家在石块上一点点凿，每次都重新看一看。一次全凿掉就会失败。</div>
+    <div><b>在声音工作中</b>DiffWave 把这 50 步一次性应用到几万个采样点的整段波形上。比一个采样一个采样生成的 WaveNet 快，但因为要跑 50 次神经网络，比 GAN 声码器慢。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>选择角色和元音，按"从噪声开始"。50 步进行期间，下面的格子会保留每 10 步的形状。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>噪声每次都不一样，结果也会每次乱七八糟地不同吧！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>试按三次看看。最终形状每次都一样吗？还是像"同一元音的不同周期"那样略有不同？</p></div>
+  </div>
+  <div class="panel">
+    <h4>从噪声到周期——50 步推进</h4>
+    <canvas id="rvCv" width="900" height="330" aria-label="通过逆过程从噪声找回周期的动画"></canvas>
+    <div class="ctl"><span>角色</span><button data-rvc="0">小夏</button><button data-rvc="1" class="on">莉亚</button><button data-rvc="2">茉雅</button><span>元音</span><button data-rvv="0" class="on">啊</button><button data-rvv="1">诶</button><button data-rvv="2">衣</button><button data-rvv="3">哦</button><button data-rvv="4">乌</button></div>
+    <div class="ctl"><button id="rvRun">从噪声开始</button><button id="rvPlay">用当前形状听</button></div>
+    <div class="out" id="rvOut"></div>
+  </div>
+  <p><b>解读。</b>大约前 20 步看起来还是噪声，t 降到 20 以下后，周期的大致形状突然显现，最后 10 步把细小的波纹（高次泛音）修整好。多按几次，最终形状每次都略有不同，但都是同一元音的周期。真实的声音中周期也是逐个略有不同的，所以这种差异不是缺点，而是优点。</p>
+  <p class="limit">这一步的局限：一个元音的一个周期只有 48 个点。真正的 DiffWave 以梅尔频谱为条件，一次生成整句的波形（数万个点）。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>for t in range(50, 0, -1):
+    e = net(x, cond, t)
+    x = (x - beta[t-1] / np.sqrt(1 - abar[t-1]) * e) / np.sqrt(1 - beta[t-1])
+    if t > 1: x += sigma[t-1] * rng.standard_normal(48)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">确认问题。在逆向的每一步都重新加入一点点噪声，是为了什么？</div>
+    <div class="opts"><button>为了放大声音</button><button>为了让计算更快</button><button>为了每次走不同的路，得到不同的结果</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>靠新噪声，即使条件相同，也能得到多种周期。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">步骤 4</span><span class="badge">方法：条件生成</span><span class="badge">与第 3 讲 one-hot 相连</span>
+  <h2>哪个角色的哪个元音？——加上条件</h2>
+  <p>博士问："如果想从噪声中取出"茉雅的 이"，应该告诉神经网络什么？"我们在神经网络的输入上加上<b>条件</b>。DiffWave 加的是梅尔频谱，我们加的是角色 3 格、元音 5 格的标签。同样的噪声出发，标签不同就会得到不同的周期。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：没有条件，神经网络会随意生成整个样本集合（三个角色 × 五个元音）中看似合理的东西，无法选择想要的声音。</p>
+      <p>解法：训练时把每个样本的标签一起给它看，神经网络就学会了"在这个标签下去除噪声"。生成时只需改标签。</p>
+      <p><b>简单地说：</b>就像在雾中行走时告诉它"往茉雅家的方向"，给出目的地。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">标签是怎么变成数字输入的？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：有序数对（向量）、一次函数</p>
+      <div class="eq">条件 = (小晴、西娅、茉雅 | 啊、诶、衣、哦、呜) 中只把对应格设为 1</div>
+      <table>
+        <tr><td>茉雅·衣</td><td>(0, 0, 1 | 0, 0, 1, 0, 0)</td></tr>
+        <tr><td>输入格数</td><td>周期 48 + 条件 8 + 步数 8 = 64</td></tr>
+        <tr><td>权重数</td><td>64 × 256 + 256 + 256 × 48 + 48</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字算一遍</b>权重数 = 16,384 + 256 + 12,288 + 48 = <b>28,976 个</b>。比第 7 讲的自回归神经网络大，但大约是 DiffWave（约 250 万个）的 1%。</p>
+        <p>条件格中的 1 在第一层起到的作用，是把该格对应的 256 个权重加到隐藏层上。相当于每个标签都把出发点稍微移动一点。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">这和第 3 讲把元音正确答案标为 1 的方式一样。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>在图像生成 AI 里，用文字写"猫"就是条件。文字变成数字向量后，以同样的方式输入。</div>
+    <div><b>在声音工作中</b>条件越强（信息越多，比如梅尔频谱），用越少的步数和越小的模型就能得到想要的声音。像标签这样的弱条件，结果会更分散。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>改变角色和元音，各生成 8 个试试。右边是泛音强度（第 1 讲的频谱）。也可以听一听从噪声找回的周期"啊"。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>贴上标签，就能 100% 得到想要的角色！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>用西娅和茉雅多试几次。元音的数字和角色的数字是否同样好？</p></div>
+  </div>
+  <div class="panel">
+    <h4>按要求生成的 8 个周期（左）和泛音强度（右）</h4>
+    <canvas id="cdCv" width="900" height="300" aria-label="条件生成结果与泛音比较"></canvas>
+    <div class="ctl"><span>角色</span><button data-cdc="0" class="on">小夏</button><button data-cdc="1">莉亚</button><button data-cdc="2">茉雅</button><span>元音</span><button data-cdv="0" class="on">啊</button><button data-cdv="1">诶</button><button data-cdv="2">衣</button><button data-cdv="3">哦</button><button data-cdv="4">乌</button></div>
+    <div class="ctl"><button id="cdRun">生成 8 个</button><button id="cdPlay">用从噪声找回的周期听</button><button id="cdRule">用规则合成器听同一元音</button></div>
+    <div class="out" id="cdOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI 判断角落——听到"加上标签，就能得到想要的声音"时</h4>
+    <p style="margin:0">在预先检查的 300 个中，元音猜对了 98%，角色只猜对了 80%。要问的是："模型还有能区分的线索吗？"我们把周期拉伸到 48 点、又做了压缩（音高信息消失了），还统一了响度（响度信息也消失了）。剩下的线索只有共振峰比例和亮度，而西娅（1.00）和茉雅（0.95）的共振峰比例很接近。看结果数字时，应先怀疑的是"制作素材时把线索抹掉了"，而不是"模型没学好"。</p>
+  </div>
+  <p><b>解读。</b>元音几乎总是猜对。因为元音的共振峰（口型）差别很大，周期形状明显不同。角色中小晴最容易猜对，西娅和茉雅偶尔会互换。听一听，用还原的周期生成的"啊"与规则合成器的"啊"相似，但听起来稍显粗糙。因为每个周期是单独生成后拼接的，周期之间的形状差异比实际更大。</p>
+  <p class="limit">这一步的局限：音高（周期长度）是我们定好后拉伸的。若要连音高一起学习，就需要处理整段波形，而不是单个周期。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>c = np.zeros(8); c[char_id] = 1; c[3 + vowel_id] = 1
+inp = np.concatenate([xt, c, temb(t)])               # 48 + 8 + 8 = 64 格</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">确认问题。我们的模型猜元音比猜角色更准，主要原因是什么？</div>
+    <div class="opts"><button>元音格更多</button><button>元音的周期形状差异大，而角色线索（音高、响度）在制作素材时被抹掉了</button><button>训练得不够</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>周期拉伸到 48 点并统一响度后，用来区分角色的线索减少了。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">步骤 5</span><span class="badge">方法：跳步（DDIM）</span>
+  <h2>减少步数</h2>
+  <p>博士问："如果要运行 50 次神经网络才能得到一小段声音，实时对话不会太慢吗？"DDIM（2021）提出了一种<b>跳过步数</b>的计算方法，同一个神经网络不变。先用预测的噪声估计"原来的周期应该是这样"，然后直接下降到几步之后的位置。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：步骤 3 的方法每步都加入新噪声，所以跳步后计算对不上。</p>
+      <p>解法：如果使用不加入新噪声的确定性更新，就可以在 50 步的时间表上只挑 10 步或 5 步来走。不需要重新训练。DiffWave 论文也提出了 6 步的快速生成时间表。</p>
+      <p><b>简单地说：</b>不是一级一级走下楼梯，而是估计下一层大概在哪里，然后跳几级下去。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">怎么一次走下好几步？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：解一元一次方程（把步骤 1 的式子对 x₀ 求解）</p>
+      <div class="eq">x̂₀ = (x_t − √(1 − ᾱ_t) × ε̂) ÷ √ᾱ_t, &nbsp; x_s = √ᾱ_s × x̂₀ + √(1 − ᾱ_s) × ε̂</div>
+      <table>
+        <tr><td>x̂₀</td><td>用当前预测的噪声倒推出的"原来周期"估计。</td></tr>
+        <tr><td>s</td><td>下一步要走到的位置（比 t 小）。5 步就是 50 → 38 → 26 → 13 → 1。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字算一遍</b>t = 50（ᾱ = 0.0046），x = 1.0，ε̂ = 0.9：x̂₀ = (1.0 − 0.998 × 0.9) ÷ 0.068 ≈ <b>1.50</b>。</p>
+        <p>直接跳到 s = 38（ᾱ = 0.048）：x = 0.22 × 1.50 + 0.976 × 0.9 ≈ <b>1.21</b>。只用一次神经网络就下降了 12 步。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">原来是把步骤 1 的式子反过来解啊。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>图像生成服务的"快速模式"，多半就是减少了步数。速度快了，但细节会稍微粗糙一些。</div>
+    <div><b>在声音工作中</b>步数是速度与质量之间的交换旋钮。能减到多少步，要根据模型和时间表亲自测量。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>我们一边改变步数，一边为三个角色 × 五个元音各生成 4 个，共 60 个。比较符合要求的比例和时间。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>2 步快 25 倍，所以 2 步最好！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>2 步也试试看。别只看柱子，橙色点（到样本的距离）也要看。</p></div>
+  </div>
+  <div class="panel">
+    <h4>步数对应的命中率和到样本的距离</h4>
+    <canvas id="stCv" width="900" height="300" aria-label="步数与生成质量比较柱状图"></canvas>
+    <div class="ctl"><button data-st="50">50 步（默认）</button><button data-st="25">25 步</button><button data-st="10">10 步</button><button data-st="5">5 步</button><button data-st="2">2 步</button></div>
+    <div class="out" id="stOut"></div>
+  </div>
+  <p><b>解读。</b>在预先检查的 300 个中，50 步为 82%，10 步和 5 步在 77% 左右，只下降了一点。神经网络只跑 5 次，快了 10 倍。但 2 步时降到 45%，到样本的距离跳到 1.8，周期形状完全乱掉。减步数有一个可接受的范围，它的边界要亲自测量。</p>
+  <p class="limit">这一步的局限：减少步数还有更好的方法（学习得到的时间表、蒸馏等），这里只介绍了最简单的跳步。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>x0 = (x - np.sqrt(1 - abar[t-1]) * e) / np.sqrt(abar[t-1])
+x = np.sqrt(abar[s-1]) * x0 + np.sqrt(1 - abar[s-1]) * e      # sample(..., steps=5)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">确认问题。跳步时神经网络怎么办？</div>
+    <div class="opts"><button>不再重新训练，直接沿用</button><button>每个步数都要重新训练</button><button>不需要</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>用同一个预测噪声的神经网络，只改变更新计算。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">步骤 6</span><span class="badge">方法：用最近邻距离检查是否死记硬背</span><span class="badge">与版权、隐私相连</span>
+  <h2>死记硬背的问题</h2>
+  <p>博士问："如果有一个把噪声预测学得<b>完美</b>的模型，它会生成什么？"令人意外的是，它会原样复制训练样本。因为样本数有限，完美的噪声预测就变成了"朝最近的样本方向去除噪声"。事实上，也有研究（Carlini 等，2023）在大型图像扩散模型中几乎原样提取出了训练图像。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么要做这项检查？</h4>
+      <p>问题：如果模型用人的录音训练，结果把那个人的声音原样还原出来，就会涉及版权、肖像权和隐私问题。损失低也不一定就是好事。</p>
+      <p>解法：对每个生成结果，测量它与训练样本中最近样本的距离，并与样本之间的距离相比较。若比样本之间的距离近很多，就怀疑是复制。我们的样本都是用代码合成的声音，没有这些问题，但检查方法是相同的。</p>
+      <p><b>简单地说：</b>就是把学生的答案和教科书的句子逐一对照的抄袭检查。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">完美的模型为什么会复制？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：指数函数、加权平均</p>
+      <div class="eq">x̂₀ = Σ 权重ᵢ × 样本ᵢ, &nbsp; 权重ᵢ ∝ exp(−(x_t − √ᾱ × 样本ᵢ)² ÷ (2(1 − ᾱ)))</div>
+      <table>
+        <tr><td>权重ᵢ</td><td>现在的 x_t 来自样本 i 的可能性。越近越大。</td></tr>
+        <tr><td>x̂₀</td><td>完美模型的"原来周期"估计 = 样本的加权平均。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字算一遍</b>有两个样本 1 和 −1，ᾱ = 0.5，x_t = 0.5：距离平方 (0.5 − 0.707)² = 0.043，(0.5 + 0.707)² = 1.457 → exp(−0.043) = 0.958，exp(−1.457) = 0.233 → 权重 <b>0.80 : 0.20</b> → x̂₀ = 0.61。</p>
+        <p>t 越小，1 − ᾱ 越小，指数内的值越大，权重就集中到最近的一个样本上。最后只剩下一个样本原样保留。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">越完美，就越什么新东西也做不出来吧。好神奇。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>只把考试范围的题目整个背下来的学生，能完美解出那些题，却解不了新题。在生成模型中，"原样拿出记住的东西"就是危险。</div>
+    <div><b>在声音工作中</b>公开声音模型之前，基本做法是检查生成结果与训练录音的相似度，并记录训练素材的来源和同意情况。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>我们来比较一个把样本完美记住的模型（计算出的理想噪声预测）与我们的神经网络。如果柱子集中在左端 0，就是复制。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>完美的模型当然最好！样本距离为 0 就是完美质量！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>距离 0 是质量好，还是复制？看看我们的神经网络在橙色线（样本之间的距离）的哪一边。</p></div>
+  </div>
+  <div class="panel">
+    <h4>生成的周期与最近的样本之间的距离</h4>
+    <canvas id="mmCv" width="900" height="330" aria-label="死记硬背检查距离柱状图"></canvas>
+    <div class="ctl"><button data-mm="i15">完美记住的模型 · 样本 15 个</button><button data-mm="i360">完美记住的模型 · 样本 360 个</button><button data-mm="net">我们的神经网络</button></div>
+    <div class="out" id="mmOut"></div>
+  </div>
+  <p><b>解读。</b>完美记住的模型无论样本是 15 个还是 360 个，距离都集中在 0 附近。30 个全都是某个样本的复制品。我们的神经网络平均在 0.2 左右，比样本之间的距离（0.08）远。它没有复制，但生成的是比样本稍不精确的新周期。这个实验的结论是：生成模型创造"新东西"的能力，恰恰来自它的不完美。若样本很少而模型很大，神经网络也更容易死记硬背。</p>
+  <p class="limit">这一步的局限：一个距离指标无法捕捉所有复制。稍慢一点或只是大小不同的复制，用这个距离可能测不出来。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>w = softmax(-((xt - np.sqrt(ab) * Xs) ** 2).sum(1) / (2 * (1 - ab)))
+x0_hat = w @ Xs                                       # tools/diffusion_toy.py ideal_eps()
+nn = np.sqrt(((gen[:, None] - Xs[None]) ** 2).mean(2)).min(1)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">确认问题。若生成结果与训练样本的距离远小于样本之间的距离，说明什么？</div>
+    <div class="opts"><button>说明质量非常好，这是确凿的证据</button><button>说明模型很小</button><button>应怀疑是复制了训练样本</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>如果是新生成的，应该与样本之间的距离大致相当，这样才自然。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">步骤 7</span><span class="badge">设置：voice_design.json v5</span><span class="badge">与第 5·6·7 讲相连</span>
+  <h2>最终声音——人声旋钮</h2>
+  <p>博士说："现在是决定的时候了。小晴、西娅、茉雅的最终声音，要用什么来做？"正如步骤 4～6 所见，我们的扩散模型无法超越学到的素材（规则声音），而且只处理一个元音的一个周期。因此最终声音基于<b>第 6 讲的规则 TTS + 第 7 讲的声音空间坐标</b>，再加上三个<b>人声旋钮</b>，来修正第 6 讲结尾说的"像机器"的问题，从而确定下来。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：规则声音中，声带每次都以完全相同的间隔、相同的力度振动，所以听起来像机器。真实的声带每个周期的长度和力度都会略有波动，音高也会缓慢起伏。</p>
+      <p>解法：用第 5 讲的正态随机数加入 ① 周期长度的波动（抖动 jitter）、② 周期力度的波动（闪烁 shimmer）、③ 缓慢的音高波动（用 0.2 秒宽度平滑的噪声）。这是把步骤 3 中"每个周期略有不同是优点"的观点转移到了旋钮上。数值设置得比语音分析工具 Praat 给出的病理性语音标准值更小。</p>
+      <p><b>简单地说：</b>就是在节拍器的节奏上加入人手的细微颤抖。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">0.6% 的抖动到底有多大？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：正态分布、标准差、平均值</p>
+      <div class="eq">局部抖动 = |T₁ − T₂| 的平均 ÷ T 的平均 ≈ 1.13 × σ</div>
+      <table>
+        <tr><td>T₁, T₂</td><td>相邻两个周期的长度。</td></tr>
+        <tr><td>σ（西格玛）</td><td>使周期长度波动的正态随机数的标准差（比例）。小晴为 0.006。</td></tr>
+        <tr><td>1.13</td><td>两个独立正态值之差的绝对值的平均 = σ × √2 × √(2/π) ≈ 1.128σ。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字算一遍</b>小晴（250Hz）的一个周期为 4ms。σ = 0.006 时，每个周期约波动 0.024ms，局部抖动为 1.128 × 0.6% ≈ <b>0.68%</b>。比 Praat 标准 1.04% 小。</p>
+        <p>闪烁也用同样的公式：小晴 2.8% → 3.16%，西娅 2.2% → 2.48%，茉雅 3.2% → <b>3.61%</b>。比标准 3.81% 小。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">只是轻微的波动，耳朵也能察觉到啊。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>耳鼻喉科的嗓音检查会测量抖动和闪烁。数值过大时，声音会听起来粗糙或沙哑。</div>
+    <div><b>在声音工作中</b>以前的规则合成器也为了自然度加入了这种波动。加得太大会像老人或病人的声音，所以要在正常范围内，根据角色进行调节。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>输入句子，选择角色，然后交替听 v4（没有旋钮）和 v5（最终版）。图是音高曲线。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>加入波动会让准确率下降，这是亏本的！还是平稳的最好！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>用茉雅听一句长句。元音拖长时，差别最容易听出来。</p></div>
+  </div>
+  <div class="panel">
+    <h4>v4 与 v5（最终版）的音高曲线</h4>
+    <canvas id="fvCv" width="900" height="260" aria-label="最终声音的音高曲线比较"></canvas>
+    <input id="fvText" type="text" value="오늘부터 이 목소리로 여러분을 만나요. 반가워요!" aria-label="要说的句子">
+    <div class="ctl"><span>角色</span><button data-fv="haru" class="on">小夏</button><button data-fv="sia">莉亚</button><button data-fv="moa">茉雅</button><button id="fvMake">重新生成</button><button id="fvA">听 v4</button><button id="fvB">听 v5（最终版）</button></div>
+    <div class="out" id="fvOut"></div>
+  </div>
+  <p><b>解读。</b>在音高曲线中，v5 以 v4 为中心缓慢地上下起伏（慢波动）。每个周期的波动（抖动、闪烁）太细，图上看不出来，但在拖长的元音中，声音会变得不那么"哔——"一样平直。旋钮数值根据角色气质设定：小晴最少（清晰），小睛…… 即西娅（清晰），小晴最大的音高起伏（活泼），茉雅力度波动稍多（柔和、害羞）。</p>
+  <p class="limit">这一步的局限：即使加入人声旋钮，规则合成器的声音质量本身也达不到真人录音的水平。要超越这一点，需要经过同意的录音，或用这个声音生成大量合成素材来训练大型神经网络 TTS，那是下一步的工作。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>v = load_voices()["haru"]            # voices/voice_design.json v5（含 jitter、shimmer、drift）
+y, info = speak("从今天起，用这个声音与大家见面。", v, sr=22050)   # tools/voice_tts.py</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">确认问题。抖动（jitter）指的是什么的波动？</div>
+    <div class="opts"><button>声音的响度</button><button>相邻周期的长度</button><button>句子的语速</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>抖动是周期长度的波动，闪烁是周期响度的波动。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">步骤 8</span><span class="badge">方法：检查表（音高分布·DTW 词语识别·说话人相似度）</span><span class="badge">与第 2·7 讲相连</span>
+  <h2>检查表——音高、听懂、相似</h2>
+  <p>博士问："要把声音称为"完成"，需要确认什么？"我们用三个数字来确认：① 三个人的音高是否互不重叠、符合设计。② 用其他角色的声音作为范例时，发音是否清晰到能听懂单词。③ 三个人是否可以相互区分。另外，无法用数字确认的部分——是否与某个真实人物相似——也要诚实地写下来。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么要做这项检查？</h4>
+      <p>问题：做的人的耳朵总是对自己的结果宽容。仅凭"听起来很好"的感觉，无法拿给别人使用。</p>
+      <p>解法：用本系列学过的工具来检查。音高用第 1 讲的自相关，听懂用第 2 讲的 MFCC + DTW，区分用第 7 讲的说话人相似度。第 4 讲的 Whisper 评分也是好方法，但在页面中运行太重，所以只在笔记本里写下了方法。</p>
+      <p><b>简单来说：</b>就像新产品上市前，在出厂检验表上逐项打勾。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">箱线图里的箱子代表什么？</p></div>
+      <p class="note" style="margin:0">用学校数学来说：四分位数、百分位数</p>
+      <div class="eq">箱子 = 第1四分位数（25%）～第3四分位数（75%），中间的线 = 中位数（50%）</div>
+      <table>
+        <tr><td>中位数</td><td>把音高值从小到大排列时正好位于中间的值。</td></tr>
+        <tr><td>箱宽</td><td>包含中间一半数值的范围。音高范围调节旋钮越大，箱子越宽。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一试：</b>音高值为 200、210、220、230、240 时，中位数为 <b>220</b>。25% 的位置（第1个和第2个之间的位置1）是 210，75% 的位置是 230 → 箱宽 20Hz。</p>
+        <p>仓库检验表（每人5句）：Haru 239～267Hz（宽 28），Sia 225～235Hz（宽 10），Moa 195～205Hz（宽 10）。三个箱子互不重叠。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">我的箱子最宽呢。音高范围旋钮 0.25 保持不变！</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>放到日常生活中来看</b>，导航和广播语音也会经过词语识别得分以及多种设备上的听感测试后才被采用。</div>
+    <div><b>在声音工作中</b>，数字检验配合人工听感测试（MOS）是标准做法。本系列没有做听感测试，所以不主张自然度得分。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>按下“运行检验”，本页会把9个句子和30个词用 v5 合成并进行检验。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>如果30个词全部答对，就说明人也能100%听懂，对吧！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇</b>先看看什么是参照样本。这是和同一合成器说出的同一个词做比较。人耳是另一个问题。</p></div>
+  </div>
+  <div class="panel">
+    <h4>最终声音检验表</h4>
+    <canvas id="ckCv" width="900" height="300" aria-label="最终声音的音高分布和词语识别结果"></canvas>
+    <div class="ctl"><button id="ckRun">运行检验（几秒钟）</button></div>
+    <div class="out" id="ckOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI 判断角 —— 听到“这个声音与任何真实人物都不相似”时</h4>
+    <p style="margin:0">需要追问：“和谁比较了？”要证明不相似，就需要可以比较的录音，但不可能和世界上所有人比较。本系列由于不使用他人录音的原则，没有与真实人物比较。相反，我们做了能做的事：① 把整个声音制作过程（旋钮数值和代码）全部记录在仓库里。② 没有把人的录音用作训练材料。③ 参考视频只用于用语言确定氛围，没有分析其声音。“不相似”不是正确的说法，“并非取自任何人的声音”才是诚实的表达。</p>
+  </div>
+  <p><b>解读。</b>三个人的音高箱互不重叠，且接近设计值（250·230·200Hz）。词语识别在仓库检验中30个全部答对。说话人相似度中，同一角色之间平均为 0.74，不同角色之间平均为 −0.37，区分明显。不过在混有短句的15个语音中，最低的同角色格（0.20）低于最高的异角色格（0.36），边缘有重叠。与第7集一样，句子越长越容易区分。词语识别满分只说明“同一合成器发音一致”，并不代表人能100%听懂。</p>
+  <p class="limit">本阶段的局限：没有做人工听感测试（MOS），也没有用 Whisper 等大型识别器评分。笔记本中已记录方法，可以在电脑上直接运行。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>f0 = f0_track(y)                                   # tools/voice_check.py
+word, d = recognize(mfcc_seq(test), templates)      # 与另外两个角色的参照样本做 DTW
+json.load(open("voices/final_check.json"))          # 仓库检验表</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">确认问题：关于与真实人物的相似性，本系列能做出的最诚实的说法是？</div>
+    <div class="opts"><button>与任何人都不相似</button><button>相似度0.1，所以安全</button><button>没有使用任何人的声音录音，并记录了全部制作过程</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>不主张没有比较过的内容，而是用实际所做的事情的记录来说明。</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>三个角色的最终声音</h2>
+  <p>在步骤 7·8 确定的 v5 声音基础上，先用 Haru 视频测量值调整一次（<b>v6</b>），再用新的参考视频声音调整一次（<b>v7</b>）（<a href="../../voices/v7_reference.json">v7_reference.json</a>）。视频中的声音没有放入仓库，只迁移了数字。数值在 <a href="../../voices/voice_design.json">voice_design.json</a> 中；在浏览器中可用 <code>VK.speak("句子", VK.VOICES7.haru)</code>（韩语）、<code>VK.speakEn("Hello", VK.VOICES7.haru)</code>（英语），在 Python 中可用 <code>speak("句子", load_voices()["haru"])</code>、<code>speak_en("Hello", load_voices()["haru"])</code> 生成同一声音（<a href="../../voices/README.md">使用方法</a>）。声音与数值均为 CC0。</p>
+  <div class="scroll"><table class="t">
+    <tr><th>角色</th><th>语气</th><th>音高 · 宽度</th><th>体型 · 亮度</th><th>气息量</th><th>语速 · 收尾</th><th>与 Moa 的关系</th></tr>
+    <tr><td style="color:#5f3dc4"><b>茉雅</b></td><td>最接近（参考视频）</td><td>329Hz · 0.78</td><td>1.49 · 0.00</td><td>0.055</td><td>0.88 · 偏模糊</td><td>视频测量基准（中位数 372Hz）</td></tr>
+    <tr><td style="color:#0f8f84"><b>小夏</b></td><td>年长的语气</td><td>277Hz · 0.45</td><td>1.39 · 0.30</td><td>0.08</td><td>1.12 · 清晰下降</td><td>音高 −3 半音，体型 ×0.93</td></tr>
+    <tr><td style="color:#d6336c"><b>莉亚</b></td><td>三人中最成熟</td><td>233Hz · 0.40</td><td>1.29 · 0.55</td><td>0.06</td><td>1.00 · 明显下降</td><td>音高 −6 半音，体型 ×0.87</td></tr>
+    <tr><td style="color:#495057"><b>作画老师</b></td><td>成年老师</td><td>200Hz · 0.30</td><td>1.18 · 0.75</td><td>0.07</td><td>0.95 · 明显下降</td><td>音高 −8.6 半音，体型 ×0.79</td></tr>
+  </table></div>
+  <p class="note">v7 检验（韩语句子每人5句）：音高中位数 Moa 348 · Haru 281 · Sia 235 · 作画老师 203Hz，词语识别 韩语 40/40 · 英语 40/40，仅凭声音猜人 20 个中猜对 18 个。下方 v5·v6 的声音是当时的记录。</p>
+<div class="clips">
+    <div class="clip" data-src="../../audio/v7/trio_hello_ko.wav" data-label="v7 네 사람의 인사(하루 → 시아 → 모아 → 작화선생 → 하루)"></div>
+    <div class="clip" data-src="../../audio/v7/moa_emotions_ko.wav" data-label="v7 모아의 감정 6가지(기본 → 기쁨 → 놀람 → 슬픔 → 화남 → 속삭임)"></div>
+    <div class="clip" data-src="../../audio/v7/haru_v6_vs_v7.wav" data-label="하루 v6 → v7(같은 문장)"></div>
+    <div class="clip" data-src="../../audio/v7/sia_v6_vs_v7.wav" data-label="시아 v6 → v7"></div>
+    <div class="clip" data-src="../../audio/v7/moa_v6_vs_v7.wav" data-label="모아 v6 → v7"></div>
+    <div class="clip" data-src="../../audio/v6/trio_hello.wav" data-label="v6 세 사람의 인사(하루 영상 기준 당시)"></div>
+    <div class="clip" data-src="../../audio/ep08/trio_hello.wav" data-label="v5 세 사람의 인사(단계 7·8 당시)"></div>
+    <div class="clip" data-src="../../audio/ep08/haru_final.wav" data-label="v5 하루: 안녕하세요! 저는 연구실 조수 하루예요."></div>
+    <div class="clip" data-src="../../audio/ep08/sia_final.wav" data-label="v5 시아: 안녕하세요. 저는 인턴 시아입니다."></div>
+    <div class="clip" data-src="../../audio/ep08/moa_final.wav" data-label="v5 모아: 안녕하세요… 저는 인턴 모아예요."></div>
+    <div class="clip" data-src="../../audio/ep08/haru_v4_vs_v5.wav" data-label="하루 v4 → v5(같은 문장, 사람다움 손잡이 전후)"></div>
+    <div class="clip" data-src="../../audio/ep08/sia_v4_vs_v5.wav" data-label="시아 v4 → v5"></div>
+    <div class="clip" data-src="../../audio/ep08/moa_v4_vs_v5.wav" data-label="모아 v4 → v5"></div>
+    <div class="clip" data-src="../../audio/ep08/sia_reverse.wav" data-label="잡음에서 시아의 '아'로: t = 50, 40, 30, 20, 10, 0"></div>
+    <div class="clip" data-src="../../audio/ep08/haru_diff_aa.wav" data-label="확산 모델이 잡음에서 되찾은 하루의 '아'"></div>
+    <div class="clip" data-src="../../audio/ep08/sia_diff_aa.wav" data-label="확산 모델이 잡음에서 되찾은 시아의 '아'"></div>
+    <div class="clip" data-src="../../audio/ep08/moa_diff_aa.wav" data-label="확산 모델이 잡음에서 되찾은 모아의 '아'"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p><b>Haru</b>第0集时我的声音还只是一个正弦波，现在已经到这里了！</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="莉亚"><p><b>Sia</b>只用几个数字确定的声音，谁来做都能重现，这一点我很喜欢。</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="茉雅"><p><b>Moa</b>虽然还不太像人……但确实有一种是我的声音的感觉。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="博士"><p><b>博士</b>设定确定后，只需调整几个旋钮就能重新校准。而且用这个声音大量合成句子，就成为没有版权顾虑的学习材料。这是通向更大神经网络 TTS 的起点。</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>在 ahnboat.xyz 继续阅读</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>今天的步骤</th><th>接着读的解说</th><th>还能看什么</th></tr>
+    <tr><td>第1～5步</td><td><a href="https://adminmrobo.github.io/character_x_ai_generate/">生成篇 · 绘画之手</a></td><td>生成图像的扩散模型背后的同一原理</td></tr>
+    <tr><td>第2步</td><td><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/">神经网络边犯错边学习</a></td><td>损失与梯度下降</td></tr>
+    <tr><td>第6·8步</td><td><a href="https://adminmrobo.github.io/ai_crime_lab/ch03.html">如假包换的世界 — 深度伪造的威胁</a></td><td>合成声音被滥用时，以及如何防范</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>总结 —— 系列结束之际</h2>
+  <div class="box soft">
+    <p style="margin-top:0">今天的问题是 <b>“能否从噪声中找回声音？并且最终声音如何确定？”</b></p>
+    <ol>
+      <li>加噪与去噪：时间表 → 猜噪声 → 一步步倒着走（第1～3步）</li>
+      <li>取出想要的东西与加速：添加条件 → 跳步（第4·5步）</li>
+      <li>新与复制的边界：记忆检查（第6步）</li>
+      <li>最终声音与检验表：人感旋钮、音高·识别·区分（第7·8步）</li>
+    </ol>
+    <p>从整个系列来看，第0集学习了如何把声音读成数字，第1～4集依次建立了机器听懂声音的方法（规则 → DTW·HMM → 神经网络 → Whisper），第5～8集依次建立了把它倒过来制造声音的方法（噪声 → 规则 TTS → 神经网络 → 扩散）。本系列的一句话总结是：听的机器和做的机器前后使用的是同一种数学。</p>
+    <p style="margin-bottom:0">Haru·Sia·Moa 的声音不使用任何真人录音，只用几个数字和代码制作。角色设定（年龄、性格）确定后，可以更改 voice_design.json 中的旋钮重新校准。</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p><b>小一</b>去掉噪声，声音就出来了。第 5 回只是混合的东西，今天全部连起来了！</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="算盘宝"><p><b>算盘宝</b>完美的模型只会复制……完美不一定就是好事啊。</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="果蝇"><p><b>果蝇</b>检验表上也写了“没做的事”，这才是最重要的。比起数字，这一点更能带来信任。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="博士"><p><b>博士</b>今天内容很多的话，只要把第3步再跑一遍就行。“先去掉一点噪声，再重新看”，这一句就是扩散模型的全部。感谢你陪我们走完这九轮。</p></div>
+  </div>
+  <p><a href="../../index.html">← 返回系列目录</a> · <a href="../07_neural_speech/index.html">← 第7集</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/08_diffusion_voices.ipynb">第8集实验笔记本</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__08_diffusion_voices__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "zh": "噪声"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "loss"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "zh": "平均"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/diffusion", "type": "Concept", "label": {"ko": "확산 모델", "en": "Diffusion model"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#sayMouth", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터"}}, {"id": "lab:concept/normal-distribution", "type": "Concept", "label": {"ko": "정규분포", "en": "normal distribution"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다."}}, {"id": "lab:concept/connected", "type": "Concept", "label": {"ko": "연결", "en": "connected space"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#cdOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:method/loss-curve", "type": "Method", "label": {"ko": "손실 곡선", "en": "Training/Validation loss curve"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "학습을 언제 멈춰야 하나? 가로는 반복 횟수(에폭)입니다."}}, {"id": "lab:method/gan", "type": "Method", "label": {"ko": "GAN", "en": "Generative adversarial network"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["crime", "genai", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "생성자와 판별자가 겨루며 학습하는 구조"}}, {"id": "lab:concept/spectrogram", "type": "Term", "label": {"ko": "스펙트로그램", "en": "Spectrogram"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "소리를 시간×높낮이로 펼친 그림"}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/diffusion", "type": "Topic", "label": {"ko": "확산 모델", "en": "Diffusion models"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/continuous-distributions", "type": "Topic", "label": {"ko": "연속분포", "en": "Continuous distributions"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/early-stopping", "type": "Topic", "label": {"ko": "조기 종료", "en": "Early stopping"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/deepfake-crime", "type": "Topic", "label": {"ko": "딥페이크 범죄", "en": "Deepfake crime"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["crime"], "match": []}, {"id": "lab:topic/audio-signal", "type": "Topic", "label": {"ko": "소리 신호의 수치화", "en": "Digitizing audio"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/diffusion", "p": "lab:broader", "o": "lab:topic/diffusion", "anchor": "#sayMouth", "confidence": "medium"}, {"s": "lab:concept/normal-distribution", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/connected", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#cdOut", "confidence": "medium"}, {"s": "lab:method/loss-curve", "p": "lab:broader", "o": "lab:topic/early-stopping", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:method/gan", "p": "lab:broader", "o": "lab:topic/deepfake-crime", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/spectrogram", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#s1", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/09","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"8회차 · 노이즈에서 목소리로 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/loss"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/diffusion"},{"@id":"lab:concept/normal-distribution"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"loss","@language":"en"}],"skos:definition":[{"@value":"그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/diffusion","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion model","@language":"en"}],"skos:definition":[{"@value":"섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#sayMouth","lab:broader":[{"@id":"lab:topic/diffusion"}],"skos:broader":[{"@id":"lab:topic/diffusion"}]},{"@id":"lab:concept/normal-distribution","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정규분포","@language":"ko"},{"@value":"normal distribution","@language":"en"}],"skos:definition":[{"@value":"종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:concept/connected","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연결","@language":"ko"},{"@value":"connected space","@language":"en"}],"skos:definition":[{"@value":"서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#cdOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:method/loss-curve","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"손실 곡선","@language":"ko"},{"@value":"Training/Validation loss curve","@language":"en"}],"skos:definition":[{"@value":"학습을 언제 멈춰야 하나? 가로는 반복 횟수(에폭)입니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/early-stopping"}],"skos:broader":[{"@id":"lab:topic/early-stopping"}]},{"@id":"lab:method/gan","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GAN","@language":"ko"},{"@value":"Generative adversarial network","@language":"en"}],"skos:definition":[{"@value":"생성자와 판별자가 겨루며 학습하는 구조","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/deepfake-crime"}],"skos:broader":[{"@id":"lab:topic/deepfake-crime"}]},{"@id":"lab:concept/spectrogram","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"스펙트로그램","@language":"ko"},{"@value":"Spectrogram","@language":"en"}],"skos:definition":[{"@value":"소리를 시간×높낮이로 펼친 그림","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion models","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/continuous-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"연속분포","@language":"ko"},{"@value":"Continuous distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/early-stopping","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"조기 종료","@language":"ko"},{"@value":"Early stopping","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/deepfake-crime","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"딥페이크 범죄","@language":"ko"},{"@value":"Deepfake crime","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/audio-signal","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"소리 신호의 수치화","@language":"ko"},{"@value":"Digitizing audio","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第8回 · 从噪声到声音 — 听声音的机器，造声音的机器", "number": "09", "series": "听声音的机器，做声音的机器 —— 语音 × 人工智能", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/loss", "lab:concept/mean", "lab:concept/diffusion", "lab:concept/normal-distribution"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/08_diffusion_voices/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 8회차 · 노이즈에서 목소리로 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "8회차 · 노이즈에서 목소리로 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 8회차 · 노이즈에서 목소리로 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["zh"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>文 · 安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a>） · M-Robo 公司 CEO</p>
+  <p>本页的声音全部由代码生成（<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep08.py">tools/make_audio_ep08.py</a>、<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/diffusion_toy.py">tools/diffusion_toy.py</a>、<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_tts.py">tools/voice_tts.py</a>，CC0）。扩散模型的训练材料也只是代码生成的声音，没有使用任何人的录音。</p>
+  <p>参考文献：Sohl-Dickstein, J. 等 (2015). Deep Unsupervised Learning using Nonequilibrium Thermodynamics. <i>ICML</i>. · Ho, J., Jain, A. &amp; Abbeel, P. (2020). Denoising Diffusion Probabilistic Models. <i>NeurIPS</i>. · Kong, Z., Ping, W., Huang, J., Zhao, K. &amp; Catanzaro, B. (2021). DiffWave: A Versatile Diffusion Model for Audio Synthesis. <i>ICLR</i>. · Song, J., Meng, C. &amp; Ermon, S. (2021). Denoising Diffusion Implicit Models. <i>ICLR</i>. · Carlini, N. 等 (2023). Extracting Training Data from Diffusion Models. <i>USENIX Security</i>. · Boersma, P. &amp; Weenink, D. Praat: doing phonetics by computer（Voice 报告中抖动·闪烁的基准）。</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="../../assets/js/voice-ml.js"></script>
+<script src="../../assets/js/voice-tts.js"></script>
+<script src="../../assets/js/voice-en.js"></script>
+<script src="../../assets/js/voice-mouth.js"></script>
+<script src="ep08.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

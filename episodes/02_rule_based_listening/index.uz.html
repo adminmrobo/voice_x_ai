@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2-bob · Odam yasagan qoidalar bilan tinglash — tovushni eshitadigan mashina, tovushni yasaydigan mashina</title>
+<meta name="description" content="DTW bilan turli tezlikdagi soʻzlarni moslaydi, HMM ning Forward·Viterbi·Baum-Welch usullari bilan ehtimollik asosida tanib oladi. Haru·Sia·Moa ismlarini taniydigan kichik tanituvchini sahifa ichida oʻzingiz yasaysiz.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="2-bob · Odam yasagan qoidalar bilan tinglash">
+<meta property="og:description" content="DTW va HMM bilan Haru·Sia·Moa ismlarini taniydigan qoidaga asoslangan tanituvchini oʻzingiz yasab koʻring.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep02.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.grid-toy{display:inline-grid;gap:3px;margin:8px 0;user-select:none}
+.grid-toy button{width:44px;height:38px;padding:0;font-size:13px;border-radius:6px;border:1px solid var(--line);color:var(--ink);background:#fff}
+.grid-toy button.path{background:var(--teal);color:#fff;border-color:var(--teal)}
+.grid-toy button.best{box-shadow:inset 0 0 0 3px var(--amber)}
+.grid-toy .hd{font-size:12px;color:var(--muted);display:grid;place-items:center}
+@media (max-width:520px){.grid-toy{gap:2px}.grid-toy button{width:32px;height:32px;font-size:12px}}
+.obs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.obs button{min-width:46px}
+table.alpha td,table.alpha th{text-align:center;font-variant-numeric:tabular-nums}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="2-bob · Odam yasagan qoidalar bilan tinglash — tovushni eshitadigan mashina, tovushni yasaydigan mashina">
+<meta name="dc.title" content="2-bob · Odam yasagan qoidalar bilan tinglash — tovushni eshitadigan mashina, tovushni yasaydigan mashina">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Ovozni eshituvchi mashina, ovoz yaratuvchi mashina — nutq × sun'iy intellekt">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Tovushni eshitadigan mashina, tovushni yasaydigan mashina</a> · 2-bob · <a href="../01_sound_is_numbers/index.html">← 1-bob</a></div>
+  <h1>Odam yasagan qoidalar bilan tinglash</h1>
+  <p class="sub">Turli tezlikdagi soʻzlarni moslaydigan DTW, ehtimollik bilan tanib oladigan HMM. Haru·Sia·Moa ismlarini tanib oladigan kichik tanituvchini oʻzingiz yasaysiz.</p>
+  <p class="by">Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · M-Robo kompaniyasi rahbari · v0.1 (2026-12-18) · Asosiy maqola: Rabiner (1989)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep02.webp" width="1600" height="900" alt="Qoidaga asoslangan tinglovchi mashina oldida ikki ovoz lentasini moslayotgan X1·X2 va doktor">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>Birinchi marta kirganlar uchun — bu sahifa 3 qatorda</h3>
+    <ol class="three">
+      <li><b>Nima qilamiz:</b> 1-bobda yasagan MFCC raqamlari bilan "bu tovush qanday soʻz" ekanini aniqlaydigan ikki qoidaga asoslangan usulni (DTW, HMM) oʻzimiz ishga tushiramiz.</li>
+      <li><b>Nega muhim:</b> 1970–2000-yillardagi nutqni tanish deyarli shu usullar edi, hozirgi chuqur oʻrganish tanituvchilari (CTC·Whisper) ham shu masala taʼrifini meros qilib olgan.</li>
+      <li><b>Amalda:</b> toza tovushda yaxshi topadi, lekin shovqinga zaif. Shu zaiflikni raqam bilan tekshirish bugungi oxirgi tajriba.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">Kod va formulalarni bilish shart emas. Bu sahifadagi "Haru"·"Sia"·"Moa" hammasi kod bilan yasalgan tovushlar va uch qahramon ovozining dastlabki (v2) variantida gapiradi.</p>
+    <details><summary>Bu sahifadagi ingliz qisqartmalari izohi</summary>
+      <p style="margin:0">DTW (dinamik vaqt moslash, turli tezlikdagi ikki qatorni moslash) · HMM (yashirin Markov modeli) · MFCC (mel chastota kepstral koeffitsientlari) · CMN (xususiyatlardan oʻrtachani ayirish) · SNR (signal-shovqin nisbati) · F0 (asosiy chastota, ovoz balandligi) · EM (kutilgan qiymatni maksimallashtirish, yashirin qiymatni taxmin qilib oʻrganish)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Tinglash va nutq bo'yicha bo'lish <span class="badge">tinglash darslari</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Eshitish — tovushni tinglab tushunish</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Odam yasagan qoidalar (DTW uzunlikni moslash, HMM) bilan ismlarni tanib oladi.</p></div></div>
+    <div class="side speak"><h4>Nutq — tovushni yaratib gapirish</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> Balandlik (F0) bilan uch ovozni ajratish mezonini qoʻyadi. Keyinroq yasalgan ovozlar bir-biridan farqli eshitilishini oʻlchaydigan oʻlchovga aylanadi.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> Tinglash qoidasi gapirish uchun tekshiruv jadvaliga aylanadi.</p></div>
+</section>
+
+<section id="why">
+  <h2>Nega avval qoidalarga qaraymiz</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b>1-bobda tovushni MFCC raqamlar qatoriga aylantirdik. Bugun shu raqamlar qatoriga qarab "Haru", "Sia", "Moa"dan qaysi biri ekanini topamiz.</p></div>
+    <div class="line"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p><b>Haru</b>Mening ismimni mashina tanib oladi, deysizmi? Men tez gapirsam-chi?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>Aynan shu birinchi muammo. Odam bu muammoni qanday qoidalar bilan yechganini ketma-ket koʻramiz. Qoidalarning chegarasini bilsak, 3-bobdagi chuqur oʻrganish nega kerakligi koʻrinadi.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>Katta rasm — bugun ketma-ketlikni yigʻamiz</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① Bir xil soʻz ham turli uzunlikda boʻladi → ② Kadrlar orasidagi masofani oʻlchaymiz → ③ <b>DTW</b> bilan choʻzib-qisqartirib moslaymiz → ④ Ism tanituvchisini yasaymiz → ⑤ Nutqni <b>yashirin holatlar</b> zanjiri sifatida koʻramiz (HMM) → ⑥ Bu tovush chiqish ehtimoli (Forward) → ⑦ Eng ehtimolli holatlar ketma-ketligi (Viterbi) → ⑧ Ehtimollikni maʼlumotdan oʻrganish (Baum-Welch) → ⑨ Qoidalarning chegarasi</p>
+    <p style="margin-bottom:0">0-bobdagi <b>vektor va masofa</b> (5-qadam) ①–④ ni, <b>Bayes·Markov zanjiri·maksimal ehtimollik</b> (6·9·10-qadamlar) ⑤–⑧ ni tayanadi. Rabiner (1989) HMM ning uch masalasini baholash·dekodlash·oʻrganish sifatida taʼriflagan, bu sahifadagi ⑥⑦⑧ aynan shu uch masala.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Bosqichlar mundarijasi">
+    <b>Bugungi bosqichlar</b>
+    <ol>
+      <li><a href="#s1">Bir xil soʻz, turli uzunlik</a></li>
+      <li><a href="#s2">Kadrlar orasidagi masofa jadvali</a></li>
+      <li><a href="#s3">DTW — choʻzib-qisqartirib moslash</a></li>
+      <li><a href="#s4">DTW ism tanituvchisi</a></li>
+      <li><a href="#s5">HMM — yashirin holatlar zanjiri</a></li>
+      <li><a href="#s6">Baholash: Forward algoritmi</a></li>
+      <li><a href="#s7">Dekodlash: Viterbi algoritmi</a></li>
+      <li><a href="#s8">Oʻrganish: Baum-Welch algoritmi</a></li>
+      <li><a href="#s9">Qoidaga asoslangan usulning chegarasi — shovqin</a></li>
+    </ol>
+    <a href="#voice">→ Bugungi ovoz</a> · <a href="#links">→ ahnboat.xyz da ko‘proq o‘qish</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">1-qadam</span><span class="badge">Muammo: nutq tezligi</span>
+  <h2>Bir xil soʻz, turli uzunlik</h2>
+  <p>Doktor so‘raydi: "Haru '하루' ni bir marta tez, bir marta sekin aytdi. Ikki MFCC qatorini bir-biriga juftlab solishtirsak bo‘ladimi?" Tez aytilganda bo‘laklar soni kamayadi, sekin aytilganda ortadi. <b>Ustunlar soni turlicha bo‘lsa, juftlab bo‘lmaydi.</b></p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu muammo</h4>
+      <p>Muammo: odam bir xil soʻzni har safar turli tezlikda, ham qismlarda turlicha choʻzib-qisqartirib aytadi. Unlilar choʻziladi, undoshlar deyarli oʻzgarmaydi.</p>
+      <p>Sodda yechim: qisqaroq qatorni bir tekis choʻzib uzunlikni tenglaymiz. Lekin choʻzilgan qism faqat unli boʻlsa, undosh oʻrnilari siljiydi.</p>
+      <p><b>Oddiy qilib aytsak:</b> bir qoʻshiqni boshqa taktda aytgan ikki yozuvni birinchi soniyadan boshlab yonma-yon qoʻyib solishtirsak, soʻzlar bir-biridan ajrab ketgani kabi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Necha kadr farq qiladi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasida: proporsiya</p>
+      <div class="eq">Kadr soni ≈ nutq uzunligi / 10ms</div>
+      <table>
+        <tr><td>10ms</td><td>1-bobdagi kadrlar siljishi oraligʻi.</td></tr>
+        <tr><td>Tezlik</td><td>1.4 marta tez boʻlsa uzunlik 1/1.4, 0.7 marta boʻlsa 1/0.7.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta sinab koʻring</b> Oʻrtacha tezlikdagi "Haru" nutqi 0.5 soniya, taxminan <b>50 kadr</b>.</p>
+        <p>1.4 marta tez boʻlsa 0.5 / 1.4 ≈ 0.36 soniya → taxminan <b>36 kadr</b>, 0.7 marta boʻlsa 0.5 / 0.7 ≈ 0.71 soniya → taxminan <b>71 kadr</b>. 36 va 71 kadrni birma-bir juftlab boʻlmaydi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Ikki barobarga yaqin farq bor ekan. Shunchaki ustma-ust qoʻyib boʻlmaydi.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> sekin va tez yozilgan imzo shakli bir xil boʻlsa ham, har bir chiziqqa ketgan vaqt boshqacha.</div>
+    <div><b>Ovoz ishida</b> 3-qismdagi sintezator ham xuddi shu masalani teskari yechadi. Harfga qancha tovush boʻlagini berish (uzunlikni bashorat qilish) sintezning asosiy masalasi.</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep02/haru_says_haru_fast.wav" data-label="하루가 '하루' (1.4배 빠르게)"></div>
+    <div class="clip" data-src="../../audio/ep02/haru_says_haru.wav" data-label="하루가 '하루' (보통)"></div>
+    <div class="clip" data-src="../../audio/ep02/haru_says_haru_slow.wav" data-label="하루가 '하루' (0.7배 느리게)"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>Qisqaroq qatorni bir tekis choʻzib, ustma-ust qoʻysak-chi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Bir tekis choʻzsak, mukammal mos keladi! Bu bir xil soʻz-ku!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Pastdagi rasmda 'ㄹ' joyiga qarang. Teng cho‘zilgan chiziq bilan haqiqatan ham bir joyda turibdimi?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Tez "Haru" (yuqorida) va sekin "Haru" (pastda) MFCC qatorlari — kulrang nuqtali chiziq: bir tekis choʻzilgan juft, to'q sariq chiziq: tovushga qarab topilgan juft (3-qadamdagi DTW)</h4>
+    <canvas id="lenCv" width="900" height="320" aria-label="Tez va sekin Haru MFCC issiqlik xaritasi va bir tekis choʻzilgan juft"></canvas>
+    <div class="out" id="lenOut"></div>
+  </div>
+  <p><b>Izoh.</b> To'q sariq chiziq (tovushga qarab topilgan juft) kulrang nuqtali chiziqdan (bir tekis choʻzilgan juft) bir oz ajraladi. Bu sintezator barcha fonemalarni bir xil nisbatda qisqartirgan boʻlsa ham, oldi-orqadagi sukunatni kesish va boʻgʻinlarni silliq ulash sababli siljish paydo boʻladi. Haqiqiy odam tez gapirganda asosan unlilarni qisqartiradi, undoshlarni kamroq, shuning uchun siljish yanada katta. Qayerni qancha choʻzishni <b>tovushga qarab</b> hal qilish kerak.</p>
+  <p class="limit">Bu bosqichning chegarasi: juftlikni qanday tuzishni aniqlash uchun avval "ikki boʻlak qanchalik oʻxshash"ni raqamda bilish kerak.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>a = mfcc(fast); b = mfcc(slow)       # (kadr soni, 12)
+print(len(a), len(b))                # turli uzunlik</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Tekshiruv savoli. Bir xil soʻzni ikki marta sekin aytsak, MFCC kadr soni taxminan qancha boʻladi?</div>
+    <div class="opts"><button>Oʻzgarmaydi</button><button>Ikki barobar koʻpayadi</button><button>Yarmiga kamayadi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Kadr har 10ms da bittadan, uzunlik ikki barobar boʻlsa kadr ham taxminan ikki barobar.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">2-qadam</span><span class="badge">Usul: kadrlar orasidagi masofa</span><span class="badge">0-bob 5-qadam bilan bogʻlanadi</span>
+  <h2>Kadrlar orasidagi masofa jadvali — barcha juftlarni bir vaqtda oʻlchash</h2>
+  <p>Doktor soradi: "Qaysi kadrlar bir-biriga mos kelishini bilmasak, nima qilamiz?" Javob: <b>barcha mumkin boʻlgan juftlar masofasini jadvalga yozish</b>. Gorizontal — bir yozuvning kadrlari, vertikal — ikkinchi yozuvning kadrlari, katakdagi qiymat ikki kadr MFCC masofasi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: 1-qadamdagidek oldindan juft tanlasak, xato boʻlishi mumkin.</p>
+      <p>Yechim: juft tanlashdan oldin barcha kombinatsiyalarning masofasini oʻlchab qoʻyamiz. Oʻxshash juftlar yorugʻ katak boʻladi, bir xil soʻz boʻlsa yorugʻ katakлar pastki chapdan yuqori oʻngga choʻzilgan chiziq hosil qiladi.</p>
+      <p><b>Oddiy qilib aytsak:</b> ikki shahardagi barcha mahallalar juftlari orasidagi masofani yozilgan jadvalni avval tuzib qoʻyish kabi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">12 ta raqamli kadrlar orasidagi masofani qanday oʻlchaymiz?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasida: Pifagor teoremasining kengaytmasi</p>
+      <div class="eq">c(i, j) = √( Σ<sub>k</sub> (a<sub>i,k</sub> − b<sub>j,k</sub>)² )</div>
+      <table>
+        <tr><td>a<sub>i</sub></td><td>Birinchi yozuvning i-kadri (MFCC 12 ta).</td></tr>
+        <tr><td>b<sub>j</sub></td><td>Ikkinchi yozuvning j-kadri.</td></tr>
+        <tr><td>k</td><td>MFCC raqami (1–12). Farqlarning kvadratlarini qoʻshib chiqamiz.</td></tr>
+        <tr><td>c(i, j)</td><td>Masofa jadvalining bitta katagi. Qancha kichik boʻlsa, shuncha oʻxshash.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta sinab koʻring</b> Ikki kadr (1, 2) va (4, 6) boʻlsa, √((4−1)² + (6−2)²) = √(9 + 16) = <b>5</b>.</p>
+        <p>Raqamlar 12 ta boʻlsa ham xuddi shunday. 12 ta farqning kvadratlarini qoʻshib, ildiz olamiz.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">0-bobdagi ovoz xaritasida ishlatgan masofaga oʻxshash ekan. Faqat oʻqlar 12 ta.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> ikki kishining kunlik rejasini soatlar boʻyicha barcha juftlab solishtirib, "bir xil ish qilingan vaqt"ni topish jadvali kabi.</div>
+    <div><b>Ovoz ishida</b> 1-bobda oʻrtachani ayirganimizdek, MFCC ham har bir yozuvdan oʻrtacha ayirilib (CMN) masofa oʻlchanadi. Mikrofon farqi kamayadi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>"Haru" va "Haru" masofa jadvali bilan "Haru" va "Moa" jadvali qanday farq qiladi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Ikkalasi ham raqamga toʻla jadval, shuning uchun bir xil koʻrinadi-ku!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Yorugʻ katakлar bir qatorda uzilmay ketayotganini koʻr. Solishtirilayotgan narsani almashtirib koʻr.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Masofa jadvali: gorizontal = sekin "Haru", vertikal = solishtiriladigan soʻz (yorugʻroq = oʻxshash)</h4>
+    <canvas id="costCv" width="900" height="440" aria-label="Ikki yozuvning kadrlar orasidagi masofa jadvali va optimal yoʻl"></canvas>
+    <div class="ctl">
+      <button data-cmp="haru" class="on">Tez "Haru"</button>
+      <button data-cmp="sia">"Sia"</button>
+      <button data-cmp="moa">"Moa"</button>
+      <button id="costPath">DTW yoʻlini ustiga qoʻyib koʻrish</button>
+    </div>
+    <div class="out" id="costOut"></div>
+  </div>
+  <p><b>Izoh.</b> Bir xil soʻzlar uchun yorugʻ chiziq pastki chapdan yuqori oʻngga uzilmay boradi. Gradiyent 1 emas, chunki tezlik farq qiladi. Boshqa soʻz boʻlsa chiziq uziladi yoki xira boʻladi. Endi qolgan ish — <b>shu chiziq boʻylab yuradigan yoʻlni</b> topish.</p>
+  <p class="limit">Bu bosqichning chegarasi: jadval tuzildi, lekin qaysi katakdan oʻtishni hali aniqlamadik. Katakлар minglab boʻlgani uchun barcha yoʻllarni sinab boʻlmaydi.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>C = np.linalg.norm(a[:, None] - b[None], axis=2)   # barcha juftlar masofasi</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Tekshiruv savoli. Bir xil soʻzni bir xil tezlikda aytsak, yorugʻ chiziq qanday shaklda boʻladi?</div>
+    <div class="opts"><button>Diagonal (gradiyent 1)</button><button>Gorizontal chiziq</button><button>Chiziq yoʻq</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>i-kadr j = i-kadrga oʻxshaydi, shuning uchun diagonal boʻladi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">3-qadam</span><span class="badge">Usul: DTW (dinamik vaqt moslash)</span>
+  <h2>DTW — choʻzib-qisqartirib moslash</h2>
+  <p>Doktor soradi: "Masofa jadvalining pastki chapdan yuqori oʻngigacha, oʻtadigan katakлar masofasi yigʻindisi eng kichik boʻladigan yoʻl qaysi?" Yoʻl faqat oʻng, yuqori va diagonal yoʻnalishda boradi (vaqt orqaga qaytmaydi). <b>Har bir katakka "bu yergacha eng arzon yigʻindi"ni yozib borsak</b>, javob bir marta topiladi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: mumkin boʻlgan yoʻllar katak soniga qarab juda koʻp (2-qadamdagi chegara).</p>
+      <p>Yechim: biror katakka kelishning eng arzon yoʻli — "chap, pastki yoki chap-pastki qoʻshni katakning eng arzoni + shu katakdagi masofa". Pastki chapdan tartib bilan toʻldirsak, har katak bir marta hisoblanadi (dinamik dasturlash).</p>
+      <p><b>Oddiy qilib aytsak:</b> metro xaritasida har bir bekatga "bu yerga eng tez yetib kelish vaqti"ni yozib borib, manzilgacha eng qisqa vaqtni topish kabi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">D ichida yana D bor ekan. Bu qanday hisoblanadi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasida: rekurrent formula (oldingi hadlar orqali keyingisini topish)</p>
+      <div class="eq">D(i, j) = c(i, j) + min{ D(i−1, j), D(i, j−1), D(i−1, j−1) }</div>
+      <table>
+        <tr><td>c(i, j)</td><td>2-qadamdagi masofa jadvalining katak qiymati.</td></tr>
+        <tr><td>D(i, j)</td><td>Bu katakkacha boradigan eng arzon yoʻlning yigʻindisi.</td></tr>
+        <tr><td>min</td><td>Uchta qoʻshni orasidagi eng kichik qiymat.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta sinab koʻring</b> a = [1, 3, 4], b = [1, 1, 3, 4], masofa |aᵢ − bⱼ|.</p>
+        <p>Birinchi qator D: 0, 0, 2, 5. Ikkinchi qator: 2, 2, <b>0</b>, 1. Uchinchi qator: 5, 5, 1, <b>0</b>.</p>
+        <p>Oxirgi katak <b>0</b>, demak ikki qator "faqat tezlik farq qiladigan bir xil shakl". Yoʻl (1,1) → (1,2) → (2,3) → (3,4): a ning birinchi qiymati ikki marta choʻzilib moslangan.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">D oldin topilgan D ni ishlatgani uchun hisoblash mumkin ekan-da!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> navigatordagi eng qisqa yoʻlni topish bilan bir xil prinsip (dinamik dasturlash).</div>
+    <div><b>Ovoz ishida</b> karaokedagi tempga moslash, ikki oʻqishdagi subtitrlar vaqtini moslashda ham DTW ishlatiladi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>Quyidagi kichik jadvalda yoʻlni oʻzingiz chizib koʻrasizmi? Pastki chap katakdan boshlab, yuqori oʻng katakkacha bosing.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Diagonal boʻylab toʻgʻri ketsa eng qisqa boʻladi! Masofasi eng qisqa chiziq-ku!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Eng qisqa chiziq emas, katak qiymatlari yigʻindisi kichik boʻlishi kerak. Bir marta diagonal, bir marta yorugʻ chiziq boʻylab chizib, yigʻindilarni solishtir.</p></div>
+  </div>
+  <div class="panel">
+    <h4>DTW yoʻlini qoʻlda chizish — katak raqami ikki qator orasidagi masofa |aᵢ − bⱼ|</h4>
+    <div class="scroll"><div id="toyGrid" class="grid-toy" aria-label="DTW qoʻlda chizish panjarasi"></div></div>
+    <div class="ctl">
+      <button id="toyUndo">Bir katak orqaga</button>
+      <button id="toyReset">Boshidan</button>
+      <button id="toyBest">Toʻgʻri yoʻlni koʻrsatish</button>
+    </div>
+    <div class="out" id="toyOut"></div>
+  </div>
+  <p><b>Izoh.</b> Faqat diagonal boʻylab ketsak oxirgi katakka yetmaymiz yoki qimmat katakdan oʻtamiz. Eng arzon yoʻl bir qatorni bir necha katakda turib (choʻzib) boshqasini quvib oladi. Toʻgʻri yoʻlning yigʻindisi qancha kichik boʻlsa, "faqat tezligi farq qiladigan bir xil shakl"ga shuncha yaqin. DTW bu yigʻindini (uzunligiga boʻlib) ikki yozuvning <b>masofasi</b> sifatida ishlatadi.</p>
+  <p class="limit">Bu bosqichning chegarasi: ikki yozuvni moslash usuli paydo boʻldi. Endi "qanday soʻz"ligini aniqlash uchun ularni namuna (etalon) bilan solishtirish kerak.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>D = np.full((I+1, J+1), np.inf); D[0, 0] = 0
+for i in range(1, I+1):
+    for j in range(1, J+1):
+        D[i, j] = C[i-1, j-1] + min(D[i-1, j], D[i, j-1], D[i-1, j-1])</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Tekshiruv savoli. DTW yoʻli nega chapga (vaqtni orqaga) qarab ketolmaydi?</div>
+    <div class="opts"><button>Hisoblash sekinlashadi</button><button>Katak qiymatlari manfiy boʻlgani uchun</button><button>Nutq tovushlarining tartibi almashmaydi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>"Haru"ni tez aytsangiz ham "urah" boʻlib qolmaydi. Tartibni saqlab faqat choʻzish va qisqartirish mumkin.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">4-qadam</span><span class="badge">Usul: namuna bilan solishtirish (shablon moslash)</span>
+  <h2>DTW ism tanituvchisi — Haru·Sia·Moa ni tanish</h2>
+  <p>Doktor savol beradi: "Uchta namuna yozuv bor. Yangi yozuvga DTW masofasi eng yaqin namunani tanlasak, bu tanuvchi bo‘ladimi?" Bu so‘zlari bir nechta bo‘lgan dastlabki ovoz tanuvchining asosiy g‘oyasi. Namunalar <b>Haru odatiy tezlikda aytgan</b> uchta ismdir.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: 3-bosqich faqat ikki yozuv orasidagi masofani beradi.</p>
+      <p>Yechim: har bir so‘z uchun bittadan namuna qo‘yamiz, yangi yozuv va barcha namunalar orasidagi DTW masofasini hisoblaymiz va eng yaqin so‘zni javob qilamiz (eng yaqin qo‘shni).</p>
+      <p><b>Oddiy qilib aytganda:</b> boshqa odamning gapini, tanish talaffuz namunalari bilan birma-bir solishtirib, eng o‘xshashini tanlash ishi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">argmin nima?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasida: eng kichik qiymatni topish</p>
+      <div class="eq">Javob = argmin<sub>w</sub> DTW(yangi yozuv, namuna<sub>w</sub>)</div>
+      <table>
+        <tr><td>w</td><td>Nomzod so‘zlar (Haru, Sia, Moa).</td></tr>
+        <tr><td>argmin</td><td>"Qiymatni eng kichik qiladigan nomzod"ni tanlash belgisi. Qiymatni emas, nomzod nomini qaytaradi.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan ko‘rib chiqish</b> Masofalar Haru 3,1, Sia 7,4, Moa 6,2 bo‘lsa, min 3,1, argmin esa <b>"Haru"</b>.</p>
+        <p>Ikkinchi yaqin Moa bilan farq (6,2 − 3,1 = 3,1) qanchalik katta bo‘lsa, javobga shunchalik ishonch bor.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">min — "qancha", argmin — "kim" ekan.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> eski telefonlardagi "ovozli terish" har bir ism uchun bir marta yozuv olib, shunday solishtirgan.</div>
+    <div><b>Ovoz ishida</b> 8-bosqichda tayyorlangan uchta ovozni tanuvchi qayta taniyaptimi, shuni tekshiramiz. Bugungi tekshiruv — shunga eng oddiy namuna.</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep02/haru_says_haru.wav" data-label="본보기: 하루가 '하루'"></div>
+    <div class="clip" data-src="../../audio/ep02/haru_says_sia.wav" data-label="본보기: 하루가 '시아'"></div>
+    <div class="clip" data-src="../../audio/ep02/haru_says_moa.wav" data-label="본보기: 하루가 '모아'"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> Namuna faqat Harуning ovozi. Moa sekin aytgan "Sia"ni ham topadimi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Ovozlar boshqacha, demak albatta xato qiladi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> MFCC da o‘rtacha ayirildi-ku. Gapiruvchini va tezlikni o‘zgartirib, o‘zing sina.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Ism tanuvchi — sinash uchun yozuvni tanlang</h4>
+    <div class="ctl">
+      <span>Gapiruvchi</span><button data-who="haru" class="on">Haru</button><button data-who="sia">Sia</button><button data-who="moa">Moa</button>
+    </div>
+    <div class="ctl">
+      <span>So‘z</span><button data-wd="haru">Haru</button><button data-wd="sia" class="on">Sia</button><button data-wd="moa">Moa</button>
+      <label>Tezlik <input type="range" id="recSp" min="0.6" max="1.6" step="0.1" value="1"><output id="recSpo"></output></label>
+    </div>
+    <canvas id="recCv" width="900" height="220" aria-label="Uchta namuna bilan DTW masofa ustunlari"></canvas>
+    <div class="ctl">
+      <button id="recPlay">Sinov yozuvini tinglash</button>
+      <button id="recAll">27 ta variantning hammasi (3 gapiruvchi × 3 so‘z × tezlik 0,7·1,0·1,4)</button>
+    </div>
+    <div class="out" id="recOut"></div>
+  </div>
+  <p><b>Izoh.</b> Namuna faqat Haru ovozi bo‘lsa ham, toza yozuvlarda boshqa odamlar va tezliklardagi ismlarning ko‘pini topadi. Sabab: MFCC balandlikdan (F0) ko‘ra og‘iz shaklini (formant) saqlaydi, o‘rtacha ayirish ovoz farqini kamaytiradi, DTW esa tezlik farqini yutadi.</p>
+  <p class="limit">Bu bosqichning chegarasi: har bir so‘z uchun alohida namuna yozish kerak, so‘zlar o‘n minglab bo‘lsa, namunalar ham o‘n minglab bo‘ladi. "Haru" va "Haruya" kabi o‘xshash so‘zlarni ajratish mezoni ham yo‘q.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>scores = {w: dtw(query, tpl[w]) for w in tpl}
+answer = min(scores, key=scores.get)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Tekshiruv savoli. DTW tanuvchiga yana bir so‘zni tanitish uchun nima qilish kerak?</div>
+    <div class="opts"><button>DTW formulasini o‘zgartiramiz</button><button>Shu so‘zning namuna yozuvini qo‘shamiz</button><button>MFCC ni 13 tadan 14 taga ko‘paytiramiz</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Bu namuna solishtirish usuli, shuning uchun har bir yangi so‘zga namuna kerak. Katta lug‘atda shu narsa cheklov bo‘ladi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">5-bosqich</span><span class="badge">Usul: HMM (yashirin Markov modeli)</span><span class="badge">0-davr 6·9-bosqichlar bilan bog‘liq</span>
+  <h2>HMM — yashirin holatlar zanjiri</h2>
+  <p>Doktor so'raydi: "Bitta namuna yozuv o'rniga, "Haru" so'zi <b>qanday tuzilganini</b> ehtimollik bilan yozib qo'ysak-chi?" HMM nutqni shunday ko'radi: "ko'rinmas holat (fonema) navbat bilan almashinadi, har holat xususiyat raqamlarini ehtimollik bilan beradi".</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: 4-bosqich namunasi bitta yozuvga tayanadi va o‘sha yozuvning tasodifiy odatlarini ham takrorlaydi.</p>
+      <p>Yechim: ko‘p yozuvdan "a holatida bunday MFCC tez-tez chiqadi", "a dan keyin l keladi" degan ehtimollarni o‘rganamiz. Uchta raqamli to‘plam yetarli: ① boshlang‘ich holat ehtimoli π ② holatlar orasida o‘tish ehtimoli A ③ holat xususiyat chiqarish ehtimoli B.</p>
+      <p><b>Oddiy qilib aytganda:</b> tashqarini ko‘rmaydigan xonada, kirayotgan odamning soyabonini (kuzatuv) ko‘rib, tashqaridagi ob-havoni (yashirin holat) taxmin qilish ishi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">λ = (π, A, B) degan harflar to‘plami chiqdi.</p></div>
+      <p class="note" style="margin:0">Maktab matematikasida: shartli ehtimol, mustaqil tajribalar ko‘paytmasi</p>
+      <div class="eq">P(holatlar ketma-ketligi, kuzatuv) = π<sub>s₁</sub>·b<sub>s₁</sub>(o₁) · a<sub>s₁s₂</sub>·b<sub>s₂</sub>(o₂) · …</div>
+      <table>
+        <tr><td>λ</td><td>"Lambda". Bitta model (π, A, B to‘plami) nomi.</td></tr>
+        <tr><td>π<sub>s</sub></td><td>Birinchi holat s bo‘lish ehtimoli.</td></tr>
+        <tr><td>a<sub>ij</sub></td><td>i holatdan keyin j kelish ehtimoli (0-davrdagi o‘tish ehtimoli).</td></tr>
+        <tr><td>b<sub>j</sub>(o)</td><td>j holat o kuzatuvni chiqarish ehtimoli.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta hisoblab ko‘ring</b> Quyidagi o‘yinchoq modelda (unli V, undosh C; kuzatuv: yuqori nol kesishish H, past L) holat ketma-ketligi C → V, kuzatuv H, L ehtimoli qancha?</p>
+        <p>π<sub>C</sub> 0.6 × b<sub>C</sub>(H) 0.8 × a<sub>CV</sub> 0.6 × b<sub>V</sub>(L) 0.9 = <b>0.2592</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Har qadamda "o‘tish ehtimoli × chiqarish ehtimoli"ni ko‘paytirar ekanmiz.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> telefon qadam sanashi orqali "yuryapman/yugurayapman/o‘tiribman"ni taxmin qilishi ham shu tuzilishda.</div>
+    <div><b>Ovoz ishida</b> haqiqiy tanuvchida har bir fonema uchun chapdan o‘ngga 3 holat bo‘ladi, chiqarish MFCC uchun Gauss aralashmasi (GMM) bilan. Bugun tamoyilni ko‘rish uchun 2 holat, 2 kuzatuvga qisqartirdik.</div>
+  </div>
+  <div class="panel">
+    <h4>"Haru" so‘zining chapdan o‘ngga HMM (yuqorida) va bugungi hisoblash uchun o‘yinchoq HMM (pastda)</h4>
+    <svg id="hmmSvg" class="chart" viewBox="0 0 900 430" role="img" aria-label="Haru so‘z HMM holat o‘tish sxemasi va unli-undosh ikki holatli o‘yinchoq HMM"></svg>
+    <p class="note" style="margin:8px 0 0">Yuqorida: har bir holatda o‘ziga qaytish halqasi (turib qolish) bor, shu tufayli tezlik farqini yutadi. DTW dagi "cho‘zish"ni ehtimolga aylantirgan xolos. Raqamlar tushuntirish uchun misol.</p>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> "a" holatida turib qolish ehtimoli 0,8 bo‘lsa, o‘rtacha necha bo‘lak "a" bo‘ladi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> 0.8 bo‘lgani uchun 0.8 bo‘lak!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> 0-davrning 9-bosqichida topgan-ku. 1 / (1 − 0,8).</p></div>
+  </div>
+  <p><b>Yechim.</b> Qolish ehtimoli 0.8 bo‘lsa, o‘rtacha 1 / 0.2 = 5 bo‘lak (50 ms) shu holatda turadi. Holat uzunligi aniq belgilanmagan, ehtimollik bilan cho‘ziladi yoki qisqaradi, shuning uchun tezliklar turlicha bo‘lsa ham bir xil model tushuntira oladi.</p>
+  <p class="limit">Bu bosqichning chegarasi: modelni chizdik, lekin kuzatilgan tovush shu modeldan chiqqan ehtimolini hisoblash uchun barcha mumkin holat yo‘llarini qo‘shish kerak. Yo‘llar bo‘lak soniga qarab portlab o‘sadi.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>pi = np.array([0.4, 0.6])                  # V, C
+A  = np.array([[0.7, 0.3], [0.6, 0.4]])    # o‘tish
+B  = np.array([[0.9, 0.1], [0.2, 0.8]])    # chiqarish: (L, H)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Tekshiruv savoli. HMM da "yashirin" nima?</div>
+    <div class="opts"><button>MFCC raqamlari</button><button>Audio fayl</button><button>Hozir qaysi fonema (holat) ekanligi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Biz ko‘ramiz xususiyat raqamlarini (kuzatuv), undan keyingi fonema holati esa to‘g‘ridan-to‘g‘ri ko‘rinmaydi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">6-bosqich</span><span class="badge">HMM masala 1: baholash</span><span class="badge">Usul: Forward algoritmi</span>
+  <h2>Baholash — bu tovush shu modeldan chiqish ehtimoli</h2>
+  <p>Doktor savol beradi: "'Haru' modeli, 'Sia' modeli, 'Moa' modeli bor. Yangi tovushni eng yaxshi tushuntiradigan model qaysi?" Har bir model uchun <b>P(kuzatuv | model)</b>ni hisoblab, eng kattasini tanlaymiz. Muammo: barcha holat yo‘llarini qo‘shish kerak, lekin DTW kabi jadvalni to‘ldirib borsak tez bo‘ladi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: 2 holat, 100 bo‘lak bo‘lsa 2¹⁰⁰ ta yo‘l bor (5-bosqich cheklovi).</p>
+      <p>Yechim: t vaqtda j holatda bo‘lish "oldingi ehtimol" α<sub>t</sub>(j) ni yozib boramiz. Keyingi katak oldingi kataklardagi α ni o‘tish ehtimoliga ko‘paytirib qo‘shadi, so‘ng chiqarish ehtimoliga ko‘paytiriladi. Yo‘llarni birma-bir sanamaymiz, har katakda birlashtiramiz.</p>
+      <p><b>Oddiy qilib aytganda:</b> har bir ayriliqda "bu yerga kelishning barcha imkoniyatlari"ni yozib borish hisobi. DTW eng arzon yo‘lni (min), Forward esa barcha yo‘llarni qo‘shadi (Σ).</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">α da ikkita indeks bor ekan.</p></div>
+      <p class="note" style="margin:0">Maktab matematikasida: rekurrent formula, ehtimollarni qo‘shish va ko‘paytirish qoidalari</p>
+      <div class="eq">α<sub>t+1</sub>(j) = [ Σ<sub>i</sub> α<sub>t</sub>(i) · a<sub>ij</sub> ] · b<sub>j</sub>(o<sub>t+1</sub>)</div>
+      <table>
+        <tr><td>α<sub>t</sub>(i)</td><td>Boshidan t-chi kuzatuvgacha ko‘rib, t vaqtda i holatda bo‘lish ehtimoli.</td></tr>
+        <tr><td>Σ<sub>i</sub></td><td>Oldingi i holatlarning hammasini qo‘shish.</td></tr>
+        <tr><td>P(O | λ)</td><td>Oxirgi vaqtdagi α larning yig‘indisi.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta hisoblab ko‘ring</b> Kuzatuvlar H, L, L.</p>
+        <p>t=1: α(V) = 0.4 × 0.1 = 0.04, α(C) = 0.6 × 0.8 = 0.48.</p>
+        <p>t=2: α(V) = (0.04 × 0.7 + 0.48 × 0.6) × 0.9 = <b>0.2844</b>, α(C) = (0.04 × 0.3 + 0.48 × 0.4) × 0.2 = <b>0.0408</b>.</p>
+        <p>t=3: α(V) = 0.201204, α(C) = 0.020328 → P = <b>0.221532</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">8 ta yo‘lni sanamay, 6 ta katakni hisoblab oldik.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> ob-havo ilovasi "bugun tushdan keyin yomg‘ir yog‘ish ehtimoli"ni bir nechta stsenariyni birlashtirib hisoblaydi, xuddi shunday.</div>
+    <div><b>Ovoz ishida</b> har bir so‘z modeli uchun P(kuzatuv | model) hisoblanadi, 0-davrdagi Bayes teoremasi bilan so‘zning oldingi ehtimoli ko‘paytirilib, eng katta so‘z javob qilinadi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> Bitta kuzatuv qo‘shsak, ehtimol kattalashadimi, kichrayadimi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Ma’lumot ko‘paydi, demak ehtimol ham ortadi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> 1 dan kichik sonlarni ko‘paytirib boryapsan-ku? Kuzatuvlarni ko‘paytirib, oxirgi katakka qarab ko‘r.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Forward jadvali — kuzatuvni bosib o‘zgartiring, + / − bilan uzunlikni sozlang</h4>
+    <div class="obs" id="fwObs"></div>
+    <div class="ctl"><button id="fwAdd">+ kuzatuv qo‘shish</button><button id="fwDel">− kuzatuv olib tashlash</button></div>
+    <div class="scroll"><table class="t alpha" id="fwTable"></table></div>
+    <div class="out" id="fwOut"></div>
+  </div>
+  <p><b>Izoh.</b> Kuzatuvlar ko‘paygan sari P(O | λ) doimo kichrayadi, chunki 1 dan kichik ehtimollarni ko‘paytirib boramiz. Yuzlab bo‘lakda kompyuter uni 0 deb hisoblaydigan darajada kichrayadi, shuning uchun amalda logarifm olib qo‘shish bilan almashtiriladi yoki har katakda kattalik qayta sozlanadi. Muhim jihati: modellar <b>bir xil kuzatuv</b> uchun solishtiriladi.</p>
+  <p class="limit">Bu bosqichning chegarasi: P(O | λ) faqat "qanchalik ehtimolli"ligini aytadi. Qaysi bo‘lak qaysi fonema ekanligini (moslashtirish) aytmaydi.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>alpha = pi * B[:, o[0]]
+for t in range(1, T):
+    alpha = (alpha @ A) * B[:, o[t]]
+P = alpha.sum()</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Tekshiruv savoli. Forward va DTW ning asosiy farqi nima?</div>
+    <div class="opts"><button>Forward barcha yo‘llar ehtimolini qo‘shadi, DTW esa eng arzon bitta yo‘lni tanlaydi</button><button>Forward masofani, DTW ehtimolni ishlatadi</button><button>Ikkisi mutlaqo bir xil</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Jadvalni to‘ldirish usuli o‘xshash, lekin Forward Σ (yig‘indi), DTW esa min (eng kichik qiymat) ishlatadi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">7-bosqich</span><span class="badge">HMM masala 2: dekodlash</span><span class="badge">Usul: Viterbi algoritmi</span>
+  <h2>Dekodlash — eng ehtimolli holatlar ketma-ketligi</h2>
+  <p>Doktor savol beradi: "H, L, L kuzatuvlari ortida yashirin holatlarning ketma-ketligi qanday edi?" Forward dagi Σ ni <b>max</b> bilan almashtiramiz va har bir katakda "qayerdan kelganini" yozib boramiz, so‘ng oxiridan orqaga qarab kuzatamiz. Bu Viterbi algoritmi, u tanish natijasini (fonema ketma-ketligini) beradi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: 6-bosqich faqat ehtimollar yig‘indisini beradi, qaysi bo‘lak qaysi fonema ekanini aytmaydi.</p>
+      <p>Yechim: har bir katakda "shu yerga keladigan eng ehtimolli bitta yo‘l"ning ehtimoli δ va undan oldingi holat yoziladi. Oxirgi eng katta kataklardan boshlab strelkalarni orqaga kuzatsak, eng yaxshi holatlar ketma-ketligi chiqadi.</p>
+      <p><b>Oddiy qilib aytganda:</b> izlarga qarab "eng ehtimolli bitta harakat yo‘lini" qaytarib topadigan detektivning xulosasi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Forward formulasida nima o‘zgardi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasida: maksimum, rekurrent formula</p>
+      <div class="eq">δ<sub>t+1</sub>(j) = max<sub>i</sub> [ δ<sub>t</sub>(i) · a<sub>ij</sub> ] · b<sub>j</sub>(o<sub>t+1</sub>)</div>
+      <table>
+        <tr><td>δ<sub>t</sub>(j)</td><td>"Delta". t vaqtda j holatda tugaydigan eng ehtimolli bitta yo‘lning ehtimoli.</td></tr>
+        <tr><td>max<sub>i</sub></td><td>Σ o‘rniga eng kattasi bitta.</td></tr>
+        <tr><td>Qaytarib izlash</td><td>max ni bergan i ni yozib qo‘yib, oxirida orqaga kuzatamiz.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta hisoblab ko‘ring</b> Kuzatuvlar H, L, L.</p>
+        <p>t=1: δ(V) 0,04, δ(C) 0,48. t=2: δ(V) = max(0,04×0,7, <b>0,48×0,6</b>) × 0,9 = 0,2592 (C dan kelgan), δ(C) = 0,0384.</p>
+        <p>t=3: δ(V) = max(<b>0,2592×0,7</b>, 0,0384×0,6) × 0,9 = <b>0,163296</b> (V dan kelgan). Orqaga qaytsak <b>C → V → V</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">"Undosh bir yerda, undan keyin unli uzoq" — demak 'S' dan keyin 'a' ga o‘xshash shakl ekan.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> telefon klaviaturasi xatoni tuzatganda "eng ehtimolli so‘zlar ketma-ketligi"ni topish uchun ham Viterbi ishlatiladi.</div>
+    <div><b>Ovoz ishida</b> sintetik ma’lumot yaratishda ham Viterbi bilan harf va tovush bo‘laklarini moslashtiramiz (majburiy moslashtirish). 1-davrda aytilgan "matn va tovush oralig‘ini moslashtirish" aynan shu.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> Har bir vaqtda ehtimoli eng katta holatni tanlab ulasak, Viterbi bilan bir xil bo‘ladimi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Har bir payt eng yaxshisini tanlasak, butun yo‘l ham eng yaxshisi bo‘ladi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> Shu yo‘l haqiqatan ulanishi mumkinmi, shuni tekshirish kerak. 6-bosqichning kuzatuvlarini o‘zgartirib, panjara animatsiyasini ishga tushir.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Viterbi panjarasi — 6-bosqich bilan bir xil kuzatuvlar</h4>
+    <canvas id="vitCv" width="900" height="300" aria-label="Viterbi panjarasi va qaytarilgan eng yaxshi holat yo‘li"></canvas>
+    <div class="ctl"><button id="vitRun">Panjarani to‘ldirish animatsiyasi</button></div>
+    <div class="out" id="vitOut"></div>
+  </div>
+  <p><b>Izoh.</b> Har bir katakda qalin strelka bittagina qoladi, oxiridan orqaga kuzatilgan yo‘l javobdir. Har payt alohida tanlangan holat (o‘sha vaqtda α eng katta bo‘lgan) va Viterbi yo‘li ba’zan farq qiladi. Alohida tanlasak, amalda kam uchraydigan o‘tishlar aralashib qolishi mumkin.</p>
+  <p class="limit">Bu bosqichning chegarasi: π, A, B ni odam belgilagan. Haqiqiy yozuvga mos raqamlarni ma’lumotdan o‘rganish kerak.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>delta = pi * B[:, o[0]]; back = []
+for t in range(1, T):
+    s = delta[:, None] * A; back.append(s.argmax(0))
+    delta = s.max(0) * B[:, o[t]]</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Tekshiruv savoli. Viterbi nega har bir katakda "qayerdan kelganini" yozib qo‘yadi?</div>
+    <div class="opts"><button>Ehtimollarni qo‘shish uchun</button><button>Oxiridan orqaga kuzatib, eng yaxshi yo‘lning hammasini tiklash uchun</button><button>Hisobni ikki marta qilish uchun</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Oxirgi katakning qiymatining o‘zi yo‘lni bilishga yetmaydi. Yozib qo‘yilgan strelkalarni orqaga kuzatib, holatlar ketma-ketligini olamiz.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">8-bosqich</span><span class="badge">HMM masala 3: o‘rganish</span><span class="badge">Usul: Baum-Welch (EM)</span><span class="badge">0-davr 10-bosqich bilan bog‘liq</span>
+  <h2>O‘rganish — ma’lumot bilan ehtimollarni moslash</h2>
+  <p>Doktor savol beradi: "Yozuvlar ko‘p, lekin qaysi bo‘lak qaysi fonema ekanini yozgan jadval yo‘q. Shunda ham π, A, B ni o‘rganish mumkinmi?" Baum-Welch <b>hozirgi model bilan yashirin holatlarni taxmin qiladi</b> (kutilma), <b>shu taxmin bilan sonlarni qayta sanaydi</b> (maksimallashtirish) va buni takrorlaydi. Har takrorda ma’lumotning ehtimoli kamaymaydi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: holatlarga yorliq yo‘q, shuning uchun "unliдан undoshga necha marta" kabi sanoqlarni to‘g‘ridan-to‘g‘ri sanab bo‘lmaydi (7-bosqich cheklovi).</p>
+      <p>Yechim: Forward (oldindan) va Backward (orqadan) ehtimollari bilan "t vaqtda i holatda bo‘lish ehtimoli"ni topamiz va bu ehtimollarni 0,7 marta, 0,3 marta kabi <b>kasr sanoqlar</b> bilan sanab, nisbatlarni qayta hisoblaymiz.</p>
+      <p><b>Oddiy qilib aytganda:</b> javob kaliti yo‘q imtihon varag‘ini tekshirish ishi. Hozirgi bilimga qarab javobni taxmin qilamiz, shu taxmin bilan o‘qiymiz va yana taxmin qilamiz.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">ξ va γ men uchun yangi harflar ekan.</p></div>
+      <p class="note" style="margin:0">Maktab matematikasida: nisbat, og‘irlikli o‘rtacha</p>
+      <div class="eq">Yangi a<sub>ij</sub> = Σ<sub>t</sub> ξ<sub>t</sub>(i, j) / Σ<sub>t</sub> γ<sub>t</sub>(i),&nbsp;&nbsp; yangi μ<sub>j</sub> = Σ<sub>t</sub> γ<sub>t</sub>(j)·o<sub>t</sub> / Σ<sub>t</sub> γ<sub>t</sub>(j)</div>
+      <table>
+        <tr><td>γ<sub>t</sub>(i)</td><td>"Gamma". t vaqtda i holatda bo‘lish ehtimoli (kasr sanoq 1 qism).</td></tr>
+        <tr><td>ξ<sub>t</sub>(i, j)</td><td>"Ksi". t da i, t+1 da j bo‘lish ehtimoli.</td></tr>
+        <tr><td>μ<sub>j</sub></td><td>"Mu". j holat chiqaradigan xususiyatning o‘rtachasi.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta hisoblab ko‘ring</b> Taxmin qilingan kasr sanoqlarni qo‘shsak, unlidan chiqish 10 marta, shundan unliga 7 marta bo‘lgan bo‘lsa, yangi a<sub>VV</sub> = 7 / 10 = <b>0,7</b>.</p>
+        <p>Xususiyat qiymatlari 0,1, 0,2, 0,6 va ularga unli bo‘lish ehtimoli 1, 1, 0,5 bo‘lsa, yangi μ<sub>V</sub> = (0,1 + 0,2 + 0,3) / 2,5 = <b>0,24</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Ishonchi yo‘q bo‘laklarni yarmini sanar ekan-da.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> do‘kon egasi chek bo‘yicha "doimiy/tasodifiy" xaridorlarni ajratib, natijaga qarab mezonni tuzatib, yana ajratadi — shunga o‘xshash.</div>
+    <div><b>Ovoz ishida</b> 1-pardadagi B chuqur o‘rganish ham "yashirin moslashuvni taxmin qilib o‘rganish"ni davom ettiradi. 3-davrdagi CTC aynan Forward va Backward ni neyron tarmoq o‘qitishga qo‘shgan usul.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> Sia aytgan "Sia" ning nol kesishish qatori bo‘yicha ikki holatli HMM ni o‘rgataylik. Boshlang‘ich sonlarni noto‘g‘ri beramiz.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Boshlang‘ich noto‘g‘ri bo‘lsa, oxirigacha noto‘g‘ri bo‘ladi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> "Yana bir marta o‘rgatish"ni bir necha marta bosib ko‘r va logarifmik o‘xshashlik egri chizig‘i qayoqqa ketayotganini kuzat.</p></div>
+  </div>
+  <div class="panel">
+    <h4>"Sia" ning nol kesishish qiymatlari (nuqtalar) va o‘rganilgan holatlar (rang) · O‘ngda: har takrorda logarifmik o‘xshashlik</h4>
+    <canvas id="bwCv" width="900" height="320" aria-label="Baum-Welch o‘rganishi bilan o‘zgaradigan holat bo‘linishi va logarifmik o‘xshashlik egri chizig‘i"></canvas>
+    <div class="ctl"><button id="bwStep">Yana bir marta o‘rgatish</button><button id="bwAuto">10 marta o‘rgatish</button><button id="bwReset">Boshlang‘ich sonlar bilan</button></div>
+    <div class="out" id="bwOut"></div>
+  </div>
+  <p><b>Izoh.</b> Boshida ikki holatning o‘rtachasi deyarli bir xil, shuning uchun bo‘linish xira bo‘ladi, lekin bir necha takrordan keyin bir holat nol kesishishi yuqori 'S' ga, ikkinchisi past unli tomonga ajraladi. Logarifmik o‘xshashlik har takrorda ko‘tarilib, to‘xtaydi. Biroq Baum-Welch <b>yaqin cho‘qqi</b>da to‘xtashi mumkin, shuning uchun boshlang‘ich sonlarni yaxshi berish ham mahorat.</p>
+  <p class="limit">Bu bosqichning chegarasi: model tuzilishi (holatlar soni, chiqarish taqsimoti shakli) va xususiyat (MFCC) hali ham odam tomonidan belgilanadi. O‘rganiladigan narsa faqat ichidagi sonlardir.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>from hmmlearn import hmm
+m = hmm.GaussianHMM(n_components=2, n_iter=20).fit(zcr.reshape(-1, 1))</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Tekshiruv savoli. Baum-Welch ni takrorlasak, ma’lumotning o‘xshashligi qanday bo‘ladi?</div>
+    <div class="opts"><button>Doim eng yaxshi qiymatga yetadi</button><button>Tebranadi</button><button>Kamaymaydi, ko‘tarilib, qayerdadir to‘xtaydi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>EM o‘xshashlikni kamaytirmaydi, lekin eng baland cho‘qqi emas, yaqin cho‘qqida to‘xtashi mumkin.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 9 ===== -->
+<section class="step" id="s9">
+  <span class="badge tag">9-bosqich</span><span class="badge">Sinov: shovqinda tanish aniqligi</span><span class="badge">1-davr 9-bosqich bilan bog‘liq</span>
+  <h2>Qoida asosidagi cheklov — shovqin aralashganda</h2>
+  <p>Doktor savol beradi: "4-bosqichdagi ism tanuvchi toza yozuvda deyarli hammasini topdi. Metroda ham shunday bo‘ladimi?" 1-davrdagi kuchaytirish kabi oq shovqinni SNR ga moslab aralashtiramiz va 27 variantni qayta sinaymiz.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu sinovni o‘tkazamiz</h4>
+      <p>Muammo: namuna va MFCC toza ovozga qarab tuzilgan.</p>
+      <p>Tekshiruv: shovqin yuqori chastotali mel kataklarini teng to‘ldirib, MFCC shaklini o‘zgartiradi. 'S' kabi keng tarqalgan tovush birinchi bo‘lib bostiriladi. Natijani aniqlik bilan o‘lchaymiz.</p>
+      <p><b>Oddiy qilib aytganda:</b> sokin sinfda faqat diktant mashq qilgan o‘quvchi shovqinli oshxonada imtihon topshirishi kabi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Aniqlik shunchaki to‘g‘ri topilgan sonmi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasida: nisbat, foiz</p>
+      <div class="eq">Aniqlik = to‘g‘ri topilgan soni / sinalgan soni × 100%</div>
+      <table>
+        <tr><td>27</td><td>Odam 3 × so‘z 3 × tezlik 3 variant.</td></tr>
+        <tr><td>Tasodif</td><td>Uchtasidan birini tasodifan tanlasak, taxminan 33%.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta hisoblab ko‘ring</b> 27 tadan 18 tasini topsak 18 / 27 = <b>66,7%</b>. Tasodifiy 33,3% dan ikki baravar yaxshi, lekin uchdan bir marta xato qiladi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">"Tasodifga nisbatan qancha yaxshi" ni ham birga qarash kerak ekan.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> ovozli yordamchi sokin uyda yaxshi tushunib, mashinada tez-tez qayta so‘raganidek.</div>
+    <div><b>Ovoz ishida</b> 4-davrdagi Whisper 680 ming soat shovqinli ma’lumot bilan bu zaiflikni yengib o‘tdi. 8-davrdagi tekshiruv ham toza va shovqinli ovozlarda o‘tkaziladi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> SNR ni 40 dB dan 0 dB gacha tushirib, aniqlikni chizaylik.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Toza sharoitda 100% edi, demak shovqinda ham 90% dan ortiq bo‘ladi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> Tugmani bosib ustunlarni o‘zing ko‘r. Qaysi ism nimaga xato bo‘lishini ham.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Shovqin darajasi bo‘yicha DTW ism aniqligi (har biri 27 tadan)</h4>
+    <canvas id="noiseCv" width="900" height="280" aria-label="SNR bo‘yicha aniqlik ustunli diagrammasi"></canvas>
+    <div class="ctl"><button id="noiseRun">40·20·10·5·0 dB da sinash</button></div>
+    <div class="out" id="noiseOut">Tugmani bosganda bu sahifada 135 ta DTW solishtirishi hisoblanadi (bir necha soniya oladi).</div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI hukm burchagi — "aniqlik 100%" degan e’lonni eshitganda</h4>
+    <p style="margin:0">Xuddi shu tanuvchi toza ovozda 100%, 10 dB shovqinda 70% dan pastga tushadi. Aniqlik raqamiga qarashda <b>"sinov tovushi haqiqiy ishlatiladigan joyga o‘xshaydimi?"</b>, <b>"tasodifga (33%) nisbatan qancha yaxshi?"</b>, <b>"namunani yasagan odam sinovga ham kirganmi?"</b> degan savollarni birga so‘rang. Bu sinovda ham Haru ovozi namuna bilan bir odamniki, shuning uchun qulay.</p>
+  </div>
+  <p><b>Izoh.</b> Shovqin kuchayganda "Sia" boshqa ism bo‘lib xato bo‘lish birinchi bo‘lib boshlanadi. 'S' shovqinga o‘xshash keng tovush bo‘lgani uchun u eng avval bostiriladi. Qoida asosidagi tanuvchi odam tanlagan xususiyatlarga (MFCC) va odam belgilagan tuzilishga (namuna, holatlar soni) bog‘langan, shuning uchun shovqin, urg‘u yoki gapiruvchi o‘zgarsa tez buziladi. <b>Shu cheklov 3-davrdagi chuqur o‘rganishga o‘tish sababidir</b>.</p>
+  <p class="limit">Bu davrning cheklovi: bugungi tanuvchi faqat uchta so‘zni biladi. Gap diktanti, turli shovqinlar va ko‘plab gapiruvchilar 3 va 4-davrlarda ko‘rib chiqiladi.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>for snr in [40, 20, 10, 5, 0]:
+    acc = np.mean([recognize(add_noise(x, snr)) == w for x, w in tests])</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Tekshiruv savoli. Uch so‘zli tanuvchining aniqligi 35% bo‘lsa?</div>
+    <div class="opts"><button>Tasodifiy tanlash (taxminan 33%) bilan deyarli bir xil</button><button>Juda yaxshi emas, lekin foydali</button><button>Yarmini to‘g‘ri topadi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Nomzod uchta bo‘lsa, tasodifan tanlasak ham 33% bo‘ladi. Tasodif mezoni bilan birga qarash kerak.</template>
+  </div>
+</section>
+
+<!-- ===== 오늘의 목소리 ===== -->
+<section id="voice">
+  <h2>Bugungi ovozlar — F0 bilan uchta ovozni ajratish mezonini belgilash</h2>
+  <p>Havola videosidan olingan ruhiyat (Haru yorqin va faol, Sia xotirjam va aniq, Moa yumshoq va uyatchan) bo‘yicha ovoz qoralamasi <b>v2</b> ga tuzatildi. Bugun yaratilgan 9 ta so‘z (uch odam × uch ism) da har bir bo‘lakda F0 o‘lchanib, odamlar bo‘yicha quti grafigi chiziladi. Qutilar bir-biriga kirmasa, uchta ovozni faqat F0 bilan ajratish mumkin.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Xarakter</th><th>Ruhiyat</th><th>O‘rtacha balandlik</th><th>Balandlik kengligi</th><th>Formant ko‘paytmasi</th><th>Yorqinlik · nafas ovozi</th></tr>
+    <tr><td style="color:#0f8f84"><b>Haru</b></td><td>Yorqin · faol · o‘ynoq</td><td>250Hz (v1 220)</td><td>±25% (keng)</td><td>×1.08</td><td>Yorqinroq</td></tr>
+    <tr><td style="color:#d6336c"><b>Sia</b></td><td>Xotirjam · aniq · qat’iy</td><td>230Hz (v1 262)</td><td>±10% (tor)</td><td>×1.00</td><td>O‘rtacha</td></tr>
+    <tr><td style="color:#5f3dc4"><b>Moa</b></td><td>Yumshoq · uyatchan · iliq</td><td>200Hz (v1 196)</td><td>±12%</td><td>×0.95</td><td>Xiraroq, nafas biroz</td></tr>
+  </table></div>
+  <div class="clips" id="voiceClips"></div>
+  <div class="panel">
+    <h4>Odamlar bo‘yicha F0 taqsimoti quti grafigi va ajratish chiziqlari</h4>
+    <canvas id="boxCv" width="900" height="300" aria-label="Haru, Sia, Moa ning F0 taqsimoti quti grafigi"></canvas>
+    <div class="out" id="boxOut"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b> Mening quti eng uzun, chunki yorqin gapirishda balandlikni keng ishlataman.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b> Meniki qisqa va o‘rtada, chunki xotirjam gapiraman.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b> Men eng pastdaman. Lekin mening quti uchi Sia bilan biroz ustma-ust tushibdi-ku?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b> Shuning uchun balandlik bilan yetmaydi, formant va nafas ovozini ham birga qaraymiz. 6-davrdagi ovoz loyihalash jadvali shu uchta dastani tartibga soladi.</p></div>
+  </div>
+  <p class="note">Barcha qiymatlar <b>qoralama</b> bo‘lib, xarakter sozlamalari tasdiqlanmagan (<a href="../../voices/voice_design.json">voices/voice_design.json</a>, <a href="../../voices/README.md">ruhiyat qoralamasi</a>). Havola videosi ruhiyatni so‘z bilan tasvirlash uchungina ishlatildi, videodagi ovoz saqlanmadi, tahlil qilinmadi va o‘rganishda ishlatilmadi.</p>
+</section>
+
+<section id="links">
+  <h2>ahnboat.xyz da yana o'qish</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Bugungi bosqichlar</th><th>Davom etib o'qish uchun sharhlar</th><th>Yana nimani ko'rish mumkin</th></tr>
+    <tr><td>5·6·7-bosqichlar</td><td><a href="https://adminmrobo.github.io/statistics_note/">Tasodifning ilmiy statistikasi</a></td><td>Shartli ehtimol, ehtimollarni ko‘paytirish qoidasi</td></tr>
+    <tr><td>8-bosqich</td><td><a href="https://adminmrobo.github.io/likelihood_vs_probability/">Ehtimollik va ehtimollik (likelihood)</a></td><td>Logarifmik o‘xshashlik va eng katta o‘xshashlik, nega o‘xshashlikni oshiramiz</td></tr>
+    <tr><td>9-bosqichdan keyin</td><td><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/">Neyron tarmoq xato qilib o'rganadi</a></td><td>3-davr chuqur o‘rganish tanishiga tayyorgarlik</td></tr>
+    <tr><td>2·4-bosqichlar</td><td><a href="https://adminmrobo.github.io/data_to_numbers_lab/">Barcha ma'lumotlar raqamga aylanadi</a></td><td>Vektorlar orasidagi masofa va eng yaqin qo‘shni</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Xulosa — keyingi darsga ko'prik</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Bugungi savol: <b>"Faqat odam belgilagan qoidalar bilan nutqni tushunish mumkinmi?"</b> edi.</p>
+    <ol>
+      <li>Moslashtirish: masofa jadvali va DTW bilan tezlik farqini yutdik, namunalar bilan solishtirib ismlarni topdik (1–4-bosqichlar)</li>
+      <li>Ehtimollar bilan qarash: HMM ning baholash (Forward), dekodlash (Viterbi), o‘rganish (Baum-Welch) (5–8-bosqichlar)</li>
+      <li>Cheklov: shovqinda aniqlik keskin tushadi (9-bosqich)</li>
+    </ol>
+    <p style="margin-bottom:0">3-davrdagi "Ma’lumot bilan tinglash"da odam tanlagan xususiyatlar va moslashtirish qoidasini neyron tarmoq o‘rganadi. CTC bugungi Forward va Backward ni neyron tarmoq o‘qitishga qo‘shgan usul, PANNs esa spektrogrammani rasm kabi o‘qib, tovush nomini topadi.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b> Mening ismimni mashina tanidi. Shovqin bo‘lmasa-da.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b> Faqat toza sinovga qarab 100% deb qichqirib yuborayotgan edim….</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Pashsha"><p><b>Meva pashshasi</b> Aniqlik raqami yoniga doim "qanday tovushda sinaldi"ni yozib qo‘y.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Doktor"><p><b>Doktor</b> Forward va Viterbi jadvallari begona tuyulsa, 6–7-bosqichlarni ikki-uch kuzatuv bilan qayta bosib ko‘ring. Jadvalni to‘ldirish usulini o‘zlashtirsangiz, qolganlari bir xil shakldagi takrorlanish.</p></div>
+  </div>
+  <p><a href="../../index.html">← Seriya mundarijasiga</a> · <a href="../01_sound_is_numbers/index.html">← 1-davr</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/02_rule_based_listening.ipynb">2-davr amaliy daftari</a> · <a href="../03_learning_to_listen/index.html">3-davr →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__02_rule_based_listening__index", "nodes": [{"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "uz": "Holat"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "uz": "shovqin"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "uz": "O'rtacha"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#voice", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/rule-based", "type": "Concept", "label": {"ko": "규칙 기반", "en": "Rule-based system"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "neuro"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#noiseOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:term/baseline", "type": "Term", "label": {"ko": "기준선", "en": "Baseline"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#voiceClips", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "biz", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "실험 결과가 나아졌는지 판단할 때 비교하는 기준 점수이다."}}, {"id": "lab:concept/connected", "type": "Concept", "label": {"ko": "연결", "en": "connected space"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:term/maximum-likelihood", "type": "Term", "label": {"ko": "최대우도", "en": "maximum likelihood"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "관측한 데이터가 나올 확률(우도)을 가장 크게 만드는 모수를 고르는 방법."}}, {"id": "lab:concept/validation", "type": "Concept", "label": {"ko": "검증", "en": "validation"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "biz", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "하이퍼파라미터를 고르기 위한 채점. 시험과 구분한다."}}, {"id": "lab:concept/recurrence", "type": "Concept", "label": {"ko": "점화식", "en": "Recurrence relations"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/candidate", "type": "Term", "label": {"ko": "후보", "en": "Candidate"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "이번 걸음에 셀 상태에 적을 새 내용. tanh로 −1~1 사이 값이다."}}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "uz": "rekurrent neyron tarmoq"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/rule-vs-learning", "type": "Topic", "label": {"ko": "규칙 기반 vs 학습 기반", "en": "Rule-based vs learned systems"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/maximum-likelihood", "type": "Topic", "label": {"ko": "최대우도", "en": "Maximum likelihood"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/data-splitting", "type": "Topic", "label": {"ko": "훈련·검증·시험 분리", "en": "Train/validation/test split"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/recurrence", "type": "Topic", "label": {"ko": "점화식", "en": "Recurrence relations"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/human-in-the-loop-creation", "type": "Topic", "label": {"ko": "사람이 고르는 반복 제작", "en": "Human-in-the-loop creation"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}], "edges": [{"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#voice", "confidence": "medium"}, {"s": "lab:concept/rule-based", "p": "lab:broader", "o": "lab:topic/rule-vs-learning", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#noiseOut", "confidence": "medium"}, {"s": "lab:term/baseline", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#voiceClips", "confidence": "medium"}, {"s": "lab:concept/connected", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#map", "confidence": "medium"}, {"s": "lab:term/maximum-likelihood", "p": "lab:broader", "o": "lab:topic/maximum-likelihood", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/validation", "p": "lab:broader", "o": "lab:topic/data-splitting", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/recurrence", "p": "lab:broader", "o": "lab:topic/recurrence", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/candidate", "p": "lab:broader", "o": "lab:topic/human-in-the-loop-creation", "anchor": "#s4", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2회차 · 사람이 짠 규칙으로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/hidden-state"},{"@id":"lab:concept/token"},{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/rule-based"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#voice","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/rule-based","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반","@language":"ko"},{"@value":"Rule-based system","@language":"en"}],"skos:definition":[{"@value":"사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/rule-vs-learning"}],"skos:broader":[{"@id":"lab:topic/rule-vs-learning"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#noiseOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:term/baseline","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"기준선","@language":"ko"},{"@value":"Baseline","@language":"en"}],"skos:definition":[{"@value":"실험 결과가 나아졌는지 판단할 때 비교하는 기준 점수이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#voiceClips","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/connected","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연결","@language":"ko"},{"@value":"connected space","@language":"en"}],"skos:definition":[{"@value":"서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}]},{"@id":"lab:term/maximum-likelihood","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"최대우도","@language":"ko"},{"@value":"maximum likelihood","@language":"en"}],"skos:definition":[{"@value":"관측한 데이터가 나올 확률(우도)을 가장 크게 만드는 모수를 고르는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/maximum-likelihood"}],"skos:broader":[{"@id":"lab:topic/maximum-likelihood"}]},{"@id":"lab:concept/validation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"검증","@language":"ko"},{"@value":"validation","@language":"en"}],"skos:definition":[{"@value":"하이퍼파라미터를 고르기 위한 채점. 시험과 구분한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/data-splitting"}],"skos:broader":[{"@id":"lab:topic/data-splitting"}]},{"@id":"lab:concept/recurrence","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"점화식","@language":"ko"},{"@value":"Recurrence relations","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/recurrence"}],"skos:broader":[{"@id":"lab:topic/recurrence"}]},{"@id":"lab:concept/candidate","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"후보","@language":"ko"},{"@value":"Candidate","@language":"en"}],"skos:definition":[{"@value":"이번 걸음에 셀 상태에 적을 새 내용. tanh로 −1~1 사이 값이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/human-in-the-loop-creation"}],"skos:broader":[{"@id":"lab:topic/human-in-the-loop-creation"}]},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/rule-vs-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반 vs 학습 기반","@language":"ko"},{"@value":"Rule-based vs learned systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/maximum-likelihood","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"최대우도","@language":"ko"},{"@value":"Maximum likelihood","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/data-splitting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"훈련·검증·시험 분리","@language":"ko"},{"@value":"Train/validation/test split","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/recurrence","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"점화식","@language":"ko"},{"@value":"Recurrence relations","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/human-in-the-loop-creation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"사람이 고르는 반복 제작","@language":"ko"},{"@value":"Human-in-the-loop creation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "2-bob · Odam yasagan qoidalar bilan tinglash — tovushni eshitadigan mashina, tovushni yasaydigan mashina", "number": "03", "series": "Ovozni eshituvchi mashina, ovoz yaratuvchi mashina — nutq × sun'iy intellekt", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/hidden-state", "lab:concept/token", "lab:concept/mc-noise", "lab:concept/mean", "lab:concept/rule-based"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/02_rule_based_listening/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 2회차 · 사람이 짠 규칙으로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "2회차 · 사람이 짠 규칙으로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 2회차 · 사람이 짠 규칙으로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · M-Robo kompaniyasi rahbari</p>
+  <p>Bu sahifadagi barcha tovushlar kod bilan yaratilgan (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep02.py">tools/make_audio_ep02.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>, CC0). Tajriba paneli xuddi shu usul bilan sahifa ichida 16 kHz so‘zlarni qayta yaratib tahlil qiladi. Odam yozuvlari ishlatilmagan.</p>
+  <p>Manba: Rabiner, L. R. (1989). A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition. <i>Proceedings of the IEEE</i>, 77(2), 257–286. · Sakoe, H. &amp; Chiba, S. (1978). Dynamic programming algorithm optimization for spoken word recognition. <i>IEEE Trans. ASSP</i>, 26(1), 43–49.</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="ep02.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

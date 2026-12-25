@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ovozni eshituvchi mashina, ovoz yaratuvchi mashina — nutq × sun'iy intellekt</title>
+<meta name="description" content="Ovozni tushunish jarayonini teskari aylantirsak, ovoz yaratish mumkin. Qoidadan chuqur o'rganishgacha, nutqni tanib olish va yaratishni kuzatib, Haru·Sia·Moa ovozlarini noldan yaratadigan 9 qismli seriya.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Ovozni eshituvchi mashina, ovoz yaratuvchi mashina">
+<meta property="og:description" content="Nutqni tanib olish va yaratishni qoidadan chuqur o'rganishgacha. Haru·Sia·Moa ovozlarini noldan yaratadigan 9 qismli seriya.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_series.webp">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/css/voice.css">
+<style>
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.act{border-radius:14px;padding:16px;border:2px solid var(--line)}
+.act h3{margin:0 0 4px}
+.act p{margin:0;font-size:15px;color:var(--muted)}
+.eps{list-style:none;padding:0;margin:0}
+.eps li{display:grid;grid-template-columns:150px 1fr;gap:12px;border-bottom:1px solid var(--line);padding:14px 0}
+.eps .no{font-size:22px;font-weight:700;color:var(--navy);text-align:center}
+.eps .ti{font-weight:600;font-size:17px}
+.eps .ti a{color:var(--navy)}
+.eps .ds{font-size:14.5px;color:var(--muted)}
+.eps .th{display:block;width:140px;height:auto;border-radius:8px;margin-top:6px;border:1px solid var(--line)}
+@media(max-width:520px){.eps li{grid-template-columns:1fr}.eps .no{text-align:left}}
+.grp{margin:22px 0 4px;font-size:18px}
+.flow{font-family:"Times New Roman",serif;font-size:18px;text-align:center;color:var(--navy);background:var(--soft);border-radius:12px;padding:14px;line-height:2}
+@media(max-width:760px){.acts{grid-template-columns:1fr}}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Ovozni eshituvchi mashina, ovoz yaratuvchi mashina — nutq × sun'iy intellekt">
+<meta name="dc.title" content="Ovozni eshituvchi mashina, ovoz yaratuvchi mashina — nutq × sun'iy intellekt">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Ovozni eshituvchi mashina, ovoz yaratuvchi mashina — nutq × sun'iy intellekt">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="https://adminmrobo.github.io/character_x_ai/">Personaj × sun'iy intellekt</a> seriyasining ovoz bo'limi sherik seriyasi</div>
+  <h1>Ovozni eshituvchi mashina, ovoz yaratuvchi mashina</h1>
+  <p class="sub">Qoidadan chuqur o'rganishgacha — Haru·Sia·Moa ovozlarini noldan yaratamiz</p>
+  <p class="by">Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · (M-Robo kompaniyasi rahbari) · v0.1 (2026-12-18) · qismlar ketma-ket to'ldirilmoqda</p>
+  <img class="hero-img" src="assets/img/cover_series.webp" width="1600" height="900" alt="Laboratoriya a'zolari o'ng tomondagi karnay va chapdagi katta quloq bilan tinglash va gapirish ovoz to'lqinlari bilan bog'langan xonada yig'ilgan">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>Yangi kelganlar uchun — bu seriya 3 jumlada</h3>
+    <ol class="three">
+      <li><b>Nima haqida:</b> mashinaning ovozni tushunish tamoyili (tanib olish) o'rganiladi, so'ng o'sha o'qni teskari aylantirib ovoz yaratish (yaratish) gacha boriladi.</li>
+      <li><b>Nega muhim:</b> ovozli yordamchilar, subtitrlar, o'qish ilovalari va o'yin personajlarining ovozi shu ikki yo'nalishdagi hisob-kitoblar bilan ishlaydi.</li>
+      <li><b>Oxirida qoladi:</b> hech bir haqiqiy shaxsning ovozini nusxa ko'chirmagan, erkin foydalanish mumkin bo'lgan Haru·Sia·Moa virtual ovozlari.</li>
+    </ol>
+  </div>
+  <div class="flow">Tanib olish: to'lqin → xususiyat → belgi (ma'lumotni kamaytirish)<br>Yaratish: belgi → xususiyat → to'lqin (ma'lumotni to'ldirish)</div>
+  <p>Ikkala yo'nalishda ham odam qoidalarni yozadigan <b>qoida asosidagi (RULE BASE)</b> yechim va ma'lumotdan o'rganadigan <b>chuqur o'rganish</b> yechimi bor. Hikoyaning ko'prigi <b>oq shovqin</b>. Tanib olishda u yo'qotilishi kerak bo'lgan xalaqit, yaratishda esa barcha tovushlarning boshlanish nuqtasi.</p>
+</section>
+
+<section>
+  <h2>Laboratoriya a'zolari</h2>
+  <div class="cast">
+    <div class="who"><img src="assets/chars/doc_front.webp" alt="Doktor"><b>Doktor</b>Laboratoriya mudiri. Har qismni vaziyat savoli bilan ochadi.</div>
+    <div class="who"><img src="assets/chars/asst_smile.webp" alt="Haru"><b>Haru</b>Yordamchi. Formula chiqsa, o'rniga so'raydi. Ovoz egasi 1.</div>
+    <div class="who"><img src="assets/chars/sia_smile.webp" alt="Sia"><b>Sia</b>Stajyor. Eng kattalarcha ohang. Ovoz egasi 2.</div>
+    <div class="who"><img src="assets/chars/moa_smile.webp" alt="Moa"><b>Moa</b>Stajyor. Eng yosh ohang. Ovoz egasi 3.</div>
+    <div class="who"><img src="assets/chars/teacher_smile.webp" alt="Rassom tanlovi"><b>Rassom ustoz</b>Katta o'qituvchi. To'rtinchi ovoz.</div>
+    <div class="who"><img src="assets/chars/robo_smile.webp" alt="AbaBot"><b>AbaBot</b>Hisob-kitobi tez, lekin shoshqaloq. AI natijasini beruvchi rol.</div>
+    <div class="who"><img src="assets/chars/fly_clip.webp" alt="Pashsha"><b>Meva pashshasi</b> doim shubhalanadi va “buni bos-chi” deydi.</div>
+    <div class="who"><img src="assets/chars/x1_smile.webp" alt="X1"><b>X1</b>Eshitish (tinglab tushunish) bo'yicha xulosa mas'uli.</div>
+    <div class="who"><img src="assets/chars/x2_smile.webp" alt="X2"><b>X2</b>Nutq (yaratib gapirish) bo'yicha xulosa mas'uli.</div>
+    <div class="who"><img src="assets/chars/x3_smile.webp" alt="X3"><b>X3</b>Tinglash va gapirishni bir qator bilan bog'laydi.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Uch pardaning oqimi</h2>
+  <div class="acts">
+    <div class="act" style="border-color:#0f8f84"><h3 style="color:#0f8f84">1-parda Eshitish — eshituvchi mashina (1–4-qismlar)</h3><p>To'lqindan xususiyat, xususiyatdan harf va ovoz nomigacha. FFT·MFCC·DTW·HMM → CTC·PANNs·Whisper</p></div>
+    <div class="act" style="border-color:#2f9e44"><h3 style="color:#2f9e44">2-parda Ko'prik — ovozning xom ashyosi (5-qism)</h3><p>Barcha chastotalari teng aralashgan shovqinni yaratib, rang berish. Box-Muller·Ziggurat·Kasdin</p></div>
+    <div class="act" style="border-color:#5f3dc4"><h3 style="color:#5f3dc4">3-parda Nutq — gapiruvchi mashina (6–8-qismlar)</h3><p>Tanib olish o'qini teskari aylantirish. Manba-filtr·Griffin-Lim → Tacotron·WaveNet·HiFi-GAN·DiffWave</p></div>
+  </div>
+  <p class="note">Har qismning boshidagi <b>eshitish va nutqqa ajratish</b> kutilmasida X1 (eshitish), X2 (nutq) va X3 (ikkovini bog'lovchi qator) o'sha qismni ikki yo'nalishga ajratadi. Yakunda nutq bilan yaratilgan ovoz eshitish vositalari (balandlik, so'z tanish, ovozni eshitib kim ekanini topish) bilan qayta baholanadi. Tanib olish va yaratish bir halqada yopilgan lahza.</p>
+</section>
+
+<section>
+  <h2>Qism</h2>
+  <h3 class="grp">Asos — eshitish va nutq uchun birga ishlatiladigan matematika</h3>
+  <ul class="eps">
+    <li><div class="no">0<img class="th" src="assets/img/cover_ep00.webp" width="160" height="90" alt="" loading="lazy"></div><div><div class="ti"><a href="episodes/00_math_stats/index.html">Ovozni o'qish matematikasi va statistikasi</a> <span class="badge live">ochiq</span></div><div class="ds">Sinusoida, desibel, kompleks sonlar, Furye, vektorlar, Bayes, normal taqsimot, avtokorrelyatsiya, Markov zanjiri, gradiyent tushish · Bugungi ovoz: uch personajning balandligini belgilash</div></div></li>
+  </ul>
+  <h3 class="grp" style="color:#0f8f84">Eshitish — ovozni tinglash va tushunish (1–4-qismlar)</h3>
+  <img class="part-img" src="assets/img/banner_listen.webp" width="1200" height="675" alt="Quloqchin taqqan Haru·Sia·Moa va X1·X2·X3 katta quloq bilan ovozni qabul qilmoqda — eshitish">
+  <ul class="eps">
+    <li><div class="no">1<img class="th" src="assets/img/cover_ep01.webp" width="160" height="90" alt="" loading="lazy"></div><div><div class="ti"><a href="episodes/01_sound_is_numbers/index.html">Ovoz — bu raqam</a> <span class="badge live">ochiq</span></div><div class="ds">To'lqin·diskretlash·teorema·oldindan kuchaytirish·oyna funksiyasi·STFT·log mel·MFCC·augmentatsiya · Bugungi ovoz: maqsadli timbrni spektrogrammada ko'rsatish</div></div></li>
+    <li><div class="no">2<img class="th" src="assets/img/cover_ep02.webp" width="160" height="90" alt="" loading="lazy"></div><div><div class="ti"><a href="episodes/02_rule_based_listening/index.html">Odam yozgan qoidalar bilan tinglash</a> <span class="badge live">ochiq</span></div><div class="ds">Uzunlikni moslash·DTW·ism tanuvchi·HMM·Forward·Viterbi·Baum-Welch·shovqin sinovi (Rabiner 1989) · Bugungi ovoz: uch ovozni ajratish uchun F0 mezoni</div></div></li>
+    <li><div class="no">3<img class="th" src="assets/img/cover_ep03.webp" width="160" height="90" alt="" loading="lazy"></div><div><div class="ti"><a href="episodes/03_learning_to_listen/index.html">Ma'lumot bilan tinglash</a> <span class="badge live">ochiq</span></div><div class="ds">Logistik regressiya·neyron tarmoq·CTC fonema tanuvchisi·zaif yorliq ovoz tasnifi brauzerda o'rgatiladi (CTC 2006, PANNs 2020) · Bugungi ovoz: "Haru"ni CTC bilan moslashtirish</div></div></li>
+    <li><div class="no">4<img class="th" src="assets/img/cover_ep04.webp" width="160" height="90" alt="" loading="lazy"></div><div><div class="ti"><a href="episodes/04_whisper/index.html">Har qanday ovozni tushunadigan mashina</a> <span class="badge live">ochiq</span></div><div class="ds">680 ming soat · 30 soniyali log-mel · vazifa tokenlari · attention · bayt BPE · nur qidiruvi · WER/CER · gallyutsinatsiya tekshiruvi (Whisper 2022) · Bugungi ovoz: Whisper baholash jadvali va oldindan tekshiruv</div></div></li>
+  </ul>
+  <h3 class="grp" style="color:#5f3dc4">Nutq — ovoz yaratib gapirish (5–8-qismlar)</h3>
+  <img class="part-img" src="assets/img/banner_speak.webp" width="1200" height="675" alt="Og'zidan ovoz to'lqinlarini chiqarayotgan Haru·Sia·Moa va aralashtirgich hamda og'iz shakli kartochkalarini ushlagan X1·X2·X3 — nutq">
+  <ul class="eps">
+    <li><div class="no">5<img class="th" src="assets/img/cover_ep05.webp" width="160" height="90" alt="" loading="lazy"></div><div><div class="ti"><a href="episodes/05_noise/index.html">Shovqin — ovozning xom ashyosi</a> <span class="badge live">ochiq</span></div><div class="ds">LCG·Box-Muller·Ziggurat bilan shovqin yaratish, Kasdin 1/f rangli shovqin, nafas·s·h tovushlari, diffuziyaning oldingi jarayoni · Bugungi ovoz: personajlarning nafas rangi</div></div></li>
+    <li><div class="no">6<img class="th" src="assets/img/cover_ep06.webp" width="160" height="90" alt="" loading="lazy"></div><div><div class="ti"><a href="episodes/06_rule_based_speech/index.html">Qoida bilan gapirish</a> <span class="badge live">ochiq</span></div><div class="ds">Manba-filtr, unli xaritasi, VOT, koreys talaffuz qoidasi (G2P), ohang, qoida asosidagi TTS, Griffin-Lim, Tacotron tekislash · Bugungi ovoz: uch personajning birinchi o'zini tanishtirishi</div></div></li>
+    <li><div class="no">7<img class="th" src="assets/img/cover_ep07.webp" width="160" height="90" alt="" loading="lazy"></div><div><div class="ti"><a href="episodes/07_neural_speech/index.html">Neyron tarmoq bilan gapirish</a> <span class="badge live">ochiq</span></div><div class="ds">μ-law·LPC bilan namunani bashorat qilish, kengaytirilgan konvolyutsiya·avtoregressiv neyron tarmoq·GAN·MPD ni brauzerda sinab ko'rib, so'ng Haru·Sia·Moa ovoz fazosini yaratamiz.</div></div></li>
+    <li><div class="no">8<img class="th" src="assets/img/cover_ep08.webp" width="160" height="90" alt="" loading="lazy"></div><div><div class="ti"><a href="episodes/08_diffusion_voices/index.html">Shovqindan ovozgacha</a> <span class="badge live">ochiq</span></div><div class="ds">Diffuziya modelini teskari ishga tushirib, shovqindan uch personajning unli davrini tiklaymiz, qadamlar soni va yodlash muammosini sinaymiz, so'ng Haru·Sia·Moa ning yakuniy ovozini belgilab tekshiramiz.</div></div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Bu seriyaning va'dasi</h2>
+  <div class="box soft">
+    <ol>
+      <li><b>Faqat virtual timbr:</b> ovozlar haqiqiy shaxsni yozib olish yoki nusxalash orqali emas, qoidaga asoslangan sintezator bilan yaratiladi. Mos video esa o'zimiz yaratgan video, undan faqat balandlik va rezonans kabi raqamlar olingan.</li>
+      <li><b>Faqat erkin foydalanish mumkin bo'lgan material:</b> tinglash materiali faqat kod bilan yaratilgan ovoz, CC0 ochiq ovozlar va oshkor qilishga rozi bo'lgan shaxsiy yozuvlardir. Modellar va og'irliklar faqat tijoriy foydalanishga ochiq litsenziyali bo'lishi kerak.</li>
+      <li><b>Ko'z va quloq birga:</b> har bir qismda diagrammalar, qo'lda harakatlantiriladigan model, grafiklar, animatsiyalar va haqiqatda eshitiladigan ovozlar bo'ladi.</li>
+      <li><b>ML·DL asoslari laboratoriyada:</b> neyron tarmoq, CNN, transformer kabi umumiy tushunchalar <a href="https://ahnboat.xyz">ahnboat.xyz</a> dagi laboratoriya sharhlarida, bu yerda esa shu tushunchalarning ovozda qanday ishlatilishiga e'tibor qaratiladi.</li>
+    </ol>
+  </div>
+  <p class="note">Amaliy daftarlar va ovoz yaratuvchi kod <a href="https://github.com/adminmrobo/voice_x_ai">GitHub ombori</a>da.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "uz": "shovqin"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/rule-based", "type": "Concept", "label": {"ko": "규칙 기반", "en": "Rule-based system"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "neuro"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다."}}, {"id": "lab:method/gan", "type": "Method", "label": {"ko": "GAN", "en": "Generative adversarial network"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["crime", "genai", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "생성자와 판별자가 겨루며 학습하는 구조"}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/rule-vs-learning", "type": "Topic", "label": {"ko": "규칙 기반 vs 학습 기반", "en": "Rule-based vs learned systems"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/deepfake-crime", "type": "Topic", "label": {"ko": "딥페이크 범죄", "en": "Deepfake crime"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["crime"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/rule-based", "p": "lab:broader", "o": "lab:topic/rule-vs-learning", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/gan", "p": "lab:broader", "o": "lab:topic/deepfake-crime", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#kg", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/10","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/rule-based"},{"@id":"lab:method/gan"},{"@id":"lab:concept/vector-2d"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/rule-based","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반","@language":"ko"},{"@value":"Rule-based system","@language":"en"}],"skos:definition":[{"@value":"사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/rule-vs-learning"}],"skos:broader":[{"@id":"lab:topic/rule-vs-learning"}]},{"@id":"lab:method/gan","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GAN","@language":"ko"},{"@value":"Generative adversarial network","@language":"en"}],"skos:definition":[{"@value":"생성자와 판별자가 겨루며 학습하는 구조","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/deepfake-crime"}],"skos:broader":[{"@id":"lab:topic/deepfake-crime"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/rule-vs-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반 vs 학습 기반","@language":"ko"},{"@value":"Rule-based vs learned systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/deepfake-crime","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"딥페이크 범죄","@language":"ko"},{"@value":"Deepfake crime","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Ovozni eshituvchi mashina, ovoz yaratuvchi mashina — nutq × sun'iy intellekt", "number": "10", "series": "Ovozni eshituvchi mashina, ovoz yaratuvchi mashina — nutq × sun'iy intellekt", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/rule-based", "lab:method/gan", "lab:concept/vector-2d"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · M-Robo kompaniyasi rahbari</p>
+  <p>Sherik seriya: <a href="https://adminmrobo.github.io/character_x_ai/">Personaj × sun'iy intellekt — ajratuvchi ko'z va chizuvchi qo'l</a></p>
+</footer>
+</div>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

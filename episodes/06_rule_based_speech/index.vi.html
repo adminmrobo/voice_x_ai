@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lượt 6 · Nói theo quy tắc — máy nghe âm thanh, máy tạo âm thanh</title>
+<meta name="description" content="Ghép mô hình nguồn-bộ lọc với quy tắc phát âm và ngữ điệu tiếng Hàn để Haru·Sia·Moa nói câu. Tự thử nghiệm cách Griffin-Lim khôi phục âm thanh chỉ từ phổ đồ và ý tưởng Tacotron học phổ đồ từ chữ.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Lượt 6 · Nói theo quy tắc">
+<meta property="og:description" content="Chữ → âm vị → độ dài·cao độ → âm thanh. Máy nói tiếng Hàn bằng quy tắc, Griffin-Lim và Tacotron.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep06.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.txtin{width:100%;max-width:520px;font-size:17px;padding:8px 10px;border:1px solid #dfe4ea;border-radius:8px;font-family:inherit}
+#moText{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.mo-wrap{display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:16px;align-items:start}
+.mo-face{margin:8px 0 0;max-width:200px}
+.mo-face img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.mo-face figcaption{font-size:12px;color:var(--muted)}
+.mo-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.mo-row > span:first-child{font-size:13px;color:var(--muted);width:78px;flex:none}
+.mo-row button{font-size:15px;padding:5px 10px;min-width:44px}
+.mo-row button small{display:block;font-size:11px;color:var(--muted)}
+.mo-strip{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;font-family:"Times New Roman",serif;font-size:18px}
+.mo-strip span{padding:2px 6px;border-radius:6px;background:var(--soft)}
+.mo-strip span.on{background:#f08ca0;color:#fff}
+@media(max-width:760px){.mo-wrap{grid-template-columns:1fr}}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Lượt 6 · Nói theo quy tắc — máy nghe âm thanh, máy tạo âm thanh">
+<meta name="dc.title" content="Lượt 6 · Nói theo quy tắc — máy nghe âm thanh, máy tạo âm thanh">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Máy nghe âm thanh, máy tạo âm thanh — Giọng nói × Trí tuệ nhân tạo">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Máy nghe âm thanh, máy tạo âm thanh</a> · Lượt 6 · <a href="../05_noise/index.html">← Lượt 5</a></div>
+  <h1>Nói theo quy tắc</h1>
+  <p class="sub">Ta lắp ráp các nguyên liệu đã gom từ bài 1–5 (xung, tiếng ồn, bộ lọc formant). Thêm quy tắc phát âm tiếng Hàn và quy tắc cao độ, ta có Haru·Sia·Moa nói câu mà không cần một đoạn ghi âm nào. Sau đó ta xem ý tưởng đầu tiên về con đường để máy học các quy tắc đó (Tacotron) thay vì con người tự viết.</p>
+  <p class="by">Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu tác giả</a>) · Giám đốc điều hành M-Robo · v0.1 (2026-12-19) · Bài báo tham chiếu: Fant (1960), Klatt (1980), Griffin &amp; Lim (1984), Wang và cộng sự Tacotron (2017)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep06.webp" width="1600" height="900" alt="Haru điều khiển lưỡi trong mô hình mặt cắt khoang miệng bằng bàn phím, họa sĩ vẽ hình dáng miệng, X1·X2·X3 bên cạnh">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>Gửi người mới đọc — trang này trong 3 dòng</h3>
+    <ol class="three">
+      <li><b>Làm gì:</b> chuyển chữ thành ký hiệu âm (quy tắc phát âm), định độ dài và cao độ cho từng âm (quy tắc ngữ điệu), rồi tạo âm thanh bằng bộ tổng hợp nguồn-bộ lọc. Câu tiếng Hàn gõ vào ô nhập sẽ được ba nhân vật đọc ngay.</li>
+      <li><b>Vì sao quan trọng:</b> TTS nơron ngày nay khi mở ra cũng đi qua ba bước giống nhau (chữ → ký hiệu âm·độ dài → âm thanh). Thử làm một lần bằng quy tắc sẽ thấy mạng nơ-ron học thay phần nào.</li>
+      <li><b>Trên thực tế:</b> bộ tổng hợp theo quy tắc nhẹ và dễ đoán nhưng nghe như máy. Cái "người" đến từ những biến đổi nhỏ khó viết thành quy tắc. Đó là lý do chuyển sang lượt 7 (mạng nơ-ron).</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">Không cần biết mã hay công thức. Mọi âm thanh đều do trang này tạo ngay tại chỗ. Không dùng bản ghi âm người thật nào.</p>
+    <details><summary>Giải thích các chữ viết tắt tiếng Anh trong trang này</summary>
+      <p style="margin:0">TTS (kỹ thuật đọc chữ thành tiếng) · G2P (chữ thành ký hiệu âm) · VOT (thời gian từ lúc bật đến khi dây thanh rung) · F0 (cao độ giọng) · F1·F2 (formant thứ nhất, thứ hai) · STFT (biến đổi Fourier thời gian ngắn) · SC (sai số hội tụ phổ) · seq2seq (mạng nơ-ron biến chuỗi thành chuỗi)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Chia thành nghe và nói <span class="badge">các lượt về phía nói</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Nghe — nghe âm thanh và hiểu</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Bản đồ nguyên âm (F1·F2) là chuẩn để phân biệt nguyên âm khi nghe. Các nguyên âm gần nhau dễ nhầm.</p></div></div>
+    <div class="side speak"><h4>Phát âm — tạo âm thanh và nói ra</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> Di chuyển lưỡi, môi, hàm để tạo formant và nói câu theo quy tắc phát âm tiếng Hàn. Ở "Ký hiệu phát âm và lưỡi" bên dưới bạn có thể thấy trực tiếp chuyển động trong khoang miệng.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> Khi lưỡi di chuyển, formant cũng đổi, và khi formant đổi thì ta nghe thành nguyên âm khác.</p></div>
+</section>
+
+<section id="why">
+  <h2>Vì sao ta làm bằng quy tắc trước?</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Cho đến giờ ba nhân vật chỉ nói ba từ "Haru", "Sia", "Moa". Hôm nay hãy để máy đọc một câu bất kỳ.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>Sao không dùng mạng nơ-ron luôn ạ? TTS bây giờ đều dùng mạng nơ-ron mà.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Mạng nơ-ron cần nguyên liệu học (hàng chục giờ giọng người) và khó biết nó đã học gì. Nếu ta đi theo những gì con người những năm 1980 đã viết thành quy tắc, sẽ thấy rõ chính xác điều mạng nơ-ron học thay. Cứ đi chậm ở đây cũng được.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>Bức tranh lớn — thứ tự hôm nay</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① Tách nguồn và bộ lọc → ② Bảy vị trí nguyên âm tiếng Hàn → ③ Tiếng bật và VOT → ④ Chữ thành ký hiệu âm (quy tắc phát âm) → ⑤ Độ dài và cao độ (ngữ điệu) → ⑥ Ghép tất cả thành câu nói → ⑦ Lấy lại tiếng chỉ từ phổ (Griffin-Lim) → ⑧ Học thay cho quy tắc (Tacotron)</p>
+    <p style="margin-bottom:0">Trên đây, <b>formant và spectrogram</b> của bài 1, <b>bộ tổng hợp từ</b> của bài 2, <b>căn chỉnh (CTC)</b> của bài 3, <b>cơ chế chú ý</b> của bài 4, và <b>hơi thở, ㅅ, ㅎ</b> của bài 5 đều gặp nhau ở đây.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Mục lục các bước">
+    <b>Các bước hôm nay</b>
+    <ol>
+      <li><a href="#s1">Tách nguồn và bộ lọc</a></li>
+      <li><a href="#s2">Bản đồ bảy nguyên âm tiếng Hàn</a></li>
+      <li><a href="#s3">Tiếng bật và VOT</a></li>
+      <li><a href="#s4">Chữ thành ký hiệu âm</a></li>
+      <li style="list-style:none"><a href="#mouth">Xem thêm: ký hiệu phát âm và lưỡi — trong miệng xảy ra gì</a></li>
+      <li><a href="#s5">Độ dài và cao độ — ngữ điệu</a></li>
+      <li><a href="#s6">Ghép tất cả thành câu nói</a></li>
+      <li><a href="#s7">Griffin-Lim — lấy lại tiếng từ spectrogram chỉ còn biên độ</a></li>
+      <li><a href="#s8">Tacotron — học thay cho quy tắc</a></li>
+    </ol>
+    <a href="#voice">→ Giọng nói hôm nay</a> · <a href="#links">→ Đọc thêm trên ahnboat.xyz</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Bước 1</span><span class="badge">Phương pháp: mô hình nguồn-bộ lọc</span><span class="badge">Liên kết bước 7 buổi 1</span>
+  <h2>Tách nguồn và bộ lọc</h2>
+  <p>Tiến sĩ hỏi: "Cùng một 'a', có thể nói cao hoặc thấp. Cao độ và nguyên âm được quyết định riêng ở đâu?" Fant (1960) xem giọng nói là tích của <b>nguồn</b> (xung do dây thanh tạo ra, quyết định cao độ) và <b>bộ lọc</b> (hình dạng miệng và họng, quyết định nguyên âm). Có thể chạy riêng hai phần là điểm xuất phát của tổng hợp theo quy tắc.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng mô hình này?</h4>
+      <p>Vấn đề: không thể thu âm từng cao độ × từng nguyên âm.</p>
+      <p>Giải pháp: cao độ đặt bằng khoảng cách xung, nguyên âm đặt bằng bốn formant, rồi nhân lại. Hai núm điều khiển tạo gần như mọi âm nguyên âm.</p>
+      <p><b>Nói đơn giản:</b> thổi cùng một tiếng sáo (nguồn) vào những ống có hình dạng khác nhau (bộ lọc) thì ra âm khác nhau.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Họa âm và formant gặp nhau thế nào?</p></div>
+      <p class="note" style="margin:0">Theo toán học phổ thông: bội số, tích của hàm số</p>
+      <div class="eq">Phổ âm = nguồn (họa âm f0, 2f0, 3f0 …) × bộ lọc (đỉnh formant F1~F4)</div>
+      <table>
+        <tr><td>f0</td><td>Cao độ giọng. Họa âm chỉ nằm ở bội nguyên của f0.</td></tr>
+        <tr><td>F1, F2</td><td>Đỉnh do hình dạng miệng tạo ra. Quyết định nguyên âm.</td></tr>
+        <tr><td>×</td><td>Bộ lọc cắt bớt biên độ các họa âm theo hình đỉnh.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử bằng số</b> Nếu cao độ f0 của Haru là 250Hz thì họa âm là 250, 500, <b>750</b>, 1.000, 1.250 … Hz. Formant F1 của "a" = 800Hz nằm giữa họa âm thứ ba (750) và thứ tư (1.000), nên họa âm thứ ba còn lại mạnh nhất.</p>
+        <p>Với Moa (f0 = 200Hz), họa âm thứ tư đúng 800Hz nên còn lại mạnh nhất.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Cao độ thay đổi nhưng vị trí đỉnh vẫn giữ nguyên, nên nghe vẫn là cùng một "a".</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Nói đơn giản:</b> cùng một bài hát, ca sĩ nam và nữ hát đều nghe lời (nguyên âm) như nhau. Chỉ cao độ (nguồn) khác, hình miệng (bộ lọc) giống nhau.</div>
+    <div><b>Trong xử lý âm thanh</b> khi đổi cao độ giọng (pitch shift), nếu dịch cả bộ lọc theo thì thành "giọng sóc". Chỉ nên dịch nguồn mới tự nhiên.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Hãy kéo núm cao độ và núm nguyên âm riêng. Thanh (họa âm) và đường cong (bộ lọc) chuyển động thế nào?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Nâng cao độ thì formant cũng lên theo! Âm thanh cao hơn rồi mà!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Kéo cao độ từ 100 lên 400 rồi xem đường cam có di chuyển không.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Họa âm (thanh, nguồn) và bộ lọc formant (đường cong) — ngang: tần số 0~5kHz, dọc: dB</h4>
+    <canvas id="sfCv" width="900" height="300" aria-label="Phổ họa âm và bộ lọc formant"></canvas>
+    <div class="ctl"><span>Nguyên âm</span><button data-sv="a" class="on">a</button><button data-sv="e">e</button><button data-sv="i">i</button><button data-sv="o">o</button><button data-sv="u">u</button><button data-sv="eo">ŏ</button><button data-sv="eu">ŭ</button></div>
+    <div class="slid"><span>Cao độ f0</span><input type="range" id="sfF0" min="100" max="400" step="10" value="250" aria-label="Cao độ giọng"><b id="sfF0o">250Hz</b></div>
+    <div class="ctl"><button id="sfPlay">Nghe</button></div>
+    <div class="out" id="sfOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Nâng cao độ chỉ làm khoảng cách giữa các thanh rộng ra, đường cong cam (bộ lọc) vẫn giữ nguyên. Nên nguyên âm được bảo toàn. Tuy nhiên khi f0 khoảng 400Hz các thanh thưa, không đủ thanh để vẽ hình đỉnh. Đó là lý do giọng càng cao càng khó phân biệt nguyên âm.</p>
+  <p class="limit">Giới hạn của bước này: mới chỉ kéo dài một nguyên âm. Lời nói thay đổi nguyên âm hàng chục lần, và tiếng Hàn có bảy nguyên âm đơn (theo chuẩn, khi gộp ㅐ và ㅔ).</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>harmonics = f0 * np.arange(1, 5000 // f0)            # nguồn: vị trí họa âm
+gain = np.prod([resonance(harmonics, F, B) for F, B in formants], axis=0)   # bộ lọc</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Câu hỏi kiểm tra. Nếu chỉ tăng gấp đôi cao độ giọng (f0), formant F1 thế nào?</div>
+    <div class="opts"><button>Gấp đôi</button><button>Vẫn vậy</button><button>Giảm còn một nửa</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Cao độ do nguồn quyết định, formant do bộ lọc quyết định. Hai thứ chạy riêng.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Bước 2</span><span class="badge">Phương pháp: tam giác nguyên âm (bản đồ F1–F2)</span>
+  <h2>Bản đồ bảy nguyên âm tiếng Hàn</h2>
+  <p>Tiến sĩ hỏi: "Người nước ngoài học tiếng Hàn hay nhầm 'o' và 'u'. Nhìn bằng số thì vì sao?" Nguyên âm gần như được quyết định bởi hai số: F1 (miệng mở rộng bao nhiêu) và F2 (lưỡi ở trước hay sau). Đặt hai số này thành hoành độ và tung độ, ta được bản đồ trong miệng.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Tại sao dùng bản đồ này</h4>
+      <p>Vấn đề: phải chọn bốn số formant cho mỗi nguyên âm trên bộ tổng hợp, nhưng không biết giá trị nào hợp lý.</p>
+      <p>Giải pháp: đặt F1 làm trục dọc (càng xuống càng lớn), F2 làm trục ngang (càng sang trái càng lớn) thì hình dạng gần giống vị trí lưỡi thật. Các nguyên âm gần nhau dễ nhầm.</p>
+      <p><b>Nói đơn giản:</b> mỗi nguyên âm được cấp một địa chỉ nhà trên bản đồ trong miệng.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Các nguyên âm gần nhau đo thế nào?</p></div>
+      <p class="note" style="margin:0">Theo toán học phổ thông: hệ tọa độ, khoảng cách giữa hai điểm</p>
+      <div class="eq">Khoảng cách = √((chênh lệch F1)² + (chênh lệch F2)²)</div>
+      <table>
+        <tr><td>F1</td><td>Miệng mở càng rộng càng lớn ("a" lớn nhất).</td></tr>
+        <tr><td>F2</td><td>Lưỡi càng ra trước càng lớn ("i" lớn nhất).</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử bằng số</b> "e" (500, 1.900) và "i" (300, 2.300): √(200² + 400²) = √200.000 ≈ <b>447Hz</b>.</p>
+        <p>"o" (450, 800) và "u" (320, 800): √(130² + 0²) = <b>130Hz</b>. Nằm sát nhau trên bản đồ nên dễ nhầm.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Đúng là khoảng cách Pitago như buổi 0!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b>, nhiều người ở Seoul không phân biệt "개" và "게" bằng âm thanh. Vì ㅐ và ㅔ gần như cùng một chỗ phát âm. Trang này cũng dùng chung cho cả hai.</div>
+    <div><b>Trong xử lý âm thanh</b> khi tạo giọng nhân vật, người ta co giãn cả bộ formant một chút (hệ số) để tạo cảm giác vóc dáng. Haru 1,08 lần, Moa 0,95 lần.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nhấn các điểm trên bản đồ để nghe từng nguyên âm. Đổi nhân vật thì cả bản đồ dịch đi chút ít.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Moa có formant 0,95 lần nên "i" của Moa nghe như "e" của Haru!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Hệ số làm mọi điểm dịch cùng một tỉ lệ. Xem trên bản đồ thứ tự có đổi không.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Bản đồ F1–F2 nguyên âm (ngang: F2, trái là lớn · dọc: F1, dưới là lớn) — nhấn điểm để nghe</h4>
+    <canvas id="vmCv" width="900" height="360" aria-label="Bản đồ F1 F2 nguyên âm tiếng Hàn"></canvas>
+    <div class="ctl"><button data-vmw="haru" class="on">Haru</button><button data-vmw="sia">Sia</button><button data-vmw="moa">Moa</button><button id="vmAll">Nghe lần lượt bảy nguyên âm</button></div>
+    <div class="out" id="vmOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Đổi nhân vật chỉ làm bảy điểm cùng dịch chuyển, thứ tự và hình dạng giữ nguyên. Nên "i" của Moa vẫn nghe là "i". Cặp gần nhất là "o–u" (130Hz), tiếp theo là "o–ŏ" (250Hz), "a–ŏ" (283Hz). Muốn bộ tổng hợp phân biệt rõ "o" và "u" thì phải tăng khoảng cách F1 hoặc làm hình môi (F2·F3) khác hơn.</p>
+  <p class="limit">Giới hạn của bước này: nguyên âm chỉ là thân âm. Thứ phân biệt "ga", "da", "ba" là khoảnh khắc rất ngắn trước nguyên âm.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>VOWELS = {"a": (800, 1200), "e": (500, 1900), "i": (300, 2300), "o": (450, 800), "u": (320, 800), "eo": (600, 1000), "eu": (350, 1300)}
+dist = lambda p, q: np.hypot(VOWELS[p][0] - VOWELS[q][0], VOWELS[p][1] - VOWELS[q][1])</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Câu hỏi kiểm tra. Nguyên âm mở miệng rộng nhất có F1 thế nào?</div>
+    <div class="opts"><button>Lớn nhất</button><button>Nhỏ nhất</button><button>Không liên quan F1</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Miệng mở càng rộng thì F1 càng lớn. F1 của "a" (800Hz) là lớn nhất.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Bước 3</span><span class="badge">Phương pháp: tắc · bật · VOT</span>
+  <h2>Tiếng bật và VOT</h2>
+  <p>Tiến sĩ hỏi: "'가', '카', '까' có cùng khẩu hình, vậy tại sao nghe khác nhau?" Cả ba âm đều <b>chặn</b> luồng hơi bằng gốc lưỡi (im lặng) rồi <b>bật ra</b> (tiếng nổ ngắn). Điểm khác nhau là khoảng thời gian từ lúc bật đến lúc dây thanh bắt đầu rung, gọi là <b>VOT</b>. Giữa khoảng đó là một luồng hơi như ㅎ ở bài 5.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao làm thế này</h4>
+      <p>Vấn đề: bộ tổng hợp ở bài 2 chỉ phát được nguyên âm, âm mũi, ㅅ và ㅎ, nên không đọc được từ có ㄱ·ㄷ·ㅂ.</p>
+      <p>Giải pháp: chia âm bật thành ba phần. ① Chặn (im lặng 30–70ms) ② Bật (tiếng ồn ngắn khoảng 10ms, ㄱ quanh 2kHz, ㄷ quanh 4kHz, ㅂ quanh 1kHz) ③ Hơi (VOT). Âm căng, âm thường và âm bật hơi được phân biệt bằng độ dài của phần ③.</p>
+      <p><b>Nói đơn giản:</b> chặn miệng quả bóng bằng tay (tắc) rồi buông ra ("pặc" — bật), và thời gian khí rò ra (VOT) quyết định tính chất âm.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">70ms là bao nhiêu mẫu?</p></div>
+      <p class="note" style="margin:0">Theo toán học phổ thông: đổi đơn vị, tỉ lệ</p>
+      <div class="eq">Số mẫu = thời gian (giây) × tần số lấy mẫu (số mẫu mỗi giây)</div>
+      <table>
+        <tr><td>âm căng ㄲ</td><td>VOT khoảng 10ms (giá trị trang này)</td></tr>
+        <tr><td>âm thường ㄱ</td><td>VOT khoảng 30ms (đầu lời), giữa nguyên âm ngắn hơn</td></tr>
+        <tr><td>âm bật hơi ㅋ</td><td>VOT khoảng 70ms</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử bằng số</b> Ở 16kHz, VOT 70ms của âm bật hơi = 0,07 × 16.000 = <b>1.120 mẫu</b>. Âm căng 10ms là <b>160 mẫu</b>.</p>
+        <p>Trong cửa sổ phân tích 25ms (400 mẫu) của buổi 1, VOT của âm căng nằm gọn trong một cửa sổ, còn VOT của âm bật hơi trải qua ba cửa sổ.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Chênh lệch 0,06 giây đủ để tách "ga" và "ka"!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Nói đơn giản:</b> đặt bàn tay trước miệng rồi nói "ka" và "kka". Chỉ có "ka" mới cảm thấy hơi thổi mạnh. Luồng hơi đó chính là hơi chảy trong VOT.</div>
+    <div><b>Trong xử lý âm thanh</b> giá trị đo thực tế khác nhau theo người, giọng và vị trí. Theo các nghiên cứu, tiếng Hàn chuẩn Seoul ngày nay phân biệt âm thường và âm bật hơi không chỉ bằng VOT mà còn bằng cao độ nguyên âm đi sau (sau âm thường thấp hơn). Trang này chỉ đơn giản hóa bằng VOT.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Kéo núm VOT từ 0 đến 100ms và tìm điểm chuyển từ "kka → ga → ka". Trên dạng sóng cũng thấy ba phần.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Tiếng nổ càng mạnh thì càng thành "카"! Vì là âm bật hơi nên phải phát mạnh!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Giữ nguyên độ mạnh của tiếng bật, chỉ đổi VOT rồi nghe xem âm có đổi không.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Sóng của "ㄱ+아" — chặn (xám) · bật (cam) · hơi VOT (xanh dương) · nguyên âm (xanh lá)</h4>
+    <canvas id="vtCv" width="900" height="240" aria-label="Dạng sóng tiếng bật và ba phần"></canvas>
+    <div class="slid"><span>VOT</span><input type="range" id="vtV" min="0" max="100" step="5" value="30" aria-label="VOT (ms)"><b id="vtVo">30ms</b></div>
+    <div class="ctl"><button data-vt="10">kka (10ms)</button><button data-vt="30">ga (30ms)</button><button data-vt="70">ka (70ms)</button><span>Vị trí bật</span><button data-vb="bk" class="on">ㄱ 2kHz</button><button data-vb="bt">ㄷ 4kHz</button><button data-vb="bp">ㅂ 1kHz</button><button id="vtPlay">Nghe</button></div>
+    <div class="out" id="vtOut"></div>
+  </div>
+  <p><b>Giải thích.</b> VOT 0~15ms nghe chắc như "kka", 25~45ms là "ga", trên 60ms là "ka" có hơi. Khi dời vị trí bật lên 4kHz thì cùng VOT sẽ nghe "tta·da·ta", còn xuống 1kHz thì nghe "ppa·ba·pa". Tiếng bật chỉ khoảng 10ms nhưng vẫn là manh mối quan trọng cho vị trí phụ âm. Hình formant uốn cong khi chuyển sang nguyên âm sau cũng mang thông tin tương tự (trang này xử lý phần đó đơn giản).</p>
+  <p class="limit">Giới hạn của bước này: các mảnh âm thanh đã đủ. Nhưng đọc "국물" đúng như chữ viết ("국-물") nghe rất gượng. Tiếng Hàn có nhiều chỗ chữ viết và âm thanh không khớp nhau.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>units = [("_", 0.05), ("bk", 0.01), ("h", vot), ("a", 0.3)]   # tắc · bật · hơi · nguyên âm
+y = synth_units(units, keys, voice)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Câu hỏi kiểm tra. Điều gì khác biệt lớn nhất giữa "ga" và "ka"?</div>
+    <div class="opts"><button>Formant của nguyên âm</button><button>Độ lớn của đoạn tắc</button><button>Thời gian từ lúc bật đến khi dây thanh bắt đầu rung</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>VOT (thời gian từ lúc bật đến khi dây thanh rung) dài hơn hẳn ở âm bật hơi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Bước 4</span><span class="badge">Phương pháp: G2P (chữ → ký hiệu âm) · quy tắc phát âm chuẩn tiếng Hàn</span>
+  <h2>Chữ thành ký hiệu âm</h2>
+  <p>Tiến sĩ hỏi: "Nếu viết '국물' theo đúng cách phát âm thì sao?" Là "궁물". Mỗi chữ Hangul có âm đầu, âm giữa và âm cuối, và khi gặp chữ bên cạnh, âm có thể đổi. Bộ tổng hợp phải nhận <b>âm đã đổi</b>, không phải chữ. Việc này gọi là G2P.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Tại sao bước này cần thiết</h4>
+      <p>Vấn đề: nguyên liệu của bộ tổng hợp (âm vị) là đơn vị âm thanh, nhưng đầu vào là chữ. Đọc đúng mặt chữ thì "eumak-eul" bị ngắt thành "eum-ak-eul" nghe đứt đoạn.</p>
+      <p>Giải pháp: ① tách chữ thành âm đầu, âm giữa, âm cuối (tính theo Unicode) ② áp dụng lần lượt quy tắc phát âm chuẩn (nối âm, nasal hóa, l hóa, bật hơi hóa, căng hóa) ③ đổi kết quả thành đơn vị tổng hợp.</p>
+      <p><b>Nói đơn giản:</b> đó là quá trình chuyển bản nhạc (chữ) thành cách chơi thực tế (âm) như bản phối.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Máy tính tách "한" thành ㅎ, ㅏ, ㄴ như thế nào?</p></div>
+      <p class="note" style="margin:0">Theo toán học phổ thông: thương và số dư của phép chia</p>
+      <div class="eq">Số mã = mã ký tự − 44.032 · âm đầu = số mã ÷ 588 lấy phần nguyên · âm giữa = (phần dư ÷ 28) lấy phần nguyên · âm cuối = phần dư của số mã ÷ 28</div>
+      <table>
+        <tr><td>44,032</td><td>Mã Unicode của "가" là (hệ 16) AC00.</td></tr>
+        <tr><td>588</td><td>21 (số âm giữa) × 28 (số âm cuối, kể cả không có).</td></tr>
+        <tr><td>19 × 21 × 28</td><td>= 11.172. Tổng số chữ Hangul hiện đại.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> Mã của "한" = 54,620 → 54,620 − 44,032 = <b>10,588</b>.</p>
+        <p>10,588 ÷ 588 = thương <b>18</b> (ㅎ, là chữ thứ 19 trong 19), dư 4 → 4 ÷ 28 = thương <b>0</b> (ㅏ), âm cuối = phần dư của 10,588 ÷ 28 = <b>4</b> (ㄴ). Vậy là ㅎ + ㅏ + ㄴ.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Chữ Hangul được đánh số theo quy tắc tổ hợp nên chỉ cần hai phép chia là đủ.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> giống hệt chuyện nghe chính tả "궁물" nhưng phải viết "국물". G2P nhìn "국물" và đọc thành "궁물".</div>
+    <div><b>소리 작업에서는</b> 실제 한국어 TTS의 G2P는 수백 개의 규칙과 예외 사전(외래어, 숫자 읽기 "3시 → 세 시")을 갖습니다. 이 페이지는 규칙 여섯 개만 넣었습니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nhấn nút ví dụ để xem quy tắc nào áp dụng ở đâu. Cũng có thể tự viết câu.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Sáu quy tắc là đủ để đọc hết phát âm tiếng Hàn!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>초파리</b>"맛있다", "3시", "AI"를 넣어 봐. 결과가 사람이 읽는 것과 같아?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Chữ → âm đầu·âm giữa·âm cuối → quy tắc → đơn vị tổng hợp</h4>
+    <input class="txtin" id="g2pIn" value="음악을 좋아해요" aria-label="Nhập câu tiếng Hàn">
+    <div class="ctl"><button id="g2pGo">Tách</button><button data-gx="국물이 신라면">국물이 신라면</button><button data-gx="학교에 갔다">학교에 갔다</button><button data-gx="축하해요!">축하해요!</button><button data-gx="맛있다 3시 AI">맛있다 3시 AI</button><button id="g2pPlay">Nghe bằng giọng Sia</button></div>
+    <div class="out" id="g2pOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>Góc đánh giá AI — khi nghe câu trả lời "chuyển đổi phát âm đã xong"</h4>
+    <p style="margin:0">"맛있다"는 표준 발음으로 [마딛따]와 [마싣따]가 둘 다 인정되는데, 이 규칙표는 [마싣따] 하나만 냅니다. 규칙표가 고른 답이 "유일한 정답"은 아닙니다. "3시"의 숫자와 "AI"의 로마자는 아예 읽지 못하고 건너뜁니다. 물어볼 것: "숫자·외래어·약어는 어떻게 읽나?", "규칙끼리 부딪칠 때 어느 것이 먼저인가?", "사전에 없는 말에서 어떻게 되나?" 출력 소리가 매끄러워도, 읽은 내용이 틀릴 수 있습니다.</p>
+  </div>
+  <p><b>풀이.</b> "국물이"는 비음화(국→궁)와 연음(물이→무리)이, "신라면"은 유음화(신라→실라)가 적용됩니다. "학교"는 끝소리 ㄱ 뒤에서 ㄱ이 된소리(꾜)가 되고, "축하"는 ㄱ과 ㅎ이 합쳐 거센소리(추카)가 됩니다. 규칙은 이웃한 두 글자만 보고 차례대로 적용합니다. 띄어쓰기 너머로는 적용하지 않습니다(실제 발음에서는 이어 읽으면 넘어가기도 합니다).</p>
+  <p class="limit">Giới hạn của bước này: đã quyết định sẽ nói gì, nhưng chưa quyết định mỗi âm kéo dài bao lâu và ở cao độ nào. Cùng một chuỗi âm có thể thành câu kể hoặc câu hỏi tùy ngữ điệu.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>c = ord(ch) - 0xAC00
+L, V, T = c // 588, (c % 588) // 28, c % 28      # 첫소리 · 가운데소리 · 끝소리 번호
+syl, rules = g2p("국물이 신라면")                  # tools/voice_tts.py</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Câu hỏi kiểm tra. Quy tắc đọc "신라" thành [실라] là gì?</div>
+    <div class="opts"><button>Nối âm</button><button>L hóa</button><button>Nasal hóa</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Khi ㄴ và ㄹ gặp nhau và phát âm thành ㄹㄹ, đó là biến âm lỏng.</template>
+  </div>
+</section>
+
+<!-- ===== 발음 기호와 혀 ===== -->
+<section class="step" id="mouth">
+  <span class="badge tag">Xem thêm</span><span class="badge">Phát âm: ký hiệu âm ↔ cử động trong miệng (cấu âm)</span>
+  <h2>Ký hiệu phát âm và lưỡi — trong miệng xảy ra gì</h2>
+  <img class="part-img" src="../../assets/img/mouth_cutaway.webp" width="1200" height="675" alt="Tiến sĩ chỉ lưỡi trong mô hình cắt miệng, X2 vẽ luồng hơi từ thanh môn đến miệng, Haru làm theo vị trí lưỡi" loading="lazy">
+  <p>Tiến sĩ hỏi: "Nhìn ký hiệu [i] và [u], lưỡi phải ở đâu?" Ký hiệu phát âm chỉ là nhãn của âm. Đằng sau nhãn là <b>hình dạng trong miệng</b> do lưỡi, môi, hàm và vòm mềm tạo ra. Khi hình dạng đổi, khoang cộng hưởng (đường thanh âm) đổi, và formant (F1·F2) đổi theo.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Tại sao lại xem trong miệng</h4>
+      <p>Vấn đề: bản đồ nguyên âm buổi 2 chỉ cho thấy các con số (F1·F2). Khó thấy "nâng lưỡi lên" liên hệ với F1 thế nào.</p>
+      <p>Giải pháp: khi nhấn ký hiệu, hình miệng được cắt ngang sẽ chuyển động theo hình dạng của âm đó. Vị trí cao thấp và trước sau của lưỡi trong hình được tính trực tiếp từ các số formant mà bộ tổng hợp dùng. Nên hình và âm chuyển động theo cùng số liệu.</p>
+      <p><b>Nói đơn giản:</b> vừa nhìn ngón tay (lưỡi, môi) bịt lỗ sáo vừa nghe âm thanh.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Từ số formant tính ngược vị trí lưỡi thế nào?</p></div>
+      <p class="note" style="margin:0">Theo toán học phổ thông: hàm bậc nhất, cắt giá trị trong khoảng 0~1</p>
+      <div class="eq">Độ cao lưỡi = (820 − F1) ÷ 520 · Phía trước của lưỡi = (F2 − 750) ÷ 1.650 (cả hai cắt trong 0~1)</div>
+      <table>
+        <tr><td>F1</td><td>Formant thứ nhất. Miệng càng mở và lưỡi càng hạ thì càng lớn.</td></tr>
+        <tr><td>F2</td><td>Formant thứ hai. Lưỡi càng đưa ra trước thì càng lớn.</td></tr>
+        <tr><td>820, 520</td><td>Đây là giá trị để đặt "a" (F1 khoảng 800) về 0 và "i" (F1 khoảng 300) gần 1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử bằng số</b> "i" (F1 300, F2 2.300): độ cao = (820 − 300) ÷ 520 = <b>1,0</b>, trước = (2.300 − 750) ÷ 1.650 ≈ <b>0,94</b> → lưỡi cao và trước.</p>
+        <p>"u" (F1 320, F2 800): độ cao ≈ <b>0,96</b>, trước = 50 ÷ 1.650 ≈ <b>0,03</b> → lưỡi cao và sau, đồng thời môi tròn.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Đọc ngược bản đồ nguyên âm thì ra hình miệng luôn!</p></div>
+    </div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/x2_think.webp" alt="X2"><p><b>X2</b>Nhìn từ phía phát âm, động tác nâng lưỡi và đưa ra trước chính là việc tạo ra "i". Hãy nhấn ký hiệu để xem hình và âm cùng lúc.</p></div>
+    <div class="line"><img src="../../assets/chars/x1_think.webp" alt="X1"><p><b>X1</b>Nhìn từ phía nghe, cùng động tác đó được nghe là âm có F1 nhỏ và F2 lớn. Đó chính là điểm phía trên bên trái trên bản đồ buổi 2.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Có hình rồi thì giống hệt hình lưỡi thật!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Thật sự giống không? Miệng mỗi người khác nhau, còn hình này chỉ là mô hình đơn giản vẽ bằng vài con số. Hãy tin chỉ "chuyển động theo hướng nào", và hãy đối chiếu hình chính xác với dữ liệu MRI.</p></div>
+    <div class="line"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p><b>X3</b>Vậy ký hiệu → hình miệng → formant → âm thanh, chuỗi này là phát âm, còn đọc ngược là nghe.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Nhấn ký hiệu phát âm thì miệng chuyển theo hình của âm đó và phát ra tiếng</h4>
+    <div class="mo-wrap">
+      <div><div id="moBox" class="mo-box"></div>
+        <figure class="mo-face" id="moFace"><img src="../../assets/img/mouth_a.webp" width="600" height="600" alt="Hình miệng của Haru khi phát âm nguyên âm a" loading="lazy"><figcaption>Hình miệng Haru (chính diện) — a·e·i·o·u</figcaption></figure></div>
+      <div class="mo-keys">
+        <div class="mo-row"><span>Nguyên âm tiếng Hàn</span><span id="moV"></span></div>
+        <div class="mo-row"><span>Phụ âm tiếng Hàn</span><span id="moC"></span></div>
+        <div class="mo-row"><span>Tiếng Anh</span><span id="moE"></span></div>
+        <p class="note" style="margin:6px 0 0">Giọng của bảng này là giá trị hiện tại đã xác định ở buổi 8 (v7, có cả họa sĩ). Các số như Haru 1,08 lần và Moa 0,95 lần ở các bước trên là giá trị của buổi 6. Cách đọc hình: bên trái là môi, bên phải là họng. Khối hồng là lưỡi, đường xám phía trên là vòm miệng, hình lưỡi hồng ở góc trên bên phải là vòm mềm (khi hạ xuống thì hơi đi qua mũi), sóng xanh lá phía dưới là thanh môn (rung khi phát âm), và đường chấm xanh dương là luồng hơi.</p>
+      </div>
+    </div>
+    <h4 style="margin-top:14px">Xem trong miệng khi nói câu</h4>
+    <input id="moText" type="text" value="안녕하세요, 하루예요." aria-label="Câu để xem chuyển động trong miệng">
+    <div class="ctl"><span>Nói</span><button data-ml="ko" class="on">한국어</button><button data-ml="en">English</button>
+      <span>Ai</span><button data-mw="haru" class="on">Haru</button><button data-mw="sia">Sia</button><button data-mw="moa">Moa</button><button data-mw="teacher">Họa sĩ</button>
+      <button id="moGo">▶ Xem khi nói</button><button id="moSlow">Xem khi nói chậm</button></div>
+    <div class="mo-strip" id="moStrip" aria-live="off"></div>
+  </div>
+  <p><b>Giải thích.</b> Nguyên âm được phân biệt bởi độ cao và vị trí trước/sau của khối lưỡi, và độ tròn của môi. "이" lưỡi cao và ở trước, "우" cao và ở sau, môi tròn, "아" hàm hạ xuống nên lưỡi thấp nhất. Phụ âm phân biệt theo <b>chỗ chặn</b> (hai môi ㅂ·ㅁ, đầu lưỡi và lợi ㄷ·ㄴ·ㅅ, gốc lưỡi và ngạc mềm ㄱ·ㅇ) và <b>hơi có thoát qua mũi không</b> (ㅁ·ㄴ·ㅇ thì ngạc mềm hạ xuống). Khi bạn đọc chậm một câu, bạn có thể thấy lưỡi trượt liên tục sang vị trí tiếp theo. Sự trượt đó chính là khoảnh khắc ngắn (VOT) và chuyển tiếp formant ở bước 3.</p>
+  <p class="limit">Giới hạn của hình này: không vẽ chuyển động chính xác của hình dạng bên của lưỡi (luồng hơi bên của ㄹ), gốc lưỡi và thanh môn. Miệng mỗi người khác nhau nên có khác biệt so với MRI thật. Hình chỉ là mô hình đơn giản cho thấy "chuyển động theo hướng nào".</p>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Câu hỏi kiểm tra. ㅁ·ㄴ·ㅇ khác các phụ âm khác ở điểm nào?</div>
+    <div class="opts"><button>Hoàn toàn không dùng lưỡi</button><button>Vòm mềm hạ xuống nên hơi thoát qua mũi</button><button>Dây thanh không rung</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>ㅁ·ㄴ·ㅇ là âm mũi (tỵ âm). Miệng chặn ở một chỗ, còn ngạc mềm hạ xuống để hơi thoát qua mũi. Dây thanh vẫn rung.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">Bước 5</span><span class="badge">Phương pháp: quy tắc độ dài · quy tắc ngữ điệu (vận luật)</span>
+  <h2>Độ dài và cao độ — vận luật</h2>
+  <p>박사가 묻습니다. "'하루가 왔어요.'와 '하루가 왔어요?'는 소리 기호가 똑같습니다. 무엇이 다를까요?" 끝의 높낮이입니다. 소리마다의 <b>길이</b>와 <b>높낮이</b>, 쉬는 자리를 묶어 <b>운율</b>이라고 합니다. 규칙 합성기에서 사람다움의 절반은 운율에서 나옵니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng quy tắc này?</h4>
+      <p>Vấn đề: nếu mọi âm đều cùng độ dài và cùng cao độ thì thành giọng đọc robot. Loại câu (kể/hỏi) cũng không được truyền tải.</p>
+      <p>Giải pháp: quy tắc của trang này có bốn điều. ① Nguyên âm cơ bản 110ms, trước khoảng trắng nhân 1,15, cuối câu nhân 1,6 ② Mỗi đoạn tách cách có âm tiết đầu thấp, âm tiết thứ hai đi lên ③ Toàn câu hạ dần ④ Nếu kết thúc bằng "." thì hạ xuống 0,8 lần, "?" thì nâng lên 1,3 lần.</p>
+      <p><b>Nói đơn giản:</b> đó là việc soạn nhạc: gắn cùng lời ca với giai điệu và nhịp khác.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Nâng cuối lên 1,3 lần là bao nhiêu Hz?</p></div>
+      <p class="note" style="margin:0">Theo toán học phổ thông: tỉ lệ, nội suy tuyến tính (nối hai điểm bằng đường thẳng)</p>
+      <div class="eq">Cao độ(t) = cao độ chuẩn × hệ số(t), hệ số là điểm đặt cho từng âm tiết và nối bằng đường thẳng</div>
+      <table>
+        <tr><td>Cao độ chuẩn</td><td>f0 của nhân vật (Haru 250Hz).</td></tr>
+        <tr><td>Hệ số</td><td>Giá trị đặt cho từng âm tiết. Phần giữa nối bằng đường thẳng cho mượt.</td></tr>
+        <tr><td>Độ rộng cao độ</td><td>Mỗi nhân vật mở rộng (Haru) hoặc thu hẹp (Sia) độ dao động của hệ số.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử bằng số</b> Chuẩn 250Hz (trước khi chỉnh độ rộng): cuối câu kể nhân 0,8 = <b>200Hz</b>, cuối câu hỏi nhân 1,3 = <b>325Hz</b>. Chênh lệch 125Hz, khoảng 8,4 nửa cung (12 × log₂(325/200)).</p>
+        <p>Nguyên âm cuối câu là 110ms × 1,6 = <b>176ms</b>. Haru nói nhanh 1,12 lần nên 176 ÷ 1,12 ≈ 157ms.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Một dấu hỏi đổi cao độ hơn nửa quãng tám!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Nói đơn giản:</b> viết "Ừ." và "Ừ?" chỉ khác một ký tự, nhưng khi nói có thể nghĩa trái ngược. Vận luật đóng vai trò dấu câu.</div>
+    <div><b>Trong xử lý âm thanh</b> khi giọng dẫn đường nghe không tự nhiên, thường không phải do phát âm mà do vận luật (ngắt ở đâu, nhấn ở đâu).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Hãy nghe xen kẽ câu khẳng định, câu hỏi và "tắt cao độ". Phía trên là độ dài của đơn vị âm thanh, phía dưới là đường cao độ.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Chỉ cần ký hiệu âm thanh đúng là lời nói đã đủ! Cao độ chỉ là phần trang trí thôi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Nghe câu hỏi với "tắt cao độ" đi. Nghe có giống câu hỏi không?</p></div>
+  </div>
+  <div class="panel">
+    <h4>"Haru đã đến" — độ dài đơn vị âm thanh (trên) và đường cao độ (dưới)</h4>
+    <canvas id="prCv" width="900" height="320" aria-label="Nhịp điệu: thanh độ dài và đường cao độ"></canvas>
+    <div class="ctl"><button data-pe="." class="on">Câu khẳng định (.)</button><button data-pe="?">Câu hỏi (?)</button><button data-pe="!">Câu cảm thán (!)</button><button id="prFlat">Tắt cao độ: tắt</button><button id="prPlay">Nghe bằng giọng Haru</button></div>
+    <div class="out" id="prOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Dù ký hiệu âm thanh và độ dài giống hệt, chỉ cần đổi độ cao cuối câu là nó thành câu hỏi. Khi tắt cao độ, cách phát âm vẫn y nguyên nhưng không còn biết là khẳng định hay nghi vấn, và nghe như giọng máy đều đều. Trên thanh, nguyên âm (xanh lá) chiếm phần lớn thời gian, còn các âm tắc/bật (xám và cam) rất ngắn. Dù ngắn, nếu không có những đoạn đó thì phụ âm sẽ biến mất.</p>
+  <p class="limit">Giới hạn của bước này: ngữ điệu tạo bằng bốn quy tắc áp cùng một khuôn cho mọi câu. Con người thay đổi nhịp điệu theo từ được nhấn mạnh, cảm xúc và ngữ cảnh; việc viết hết những thứ đó thành quy tắc là rất khó.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>keys, total = prosody(syl, units)                 # [(thời điểm, hệ số), ...]
+f0 = voice["f0_hz"] * np.interp(t, *zip(*keys))    # nối các điểm bằng đường thẳng</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Câu hỏi kiểm tra. Với cao độ gốc 200Hz, nếu nâng cuối câu lên 1,3 lần thì bằng bao nhiêu?</div>
+    <div class="opts"><button>260Hz</button><button>230Hz</button><button>300Hz</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>200 × 1,3 = 260Hz.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">Bước 6</span><span class="badge">Phương pháp: TTS dựa trên quy tắc (kiểu Klatt 1980)</span>
+  <h2>Ghép tất cả để nói cả câu</h2>
+  <p>Tiến sĩ hỏi: "Giờ nguyên liệu đã đủ. Thử viết một câu bất kỳ nhé?" Nối lần lượt chữ → ký hiệu âm thanh (bước 4) → độ dài và cao độ (bước 5) → tổng hợp nguồn-bộ lọc (bước 1–3, hơi thở bài 5), ta có <b>TTS dựa trên quy tắc</b>. Bộ tổng hợp formant của Klatt (1980) là đại diện của hướng này.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao phải ghép như vậy</h4>
+      <p>Vấn đề: nếu nối các mảnh làm riêng từng bước, sẽ có tiếng "cạch" ở chỗ nối và formant bị giật cục.</p>
+      <p>Cách giải quyết: làm mượt giá trị formant đích trong khoảng 12,5ms (miệng không dịch chuyển tức thời), và đổi âm lượng cùng độ pha trộn mũi trong vài mili giây. Bước "lấp chỗ trống" này bắt chước việc nói liền (kết hợp khớp nói).</p>
+      <p><b>Nói đơn giản:</b> thay vì lật nhiều tấm ảnh, ta vẽ thêm ảnh trung gian để thành hoạt hình.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Làm mượt thì tính thế nào?</p></div>
+      <p class="note" style="margin:0">Nhìn theo toán phổ thông: trung bình, trung bình trượt</p>
+      <div class="eq">Giá trị mượt (n) = trung bình của w giá trị đích trước và sau</div>
+      <table>
+        <tr><td>giá trị đích</td><td>formant đã đặt cho từng đơn vị âm thanh (dạng bậc thang).</td></tr>
+        <tr><td>w</td><td>Độ rộng lấy trung bình. Ở 16kHz, 12,5ms = 200 mẫu.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> Tại chỗ F2 chuyển từ "a" (1.200Hz) sang "i" (2.300Hz), lấy trung bình nửa trước và nửa sau thì giá trị ngay trên đường chuyển là (1.200 + 2.300) ÷ 2 = <b>1.750Hz</b>.</p>
+        <p>Sau 6,25ms tại chỗ chuyển, phần "i" chiếm 3/4 nên 1.200 × 0,25 + 2.300 × 0,75 = <b>2.025Hz</b>. Bậc thang trở thành dốc thoai thoải.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Vậy là trung bình trượt của bài 1 được dùng cho hình dạng miệng.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> Hệ thống thông báo tự động qua điện thoại những năm 1980–90, và thiết bị giọng nói mà nhà vật lý Stephen Hawking dùng lâu năm, đều là bộ tổng hợp formant dựa trên quy tắc. Rõ ràng nhưng khác hẳn giọng người.</div>
+    <div><b>Trong xử lý âm thanh</b> Bộ tổng hợp quy tắc đến nay vẫn dùng cho thiết bị rất nhỏ và đọc rất nhanh (trình đọc màn hình tốc độ cao cho người khiếm thị). Nhanh mà vẫn rõ, và hầu như không tốn bộ nhớ.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Viết một câu vào ô và chọn nhân vật để nghe. Trên phổ đồ, vị trí âm tiết được đánh dấu.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Thế này thì đúng là giọng người rồi! Hoàn thành TTS thôi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Thử tưởng tượng phải nghe liên tục 2 phút. Chỗ nào khó chịu nhất?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Nói theo quy tắc — phổ đồ của câu nhập vào và vị trí âm tiết</h4>
+    <input class="txtin" id="sayIn" value="안녕하세요. 오늘은 규칙으로 말해 볼게요." aria-label="Câu cần đọc">
+    <div class="ctl"><button data-sw="haru" class="on">Haru</button><button data-sw="sia">Sia</button><button data-sw="moa">Moa</button><button id="sayGo">Nói</button><button data-sx="모아야, 같이 노래할래?">Ví dụ: Bạn có muốn hát không?</button><button data-sx="잡음에서 목소리를 만들어요.">Ví dụ: Trong tiếng ồn…</button></div>
+    <canvas id="sayCv" width="900" height="260" aria-label="Phổ đồ của câu đã tổng hợp"></canvas>
+    <div class="out" id="sayOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Phần lớn có thể hiểu nội dung, nhưng nhanh chóng nhận ra đây là "giọng máy". Những chỗ khó chịu thường là: ① mọi nguyên âm có cùng độ dài và cùng độ to nên nhịp đều đều ② phổ hài quá đều nên có tiếng vo ve ③ chuyển tiếp giữa phụ âm và nguyên âm quá đơn giản. Giọng người có những dao động tinh vi: dạng xung, độ rộng băng formant, lượng hơi thở thay đổi chút ít từng âm tiết. Viết hết thành quy tắc thì quá nhiều.</p>
+  <p class="limit">Giới hạn của bước này: chất lượng âm thanh của bộ tổng hợp quy tắc không thể vượt chất lượng các quy tắc con người viết ra. Vì vậy từ những năm 1990 nổi lên cách nối các mảnh ghi âm người (nối đoạn), và từ cuối những năm 2010 là phương pháp mạng nơ-ron học thẳng từ ghi âm.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>from voice_tts import speak, load_voices
+y, info = speak("Xin chào. Hôm nay mình sẽ nói bằng quy tắc nhé.", load_voices()["sia"], sr=22050)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Câu hỏi kiểm tra. Điều gì khiến bộ tổng hợp quy tắc nghe như máy nhất?</div>
+    <div class="opts"><button>Vì tốc độ lấy mẫu thấp</button><button>Vì quy tắc tiếng Hàn sai</button><button>Vì không thể viết hết những thay đổi tinh vi của giọng người thành quy tắc</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Những thay đổi tinh vi như dạng xung, độ rộng băng và hơi thở thay đổi theo từng âm tiết tạo nên sự giống người, nhưng khó viết hết thành quy tắc.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">Bước 7</span><span class="badge">Phương pháp: Griffin-Lim (1984) khôi phục pha</span>
+  <h2>Griffin-Lim — lấy lại âm thanh từ phổ đồ chỉ còn độ lớn</h2>
+  <p>Tiến sĩ hỏi: "Chỉ cần một bức phổ đồ có thể làm sống lại âm thanh không?" Phổ đồ chỉ chứa <b>độ lớn</b> theo từng tần số, còn <b>pha</b> (từng thành phần bắt đầu lúc nào) cần để tạo lại dạng sóng thì bị bỏ đi. Griffin và Lim (1984) đưa ra cách ước lượng pha bằng các vòng tính lặp lại.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao cần cách này</h4>
+      <p>Vấn đề: TTS mạng nơ-ron (bước 8) thường tạo ra phổ đồ chứ không phải dạng sóng. Muốn nghe thì phải đổi về dạng sóng, nhưng lại không có thông tin pha.</p>
+      <p>Cách làm: ① đặt pha tùy ý để tạo dạng sóng ② tính lại phổ đồ của dạng sóng đó để lấy phần pha ③ thay độ lớn bằng giá trị gốc. Lặp lại thì dạng sóng dần tiến gần tới dạng có độ lớn đúng. Đã có chứng minh rằng sai số không tăng qua mỗi vòng.</p>
+      <p><b>Nói đơn giản:</b> như khi biết màu của mảnh ghép (độ lớn) nhưng không biết hướng (pha): ghép thử, sửa hướng ở chỗ không khớp, rồi lặp lại.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Đo xem khôi phục được bao nhiêu bằng số thế nào?</p></div>
+      <p class="note" style="margin:0">Nhìn theo toán phổ thông: độ dài vectơ, tỉ lệ</p>
+      <div class="eq">SC = ‖ độ lớn gốc − độ lớn khôi phục ‖ ÷ ‖ độ lớn gốc ‖</div>
+      <table>
+        <tr><td>‖ ‖</td><td>Bình phương mọi ô rồi cộng lại, sau đó lấy căn (độ dài kiểu Pythagoras).</td></tr>
+        <tr><td>SC</td><td>Sai số hội tụ phổ. Bằng 0 nghĩa là độ lớn hoàn toàn giống.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> Độ lớn gốc (3, 4), khôi phục (2, 4) → chênh lệch (1, 0) có độ dài 1, độ dài gốc √(9 + 16) = 5 → SC = 1 ÷ 5 = <b>0,2</b>.</p>
+        <p>Nghĩa là sai số 20%. Lặp càng nhiều giá trị này càng nhỏ.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Vậy là đo sai số bằng độ dài vectơ.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> Giống bản nhạc có nốt (cao độ, độ mạnh) nhưng không ghi rõ từng nhạc cụ kéo cung đúng mili giây nào. Người chơi đoán và chơi sao cho hợp lý.</div>
+    <div><b>Trong xử lý âm thanh</b> Tacotron đầu tiên (2017) biến phổ đồ thành âm thanh bằng 50 vòng Griffin-Lim. Còn lại tiếng "kim loại" đặc trưng, nên sau này được thay bằng bộ vocoder mạng nơ-ron (bài 7).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Haru nói "Sia", chỉ giữ phổ độ lớn và bỏ pha. Hãy nghe với 0, 10 và 100 vòng lặp.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Độ lớn giống nhau thì tai nghe y như nhau! Tai không nghe được pha đâu!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Nghe 0 vòng (pha ngẫu nhiên) trước đi. Thật sự giống âm gốc không?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Griffin-Lim: SC theo số vòng lặp (trên) và dạng sóng đã khôi phục (dưới)</h4>
+    <canvas id="glCv" width="900" height="300" aria-label="Đường hội tụ Griffin-Lim và dạng sóng"></canvas>
+    <div class="ctl"><button id="glRun">Lặp 100 vòng</button><button data-gl="orig">Âm gốc</button><button data-gl="0">0 vòng (pha ngẫu nhiên)</button><button data-gl="10">10 lần</button><button data-gl="100">100 vòng</button></div>
+    <div class="out" id="glOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Với 0 vòng, âm nghe như "xì xì" có tạp âm, dù độ lớn giống hệt. Tai khá nhạy với pha. Càng lặp SC giảm nhanh rồi chậm dần; khoảng 10 vòng thì tiếng nói đã hiện rõ, 100 vòng thì gần giống gốc nhưng còn chút vang. Sai số không tăng nhưng cũng không về 0, vì thuật toán dừng ở một trong nhiều pha hợp lý.</p>
+  <p class="limit">Giới hạn của bước này: đã có cách tạo âm thanh từ phổ đồ. Bước còn lại là tạo phổ đồ từ chữ. Có thể cho máy học từ ghi âm thay vì viết quy tắc không?</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>S = np.abs(librosa.stft(y, n_fft=512, hop_length=128))
+y_hat = librosa.griffinlim(S, n_iter=100, hop_length=128)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Câu hỏi kiểm tra. Thông tin nào bị bỏ đi trong phổ đồ (độ lớn)?</div>
+    <div class="opts"><button>Tần số</button><button>Pha</button><button>Thời gian</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Phổ đồ chỉ giữ độ lớn và bỏ pha. Griffin-Lim ước lượng pha đó bằng các vòng tính lặp lại.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">Bước 8</span><span class="badge">Phương pháp: Tacotron (2017) · căn chỉnh chú ý</span><span class="badge">Liên kết với bước 4 bài 4</span>
+  <h2>Tacotron — học thay vì viết quy tắc</h2>
+  <p>Tiến sĩ hỏi: "Không cần người viết quy tắc ở bước 4–6, chỉ cần cho cặp chữ và ghi âm để máy tự học được không?" Tacotron (2017) là mạng nơ-ron nhận dãy chữ và xuất dãy phổ đồ. Nó dùng cấu trúc <b>mã hóa–chú ý–giải mã</b> như Whisper ở bài 4, chỉ đảo chiều. Chú ý tự tìm "đang đọc chữ nào", và điều này thay thế quy tắc độ dài ở bước 5.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng mô hình này?</h4>
+      <p>Vấn đề: bộ tổng hợp quy tắc chỉ tự nhiên bằng lượng quy tắc con người viết ra (bước 6), và quy tắc nhịp điệu đặc biệt khó viết (bước 5).</p>
+      <p>Cách làm: cho máy học toàn bộ từ chữ sang phổ đồ. Quy tắc phát âm, độ dài và cao độ được học chung từ ghi âm. Bài báo gốc huấn luyện với khoảng 24,6 giờ tiếng Anh và đạt điểm đánh giá của người (MOS) 3,82.</p>
+      <p><b>Nói đơn giản:</b> thay vì bắt học thuộc ngữ pháp, ta cho nghe thật nhiều ghi âm đọc sách và bắt bắt chước theo.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Với câu 2 giây, bộ giải mã chạy bao nhiêu bước?</p></div>
+      <p class="note" style="margin:0">Nhìn theo toán phổ thông: chia, đổi đơn vị</p>
+      <div class="eq">Số bước giải mã = (độ dài âm thanh ÷ khoảng cách khung) ÷ r</div>
+      <table>
+        <tr><td>khoảng cách khung</td><td>12,5ms (khoảng cách phổ đồ của Tacotron).</td></tr>
+        <tr><td>r</td><td>Số khung ra mỗi bước. Bài báo gốc dùng r = 2.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> 2 giây ÷ 0,0125 giây = <b>160 mảnh</b> → nếu r = 2 thì 160 ÷ 2 = <b>80 bước</b>.</p>
+        <p>Nếu có 20 chữ thì mỗi chữ dừng trung bình 4 bước (8 mảnh, 100 ms). Trên hình cơ chế chú ý, đây chính là độ dốc của đường chéo.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Tăng r thì số bước ít hơn, nên nhanh hơn nhỉ.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> Giống như khi đọc to sách và lần lượt chỉ tay vào từng chữ. Ngón tay (chú ý) phải đi theo một hàng, không bỏ qua hay quay lại, không thì đọc sẽ hỏng.</div>
+    <div><b>Trong xử lý âm thanh</b> Lỗi nổi tiếng của họ Tacotron là "bỏ qua từ" và "lặp lại cùng một từ". Nó xảy ra khi chú ý lệch khỏi đường chéo. Các mô hình sau (như FastSpeech) giảm lỗi này bằng cách dự đoán độ dài riêng, như ở bài 3.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>So sánh căn chỉnh đúng và căn chỉnh hỏng. Hình "đúng" là bản căn chỉnh chuẩn lấy theo độ dài của bộ tổng hợp ở trang này; hai trường hợp hỏng mô phỏng lỗi thực tế của Tacotron.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Mạng tự học thì chắc chắn tốt hơn quy tắc!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Nghe bản bỏ qua đi. Âm thanh thì mượt đấy, nhưng có gì đó bị thiếu.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Hình căn chỉnh chú ý (dọc: chữ, càng xuống càng sau · ngang: khung phổ đồ, 12,5ms)</h4>
+    <canvas id="tcCv" width="900" height="300" aria-label="Ma trận căn chỉnh chú ý"></canvas>
+    <div class="ctl"><button data-tc="ok" class="on">Bỏ qua</button><button data-tc="skip">Đúng</button><button data-tc="rep">Lặp lại</button><button id="tcPlay">Nghe bằng giọng Moa</button></div>
+    <div class="out" id="tcOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Căn chỉnh đúng là một bậc thang liên tục từ trên trái xuống dưới phải (đường chéo). Khi bỏ qua, dải nhảy xuống nhiều ô một lúc và phần câu ("Sia và") bị mất khỏi âm thanh. Khi lặp, dải quay ngược lên và nói lại cùng một câu. Cả hai đều mượt từng âm, nên người nghe không biết nguyên văn thì khó phát hiện. Kiểm tra dùng Whisper bài 4 để chép lại và so với nguyên văn (WER) chính là cách bắt lỗi kiểu này.</p>
+  <p class="limit">Giới hạn của bước này: Tacotron chỉ học tới phổ đồ, còn việc biến thành âm thanh giao cho Griffin-Lim (bước 7). Để bỏ tiếng "kim loại" cần để mạng học luôn bước từ phổ đồ ra dạng sóng. Đó là WaveNet và HiFi-GAN ở bài 7.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>A = attention_weights                     # ma trận [bước giải mã, chữ]
+monotonic = np.all(np.diff(A.argmax(axis=1)) &gt;= 0)    # có quay lại không
+skips = np.diff(A.argmax(axis=1)).max() &gt; 1             # có nhảy quá 2 ô không</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Câu hỏi kiểm tra. Trên hình căn chỉnh chú ý, khi dải quay ngược lên thì âm thanh có chuyện gì?</div>
+    <div class="opts"><button>Lặp lại cùng một câu</button><button>Nói nhanh hơn</button><button>Giọng cao lên</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Vì nó quay lại đọc lại chữ đã đọc, nên cùng một câu bị lặp.</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>Giọng nói của ba nhân vật — lần đầu tự giới thiệu</h2>
+  <p>Ba nhân vật lần đầu nói một câu. Chúng tôi thêm <b>tốc độ nói</b> và <b>kết thúc câu</b> vào giá trị hơi thở ở bài 5, và lưu thành <a href="../../voices/voice_design.json">voice_design.json</a> v4. Các giá trị này khớp với ấn tượng phác thảo (Haru: sáng, năng động; Sia: điềm tĩnh, rõ ràng; Moa: mềm mại, e thẹn).</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Nhân vật</th><th>Cao độ f0</th><th>Độ rộng cao độ</th><th>Tốc độ nói</th><th>Kết thúc câu</th><th>Câu tự giới thiệu</th></tr>
+    <tr><td style="color:#0f8f84"><b>Haru</b></td><td>250Hz</td><td>Rộng (0,25)</td><td>1,12 lần</td><td>Rõ ràng, hạ xuống</td><td>Xin chào! Mình là Haru. Hôm nay cũng cùng nhau cố gắng nhé!</td></tr>
+    <tr><td style="color:#d6336c"><b>Sia</b></td><td>230Hz</td><td>Hẹp (0,10)</td><td>1,0 lần</td><td>Hạ xuống rõ ràng</td><td>Xin chào. Mình là Sia. Mình sẽ giải thích từng bước một.</td></tr>
+    <tr><td style="color:#5f3dc4"><b>Moa</b></td><td>200Hz</td><td>Vừa phải (0,12)</td><td>0,88 lần</td><td>Hạ ít, mờ nhẹ</td><td>Xin chào… Mình là Moa. Rất mong được giúp đỡ.</td></tr>
+  </table></div>
+  <div class="panel">
+    <h4>Tạo và nghe ngay trên trình duyệt</h4>
+    <div class="ctl"><button data-iv="haru">Tự giới thiệu của Haru</button><button data-iv="sia">Tự giới thiệu của Sia</button><button data-iv="moa">Tự giới thiệu của Moa</button></div>
+    <canvas id="ivCv" width="900" height="200" aria-label="Đường cao độ khi tự giới thiệu"></canvas>
+    <div class="out" id="ivOut">Nhấn nút để nghe âm vừa tạo ngay tại chỗ và xem đường cao độ.</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep06/haru_intro.wav" data-label="하루 자기소개 (파이썬으로 만든 파일)"></div>
+    <div class="clip" data-src="../../audio/ep06/sia_intro.wav" data-label="시아 자기소개 (파이썬으로 만든 파일)"></div>
+    <div class="clip" data-src="../../audio/ep06/moa_intro.wav" data-label="모아 자기소개 (파이썬으로 만든 파일)"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Cuối cùng cũng nói được câu rồi! Hơi giống robot nhưng là giọng của mình đó.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>Phát âm rõ, nhưng nhịp đều quá. Người thật đâu nói như vậy.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b>Mình làm cuối câu nhỏ nên nghe hơi e thẹn. Nhưng mình muốn nó mềm hơn nữa.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Giọng quy tắc hôm nay sẽ là <b>nguyên liệu</b> để mạng nơ-ron học ở bài 7 và 8. Vì học bằng giọng này thay vì ghi âm người nên không lo bản quyền. Tuy vậy, mạng nơ-ron khó giỏi hơn nguyên liệu của nó, điều đó cũng cần kiểm tra.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>Đọc thêm trên ahnboat.xyz</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Bước hôm nay</th><th>Bài giải thích để đọc tiếp</th><th>Có thể xem thêm gì</th></tr>
+    <tr><td>Bước 4</td><td><a href="https://adminmrobo.github.io/nlp20_five_floor_map/">20 cách biến lời nói thành số</a></td><td>Nhiều cách biến chữ thành ký hiệu máy có thể xử lý</td></tr>
+    <tr><td>Bước 4</td><td><a href="https://adminmrobo.github.io/data_to_numbers_lab/">Mọi dữ liệu đều thành số</a></td><td>Mã chữ và đánh số</td></tr>
+    <tr><td>Bước 8</td><td><a href="https://adminmrobo.github.io/inference_engineering_study/week_02_article_01/">Bài báo chương 2 · Transformer</a></td><td>Chú ý dựa vào đâu để chọn trọng số?</td></tr>
+    <tr><td>Bước 8</td><td><a href="https://adminmrobo.github.io/ai-nlp-data-analysis/">Phòng thí nghiệm phân tích ngôn ngữ tự nhiên</a></td><td>Mạch chảy của mô hình biến dòng thành dòng</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Tổng kết — cầu nối sang hồi tiếp theo</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Câu hỏi hôm nay là <b>"Có thể bắt quy tắc nói được câu tiếng Hàn không?"</b>.</p>
+    <ol>
+      <li>Nguyên liệu: nguồn-bộ lọc, bảy nguyên âm, âm tắc (bước 1–3)</li>
+      <li>Quy tắc: chữ → ký hiệu âm thanh, độ dài và cao độ (bước 4, 5)</li>
+      <li>Lắp ráp: nói câu bằng TTS dựa trên quy tắc (bước 6)</li>
+      <li>Cầu nối: khôi phục âm thanh chỉ từ độ lớn (Griffin-Lim), học thay vì viết quy tắc (Tacotron) (bước 7, 8)</li>
+    </ol>
+    <p style="margin-bottom:0">Bài 7 "Nói bằng mạng nơ-ron" sẽ xem nguyên lý của WaveNet tạo từng mẫu âm và HiFi-GAN biến phổ đồ thành dạng sóng một lần. Rồi chúng ta sẽ dùng giọng quy tắc hôm nay làm nguyên liệu để tự huấn luyện một mạng nơ-ron nhỏ, và xử lý giọng của ba nhân vật như các điểm trong "không gian giọng nói".</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Chỉ cần nhớ bốn bước: chữ → ký hiệu âm thanh → độ dài và cao độ → âm thanh là đủ!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b>Bảo là "hoàn thành giọng người" mà… nghe 2 phút thì hơi khó chịu.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Nghe mượt và đọc đúng là hai vấn đề khác nhau. Kiểm tra riêng từng cái.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nếu thấy nhiều quy tắc quá, hãy bấm lại vài nút ví dụ ở bước 4. Khi thấy một quy tắc thay đổi một âm, các quy tắc còn lại cũng chỉ lặp lại như vậy.</p></div>
+  </div>
+  <p><a href="../../index.html">← Về mục lục loạt bài</a> · <a href="../05_noise/index.html">← Bài 5</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/06_rule_based_speech.ipynb">Sổ tay thực hành bài 6</a> · <a href="../07_neural_speech/index.html">Bài 7 →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__06_rule_based_speech__index", "nodes": [{"id": "lab:concept/spectrogram", "type": "Term", "label": {"ko": "스펙트로그램", "en": "Spectrogram"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "소리를 시간×높낮이로 펼친 그림"}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/attention", "type": "Concept", "label": {"ko": "어텐션", "en": "attention", "vi": "cơ chế chú ý"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "llm", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "질의와 키의 맞음 정도로 가중치를 정해 값들을 가중 평균하는 계산.", "vi": "Phép tính định trọng số theo mức khớp giữa truy vấn và khóa, rồi lấy trung bình có trọng số của các giá trị."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "vi": "Trung bình"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/rule-based", "type": "Concept", "label": {"ko": "규칙 기반", "en": "Rule-based system"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "neuro"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#g2pOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "vi": "Tiếng ồn"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:method/encoder", "type": "Method", "label": {"ko": "인코더", "en": "Encoder"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "art", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "입력 64칸을 병목 값으로 줄이는 쪽. 이 편은 64-128-32-k 구조다."}}, {"id": "lab:method/gan", "type": "Method", "label": {"ko": "GAN", "en": "Generative adversarial network"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#tcOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["crime", "genai", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "생성자와 판별자가 겨루며 학습하는 구조"}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:topic/audio-signal", "type": "Topic", "label": {"ko": "소리 신호의 수치화", "en": "Digitizing audio"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/attention-mechanism", "type": "Topic", "label": {"ko": "어텐션 메커니즘", "en": "Attention mechanism"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/rule-vs-learning", "type": "Topic", "label": {"ko": "규칙 기반 vs 학습 기반", "en": "Rule-based vs learned systems"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/autoencoder", "type": "Topic", "label": {"ko": "오토인코더", "en": "Autoencoder"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/deepfake-crime", "type": "Topic", "label": {"ko": "딥페이크 범죄", "en": "Deepfake crime"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["crime"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}], "edges": [{"s": "lab:concept/spectrogram", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/attention", "p": "lab:broader", "o": "lab:topic/attention-mechanism", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/rule-based", "p": "lab:broader", "o": "lab:topic/rule-vs-learning", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#g2pOut", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:method/encoder", "p": "lab:broader", "o": "lab:topic/autoencoder", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:method/gan", "p": "lab:broader", "o": "lab:topic/deepfake-crime", "anchor": "#tcOut", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#s7", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"6회차 · 규칙으로 말하기 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/spectrogram"},{"@id":"lab:concept/token"},{"@id":"lab:concept/attention"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/rule-based"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/spectrogram","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"스펙트로그램","@language":"ko"},{"@value":"Spectrogram","@language":"en"}],"skos:definition":[{"@value":"소리를 시간×높낮이로 펼친 그림","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/attention","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"어텐션","@language":"ko"},{"@value":"attention","@language":"en"}],"skos:definition":[{"@value":"질의와 키의 맞음 정도로 가중치를 정해 값들을 가중 평균하는 계산.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/attention-mechanism"}],"skos:broader":[{"@id":"lab:topic/attention-mechanism"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/rule-based","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반","@language":"ko"},{"@value":"Rule-based system","@language":"en"}],"skos:definition":[{"@value":"사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/rule-vs-learning"}],"skos:broader":[{"@id":"lab:topic/rule-vs-learning"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#g2pOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:method/encoder","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"인코더","@language":"ko"},{"@value":"Encoder","@language":"en"}],"skos:definition":[{"@value":"입력 64칸을 병목 값으로 줄이는 쪽. 이 편은 64-128-32-k 구조다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/autoencoder"}],"skos:broader":[{"@id":"lab:topic/autoencoder"}]},{"@id":"lab:method/gan","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GAN","@language":"ko"},{"@value":"Generative adversarial network","@language":"en"}],"skos:definition":[{"@value":"생성자와 판별자가 겨루며 학습하는 구조","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#tcOut","lab:broader":[{"@id":"lab:topic/deepfake-crime"}],"skos:broader":[{"@id":"lab:topic/deepfake-crime"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}]},{"@id":"lab:topic/audio-signal","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"소리 신호의 수치화","@language":"ko"},{"@value":"Digitizing audio","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/attention-mechanism","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"어텐션 메커니즘","@language":"ko"},{"@value":"Attention mechanism","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/rule-vs-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반 vs 학습 기반","@language":"ko"},{"@value":"Rule-based vs learned systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/autoencoder","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"오토인코더","@language":"ko"},{"@value":"Autoencoder","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/deepfake-crime","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"딥페이크 범죄","@language":"ko"},{"@value":"Deepfake crime","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Lượt 6 · Nói theo quy tắc — máy nghe âm thanh, máy tạo âm thanh", "number": "07", "series": "Máy nghe âm thanh, máy tạo âm thanh — Giọng nói × Trí tuệ nhân tạo", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/spectrogram", "lab:concept/token", "lab:concept/attention", "lab:concept/mean", "lab:concept/rule-based"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/06_rule_based_speech/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 6회차 · 규칙으로 말하기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "6회차 · 규칙으로 말하기 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 6회차 · 규칙으로 말하기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["vi"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu tác giả</a>) · Giám đốc điều hành M-Robo</p>
+  <p>Mọi âm thanh trên trang này đều được tạo bằng mã (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep06.py">tools/make_audio_ep06.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_tts.py">tools/voice_tts.py</a>, CC0). Không dùng ghi âm người.</p>
+  <p>Tham khảo: Fant, G. (1960). <i>Acoustic Theory of Speech Production</i>. Mouton. · Klatt, D. H. (1980). Software for a cascade/parallel formant synthesizer. <i>JASA</i>, 67(3), 971–995. · Griffin, D. &amp; Lim, J. (1984). Signal Estimation from Modified Short-Time Fourier Transform. <i>IEEE Trans. ASSP</i>, 32(2), 236–243. · Wang, Y. và cs. (2017). Tacotron: Towards End-to-End Speech Synthesis. <i>Interspeech</i>. · Viện Quốc ngữ Quốc gia Hàn Quốc, "Quy tắc phát âm chuẩn".</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="../../assets/js/voice-tts.js"></script>
+<script src="../../assets/js/voice-en.js"></script>
+<script src="../../assets/js/voice-mouth.js"></script>
+<script src="ep06.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

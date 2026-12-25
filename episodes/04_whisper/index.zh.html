@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第4回 · 能听懂任何声音的机器 — 听声音的机器，制造声音的机器</title>
+<meta name="description" content="Whisper（2022）使用68万小时粗略字幕学习的方法。30秒对数梅尔谱、编码器-解码器与注意力、字节BPE词元、束搜索、词错误率与字错误率，以及过滤幻觉的规则，都可以在本页直接操作体验。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第4回 · 能听懂任何声音的机器">
+<meta property="og:description" content="通过小实验亲自确认Whisper的结构与评分方法，并为第8回的声音检查准备好评分器。">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep04.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.tok{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.tok span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:3px 8px;border-radius:6px;background:var(--soft);border:1px solid var(--line)}
+.tok span.sp{background:#e7f5ff;border-color:#a5d8ff;color:#1864ab}
+.tok span.ts{background:#fff4e6;border-color:#ffd8a8;color:#d9480f}
+.tok span.tx{background:#e6fcf5;border-color:#96f2d7;color:#087f5b}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+input.txt,textarea.txt{font-size:15px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:100%;max-width:520px;font-family:inherit}
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:560px}
+.ops span{display:inline-block;padding:2px 6px;margin:2px;border-radius:5px;font-size:15px}
+.ops .eq{background:#e6fcf5}.ops .S{background:#fff3bf}.ops .D{background:#ffe3e3;text-decoration:line-through}.ops .I{background:#e7f5ff}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第4回 · 能听懂任何声音的机器 — 听声音的机器，制造声音的机器">
+<meta name="dc.title" content="第4回 · 能听懂任何声音的机器 — 听声音的机器，制造声音的机器">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="听声音的机器，做声音的机器 —— 语音 × 人工智能">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">听声音的机器，制造声音的机器</a> · 第4回 · <a href="../03_learning_to_listen/index.html">← 第3回</a></div>
+  <h1>能听懂任何声音的机器</h1>
+  <p class="sub">第3回的神经网络在学习中没有出现过的噪声面前崩溃了。Whisper用“海量且多样的声音”解决了这个弱点。我们将通过小实验逐一确认它的结构与评分方法。</p>
+  <p class="by">撰文 · 安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a>）· M-Robo 公司 CEO · v0.1（2026-12-19）· 参考论文：Radford 等 (2022) Whisper</p>
+  <img class="hero-img" src="../../assets/img/cover_ep04.webp" width="1600" height="900" alt="大耳朵机器与声音磁带书架，运送磁带的X1·X2·X3">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>写给初次来访的你——三行看懂本页</h3>
+    <ol class="three">
+      <li><b>学什么：</b>OpenAI公开的语音识别器Whisper是如何学习的（68万小时），如何读取声音（30秒对数梅尔谱、注意力），如何写出文字（词元、束搜索）。</li>
+      <li><b>为什么重要：</b>Whisper无需专门调教，就能在多种语言、噪声和说话方式下提供可用的结果，是第一个公开的此类模型。在本系列第8回中，我们将把它用作检验您的声音是否“足够可被听懂”的评分器。</li>
+      <li><b>实际情况：</b>它非常强大，但也存在<b>幻觉</b>，即在静音或音乐段落中写出原本不存在的句子。我们还要学习过滤结果的规则。</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">不需要懂代码或公式。Whisper本身不在本页运行（模型大小为数百MB到3GB）。取而代之的是，我们将Whisper使用的各个组件做成小版本，让您亲手操作；而运行真正Whisper的代码放在实习笔记本中。</p>
+    <details><summary>本页出现的英文缩写注释</summary>
+      <p style="margin:0">ASR（自动语音识别）· BPE（字节对编码，把经常相连的片段合并为一个词元）· WER（词错误率）· CER（字错误率）· VAD（语音活动检测，即找出语音区间）· Transformer（由注意力构成的神经网络）· log-mel（对数梅尔谱图）</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>按听辨与发声分开看 <span class="badge">听辨相关的回</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>听懂——听声音并理解</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b>大模型（Whisper）读取30秒对数梅尔谱并转写。以词错误率（WER）评分。</p></div></div>
+    <div class="side speak"><h4>发声——制作声音并说出来</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> 用听写来为生成的声音评分。机器能听懂，人也就更容易听懂。</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b>听写的分数就是说话的分数哦。</p></div>
+</section>
+
+<section id="why">
+  <h2>为什么要看Whisper</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>第3回第7步中，我们的识别器在10dB噪声下27个里答对了0个。原因是“从没学过噪声”。</p></div>
+    <div class="line"><img src="../../assets/chars/moa_smile.webp" alt="茉雅"><p><b>茉雅</b>那把世上各种各样的声音都让它听一遍不就行了？</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>Whisper正是这么做的。问题在于“各种声音”的正确字幕由谁来校对，Whisper直接使用了网上现成的字幕。虽然很多字幕有些小错误，但数量之大弥补了这些缺陷。</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>大图 — 今天要搭建的顺序</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① 数据的数量与多样性 → ② 用一张30秒对数梅尔谱读取 → ③ 编码器-解码器与特殊词元（用文字告诉它要做什么）→ ④ 注意力：每个字符看声音的哪里 → ⑤ 词元：一个韩文字符会被切成几块？→ ⑥ 束搜索：逐字选择时产生的错误 → ⑦ 评分：词错误率与字错误率 → ⑧ 过滤幻觉的规则</p>
+    <p style="margin-bottom:0">第1回的<b>对数梅尔谱</b>、第2回的<b>Viterbi（多条路径中找最合理的一条）</b>、第3回的<b>softmax·编辑距离</b>将再次出现。新的组件只有注意力和词元。</p>
+  </div>
+  <nav class="toc box soft" aria-label="步骤目录">
+    <b>今天的步骤</b>
+    <ol>
+      <li><a href="#s1">68万小时——数量掩盖了正确字幕的瑕疵</a></li>
+      <li><a href="#s2">一张30秒对数梅尔谱</a></li>
+      <li><a href="#s3">用词元告诉它要做什么</a></li>
+      <li><a href="#s4">注意力——每个字符看声音的哪里</a></li>
+      <li><a href="#s5">词元——一个韩文字符会被切成几块？</a></li>
+      <li><a href="#s6">贪心 对 束搜索</a></li>
+      <li><a href="#s7">评分——词错误率与字错误率</a></li>
+      <li><a href="#s8">过滤幻觉的规则</a></li>
+    </ol>
+    <a href="#voice">→ 今天的声音</a> · <a href="#links">→ 在 ahnboat.xyz 继续阅读</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">第1步</span><span class="badge">方法：弱监督（weak supervision）</span>
+  <h2>68万小时——数量掩盖了正确字幕的瑕疵</h2>
+  <p>博士问：“仔细听写的1000小时，和从网上收集字幕的68万小时。哪种训练出来的识别器对没听过的声音更强？”Whisper 论文选择了后者，并证明用该数据训练的模型无需专门调整，就能在其他数据集上正常工作。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：人工精心转写的语音数据昂贵，难以超过数千小时，而且偏向朗读这类干净的声音。</p>
+      <p>前一方法的局限：正如第3回所见，用狭窄数据训练的模型，一超出范围就会崩溃。</p>
+      <p>解决办法：尽可能多地收集略有错误或不太精确的字幕（弱标签）。对于机器生成的字幕等有害内容，用规则过滤掉。</p>
+      <p><b>简单来说：</b>把一本教科书背得滚瓜烂熟的人，不如看过几万小时带字幕的各类节目的人，更能听懂陌生的说话方式。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">68万小时到底有多长？</p></div>
+      <p class="note" style="margin:0">学校数学的视角：单位换算，对数刻度</p>
+      <div class="eq">年 = 小时 / (24 × 365)</div>
+      <table>
+        <tr><td>680,000小时</td><td>Whisper的全部训练数据。</td></tr>
+        <tr><td>117,000小时</td><td>其中是英语以外96种语言的转写。</td></tr>
+        <tr><td>125,000小时</td><td>将其他语言的声音翻译成英文文字。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一试</b>24 × 365 = 8,760小时为一年。680,000 / 8,760 ≈ <b>77.6年</b>。</p>
+        <p>不间断地听也要77年以上。是常用英语朗读数据（LibriSpeech，960小时）的约<b>708倍</b>（680,000 / 960 ≈ 708）。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">一辈子也听不完的数量啊。画成柱状图的话，其他数据都看不见了吧。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>就像用几十亿行网络文章来训练拼写检查器，而不是用一本字典。即使其中混有错误的文章，只要数量足够多，正确的一方就会胜出。</div>
+    <div><b>在语音工作中</b>，同样的想法也用于第7、8回的生成模型。不过我们出于版权考虑不使用他人的录音，因此“数量”需要用代码生成的声音和公开（CC0）资料来填补。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>我们用柱状图画出三个数据集的大小吧。试着在普通刻度和对数刻度之间切换看看。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>普通刻度才是诚实的！对数刻度是障眼法！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇</b>在普通刻度下，小数据的柱子能看得见吗？两种都看一看，比较时哪种刻度更合适，要先定下来。</p></div>
+  </div>
+  <div class="panel">
+    <h4>语音识别训练数据的大小（小时）</h4>
+    <canvas id="scaleCv" width="900" height="300" aria-label="数据集大小柱状图"></canvas>
+    <div class="ctl"><button data-scale="lin" class="on">普通刻度</button><button data-scale="log">对数刻度</button></div>
+    <div class="out" id="scaleOut"></div>
+  </div>
+  <p><b>解读。</b>在普通刻度下，只有Whisper的柱子看得见，其余都贴在底部。比较“大多少倍”时，对数刻度更能反映真实情况。因为每一格代表10倍，TIMIT（约5小时）到Whisper的差距超过五格，也就是10万倍以上，一目了然。不过要记住这个数字：在这68万小时中，韩语只占一部分。各语言的数据量不同，准确率也随之不同。</p>
+  <p class="limit">本步骤的局限：即使数据很多，如果用同样的方式读取声音，也无济于事。如何将这68万小时组织成合适的形式，才是下一个问题。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>hours = {"TIMIT": 5.4, "LibriSpeech": 960, "Whisper": 680_000}
+plt.bar(hours.keys(), hours.values()); plt.yscale("log")</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">确认问题。在对数刻度上，每向上一格，数值变为？</div>
+    <div class="opts"><button>增加1</button><button>变为10倍</button><button>变成两倍</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>以10为底的对数刻度中，每一格是10倍。这与第0回的分贝是同样的思路。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">第2步</span><span class="badge">输入：30秒 · 80格对数梅尔谱</span><span class="badge">与第1回第7步相连</span>
+  <h2>一张30秒的对数梅尔谱</h2>
+  <p>博士提问：“录音有时3秒，有时3小时。应该以什么形状输入神经网络？”Whisper将声音转换为16kHz，并以<b>每30秒</b>切分。不足时用0补齐。然后生成与第1回相同的对数梅尔谱（25ms窗口，10ms步长，80个梅尔格）。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么要这样做</h4>
+      <p>问题：长度参差不齐时，很难一起打包计算（批处理）。</p>
+      <p>解法：把所有输入都统一成相同大小（80 × 3,000）的一张图。长录音则用 30 秒窗口滑动，多次读取。</p>
+      <p><b>简单说：</b>就像把大小不一的相册照片都放进同样大小的相框里，小照片的周围留白（0）。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">这一张图有多少格？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：除法、乘法</p>
+      <div class="eq">帧数 = 30 秒 / 10ms，&nbsp; 格数 = 梅尔格数 × 帧数</div>
+      <table>
+        <tr><td>3,000</td><td>30 / 0.01 = 3,000 帧。</td></tr>
+        <tr><td>80</td><td>梅尔格数（large-v3 起为 128 格）。</td></tr>
+        <tr><td>1,500</td><td>编码器前的卷积每次跳过一格（步幅 2），把帧数减半。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试算一次</b> 80 × 3,000 = <b>240,000格</b>。3秒录音时只有前300帧是声音，其余2,700帧（90%）是填充的空白。</p>
+        <p>编码器把3,000帧压缩成1,500个读取位置，相当于每帧20ms，所以视觉词元也以20ms为单位。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">短录音大多是空相框呢。计算有点浪费，但形状总是一样。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>就像把会议录音切成 30 秒一张的卡片，逐张记录，卡片边界上说到一半的话在下一张卡片里接着记。</div>
+    <div><b>在声音工作中</b>第 8 次作业检查我们的声音时，要把一句话切得不超过 30 秒，前后静音也不要留太长。过长的静音会导致幻觉（第 8 步）。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>请把哈鲁、西娅、茉雅依次说出名字的两秒多声音做成 Whisper 的样子吧。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>30 秒的图，声音肯定会把它填满！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>按一下“30 秒相框”按钮，看看声音占了多宽。</p></div>
+  </div>
+  <div class="panel">
+    <h4>把三个名字连着说的声音的对数梅尔（80 格）</h4>
+    <canvas id="melCv" width="900" height="260" aria-label="对数梅尔频谱图与 30 秒填充"></canvas>
+    <div class="ctl"><button data-pad="0" class="on">只有声音长度</button><button data-pad="1">放进 30 秒相框</button><button id="melPlay">听</button></div>
+    <div class="out" id="melOut"></div>
+  </div>
+  <p><b>解答。</b>放进 30 秒相框后，声音只是左端一条窄带，其余都是填充的留白。Whisper 连这些留白也会“读”过去。实际的 Whisper 会把对数梅尔值归一化到约 −1~1，这张图里只用颜色表示。</p>
+  <p class="limit">本步骤的局限：图已经放进去了，接下来要告诉神经网络该写什么（转写？翻译？到几秒为止？）。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>import whisper
+audio = whisper.pad_or_trim(whisper.load_audio("haru.wav"))   # 16kHz, 30秒
+mel = whisper.log_mel_spectrogram(audio)                        # (80, 3000)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">确认问题。把 6 秒录音放进 30 秒相框，留白（填充的帧）占多少百分比？</div>
+    <div class="opts"><button>20%</button><button>50%</button><button>80%</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>(30 − 6) / 30 = 0.8，即 80% 是留白。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">第 3 步</span><span class="badge">结构：编码器-解码器 · 特殊词元</span>
+  <h2>用词元告诉模型要做什么</h2>
+  <p>博士问：“转写、翻译、判断语言、标注时间，每件事都要做一个模型吗？”Whisper 用一个模型完成所有这些。<b>编码器</b>读取一张对数梅尔图并保存，<b>解码器</b>再一个一个写出字符词元。要做什么，由开头的几个<b>特殊词元</b>告诉它。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么采用这种结构</h4>
+      <p>问题：第 3 次的 CTC 每一帧输出一个字符，所以字符只能按声音顺序出现。翻译这类改变顺序的任务做不了。</p>
+      <p>解法：解码器同时看“到目前为止写过的词元”和“编码器读过的整段声音”，再选出下一个词元。任务种类也用词元给出，所以同一个模型能按指示做不同的事。</p>
+      <p><b>简单说：</b>就像听完整段录音的速记员，收到一张纸条写着“用韩语，照原话记，不要时间”，然后就照纸条写下去。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">一个一个写，用公式怎么表示？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：条件概率的乘法法则</p>
+      <div class="eq">P(y₁, y₂, …, y<sub>n</sub> | 声音) = Π<sub>i</sub> P(y<sub>i</sub> | y₁…y<sub>i−1</sub>, 声音)</div>
+      <table>
+        <tr><td>y<sub>i</sub></td><td>第 i 个词元（字符块，包括特殊词元）。</td></tr>
+        <tr><td>y₁…y<sub>i−1</sub></td><td>已经写下的词元。用来选择下一个词元。</td></tr>
+        <tr><td>时间词元</td><td>以 20ms 为单位表示时间的词元，如 0.00 秒、0.02 秒……</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试算一下</b>假设“哈鲁”分成两个词元“哈”“鲁”，P(哈 | 声音) = 0.9，P(鲁 | 哈, 声音) = 0.8，则</p>
+        <p>P(哈鲁 | 声音) = 0.9 × 0.8 = <b>0.72</b>。再乘上结束词元 P(结束 | 哈鲁, 声音) = 0.95，得 0.684。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">第 0 次的条件概率连乘，就变成了写句子的过程呢。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>就像对同一位口译员，把请求改写成“只记录”“译成英文”“标注每句出现的时间”等纸条。</div>
+    <div><b>在声音工作中</b>第 8 次的评分会把语言固定为韩语（语言词元），并打开时间词元，检查说话的位置是否与声音的实际位置吻合。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>改变任务，看看解码器写出的词元序列。前面的蓝色词元是指示，绿色是内容，橙色是时间。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>翻译和转写归根结底是同一段声音，所以词元序列也一样吧！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>点“只判断语言”，看看解码器写了几个就停下。</p></div>
+  </div>
+  <div class="panel">
+    <h4>解码器写出的词元序列 — 声音：哈鲁、西娅、茉雅依次说出自己的名字（词元序列为依照 Whisper 格式的示例）</h4>
+    <div class="scroll"><svg id="encSvg" viewBox="0 0 900 165" width="100%" style="min-width:640px" role="img" aria-label="编码器-解码器结构图"></svg></div>
+    <div class="ctl"><button data-task="tr" class="on">转写</button><button data-task="ts">转写 + 时间</button><button data-task="en">译成英文</button><button data-task="lid">只判断语言</button></div>
+    <div class="tok" id="tokRow"></div>
+    <div class="out" id="tokOut"></div>
+  </div>
+  <p><b>解答。</b>同样的声音，只要开头的指示词元变了，后面的词元序列也会不同。“只判断语言”在开头指示之后只选一个语言词元就停止。解码器第一次选出的语言词元的概率，就是语言判别的结果。这张图中的词元序列是依 Whisper 格式手工写的示例，并非实际模型的输出。</p>
+  <p class="limit">本步骤的局限：目前还不知道解码器在看声音的“哪里”来选择下一个词元。连接这一点的就是注意力。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>model = whisper.load_model("small")
+result = model.transcribe("haru.wav", language="ko", task="transcribe", word_timestamps=True)
+print(result["text"])</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">确认问题。想让 Whisper“译成英文”，应该怎么告诉它？</div>
+    <div class="opts"><button>在解码器前放一个特殊词元</button><button>另外使用英文专用模型</button><button>把声音转成英文发音</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>用 &lt;|translate|&gt; 之类的特殊词元给出任务指示。模型只有一个。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">第 4 步</span><span class="badge">方法：注意力（交叉注意力）</span>
+  <h2>注意力——每个字符看声音的哪里</h2>
+  <p>博士问道：“如果解码器下一步该写‘ㄹ’，是否应该把1,500个声音帧一视同仁？”注意力就是把解码器当前的状态（查询）与每个声音帧的摘要（键）进行比较，给<b>相似的帧更大的权重</b>。权重由softmax生成，总和为1。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：解码器一次写一个词元，而与这个词元相关的声音只是其中一部分。</p>
+      <p>前一种方法的局限：第 2 次的 DTW、HMM 把对齐定死为一条路径。一旦错了就无法回头。</p>
+      <p>解法：把对齐用“看哪一帧、看多少”的权重柔和地表示。权重通过学习确定，即使出错也会逐步修正。</p>
+      <p><b>简单说：</b>就像速记员为了写下当前的字，重新仔细听录音中对应的那一段；其他部分则听得模糊。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">“相似”怎样换算成数字？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：向量内积、指数函数</p>
+      <div class="eq">权重<sub>t</sub> = e<sup>s<sub>t</sub></sup> / Σ<sub>u</sub> e<sup>s<sub>u</sub></sup>，&nbsp; s<sub>t</sub> = (查询 · 键<sub>t</sub>) / √d</div>
+      <table>
+        <tr><td>查询 · 键</td><td>两个向量的内积。方向越接近，值越大。</td></tr>
+        <tr><td>√d</td><td>除数，用来防止向量维度 d 越大内积越大。本页面用“清晰度”旋钮来改变它。</td></tr>
+        <tr><td>权重</td><td>每帧在 0~1 之间，总和为 1。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试算一下</b>三帧的得分为 s = (2, 0, −1)，则 e² = 7.389，e⁰ = 1，e⁻¹ = 0.368，和为 8.757。</p>
+        <p>权重 = (<b>0.844</b>, <b>0.114</b>, <b>0.042</b>)。若把所有得分减半（清晰度降低），则会散开为 (0.629, 0.231, 0.140)。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">第 3 次的 softmax 现在用来决定“看哪里”呢。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>写会议纪要时，轮到写“预算”的部分，就只倒回录音去听提到预算的那一段。</div>
+    <div><b>在声音工作中</b>第 7 次的 Tacotron 也是反过来，用注意力决定“每个字符生成哪一段声音帧”。如果这个注意力图是整齐的对角线，说明学习得很好。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>这里不用训练好的 Whisper，而是以每个音素的“平均 MFCC”作为查询，与“哈鲁”的声音帧进行比较。请移动清晰度旋钮试试。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>清晰度当然越大越好！只要看一帧就行了嘛！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>把清晰度调到最高后，确认“ㄹ”那一行是否真的只看ㄹ位置的那一帧，还是看了别处。</p></div>
+  </div>
+  <div class="panel">
+    <h4>注意力权重图 — 横轴：“哈鲁”的声音帧，纵轴：要写的音素，越亮权重越大（若所有帧都同等看待则为深蓝色）</h4>
+    <canvas id="attCv" width="900" height="330" aria-label="按音素的注意力权重热力图"></canvas>
+    <div class="slid"><span>清晰度（代替 1/√d）</span><input type="range" id="attT" min="0.1" max="3" step="0.1" value="1" aria-label="注意力清晰度"><b id="attTo">1.0</b></div>
+    <div class="out" id="attOut"></div>
+  </div>
+  <p><b>풀이.</b> 선명도가 낮으면 무게가 소리 전체로 퍼져 "어디를 보는지" 흐릿합니다. 높이면 줄마다 한 구간에 몰리고, 대체로 ㅎ → 아 → ㄹ → 우 순서의 대각선이 나타납니다. 이 예에서는 네 음소 모두 제자리를 가장 세게 보지만, 길게 이어지는 "아"와 "우"는 닮은 조각이 많아 무게가 여러 조각에 나뉘고 최댓값이 작습니다. 질문(모아 목소리)과 열쇠(하루 목소리)의 목소리가 달라도 자리를 찾는다는 점이 중요합니다. Whisper는 이 비교에 쓰는 질문·열쇠를 직접 배우고, 머리(head) 여러 개가 서로 다른 관점으로 봅니다. 이 그림은 학습 없이 평균 MFCC로 흉내 낸 것입니다.</p>
+  <p class="limit">本步骤的局限：目前还没看“词元”到底是什么，以及韩语是如何被切分的。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>scores = Q @ K.T / np.sqrt(d)        # (词元数, 帧数)
+weights = softmax(scores, axis=1)    # 每行总和为 1
+context = weights @ V                # 每个词元的“所听内容”</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">确认问题。把一行注意力权重（一个词元对应的一行）全部相加，结果是多少？</div>
+    <div class="opts"><button>帧数</button><button>1</button><button>分数之和</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>由 softmax 得到的权重，每一行的和为 1。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">第 5 步</span><span class="badge">方法：字节 BPE 词元</span>
+  <h2>词元——一个韩字要分几块？</h2>
+  <p>博士问：“解码器选出的词元是字符还是词？”Whisper 采用与 GPT-2 相同的<b>字节级 BPE</b>。先把所有字符转为计算机字节（UTF-8），再把经常相邻出现的字节对合并为一个，重复几万次，以此建立词元词表。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：按词建立的词表遇到从未见过的词（人名、新词）就无法处理；按字符则序列会变得很长。</p>
+      <p>解法：从字节开始，任何字符都能表示；经常出现的组合合并为一个词元，序列随之变短。</p>
+      <p>代价：一个韩字在 UTF-8 中占 <b>3 个字节</b>。训练数据中韩语较少时，合并得不够，同样内容所用的词元比英语多。</p>
+      <p><b>简单说：</b>常用的词像设了快捷键，而少用的词则要一个字一个字地敲键盘。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">合并一次，词元能减少多少？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：计数（数对）</p>
+      <div class="eq">合并后的词元数 = 合并前的数量 −（该数对出现的次数）</div>
+      <table>
+        <tr><td>数对</td><td>相邻的两个词元。</td></tr>
+        <tr><td>合并规则</td><td>把出现最频繁的数对登记为一个新词元。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试算一下</b>“哈鲁哈鲁”从 4 个字 × 3 字节 = <b>12 个词元</b>开始。</p>
+        <p>“哈”的 3 个字节出现 2 次，“鲁”的 3 个字节出现 2 次。把字节对合并，让“哈”“鲁”各成一个词元，就得到 4 个词元；若把“哈鲁”合成一个词元，则是 <b>2 个词元</b>。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">要是我的名字经常出现，就会出现专属于我名字的词元吧！</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>短信费按字数收，而一个韩字相当于三个英文字母的价钱。所以模型的使用费也因语言而异。</div>
+    <div><b>在声音工作中</b>第 6、7 次的合成器则相反，以字符作为输入。韩语合成通常把音节拆成字母（初声、中声、终声）或音标再输入。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>用下面的句子亲自学一学字节 BPE。每合并一次，词元数是怎样减少的？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>一开始一个字就是一个词元吧！字节只是计算机里的事嘛！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>合并 0 次时，把词元数和字数比一比。再换成英文句子也比一比。</p></div>
+  </div>
+  <div class="panel">
+    <h4>学习小型字节 BPE</h4>
+    <textarea id="bpeIn" class="txt" rows="3" aria-label="BPE 学习句子">哈鲁 西娅 茉雅 哈鲁说的是哈鲁哈鲁 制造声音 西娅听声音，茉雅制造声音</textarea>
+    <div class="ctl"><button id="bpeStep">合并 1 次</button><button id="bpe10">10 次</button><button id="bpeReset">从头开始</button><button id="bpeEn">改为英文句子</button></div>
+    <canvas id="bpeCv" width="900" height="200" aria-label="合并次数与词元数"></canvas>
+    <div class="tok" id="bpeTok"></div>
+    <div class="out" id="bpeOut"></div>
+  </div>
+  <p><b>解答。</b>合并 0 次时，韩文句子的词元数约为字数的 2.5 倍（韩字 3 字节，空格 1 字节）。最初几次合并主要是把构成一个韩字的三个字节绑在一起，之后才出现“哈鲁”“声音” 之类经常出现的块。英文句子从一开始一个字母就是 1 个字节，所以词元减少得快。Whisper 的多语言词表约有 5 万个词元，韩语的块只占其中一部分。</p>
+  <p class="limit">本步骤的局限：即使词表定好了，如果每次都只选概率最高的一个词元，整句话的结果仍可能出错。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>tok = whisper.tokenizer.get_tokenizer(multilingual=True)
+ids = tok.encode("哈鲁 西娅 茉雅"); print(len(ids), [tok.decode([i]) for i in ids])</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">确认问题。在一次合并都没做的字节 BPE 中，“茉雅”是几个词元？</div>
+    <div class="opts"><button>1</button><button>2</button><button>6</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>两个韩字 × 3 字节 = 6 个词元。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">第 6 步</span><span class="badge">方法：束搜索</span><span class="badge">与第 2 次 Viterbi 比较</span>
+  <h2>贪心 对 束搜索 — 一个字一个字选时产生的错误</h2>
+  <p>博士问：“第一个词元‘阿’概率 0.5、‘哈’概率 0.4，那选‘阿’对吗？”<b>贪心解码</b>每次只选最高的词元，因此会被第一步的选择困住。<b>束搜索</b>同时保留几条（束宽）候选句子，最后选整体概率最高的。Whisper 使用束宽 5。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：句子的概率是词元概率的乘积（第 3 步）。前面稍高的词元，后面可能引出极低概率的词元。</p>
+      <p>前一种方法的局限：第 2 次的 Viterbi 状态数少，可以用表格算出所有路径；但词元有 5 万种，无法枚举所有句子。</p>
+      <p>解法：每一步只保留前几名，是一种折中。束宽越大越不容易漏掉好句子，但计算量也增加。</p>
+      <p><b>简单说：</b>就像导航时不只跟着第一个岔路口看起来近的那条路，而是同时跟随几条有希望的路线。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">请用数字展示贪心会出错的情况。</p></div>
+      <p class="note" style="margin:0">用学校数学来看：概率的乘法、树形图</p>
+      <div class="eq">句子得分 = Π 词元概率 &nbsp;（实际上是对数相加）</div>
+      <table>
+        <tr><td>贪心</td><td>每一步只跟随最大值。</td></tr>
+        <tr><td>束宽 B</td><td>每一步保留句子得分前 B 名。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试算一下</b>第一个词元：阿 0.5，哈 0.4，嘎 0.1。“阿”之后：尔 0.4，鲁 0.35，罗 0.25。“哈”之后：鲁 0.9，罗 0.1。</p>
+        <p>贪心：阿 → 尔 = 0.5 × 0.4 = <b>0.20</b>（“阿尔”）。束宽 2：保留阿（0.5）和哈（0.4） → 哈鲁 = 0.4 × 0.9 = <b>0.36</b>最高，因此选“哈鲁”。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">就因为第一个字差了 0.1，我的名字差点变成“阿尔”了！</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>输入法只看第一个字就硬推一个不相干的词，就是贪心解码。</div>
+    <div><b>在声音工作中</b>转写结果奇怪时，第一步就是改变束宽或温度重新跑一遍。Whisper 失败时也会提高温度再试一次（第 8 步）。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>把束宽改为 1（贪心）、2、3，看看树形图里哪些分支被保留。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>束宽 1 就足够了！每次都选最高的，整体也就是最高的嘛！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>把束宽 1 和 2 的最终句子得分并排写下来。</p></div>
+  </div>
+  <div class="panel">
+    <h4>词元树形图 — 粗线：留在束中的分支，红色边框：最终选择</h4>
+    <div class="scroll"><svg id="beamSvg" viewBox="0 0 900 300" width="100%" style="min-width:640px" role="img" aria-label="束搜索树形图"></svg></div>
+    <div class="ctl"><span>束宽</span><button data-beam="1" class="on">1（贪心）</button><button data-beam="2">2</button><button data-beam="3">3</button></div>
+    <div class="out" id="beamOut"></div>
+  </div>
+  <p><b>解答。</b>束宽为 1 时，停在“阿尔”（0.20）。从束宽 2 起，第一步没有丢掉“哈”，因此下一步“哈鲁”（0.36）就胜过了所有候选。扩大束宽也并非总是更好。句子较长时，束越宽越容易选出短而平淡的句子，因此会用长度对句子得分做修正。</p>
+  <p class="limit">本步骤的局限：要判断选出的句子是不是好句子，必须和正确答案比较。需要一个比较的计算方法。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>result = model.transcribe("haru.wav", language="ko", beam_size=5, best_of=5,
+                          temperature=(0.0, 0.2, 0.4, 0.6, 0.8, 1.0))</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">确认问题。束宽设为 1 时，结果与哪种方法相同？</div>
+    <div class="opts"><button>贪心解码</button><button>Viterbi</button><button>随机选择</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>只保留一个候选，每一步都跟随最大值，与贪心解码相同。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">第 7 步</span><span class="badge">评分：WER · CER</span><span class="badge">与第 3 次第 7 步相连</span>
+  <h2>评分——词错误率与字错误率</h2>
+  <p>博士问：“正确答案是‘哈鲁 西娅 茉雅’，而他写的是‘哈鲁 西娅茉雅’。错了百分之多少？”把第 3 次音素错误率的计算方法（替换、删除、插入）按词计算就是 <b>WER</b>，按字计算就是 <b>CER</b>。韩语的空格容易出错，因此也要一起看 CER。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么要看两种</h4>
+      <p>问题：英语的单词边界清楚，但韩语的空格因人而异，助词也会黏在词上。只差一个空格，就会让两个词整个被算错。</p>
+      <p>解法：用去掉空格的字级错误率（CER）看内容，再用 WER 检查空格。</p>
+      <p><b>简单说：</b>就像听写考试里，把空格写错和字写错分开评分。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">只差一个空格，会影响百分之多少？</p></div>
+      <p class="note" style="margin:0">学校数学的视角：比率</p>
+      <div class="eq">错误率 = (S + D + I) / N</div>
+      <table>
+        <tr><td>S, D, I</td><td>替换、删除、插入的次数（按最少的方式计算）。</td></tr>
+        <tr><td>N</td><td>正确答案的词（或字）数。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试算一下</b>正确答案“哈鲁 西娅 茉雅”（3 个词），听写结果“哈鲁 西娅茉雅”（2 个词）。</p>
+        <p>WER：“西娅”→“西娅茉雅”替换 1，“茉雅”删除 1 → 2 / 3 ≈ <b>66.7%</b>。CER（去掉空格）：“哈鲁西娅茉雅” = “哈鲁西娅茉雅” → <b>0%</b>。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">内容全对，但按 WER 却错了三分之二。韩语应该先看 CER 才对。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>自动会议纪要服务宣传的“准确率 95%”，按词计算还是按字计算，实际质量可能相差很大。</div>
+    <div><b>在声音工作中</b>第 8 次作业中，“Whisper 转写我们声音的 CER”就是声音质量分数之一。越容易让人听懂的声音，CER 越低。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>亲自修改正确答案和听写结果，比较两种错误率。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>错误率不可能超过 100%！因为是百分比嘛！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>在听写结果里加入很多原本没有的词试试。增加的部分也算错误哦。</p></div>
+  </div>
+  <div class="panel">
+    <h4>WER · CER 计算器</h4>
+    <p style="margin:0 0 6px">正确答案： <input id="werRef" class="txt" value="하루 시아 모아" aria-label="正确答案句子"></p>
+    <p style="margin:0 0 6px">听写： <input id="werHyp" class="txt" value="하루 시아모아" aria-label="听写结果"></p>
+    <div class="ctl"><button data-wex="하루 시아모아">只有空格不同</button><button data-wex="하로 시아 모아">一个字写错</button><button data-wex="하루 시아 모아 시청해 주셔서 감사합니다 감사합니다">添加了多余的词</button></div>
+    <div class="out" id="werOut"></div>
+  </div>
+  <p><b>解答。</b>只有空格不同时 CER 为 0%，而 WER 大幅上升。添加多余的词会让插入次数超过正确答案的词数，因此 WER 可能超过 100%。错误率是“相对正确答案需要修改多少次”，所以没有上限。最后一个例子中的“感谢您的收看”，据报告是 Whisper 在静音片段中真的会写出的句子类型，推测是因为它学过很多视频字幕结尾的问候语。</p>
+  <p class="limit">本步骤的局限：错误率只能在有正确答案时计算。在没有正确答案的实际情况下，需要另外判断“这个结果可信吗”。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>import jiwer
+print(jiwer.wer("哈鲁 西娅 茉雅", "哈鲁 西娅茉雅"))            # 0.667
+print(jiwer.cer("哈鲁西娅茉雅", "哈鲁西娅茉雅"))              # 0.0</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">确认问题。正确答案有 2 个词，听写结果有 5 个词（正确答案的 2 个 + 多余的 3 个），则 WER 是多少？</div>
+    <div class="opts"><button>60%</button><button>150%</button><button>不可能超过 100%</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>插入 3 次 / 正确答案 2 个词 = 150%。错误率可以超过 100%。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">第 8 步</span><span class="badge">检查：压缩率 · 平均对数概率 · 静音概率</span>
+  <h2>过滤幻觉的规则</h2>
+  <p>博士问：“没有正确答案时，怎么知道听写结果有问题？”Whisper 的转写代码会用三个数字检查结果：①文本是否在重复同样的话（<b>gzip 压缩率</b>是否大于 2.4）；②词元的<b>平均对数概率</b>是否低于 −1；③是静音的概率是否高于 0.6。发现问题时，就提高温度重新生成，或把该段当作静音处理。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么要用这个规则</h4>
+      <p>问题：解码器总会写点什么。即使没有声音或听不清时，它也会编造训练过的看似合理的句子，或陷入重复同一句话的循环。</p>
+      <p>解法：利用重复文本压缩效果好的特点。重复的话压缩后非常小。没有把握的输出，平均对数概率会很低。</p>
+      <p><b>简单来说：</b>如果听写出来的文字是“谢谢大家 谢谢大家 谢谢大家……”，即使不听录音也能判断它不对劲。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">压缩率怎么计算？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：比例、对数的平均</p>
+      <div class="eq">压缩率 = 文本的字节数 / 压缩后的字节数，&nbsp; 平均对数概率 = (Σ ln p<sub>i</sub>) / n</div>
+      <table>
+        <tr><td>2.4</td><td>Whisper 使用的压缩率标准。超过则怀疑重复。</td></tr>
+        <tr><td>−1</td><td>平均对数概率标准。即词元概率的几何平均低于 e<sup>−1</sup> ≈ 0.37。</td></tr>
+        <tr><td>0.6</td><td>静音概率标准。只有平均对数概率也低于 −1 时，才作为静音处理。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试算一下</b>一段 120 字节的文本压缩到 30 字节，则 120 / 30 = <b>4.0</b> &gt; 2.4 → 重新尝试。</p>
+        <p>词元概率分别为 0.5、0.4、0.2，则 (ln 0.5 + ln 0.4 + ln 0.2) / 3 = (−0.693 − 0.916 − 1.609) / 3 ≈ <b>−1.07</b> &lt; −1 → 没有把握。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">用压缩来发现重复，第 1 次的无损压缩在这里派上用场了呢。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>新员工的报告如果一直重复同样的句子或满篇“大概”，还没读内容就会让他重写一遍。</div>
+    <div><b>在声音工作中</b>第 8 次评分时，要把这三个数字与 CER 一起记录。如果因为我们的声音“不够清楚”而使平均对数概率偏低，这也是质量信号。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>更改转写文本，移动平均对数概率与静音概率的旋钮，看看 Whisper 的判定如何变化。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>压缩率只要低，就可以完全相信！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>如果在静音片段里写出了一句没有重复、看似合理的话，压缩率能发现吗？</p></div>
+  </div>
+  <div class="panel">
+    <h4>Whisper式结果检查器</h4>
+    <p style="margin:0 0 6px">听写文字： <textarea id="halTxt" class="txt" rows="2" aria-label="听写文字">Haru、Sia 和 Moa 在研究室里制作了声音。</textarea></p>
+    <div class="ctl"><button data-hal="하루와 시아와 모아가 연구실에서 소리를 만들었습니다.">普通句子</button><button data-hal="감사합니다 감사합니다 감사합니다 감사합니다 감사합니다 감사합니다 감사합니다 감사합니다">重复</button><button data-hal="시청해 주셔서 감사합니다.">看起来很像的一句话</button></div>
+    <div class="slid">
+      <span>平均对数概率</span><input type="range" id="halLp" min="-3" max="0" step="0.05" value="-0.3" aria-label="平均对数概率"><b id="halLpo">−0.30</b>
+      <span>静音概率</span><input type="range" id="halNs" min="0" max="1" step="0.05" value="0.1" aria-label="静音概率"><b id="halNso">0.10</b>
+    </div>
+    <canvas id="halCv" width="900" height="150" aria-label="三个检查值与基准线"></canvas>
+    <div class="out" id="halOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI 判断角 — 听到“听写结果很干净，可以相信”时</h4>
+    <p style="margin:0">“感谢观看。”这一句压缩率低，模型若写得很有把握，平均对数概率也高。三条规则全部通过。所以通过规则只说明“没有重复或缺乏把握”，并不代表“正确”。需要追问：“那个时间点真的有人声吗？”（用第1回的 VAD 确认）、“视觉标记与声音位置对得上吗？”、“用其他设置重跑同一段，还会得到同样的文字吗？”</p>
+  </div>
+  <p><b>解析。</b>重复文字的压缩率远超 2.4，会立刻被拦下。把平均对数概率压到 −1 以下，就转为“提高温度后重试”。静音概率高于 0.6 且平均对数概率低于 −1，该段直接留空。静音概率高但模型很有把握（平均对数概率高于 −1）时，保留文字。因此仅靠这条规则抓不住“看起来很像的一句话”幻觉，第8回会配合 VAD 检查。</p>
+  <p class="limit">本步骤的局限：此检查只看 Whisper 输出的外观。我们的声音“听起来像不像人”、“是否像某人的声音”，将在第8回用其他方法检查。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>import zlib
+text = "감사합니다 " * 8
+ratio = len(text.encode()) / len(zlib.compress(text.encode()))
+needs_retry = ratio > 2.4 or avg_logprob < -1.0
+is_silence = no_speech_prob > 0.6 and avg_logprob < -1.0</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">确认问题：压缩率 1.3、平均对数概率 −0.2、静音概率 0.9 的结果是？</div>
+    <div class="opts"><button>按静音处理</button><button>重新尝试</button><button>保留文字</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>只有静音概率 &gt; 0.6 且平均对数概率 &lt; −1 时才按静音处理。这里模型写得很有把握，所以保留文字。因此需要另外用 VAD 确认。</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>今日的声音 — Whisper 评分员准备</h2>
+  <p>第8回会让 Whisper 转写 Haru·Sia·Moa 的完成版声音，并用今天学的数字评分。今天先定好评分表，再用不需要 Whisper 的<b>预先检查</b>（人声片段、前后静音长度、最大音量、削波）来检查第2回的三个名字声音。</p>
+  <div class="scroll"><table class="t">
+    <tr><th>评分项目</th><th>工具</th><th>通过标准（暂定）</th><th>理由</th></tr>
+    <tr><td>容易听懂</td><td>Whisper CER</td><td>每句 10% 以下</td><td>人能否听懂声音的代理指标</td></tr>
+    <tr><td>重复·缺乏把握</td><td>压缩率 · 平均对数概率</td><td>2.4 以下 · −1 以上</td><td>与第8回 Whisper 标准相同</td></tr>
+    <tr><td>静音幻觉</td><td>VAD + 视觉标记</td><td>无人声片段不得有文字</td><td>第8回 AI 判断角</td></tr>
+    <tr><td>输入形状</td><td>预先检查</td><td>前后静音 0.5 秒以下，削波 0</td><td>长静音是幻觉的原因（第2步）</td></tr>
+  </table></div>
+  <div class="panel">
+    <h4>预先检查 — 第2回三个名字声音 9 个</h4>
+    <div class="ctl"><button id="preRun">运行预先检查</button></div>
+    <div class="out" id="preOut">点击按钮后，将读取 audio/ep02 的 9 个声音进行检查。</div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p><b>Haru</b>如果 Whisper 把我的声音听成“Haru”，就合格啦！</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="莉亚"><p><b>Sia</b>评分员太强，意味着我们的声音稍微模糊也能听懂。也可能是个太宽容的评分员哦。</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="茉雅"><p><b>Moa</b>那除了 CER 还得做别的检查吧。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>没错。第8回还会用第3回的声音分类器和第2回的 F0 箱线图。Whisper 的代码和模型权重以 MIT 许可公开，用作评分员没有问题。</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>在 ahnboat.xyz 继续阅读</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>今天的步骤</th><th>接着读的解说</th><th>还能看什么</th></tr>
+    <tr><td>第3·4步</td><td><a href="https://adminmrobo.github.io/inference_engineering_study/week_02_article_01/">第2章论文 · Transformer</a></td><td>注意力与编码器-解码器的原始论文</td></tr>
+    <tr><td>第3·4步</td><td><a href="https://adminmrobo.github.io/neural_network_atlas/">神经网络结构图鉴</a></td><td>Transformer 与其他神经网络有何不同</td></tr>
+    <tr><td>第 5 步</td><td><a href="https://adminmrobo.github.io/LLM_summary_note/">一天读完的自然语言分析摘要笔记</a></td><td>词元与语言模型</td></tr>
+    <tr><td>第7·8步</td><td><a href="https://adminmrobo.github.io/LLM_evaluation/">AI 分数衡量了什么？</a></td><td>相信一个分数之前需要问什么</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>总结——通往下一回的桥梁</h2>
+  <div class="box soft">
+    <p style="margin-top:0">今天的问题是 <b>“能听懂任何声音的机器是怎么做出来的？”</b></p>
+    <ol>
+      <li>数量与多样性：松散字幕 68 万小时（第1步）</li>
+      <li>读懂：30 秒 log-Mel 一张图、编码器-解码器、指令词元、注意力（第2~4步）</li>
+      <li>书写：字节 BPE 词元、束搜索（第5·6步）</li>
+      <li>相信：WER·CER、压缩率·对数概率·静音概率，以及仍然存在的幻觉（第7·8步）</li>
+    </ol>
+    <p style="margin-bottom:0">第一幕（听懂）到此结束。从第5回开始，箭头反过来，<b>制造声音</b>。第一种材料出人意料地是噪声。前3回还是“必须去掉”的噪声，如今成了声音中的呼吸声、“ㅅ”的风声，以及第8回扩散模型的起点。</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p><b>Haru</b>Whisper 连我的名字、英文翻译和时间都用一个模型完成！</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="算盘宝"><p><b>算盘宝</b>一句干净的话也可能是编出来的……我太相信干净了。</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="果蝇"><p><b>果蝇研究员</b>听写旁边总要加上“那个时候真的有声音吗”。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="博士"><p><b>博士</b>如果注意力看不懂，记住“用 softmax 得到的权重求平均”这一句就够了。第7回的合成器也用同样的零件。</p></div>
+  </div>
+  <p><a href="../../index.html">← 返回系列目录</a> · <a href="../03_learning_to_listen/index.html">← 第3回</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/04_whisper.ipynb">第4回实验笔记本</a> · <a href="../05_noise/index.html">第5回 →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__04_whisper__index", "nodes": [{"id": "lab:term/token", "type": "Term", "label": {"ko": "토큰", "en": "token"}, "page": "episodes__04_whisper__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "분석의 최소 단위로 나눈 조각. 단어·형태소·글자·부분 단어 등."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__04_whisper__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "zh": "平均"}, "page": "episodes__04_whisper__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/attention", "type": "Concept", "label": {"ko": "어텐션", "en": "attention", "zh": "注意力"}, "page": "episodes__04_whisper__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "llm", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "질의와 키의 맞음 정도로 가중치를 정해 값들을 가중 평균하는 계산.", "zh": "根据查询与键的吻合程度确定权重，并对值进行加权平均的计算。"}}, {"id": "lab:concept/genai-strategy-01-how-genai-works/9", "type": "Concept", "label": {"ko": "환각", "en": "Hallucination"}, "page": "episodes__04_whisper__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["llm", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그럴듯하지만 사실이 아닌 생성"}}, {"id": "lab:method/encoder", "type": "Method", "label": {"ko": "인코더", "en": "Encoder"}, "page": "episodes__04_whisper__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "art", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "입력 64칸을 병목 값으로 줄이는 쪽. 이 편은 64-128-32-k 구조다."}}, {"id": "lab:concept/log-scale", "type": "Concept", "label": {"ko": "로그 눈금", "en": "Logarithmic scale", "zh": "对数刻度"}, "page": "episodes__04_whisper__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "10배마다 같은 간격인 축. 같은 비율의 변화가 직선으로 보인다."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "zh": "噪声"}, "page": "episodes__04_whisper__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__04_whisper__index", "anchor": "#halOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/softmax", "type": "Concept", "label": {"ko": "소프트맥스", "en": "Softmax", "zh": "softmax"}, "page": "episodes__04_whisper__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "점수 여러 개를 합이 1인 확률로"}}, {"id": "lab:term/temperature", "type": "Term", "label": {"ko": "온도", "en": "Temperature"}, "page": "episodes__04_whisper__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "biz", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "점수를 나누어 고르기를 날카롭게 또는 고르게 하는 챗봇 설정값."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "episodes__04_whisper__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:concept/connected", "type": "Concept", "label": {"ko": "연결", "en": "connected space"}, "page": "episodes__04_whisper__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간."}}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/attention-mechanism", "type": "Topic", "label": {"ko": "어텐션 메커니즘", "en": "Attention mechanism"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/hallucination", "type": "Topic", "label": {"ko": "환각", "en": "Hallucination"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["llm"], "match": []}, {"id": "lab:topic/autoencoder", "type": "Topic", "label": {"ko": "오토인코더", "en": "Autoencoder"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/chart-selection", "type": "Topic", "label": {"ko": "차트 고르기", "en": "Choosing charts"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/activation-function", "type": "Topic", "label": {"ko": "활성화 함수", "en": "Activation function"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/autoregressive-generation", "type": "Topic", "label": {"ko": "자기회귀 생성", "en": "Autoregressive generation", "zh": "自回归生成"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:term/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/attention", "p": "lab:broader", "o": "lab:topic/attention-mechanism", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/genai-strategy-01-how-genai-works/9", "p": "lab:broader", "o": "lab:topic/hallucination", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:method/encoder", "p": "lab:broader", "o": "lab:topic/autoencoder", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/log-scale", "p": "lab:broader", "o": "lab:topic/chart-selection", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#halOut", "confidence": "medium"}, {"s": "lab:concept/softmax", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#map", "confidence": "medium"}, {"s": "lab:term/temperature", "p": "lab:broader", "o": "lab:topic/autoregressive-generation", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/connected", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/softmax", "p": "lab:partOf", "o": "lab:topic/attention-mechanism", "anchor": "#map", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"4회차 · 어떤 소리도 알아듣는 기계 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:term/token"},{"@id":"lab:concept/token"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/attention"},{"@id":"lab:concept/genai-strategy-01-how-genai-works/9"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:term/token","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"토큰","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"분석의 최소 단위로 나눈 조각. 단어·형태소·글자·부분 단어 등.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/attention","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"어텐션","@language":"ko"},{"@value":"attention","@language":"en"}],"skos:definition":[{"@value":"질의와 키의 맞음 정도로 가중치를 정해 값들을 가중 평균하는 계산.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/attention-mechanism"}],"skos:broader":[{"@id":"lab:topic/attention-mechanism"}]},{"@id":"lab:concept/genai-strategy-01-how-genai-works/9","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"환각","@language":"ko"},{"@value":"Hallucination","@language":"en"}],"skos:definition":[{"@value":"그럴듯하지만 사실이 아닌 생성","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/hallucination"}],"skos:broader":[{"@id":"lab:topic/hallucination"}]},{"@id":"lab:method/encoder","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"인코더","@language":"ko"},{"@value":"Encoder","@language":"en"}],"skos:definition":[{"@value":"입력 64칸을 병목 값으로 줄이는 쪽. 이 편은 64-128-32-k 구조다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/autoencoder"}],"skos:broader":[{"@id":"lab:topic/autoencoder"}]},{"@id":"lab:concept/log-scale","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"로그 눈금","@language":"ko"},{"@value":"Logarithmic scale","@language":"en"}],"skos:definition":[{"@value":"10배마다 같은 간격인 축. 같은 비율의 변화가 직선으로 보인다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/chart-selection"}],"skos:broader":[{"@id":"lab:topic/chart-selection"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#halOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/softmax","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"소프트맥스","@language":"ko"},{"@value":"Softmax","@language":"en"}],"skos:definition":[{"@value":"점수 여러 개를 합이 1인 확률로","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}],"lab:partOf":[{"@id":"lab:topic/attention-mechanism"}]},{"@id":"lab:term/temperature","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"온도","@language":"ko"},{"@value":"Temperature","@language":"en"}],"skos:definition":[{"@value":"점수를 나누어 고르기를 날카롭게 또는 고르게 하는 챗봇 설정값.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/autoregressive-generation"}],"skos:broader":[{"@id":"lab:topic/autoregressive-generation"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}]},{"@id":"lab:concept/connected","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연결","@language":"ko"},{"@value":"connected space","@language":"en"}],"skos:definition":[{"@value":"서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/attention-mechanism","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"어텐션 메커니즘","@language":"ko"},{"@value":"Attention mechanism","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/hallucination","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"환각","@language":"ko"},{"@value":"Hallucination","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/autoencoder","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"오토인코더","@language":"ko"},{"@value":"Autoencoder","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/chart-selection","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"차트 고르기","@language":"ko"},{"@value":"Choosing charts","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/activation-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"활성화 함수","@language":"ko"},{"@value":"Activation function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/autoregressive-generation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"자기회귀 생성","@language":"ko"},{"@value":"Autoregressive generation","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第4回 · 能听懂任何声音的机器 — 听声音的机器，制造声音的机器", "number": "05", "series": "听声音的机器，做声音的机器 —— 语音 × 人工智能", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:term/token", "lab:concept/token", "lab:concept/mean", "lab:concept/attention", "lab:concept/genai-strategy-01-how-genai-works/9"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/04_whisper/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 4회차 · 어떤 소리도 알아듣는 기계 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "4회차 · 어떤 소리도 알아듣는 기계 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 4회차 · 어떤 소리도 알아듣는 기계 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["zh"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>文 · 安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a>） · M-Robo 公司 CEO</p>
+  <p>本页的声音全部由代码生成（<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>，CC0）。本页不运行 Whisper 模型；第3步的词元行和第6步的概率只是示意。运行真实 Whisper（MIT 许可）的代码在实验笔记本中。</p>
+  <p>参考文献：Radford, A., Kim, J. W., Xu, T., Brockman, G., McLeavey, C. &amp; Sutskever, I. (2022). Robust Speech Recognition via Large-Scale Weak Supervision. arXiv:2212.04356. · Sennrich, R., Haddow, B. &amp; Birch, A. (2016). Neural Machine Translation of Rare Words with Subword Units. <i>ACL</i>. · Panayotov, V. 等 (2015). LibriSpeech. <i>ICASSP</i>.</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="../../assets/js/voice-ml.js"></script>
+<script src="ep04.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

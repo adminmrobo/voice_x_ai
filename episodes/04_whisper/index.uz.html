@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4-dars · Har qanday tovushni tushunadigan mashina — tovushni eshitadigan mashina, tovush yasaydigan mashina</title>
+<meta name="description" content="Whisper (2022) 680 000 soatlik bo'sh izohli yozuv bilan o'rgangan usul. 30 soniyalik log-mel, kodlovchi-dekoder va attention, bayt BPE tokenlari, nur qidiruvi, so'z va harf xato darajasi, ilusiyani filtrlovchi qoidalarni sahifada o'zingiz harakatlantirib ko'rasiz.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="4-dars · Har qanday tovushni tushunadigan mashina">
+<meta property="og:description" content="Whisper tuzilishi va baholash usulini kichik tajribalar bilan tekshirib, 8-darsdagi ovoz tekshiruvi uchun baholovchi tayyorlaysiz.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep04.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.tok{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.tok span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:3px 8px;border-radius:6px;background:var(--soft);border:1px solid var(--line)}
+.tok span.sp{background:#e7f5ff;border-color:#a5d8ff;color:#1864ab}
+.tok span.ts{background:#fff4e6;border-color:#ffd8a8;color:#d9480f}
+.tok span.tx{background:#e6fcf5;border-color:#96f2d7;color:#087f5b}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+input.txt,textarea.txt{font-size:15px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:100%;max-width:520px;font-family:inherit}
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:560px}
+.ops span{display:inline-block;padding:2px 6px;margin:2px;border-radius:5px;font-size:15px}
+.ops .eq{background:#e6fcf5}.ops .S{background:#fff3bf}.ops .D{background:#ffe3e3;text-decoration:line-through}.ops .I{background:#e7f5ff}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="4-dars · Har qanday tovushni tushunadigan mashina — tovushni eshitadigan mashina, tovush yasaydigan mashina">
+<meta name="dc.title" content="4-dars · Har qanday tovushni tushunadigan mashina — tovushni eshitadigan mashina, tovush yasaydigan mashina">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Ovozni eshituvchi mashina, ovoz yaratuvchi mashina — nutq × sun'iy intellekt">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Tovushni eshitadigan mashina, tovush yasaydigan mashina</a> · 4-dars · <a href="../03_learning_to_listen/index.html">← 3-dars</a></div>
+  <h1>Har qanday tovushni tushunadigan mashina</h1>
+  <p class="sub">3-darsdagi neyron tarmoq o'rganmagan shovqin oldida yiqildi. Whisper bu zaiflikni "juda ko'p va xilma-xil tovush" bilan yengdi. Uning tuzilishi va baholash usulini kichik tajribalar bilan bir-bir tekshiramiz.</p>
+  <p class="by">Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · M-Robo kompaniyasi rahbari · v0.1 (2026-12-19) · Asosiy maqola: Radford va boshq. (2022) Whisper</p>
+  <img class="hero-img" src="../../assets/img/cover_ep04.webp" width="1600" height="900" alt="Katta quloqli mashina va tovush lentalari javoni, lentalarni tashuvchi X1, X2, X3">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>Birinchi marta kirganlar uchun — bu sahifa 3 qatorda</h3>
+    <ol class="three">
+      <li><b>Nima:</b> OpenAI ochiq qilgan nutqni tanish modeli Whisper qanday o'rganganini (680 000 soat), tovushni qanday o'qishini (30 soniyalik log-mel, attention) va harflarni qanday yozishini (tokenlar, nur qidiruvi) ko'ramiz.</li>
+      <li><b>Nega muhim:</b> Whisper alohida sozlamasdan ko'p tillar, shovqin va nutq uslublarida yaxshi ishlagan birinchi ochiq model bo'ldi. Bu seriyaning 8-darsida biz ovozimiz "tushunarli"ligini tekshiradigan baholovchi sifatida ishlatamiz.</li>
+      <li><b>Amalda:</b> juda kuchli, lekin jimlik yoki musiqa qismida matnda yo'q gaplarni yozib qo'yadigan <b>ilusiya</b> bor. Natijalarni filtrlash qoidasini ham o'rganamiz.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">Kod va formulalarni bilish shart emas. Whisper o'zi bu sahifada ishlamaydi (model yuzlab MB dan 3 GB gacha). Buning o'rniga Whisper ishlatadigan har bir qismni kichik qilib harakatlantirib ko'rasiz, haqiqiy Whisper kodi amaliy daftarda.</p>
+    <details><summary>Bu sahifadagi ingliz qisqartmalari izohi</summary>
+      <p style="margin:0">ASR (avtomatik nutq tanish) · BPE (bayt juftlarini birlashtirish — tez-tez birga keladigan bo'laklar bitta token bo'ladi) · WER (so'z xato darajasi) · CER (harf xato darajasi) · VAD (nutq oralig'ini topish) · Transformer (attentiondan tashkil topgan neyron tarmoq) · log-mel (log-mel spektrogramma)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Tinglash va nutq bo'yicha bo'lish <span class="badge">tinglash darslari</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Eshitish — tovushni tinglab tushunish</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Katta model (Whisper) 30 soniyalik log-mel ni o'qib yozadi. So'z xato darajasi (WER) bilan baholanadi.</p></div></div>
+    <div class="side speak"><h4>Nutq — tovushni yaratib gapirish</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> hosil qilingan ovozni yozuvga aylantirib tekshiramiz. Mashina tushunishi kerak, shunda odamga ham tushunarli boʻladi.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> Yozuv bali ovoz aytish balliga teng bo'ladi.</p></div>
+</section>
+
+<section id="why">
+  <h2>Nega Whisper'ni ko'ramiz</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b> 3-darsning 7-bosqichida bizning tanuvchimiz 10 dB shovqinda 27 tadan 0 tasini topgan edi. Sababi: shovqinni hech o'rganmagan edi.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_smile.webp" alt="Moa"><p><b>Moa</b> Unda dunyodagi barcha tovushlarni eshittirsak bo'ladi-ku?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> Whisper aynan shuni qildi. Muammo "barcha tovush" uchun to'g'ri matnni kim belgilashi edi, va Whisper internetda mavjud subtitrlardan foydalandi. Ko'p subtitrlar biroz noto'g'ri, lekin hajmi bu kamchiliklarni qoplagan.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>Katta rasm — bugun ketma-ketlikni yigʻamiz</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① Ma'lumot hajmi va xilma-xilligi → ② 30 soniyalik log-mel bitta tasvir sifatida o'qish → ③ Kodlovchi-dekoder va maxsus tokenlar (vazifani harf bilan aytish) → ④ Attention: har harf tovushning qaysi joyiga qaraydi → ⑤ Tokenlar: koreys tilida bir harf necha bo'lak? → ⑥ Nur qidiruvi: har harfni tanlashda yuzaga keladigan xatolar → ⑦ Baholash: so'z va harf xato darajasi → ⑧ Ilusiyani filtrlash qoidasi</p>
+    <p style="margin-bottom:0">1-darsdagi <b>log-mel</b>, 2-darsdagi <b>Viterbi (ko'p yo'l ichida eng ehtimolli yo'l)</b> va 3-darsdagi <b>softmax, tahrir masofasi</b> shu yerda qayta chiqadi. Yangi qismlar faqat attention va tokenlar.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Bosqichlar mundarijasi">
+    <b>Bugungi bosqichlar</b>
+    <ol>
+      <li><a href="#s1">680 000 soat — hajm to'g'ri matndagi kamchilikni qoplaydi</a></li>
+      <li><a href="#s2">30 soniyalik log-mel bitta tasvir</a></li>
+      <li><a href="#s3">Vazifani tokenlar bilan aytish</a></li>
+      <li><a href="#s4">Attention — har harf tovushning qaysi joyiga qaraydi</a></li>
+      <li><a href="#s5">Tokenlar — koreys tilida bir harf necha bo'lak?</a></li>
+      <li><a href="#s6">Ochko'z va nur qidiruvi</a></li>
+      <li><a href="#s7">Baholash — so'z va harf xato darajasi</a></li>
+      <li><a href="#s8">Ilusiyani filtrlash qoidasi</a></li>
+    </ol>
+    <a href="#voice">→ Bugungi ovoz</a> · <a href="#links">→ ahnboat.xyz da ko‘proq o‘qish</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">1-bosqich</span><span class="badge">Usul: kuchsiz nazorat (weak supervision)</span>
+  <h2>680 000 soat — hajm to'g'ri matndagi kamchilikni qoplaydi</h2>
+  <p>Doktor so'raydi: "Ehtiyotkorlik bilan yozilgan 1000 soat yoki internet subtitrlaridan yig'ilgan 680 000 soat. Qaysi biri bilan o'rgangan tanuvchi noma'lum tovushda kuchli bo'ladi?" Whisper maqolasi ikkinchisini tanladi va bu ma'lumotda o'rgangan model boshqa ma'lumotlar to'plamida qo'shimcha sozlamasiz ham yaxshi ishlashini ko'rsatdi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: odam ehtiyotkorlik bilan yozgan ovoz ma'lumoti qimmat, minglab soatdan oshmaydi va toza o'qishga moyil.</p>
+      <p>Oldingi usulning chegarasi: 3-darsda ko'rganimizdek, tor ma'lumotda o'rgangan model shu doiradan tashqarida yiqiladi.</p>
+      <p>Yechim: biroz noto'g'ri yoki bo'sh subtitrlar (kuchsiz to'g'ri javob) bo'lsa ham juda ko'p yig'iladi. Mashina yasagan subtitrlar kabi zararli qismlar qoidalar bilan filtrlanadi.</p>
+      <p><b>Oddiy qilib aytganda:</b> darslikni mukammal yod olgan odam bilan minglab soat turli efirni subtitr bilan ko'rgan odam — notanish nutqni ikkinchisi yaxshiroq tushunadi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">680 000 soat qanchalik uzun?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bo'yicha: birlik o'tkazish, logarifm shkalasi</p>
+      <div class="eq">yil = soat / (24 × 365)</div>
+      <table>
+        <tr><td>680 000 soat</td><td>Whisper o'qitish ma'lumotining butun hajmi.</td></tr>
+        <tr><td>117 000 soat</td><td>Ulardan ingliz tilidan boshqa 96 ta tilda yozuv.</td></tr>
+        <tr><td>125 000 soat</td><td>Boshqa tillar ovozini ingliz harflariga o'girish (tarjima).</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlar bilan bir marta hisoblab ko'ring</b> 24 × 365 = 8 760 soat bir yil. 680 000 / 8 760 ≈ <b>77.6 yil</b>.</p>
+        <p>Uzluksiz tinglasangiz ham 77 yildan oshadi. Eski ingliz o'qish ma'lumoti (LibriSpeech, 960 soat)dan taxminan <b>708 marta</b> ko'p (680 000 / 960 ≈ 708).</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Odam umri davomida ham tugatolmaydigan hajm ekan. Grafikda boshqa ma'lumotlar ko'rinmay qoladi.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> imloni tekshiruvchi dasturni lug'at o'rniga internetdagi milliardlab qator matn bilan o'qitishga o'xshaydi. Noto'g'ri matn ham bor, lekin hajm ko'p bo'lsa to'g'ri tomon g'alaba qiladi.</div>
+    <div><b>Ovoz ishida</b> xuddi shu g'oya 7- va 8-darslardagi generativ modellarda ham ishlatiladi. Lekin biz mualliflik huquqi tufayli boshqalarning yozuvlarini ishlatmaymiz, "hajm"ni kod bilan yaratilgan va ochiq (CC0) ma'lumot bilan to'ldiramiz.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> Uchta ma'lumotning hajmini ustun grafigida chizaylik. Oddiy va logarifm shkalasini almashtirib ko'ring.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Oddiy shkala halol-ku! Logarifm shkalasi aldov!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> Oddiy shkalada kichik ustun ko'rinadimi? Ikkalasini ko'rib, nimani solishtirmoqchi ekaningizga qarab qaysi shkala to'g'ri ekanini tanlang.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Nutqni tanish o'qitish ma'lumoti hajmi (soat)</h4>
+    <canvas id="scaleCv" width="900" height="300" aria-label="Ma'lumotlar to'plami hajmi ustun grafigi"></canvas>
+    <div class="ctl"><button data-scale="lin" class="on">Oddiy shkala</button><button data-scale="log">Logarifm shkalasi</button></div>
+    <div class="out" id="scaleOut"></div>
+  </div>
+  <p><b>Izoh.</b> Oddiy shkalada faqat Whisper ustuni ko'rinadi, qolganlari pastda qoladi. "Necha marta katta" (nisbat) solishtirilsa, logarifm shkalasi to'g'riroq. Bir bo'lim 10 marta farqni bildiradi, shuning uchun TIMIT (taxminan 5 soat)dan Whisper gacha besh bo'limdan ko'p, ya'ni 100 000 martadan ortiq farq ko'rinadi. Shuni eslab qoling: bu 680 000 soatda koreys tili faqat bir qismi. Tillar bo'yicha ma'lumot hajmi har xil, shuning uchun aniqlik ham har xil.</p>
+  <p class="limit">Bu bosqichning chegarasi: ma'lumot ko'p bo'lsa ham, tovushni o'qish usuli bir xil bo'lsa foyda kam. 680 000 soatni qanday shaklda berish — keyingi savol.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>hours = {"TIMIT": 5.4, "LibriSpeech": 960, "Whisper": 680_000}
+plt.bar(hours.keys(), hours.values()); plt.yscale("log")</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Tekshiruv savoli. Logarifm shkalasida bir bo'lim yuqoriga chiqsa qiymat qanday o'zgaradi?</div>
+    <div class="opts"><button>1 ga ortadi</button><button>10 marta ortadi</button><button>Ikki baravar boʻladi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Asosi 10 bo'lgan logarifm shkalasida bir bo'lim 10 marta. 0-darsdagi desibel bilan bir xil g'oya.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">2-bosqich</span><span class="badge">Kirish: 30 soniya · 80 katakli log-mel</span><span class="badge">1-darsning 7-bosqichi bilan bog'liq</span>
+  <h2>30 soniyalik log-mel bitta tasvir</h2>
+  <p>Doktor so'raydi: "Yozuv uzunligi ba'zan 3 soniya, ba'zan 3 soat. Neyron tarmoqqa qanday shaklda beramiz?" Whisper tovushni 16 kHz ga o'tkazib, <b>30 soniyadan</b> bo'lib oladi. Qisqa bo'lsa oxirini 0 bilan to'ldiradi. Keyin 1-darsdagi kabi log-mel yasaydi (25 ms oyna, 10 ms siljish, 80 mel katak).</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bunday qilamiz</h4>
+      <p>Muammo: uzunliklari turlicha bo‘lsa, hammasini birga hisoblash (paketli ishlov) qiyin.</p>
+      <p>Yechim: barcha kirishlarni bir xil o‘lchamli (80 × 3,000) bitta rasmga keltiramiz. Uzun yozuvlar 30 soniyalik oynani siljitib, bir necha marta o‘qiladi.</p>
+      <p><b>Oddiy qilib aytganda:</b> turli o‘lchamdagi suratlardan iborat albomni bir xil o‘lchamli ramkalarga joylashtirishga o‘xshaydi. Kichik suratning atrofi bo‘sh (0) qoldiriladi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Bitta rasmda nechta katak bor?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: bo‘lish, ko‘paytirish</p>
+      <div class="eq">Bo‘lak soni = 30 soniya / 10 ms, &nbsp; katak soni = mel katagi × bo‘lak soni</div>
+      <table>
+        <tr><td>3,000</td><td>30 / 0,01 = 3 000 ta bo‘lak.</td></tr>
+        <tr><td>80</td><td>Mel katagi soni (large-v3 dan boshlab 128 ta).</td></tr>
+        <tr><td>1,500</td><td>Kodlovchi oldidagi konvolyutsiya har bir katakni bir oralatib o‘tadi (qadam 2) va bo‘laklar sonini ikki baravar kamaytiradi.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta hisoblab ko‘ring</b> 80 × 3 000 = <b>240 000 katak</b>. 3 soniyalik yozuvda faqat oldingi 300 bo‘lak ovoz, qolgan 2 700 bo‘lak (90%) to‘ldirilgan bo‘sh joy.</p>
+        <p>Kodlovchi 3 000 boʻlakni 1 500 taga qisqartirib oʻqiydi. Bir boʻlak 20 ms boʻlgani uchun koʻrish tokenlari ham 20 ms birlikda.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Qisqa yozuv ko‘pincha bo‘sh ramka ekan. Hisoblash behuda bo‘lsa-da, shakli doim bir xil ekan.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> yig‘ilish yozuvini 30 soniyalik kartochkalarga bo‘lib, har birini alohida yozib olish va kartochka chegarasida qolgan so‘zni keyingi kartochkada davom ettirish kabi.</div>
+    <div><b>Ovoz ishida</b> 8-mashg‘ulotda ovozimizni tekshirganimizda bir jumla 30 soniyadan oshmaydigan qilib kesiladi va oldingi-keyingi sukunat juda uzun qoldirilmaydi. Uzun sukunat gallyutsinatsiyaga sabab bo‘ladi (8-bosqich).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> Haru, Sia va Moa navbat bilan ismini aytgan 2 soniyadan sal ortiq ovozni Whisper ko‘rinishiga keltiraylik.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> 30 soniyalik rasm bo‘lgani uchun ovoz rasmni to‘liq egallaydi, deb o‘ylayman!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> «30 soniyalik ramka» tugmasini bosib, ovoz egallagan kengликни o‘lchab ko‘r.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Uch ismni ketma-ket aytgan ovozning log mel (80 katak)</h4>
+    <canvas id="melCv" width="900" height="260" aria-label="Log mel spektrogramma va 30 soniyaga to‘ldirish"></canvas>
+    <div class="ctl"><button data-pad="0" class="on">Faqat ovoz uzunligi</button><button data-pad="1">30 soniyalik ramkaga joylashtirish</button><button id="melPlay">Tinglash</button></div>
+    <div class="out" id="melOut"></div>
+  </div>
+  <p><b>Yechim.</b> 30 soniyalik ramkaga joylashtirilganda ovoz chap chetdagi tor sohaga aylanadi, qolgani to‘ldirilgan bo‘sh joy. Whisper bu bo‘sh joyni ham «o‘qib» o‘tadi. Haqiqiy Whisper log mel qiymatlarini taxminan −1 dan 1 gacha normallashtiradi, bu rasmda esa faqat rang ko‘rinadi.</p>
+  <p class="limit">Bu bosqichning chegarasi: rasm kirgizildi, endi neyron tarmoqqa nima qilishni (yozish? tarjima? qaysi soniyada?) aytish kerak.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>import whisper
+audio = whisper.pad_or_trim(whisper.load_audio("haru.wav"))   # 16kHz, 30 soniya
+mel = whisper.log_mel_spectrogram(audio)                        # (80, 3000)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Savol. 6 soniyalik yozuvni 30 soniyalik ramkaga joylasak, bo‘sh joy (to‘ldirilgan bo‘lak) necha foiz bo‘ladi?</div>
+    <div class="opts"><button>20%</button><button>50%</button><button>80%</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>(30 − 6) / 30 = 0,8, ya’ni 80% bo‘sh joy.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">3-bosqich</span><span class="badge">Tuzilma: kodlovchi-dekoder · maxsus tokenlar</span>
+  <h2>Vazifani tokenlar orqali aytish</h2>
+  <p>Doktor so‘raydi: «Yozib olish, tarjima, tilni aniqlash, vaqt belgilash. Har vazifa uchun alohida model kerakmi?» Whisper bitta model bilan bu vazifalarning hammasini bajaradi. <b>Kodlovchi</b> log mel rasmini o‘qib oladi, <b>dekoder</b> belgi bo‘laklarini (tokenlarni) bittadan yozadi. Qanday ish bajarilishini boshidagi bir nechta <b>maxsus token</b> aytadi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu tuzilma kerak</h4>
+      <p>Muammo: 3-mashg‘ulotdagi CTC har bo‘lak uchun belgi chiqaradi, shuning uchun belgilar faqat ovoz tartibida chiqadi. Tarjima kabi tartib o‘zgaradigan ishni qila olmaydi.</p>
+      <p>Yechim: dekoder «hozirgacha yozgan tokenlar» va «kodlovchi o‘qigan butun ovoz»ga qarab keyingi tokenni tanlaydi. Ish turi ham token sifatida beriladi, shuning uchun bitta model ko‘rsatmaga qarab turli ishlarni bajaradi.</p>
+      <p><b>Oddiy qilib aytganda:</b> yozuvni to‘liq eshitgan stenografistga «o‘zbekchada, yozib ol, vaqtni chiqarib tashla» degan qog‘oz berib, o‘sha qog‘ozga qarab yozishga o‘xshaydi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Bittadan yozish formulada qanday ko‘rinadi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: shartli ehtimollikning ko‘paytirish qoidasi</p>
+      <div class="eq">P(y₁, y₂, …, y<sub>n</sub> | ovoz) = Π<sub>i</sub> P(y<sub>i</sub> | y₁…y<sub>i−1</sub>, ovoz)</div>
+      <table>
+        <tr><td>y<sub>i</sub></td><td>i-chi token (belgi bo‘lagi, maxsus tokenlar ham kiradi).</td></tr>
+        <tr><td>y₁…y<sub>i−1</sub></td><td>Allaqachon yozilgan tokenlar. Keyingi tokenni tanlashda ishlatiladi.</td></tr>
+        <tr><td>Vaqt tokeni</td><td>0,00 soniya, 0,02 soniya, … kabi 20 ms qadamda vaqtni ko‘rsatuvchi token.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta hisoblab ko‘ring</b> «Haru» so‘zini «Ha», «ru» ikki token bilan yozamiz deb olaylik, P(Ha | ovoz) = 0,9, P(ru | Ha, ovoz) = 0,8 bo‘lsa,</p>
+        <p>P(Haru | ovoz) = 0,9 × 0,8 = <b>0,72</b>. Oxirgi token P(tugash | Haru, ovoz) = 0,95 ni ham ko‘paytirsak 0,684 chiqadi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">0-mashg‘ulotdagi shartli ehtimollik ko‘paytmasi gap yozish bo‘lib qoldi.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> bir tarjimonga «faqat yoz», «inglizchaga o‘gir» yoki «qaysi daqiqada nima aytilganini ko‘rsat» degan qog‘ozlarni berib, shu qog‘ozni almashtirib turishga o‘xshaydi.</div>
+    <div><b>Ovoz ishida</b> 8-bosqich baholashda til o‘zbekcha deb qat’iy belgilanadi (til tokeni), vaqt tokenlari yoqiladi va so‘z aytilgan joy haqiqiy ovoz joyiga to‘g‘ri kelishi tekshiriladi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> vazifani almashtirib, dekoder yozadigan tokenlar qatorini kuzating. Oldingi ko‘k tokenlar ko‘rsatma, yashil — mazmun, to‘q sariq — vaqt.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> tarjima ham, yozib olish ham bir xil ovoz, demak tokenlar qatori ham bir xil bo‘ladi-da!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> «faqat tilni aniqla» tugmasini bosganda dekoder nechta token yozib to‘xtashini kuzat.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Dekoder yozadigan tokenlar qatori — ovoz: Haru, Sia va Moa navbat bilan o‘z ismini aytadi (tokenlar qatori Whisper formatiga muvofiq misol)</h4>
+    <div class="scroll"><svg id="encSvg" viewBox="0 0 900 165" width="100%" style="min-width:640px" role="img" aria-label="Kodlovchi-dekoder tuzilma rasmi"></svg></div>
+    <div class="ctl"><button data-task="tr" class="on">Yozib olish</button><button data-task="ts">Yozib olish + vaqt</button><button data-task="en">Inglizchaga o‘girish</button><button data-task="lid">Faqat tilni aniqlash</button></div>
+    <div class="tok" id="tokRow"></div>
+    <div class="out" id="tokOut"></div>
+  </div>
+  <p><b>Yechim.</b> Bir xil ovozda ham boshidagi ko‘rsatma o‘zgarsa, keyingi tokenlar qatori ham o‘zgaradi. «Faqat tilni aniqlash» boshidagi ko‘rsatmadan keyin faqat bitta til tokenini tanlab to‘xtaydi. Dekoder birinchi tanlagan til tokenining ehtimoli — tilni aniqlash natijasi. Bu rasmdagi tokenlar qatori Whisper formatiga muvofiq qo‘lda yozilgan misol, haqiqiy modelning chiqishi emas.</p>
+  <p class="limit">Bu bosqichning chegarasi: dekoder keyingi tokenni ovozning «qayerini» ko‘rib tanlashini hali bilmaymiz. Bu bog‘lanish — e’tibor (attention).</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>model = whisper.load_model("small")
+result = model.transcribe("haru.wav", language="ko", task="transcribe", word_timestamps=True)
+print(result["text"])</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Savol. Whisperga «inglizchaga o‘gir» deb qanday aytiladi?</div>
+    <div class="opts"><button>Dekoder oldiga maxsus token qo‘yiladi</button><button>Ingliz tili uchun alohida model ishlatiladi</button><button>Ovoz ingliz talaffuzига aylantiriladi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>&lt;|translate|&gt; kabi maxsus token bilan vazifa aytiladi. Model bitta.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">4-bosqich</span><span class="badge">Usul: e’tibor (kross-e’tibor)</span>
+  <h2>E’tibor — har harf ovozning qayerini ko‘radi</h2>
+  <p>Doktor soʻraydi: "Dekoder endi «ㄹ» ni yozadigan navbatda boʻlsa, 1 500 ovoz boʻlagining hammasini bir xil koʻrishimiz kerakmi?" Attention dekoderning hozirgi holatini (savol) har bir ovoz boʻlagining xulosasi (kalit) bilan solishtirib, <b>oʻxshash boʻlaklarga koʻproq ogʻirlik</b> beradi. Ogʻirliklar softmax bilan hosil qilinadi va yigʻindisi 1 ga teng.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: dekoder bir vaqtda bitta token yozadi, uning bilan bog‘liq ovoz esa faqat ma’lum qismda.</p>
+      <p>Oldingi usulning chegarasi: 2-mashg‘ulotdagi DTW va HMM moslashtirishni bitta yo‘lga qat’iy belgilagan edi. Xato bo‘lsa, qaytarib bo‘lmaydi.</p>
+      <p>Yechim: moslashtirish «qaysi bo‘lakka qancha qarash kerak» degan og‘irliklar bilan yumshoq ifodalanadi. Og‘irliklar o‘rganish orqali aniqlanadi va xato bo‘lsa ham asta-sekin tuzatiladi.</p>
+      <p><b>Oddiy qilib aytganda:</b> yozuvchi hozir yozadigan harfga mos yozuvning o‘sha qismini qayta tinglayotganga o‘xshaydi. Boshqa qismlar xiralashib eshitiladi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">«O‘xshash» degan so‘zni raqamga qanday aylantiramiz?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: vektorlarning skalyar ko‘paytmasi, ko‘rsatkichli funksiya</p>
+      <div class="eq">og‘irlik<sub>t</sub> = e<sup>s<sub>t</sub></sup> / Σ<sub>u</sub> e<sup>s<sub>u</sub></sup>, &nbsp; s<sub>t</sub> = (savol · kalit<sub>t</sub>) / √d</div>
+      <table>
+        <tr><td>savol · kalit</td><td>Ikki vektorning skalyar ko‘paytmasi. Yo‘nalishlar o‘xshash bo‘lsa, katta chiqadi.</td></tr>
+        <tr><td>√d</td><td>Vektor uzunligi d katta bo‘lsa skalyar ko‘paytma ham katta bo‘lib ketishini oldini oluvchi bo‘luvchi. Bu sahifada «aniqlik» tutqichi bilan o‘zgartirib ko‘riladi.</td></tr>
+        <tr><td>Og‘irlik</td><td>Har bo‘lak uchun 0 dan 1 gacha, hammasining yig‘indisi 1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta hisoblab ko‘ring</b> Uch bo‘lakning ballari s = (2, 0, −1) bo‘lsa, e² = 7,389, e⁰ = 1, e⁻¹ = 0,368, yig‘indisi 8,757.</p>
+        <p>Og‘irlik = (<b>0,844</b>, <b>0,114</b>, <b>0,042</b>). Ballarni ikkiga kamaytirsak (aniqlik ↓) (0,629, 0,231, 0,140) ga tarqaladi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">3-mashg‘ulotdagi softmaxni endi «qaysi qismga qarash» uchun ishlatyapmiz ekan.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> yig‘ilish bayonnomasini yozayotganda «byudjet» haqida gap chiqsa, yozuvdan faqat byudjet haqidagi qismni qayta tinglashga o‘xshaydi.</div>
+    <div><b>Ovoz ishida</b> 7-mashg‘ulotdagi Tacotron ham teskari tomondan «har harf uchun qaysi ovoz bo‘lagini yasash kerak»ni e’tibor bilan belgilaydi. Agar e’tibor diagonal bo‘lib chiqsa, o‘rganish yaxshi ketgan bo‘ladi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> bu yerda o‘rgangan Whisper o‘rniga har fonema uchun «o‘rtacha MFCC» ni savol qilib olamiz va uni «Haru» ovoz bo‘laklari bilan solishtiramiz. Aniqlik tutqichini siljitib ko‘ring.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> aniqlik qanchalik katta bo‘lsa, shunchalik yaxshi! Bitta bo‘lakka qarab tursa bas-da!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> aniqlikni maksimalga ko‘targanda «r» qatori haqiqatan r o‘rniga bitta bo‘lakka qaraydimi yoki adashib boshqa joyga qaraydimi, tekshir.</p></div>
+  </div>
+  <div class="panel">
+    <h4>E’tibor og‘irligi xaritasi — gorizontal: «Haru» ovoz bo‘lagi, vertikal: yoziladigan fonema; qanchalik yorqin bo‘lsa, og‘irlik shuncha katta (hamma bo‘lakka bir xil qaralsa to‘q ko‘k)</h4>
+    <canvas id="attCv" width="900" height="330" aria-label="Fonemalar bo‘yicha e’tibor og‘irligi issiqlik xaritasi"></canvas>
+    <div class="slid"><span>Aniqlik (1/√d o‘rniga)</span><input type="range" id="attT" min="0.1" max="3" step="0.1" value="1" aria-label="E’tibor aniqligi"><b id="attTo">1.0</b></div>
+    <div class="out" id="attOut"></div>
+  </div>
+  <p><b>Yechim.</b> Aniqlik past bo‘lsa, og‘irlik butun ovozga tarqaladi va «qayerga qaralayotgani» xira bo‘ladi. Yuqori qilinsa, har qatorda bitta joyga to‘planadi va odatda h → a → r → u tartibida diagonal chiqadi. Bu misolda to‘rtala fonemaning ham o‘z joyiga eng kuchli qaralayapti, lekin uzun cho‘zilgan «a» va «u» ga o‘xshash bo‘laklar ko‘p bo‘lgani uchun og‘irlik bir necha bo‘lakka bo‘linib, eng katta qiymat kichikroq bo‘ladi. Muhimi — savol (Moa ovozi) va kalit (Haru ovozi) boshqa ovoz bo‘lsa ham joyni topishidir. Whisper bu solishtirishda ishlatiladigan savol va kalitni o‘zi o‘rganadi, va bir nechta «bosh» (head) turli nuqtai nazardan qaraydi. Bu rasm o‘rganishsiz, o‘rtacha MFCC bilan taqlid qilingan.</p>
+  <p class="limit">Bu bosqichning chegarasi: dekoder yozadigan «token» nima ekanini va o‘zbekcha so‘zlar qanday bo‘linishini hali ko‘rmadik.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>scores = Q @ K.T / np.sqrt(d)        # (tokenlar soni, bo‘laklar soni)
+weights = softmax(scores, axis=1)    # har qatorda yig‘indi 1
+context = weights @ V                # har token uchun «eshitgan mazmun»</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Savol. E’tibor og‘irligining bitta qatorini (bitta token) hammasini qo‘shsak nima chiqadi?</div>
+    <div class="opts"><button>Bo‘lak soni</button><button>1</button><button>Ballar yig'indisi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Softmax bilan olingan og‘irlik, shuning uchun bir qatorning yig‘indisi 1.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">5-bosqich</span><span class="badge">Usul: bayt BPE tokenlari</span>
+  <h2>Token — o‘zbekcha bir harf necha bo‘lak?</h2>
+  <p>Doktor so‘raydi: «Dekoder tanlaydigan token harfmi, so‘zmi?» Whisper GPT-2 dagi kabi <b>bayt darajasidagi BPE</b> ishlatadi. Hamma harflar kompyuter baytlariga (UTF-8) aylantiriladi, so‘ng tez-tez birga keladigan bayt juftlari bir martaga birlashtiriladi. Bu amal o‘n minglab marta takrorlanib, token lug‘ati tuziladi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: so‘z darajasidagi lug‘at ko‘rilmagan so‘zlarni (ismlar, yangi so‘zlar) yozolmaydi. Harf darajasida esa qatorlar juda uzun bo‘lib ketadi.</p>
+      <p>Yechim: bayt darajasidan boshlansa, har qanday harfni yozish mumkin, tez-tez uchraydigan birikmalar esa bitta tokenga aylanib, qator qisqaradi.</p>
+      <p>Narxi: bitta koreys harfi UTF-8 da <b>3 bayt</b>. Oʻquv ma'lumotlarida koreys tili kam boʻlsa, birlashtirish kamroq boʻladi va bir xil mazmun inglizchadagiga qaraganda koʻproq token oladi.</p>
+      <p><b>Oddiy qilib aytganda:</b> tez-tez ishlatiladigan so‘zlarni tezkor tugmaga biriktirib, kam uchraydigan so‘zlarni harfma-harf yozishga o‘xshaydi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Bitta birlashtirish tokenlarni qanchaga kamaytiradi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: kombinatorika (juftlarni sanash)</p>
+      <div class="eq">Birlashtirilgandan keyingi tokenlar soni = birlashtirishdan oldingi − (shu juftning uchrash soni)</div>
+      <table>
+        <tr><td>juft</td><td>Ketma-ket turgan ikki token.</td></tr>
+        <tr><td>Birlashtirish qoidasi</td><td>Eng ko‘p uchragan juftni yangi token sifatida ro‘yxatga olish.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta ko‘rib chiqamiz</b> "Haru" so‘zi, ya’ni 4 harf × 3 bayt = <b>12 token</b> bilan boshlanadi.</p>
+        <p>"Ha" ning 3 baytlik qismi 2 marta, "ru" ning 3 baytlik qismi 2 marta uchraydi. Bayt juftliklarini birlashtirib "Ha" va "ru" ni alohida bitta tokenga aylantirsak 4 token, "Haru" ni bitta tokenga aylantirsak <b>2 token</b> bo‘ladi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Ismim tez-tez uchrasa, ismim uchun alohida token paydo bo‘ladi-da!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> SMS narxi belgilar soni bilan hisoblanadi, lekin ba’zi tillarda bir belgi uch belgiga teng. Shuning uchun model narxi tilga qarab boshqacha sezilishi mumkin.</div>
+    <div><b>Ovoz ishida</b> 6 va 7-mashg‘ulotdagi sintezatorlar aksincha harflarni kirish sifatida oladi. O‘zbekcha sintezda bo‘g‘inlar odatda harf birikmalari yoki talaffuz belgilari bilan beriladi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> quyidagi matn bilan bayt BPE ni o‘zingiz o‘rganing. Birlashtirishni har gal bajarganda tokenlar soni qanday kamayadi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> boshida bitta harf bitta token bo‘ladi-ku! Bayt kompyuter ichidagi gap-da, xolos!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> birlashtirish 0 marta bo‘lganda tokenlar sonini harf soni bilan solishtir. Keyin inglizcha matn bilan ham.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Kichik bayt BPE ni o‘rganish</h4>
+    <textarea id="bpeIn" class="txt" rows="3" aria-label="BPE o‘rganish matni">Haru Sia Moa Haru Sia va Moa bilan uchrashdi. Haru-Haru ovoz yaratadi. Sia ovozni eshitadi va Moa ovoz yaratadi.</textarea>
+    <div class="ctl"><button id="bpeStep">1 marta birlashtirish</button><button id="bpe10">10 marta</button><button id="bpeReset">Boshidan</button><button id="bpeEn">Inglizcha matnga</button></div>
+    <canvas id="bpeCv" width="900" height="200" aria-label="Birlashtirish soniga qarab tokenlar soni"></canvas>
+    <div class="tok" id="bpeTok"></div>
+    <div class="out" id="bpeOut"></div>
+  </div>
+  <p><b>Yechim.</b> Birlashtirish 0-bosqichida koreys jumlasidagi tokenlar soni harflar sonining taxminan 2,5 barobari (koreys harfi 3 bayt, boʻshliq 1 bayt). Dastlabki bir necha birlashtirish koreys harfining uch baytini bitta qilib bogʻlashga ketadi, shundan keyin "Haru", "ovozni" kabi tez-tez uchraydigan boʻlaklar paydo boʻladi. Ingliz jumlasida esa har bir harf boshidan 1 bayt, shuning uchun tokenlar tezroq kamayadi. Whisperning koʻp tilli lugʻatida taxminan 50 ming token bor, lekin koreys boʻlaklari ulardan faqat bir qismini tashkil etadi.</p>
+  <p class="limit">Bu bosqichning chegarasi: token lug‘ati belgilangan bo‘lsa ham, dekoder har gal eng ehtimolli bitta tokenni tanlasa, butun gapda xato qilishi mumkin.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>tok = whisper.tokenizer.get_tokenizer(multilingual=True)
+ids = tok.encode("Haru Sia Moa"); print(len(ids), [tok.decode([i]) for i in ids])</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Savol. Hech birlashtirish qilinmagan bayt BPE da «Moa» necha tokenga teng?</div>
+    <div class="opts"><button>1</button><button>2</button><button>6</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Lotin ikki harf × 1 bayt = 2 token. (Agar «Moa» harflari har biri alohida tokenga aylansa.)</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">6-bosqich</span><span class="badge">Usul: nur qidirish (beam search)</span><span class="badge">2-mashg‘ulot Viterbi bilan solishtirish</span>
+  <h2>Ochko‘z va nur qidirish — har harfni tanlashdagi xato</h2>
+  <p>Doktor so‘raydi: «Birinchi token «a» 0,5, «h» 0,4 bo‘lsa, «a» ni tanlash to‘g‘rimi?» Har gal eng yuqorisini tanlaydigan <b>ochko‘z dekodlash</b> birinchi tanlovga bog‘lanib qoladi. <b>Nur qidirish</b> bir nechta nomzod gapni (nur kengligi) birga olib boradi va oxirida umumiy ehtimoli eng katta gapni tanlaydi. Whisper nur kengligi 5 ni ishlatadi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: gap ehtimoli tokenlar ehtimollarining ko‘paytmasi (3-bosqich). Oldingi bosqichda biroz yuqori token keyin juda past tokenni chaqirishi mumkin.</p>
+      <p>Oldingi usulning chegarasi: 2-mashg‘ulotdagi Viterbi holatlar soni kam bo‘lgani uchun barcha yo‘llarni jadvalda hisoblay olar edi, tokenlar esa 50 000 ta, hamma gapni ko‘rib bo‘lmaydi.</p>
+      <p>Yechim: har bosqichda yuqori bir necha nomzodni qoldirish — murosa. Nur kengroq bo‘lsa, yaxshi gapni o‘tkazib yuborish xavfi kamayadi, lekin hisoblash ko‘payadi.</p>
+      <p><b>Oddiy qilib aytganda:</b> yo‘l qidirayotganda birinchi chorrahada yaqin ko‘ringan bitta yo‘lga ergashmasdan, istiqbolli bir nechta yo‘lni birga kuzatishga o‘xshaydi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Ochko‘zlik xato qiladigan holatni raqam bilan ko‘rsating.</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: ehtimollarni ko‘paytirish, daraxt diagrammasi</p>
+      <div class="eq">Gap bali = Π token ehtimoli &nbsp; (amalda logarifmlar qo‘shiladi)</div>
+      <table>
+        <tr><td>Ochko‘z</td><td>Har bosqichda faqat eng katta qiymat kuzatiladi.</td></tr>
+        <tr><td>Nur kengligi B</td><td>Har bosqichda gap bali bo‘yicha eng yaxshi B ta saqlanadi.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta hisoblab ko‘ring</b> Birinchi token: a 0,5, h 0,4, k 0,1. «a» dan keyin: r 0,4, ru 0,35, ro 0,25. «h» dan keyin: ru 0,9, ro 0,1.</p>
+        <p>Ochko‘z: a → r = 0,5 × 0,4 = <b>0,20</b> («ar»). Nur kengligi 2: a(0,5) va h(0,4) saqlanadi → «haru» = 0,4 × 0,9 = <b>0,36</b> eng katta, shuning uchun «haru» tanlanadi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Birinchi harfdagi 0,1 farq tufayli mening ismim «ar» bo‘lib qolishi mumkin edi!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> avtomatik to‘ldirish klaviaturasi faqat birinchi harfga qarab noto‘g‘ri so‘zni taklif qilishi ochko‘z dekodlashga o‘xshaydi.</div>
+    <div><b>Ovoz ishida</b> transkripsiya g‘alati chiqsa, birinchi tekshiruv nur kengligi yoki haroratni o‘zgartirib qayta ishga tushirishdir. Whisper ham muvaffaqiyatsiz bo‘lsa haroratni oshirib qayta urinadi (8-bosqich).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> nur kengligini 1 (ochko‘z), 2, 3 qilib o‘zgartirib, daraxt diagrammasida qaysi shoxlar qolishini kuzating.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> nur kengligi 1 bo‘lsa yetarli! Har gal eng yaxshisini tanlasa, umumiy ham eng yaxshi bo‘ladi-da!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> nur kengligi 1 va 2 uchun yakuniy gap ballarini yonma-yon yozib ko‘r.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Token daraxti diagrammasi — qalin chiziq: nurda qolgan shoxlar, qizil chegara: yakuniy tanlov</h4>
+    <div class="scroll"><svg id="beamSvg" viewBox="0 0 900 300" width="100%" style="min-width:640px" role="img" aria-label="Nur qidirish daraxti"></svg></div>
+    <div class="ctl"><span>Nur kengligi</span><button data-beam="1" class="on">1 (ochko‘z)</button><button data-beam="2">2</button><button data-beam="3">3</button></div>
+    <div class="out" id="beamOut"></div>
+  </div>
+  <p><b>Yechim.</b> Nur kengligi 1 «ar» (0,20) da to‘xtaydi. Nur kengligi 2 dan boshlab birinchi bosqichda «h» tashlanmaydi, shuning uchun keyingi bosqichda «haru» (0,36) barcha nomzodlardan ustun keladi. Nurni kengaytirish har doim yaxshilik bermaydi: uzun gaplarda keng nur qisqa va sodda gaplarni tanlash odatiga olib keladi, shuning uchun gap bali uzunlikka bo‘lib tuzatiladi.</p>
+  <p class="limit">Bu bosqichning chegarasi: yaxshi gap tanlanganmi yo‘qmi, uni to‘g‘ri javob bilan solishtirib bilish kerak. Solishtirish hisobi kerak.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>result = model.transcribe("haru.wav", language="ko", beam_size=5, best_of=5,
+                          temperature=(0.0, 0.2, 0.4, 0.6, 0.8, 1.0))</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Savol. Nur kengligini 1 qilsak, qaysi usulga o‘xshab qoladi?</div>
+    <div class="opts"><button>Ochko‘z dekodlash</button><button>Viterbi</button><button>Tasodifiy tanlash</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Faqat bitta nomzod qoldiradi, har bosqichda eng katta qiymatni kuzatuvchi ochko‘z dekodlashga teng bo‘ladi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">7-bosqich</span><span class="badge">Baholash: WER · CER</span><span class="badge">3-bosqich 7 bilan bog‘liq</span>
+  <h2>Baholash — so‘z xatosi va harf xatosi</h2>
+  <p>Doktor so‘raydi: «To‘g‘ri javob «Haru Sia Moa», lekin «Haru Siamoa» deb yozildi. Necha foiz xato?» 3-mashg‘ulotdagi fonema xatosi hisobi (almashtirish, o‘chirish, qo‘shish) so‘z darajasida qilinsa <b>WER</b>, harf darajasida qilinsa <b>CER</b> bo‘ladi. Bo‘shliq qoidasi beqaror bo‘lgan o‘zbekcha uchun CER ham birga ko‘rilishi kerak.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega ikkalasi kerak</h4>
+      <p>Muammo: ingliz tilida so‘z chegarasi aniq, o‘zbekchada esa bo‘shliq qoidasi va qo‘shimchalar turlicha yoziladi. Bitta bo‘shliq xatosi ikki so‘zni butunlay xato qilib qo‘yadi.</p>
+      <p>Yechim: bo‘shliqlar olib tashlangan harf darajasidagi xato (CER) bilan mazmunni, WER bilan esa bo‘shliqgacha ko‘rish.</p>
+      <p><b>Oddiy qilib aytganda:</b> yozuv imlo testida bo‘shliqdagi xato va harfdagi xato alohida baholanadi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Bitta bo‘shliq necha foizga o‘zgartiradi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bo'yicha: nisbat</p>
+      <div class="eq">Xato foizi = (S + D + I) / N</div>
+      <table>
+        <tr><td>S, D, I</td><td>Almashtirish, o‘chirish, qo‘shish soni (eng kam harakat bilan sanaladi).</td></tr>
+        <tr><td>N</td><td>To‘g‘ri javobdagi so‘zlar (yoki harflar) soni.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta hisoblab ko‘ring</b> To‘g‘ri javob «Haru Sia Moa» (3 so‘z), transkripsiya «Haru Siamoa» (2 so‘z).</p>
+        <p>WER: «Sia» → «Siamoa» almashtirish 1, «Moa» o‘chirish 1 → 2 / 3 ≈ <b>66,7%</b>. CER (bo‘shliqsiz): «HaruSiaMoa» = «HaruSiamoa» → <b>0%</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Mazmuni to‘g‘ri, lekin WER bo‘yicha uchdan ikki qismi xato ekan. O‘zbekcha uchun avval CER ga qarash kerak.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> yig‘ilish bayonnomasini avtomatik yozadigan xizmatning «95% aniqlik» so‘z bo‘yicha ekanmi yoki harf bo‘yicha ekanmi — haqiqiy sifat shunga qarab juda farq qiladi.</div>
+    <div><b>Ovoz ishida</b> 8-bosqichda «Whisper bizning ovozimizni qanchalik aniq yozgani» CER bilan bitta ovoz sifati bahosi sifatida olinadi. Odamlar uchun tushunarli ovoz bo‘lsa, CER past bo‘ladi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> to‘g‘ri javob va transkripsiyani o‘zingiz tahrirlab, ikki xato foizini solishtirib ko‘ring.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> xato foizi 100% dan oshmaydi! Chunki foiz-ku!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> transkripsiyaga yo‘q so‘zlarni ko‘p qo‘shib ko‘r. Qo‘shish ham xato hisoblanadi-ku.</p></div>
+  </div>
+  <div class="panel">
+    <h4>WER · CER hisoblagich</h4>
+    <p style="margin:0 0 6px">To‘g‘ri javob: <input id="werRef" class="txt" value="하루 시아 모아" aria-label="To‘g‘ri gap"></p>
+    <p style="margin:0 0 6px">Transkripsiya: <input id="werHyp" class="txt" value="하루 시아모아" aria-label="Transkripsiya natijasi"></p>
+    <div class="ctl"><button data-wex="하루 시아모아">Faqat bo‘shliq farq qiladi</button><button data-wex="하로 시아 모아">Bitta harf xato</button><button data-wex="하루 시아 모아 시청해 주셔서 감사합니다 감사합니다">Yo‘q so‘z qo‘shilgan</button></div>
+    <div class="out" id="werOut"></div>
+  </div>
+  <p><b>Yechim.</b> Faqat bo‘shliq farq qilsa CER 0% bo‘ladi, WER esa keskin oshadi. Yo‘q so‘z qo‘shilsa qo‘shish soni to‘g‘ri so‘zlar sonidan katta bo‘lishi mumkin, shuning uchun WER 100% dan oshadi. Xato foizi «to‘g‘ri javobga nisbatan necha marta tuzatish kerak» ekani uchun yuqoridan chegaralanmagan. Oxirgi misoldagi «Tomosha qilganingiz uchun rahmat» jumlasi Whisper sukut qismida yozib qo‘yishi haqida xabar berilgan gap turi. Ehtimol, u video subtitrlarining oxirgi taklifini ko‘p o‘rgangani uchundir.</p>
+  <p class="limit">Bu bosqichning chegarasi: xato foizini faqat to‘g‘ri javob bo‘lganda o‘lchash mumkin. Javob ma’lum bo‘lmagan haqiqiy holatda «bu natijaga ishonsa bo‘ladimi» ni alohida baholash kerak.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>import jiwer
+print(jiwer.wer("Haru Sia Moa", "Haru Siamoa"))            # 0.667
+print(jiwer.cer("HaruSiaMoa", "HaruSiaMoa"))                # 0.0</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Savol. To‘g‘ri javob 2 so‘z, transkripsiya 5 so‘z (2 to‘g‘ri so‘z + 3 yo‘q so‘z) bo‘lsa, WER qancha?</div>
+    <div class="opts"><button>60%</button><button>150%</button><button>100% dan oshmaydi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Qo‘shish 3 marta / to‘g‘ri javob 2 so‘z = 150%. Xato foizi 100% dan oshishi mumkin.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">8-bosqich</span><span class="badge">Tekshiruv: siqish nisbati · o‘rtacha log ehtimoli · sukut ehtimoli</span>
+  <h2>Gallyutsinatsiyani filtrlash qoidasi</h2>
+  <p>Doktor so‘raydi: «To‘g‘ri javob bo‘lmaganda transkripsiya g‘alati ekanini qanday bilamiz?» Whisper transkripsiya kodi natijani uch raqam bilan tekshiradi: ① matn bir xil so‘zni takrorlayaptimi (<b>gzip siqish nisbati</b> 2,4 dan katta bo‘lsa), ② tokenlarning <b>o‘rtacha log ehtimoli</b> −1 dan past bo‘lsa, ③ sukut ehtimoli 0,6 dan katta bo‘lsa. Muammo ko‘rinsa, harorat oshirib qayta yoziladi yoki o‘sha qism sukut deb belgilanadi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu qoidani ishlatamiz</h4>
+      <p>Muammo: dekoder doim nimadir yozadi. Ovoz bo‘lmasa yoki tushunib bo‘lmasa ham, o‘rgangan jumlalardan biriga o‘xshash narsa to‘qiydi yoki bir xil so‘zlar halqasiga tushib qoladi.</p>
+      <p>Yechim: takrorlanish yaxshi siqilishidan foydalaniladi. Bir xil so‘z takrorlangan matn juda kichik bo‘lib siqiladi. Ishonchsiz chiqishda o‘rtacha log ehtimoli past bo‘ladi.</p>
+      <p><b>Oddiy qilib aytganda:</b> yozilgan matn «rahmat rahmat rahmat…» bo‘lsa, yozuvni tinglamasdan ham g‘alati ekanini bilasiz.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Siqish nisbatini qanday o‘lchaymiz?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: nisbat, logarifmning o‘rtachasi</p>
+      <div class="eq">Siqish nisbati = matnning bayt soni / siqilgan bayt soni, &nbsp; o‘rtacha log ehtimoli = (Σ ln p<sub>i</sub>) / n</div>
+      <table>
+        <tr><td>2.4</td><td>Whisper ishlatadigan siqish nisbati mezoni. Oshsa — takrorlanish shubhasi.</td></tr>
+        <tr><td>−1</td><td>O‘rtacha log ehtimoli mezoni. Token ehtimollarining geometrik o‘rtachasi e<sup>−1</sup> ≈ 0,37 dan past ekanini bildiradi.</td></tr>
+        <tr><td>0.6</td><td>Sukut ehtimoli mezoni. O‘rtacha log ehtimoli ham −1 dan past bo‘lganda sukut deb belgilanadi.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta hisoblab ko‘ring</b> 120 baytli matn 30 baytga siqilsa, 120 / 30 = <b>4,0</b> &gt; 2,4 → qayta urinish.</p>
+        <p>Token ehtimollari 0,5, 0,4, 0,2 bo‘lsa, (ln 0,5 + ln 0,4 + ln 0,2) / 3 = (−0,693 − 0,916 − 1,609) / 3 ≈ <b>−1,07</b> &lt; −1 → ishonchsiz.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Takrorlanishni siqish orqali topish — 1-mashg‘ulotdagi yo‘qotishsiz siqish g‘oyasi shu yerda ishlatilyapti-ekan.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> yangi xodimning hisoboti bir xil jumlani takrorlasa yoki «ehtimol»lar bilan to‘lib ketsa, uni o‘qishdan oldin qaytadan yozib kelishni so‘rashga o‘xshaydi.</div>
+    <div><b>Ovoz ishida</b> 8-mashg‘ulotda bu uch raqam CER bilan birga yoziladi. Ovozimiz «aniq bo‘lmagani» uchun o‘rtacha log ehtimoli past chiqsa, bu ham sifat belgisi bo‘ladi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> transkripsiya matnini o‘zgartirib, o‘rtacha log ehtimoli va sukut ehtimoli tutqichlarini siljitib, Whisper hukmi qanday o‘zgarishini kuzating.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> siqish nisbati past bo‘lsa, har doim ishonsa bo‘ladi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> takrorlanmaydigan, ammo ishonarli bitta jumla sukut qismiga yozilgan bo‘lsa-chi? Siqish nisbati bilan ushlanadimi?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Whisper uslubidagi natija tekshiruvchisi</h4>
+    <p style="margin:0 0 6px">Transkripsiya matni: <textarea id="halTxt" class="txt" rows="2" aria-label="Transkripsiya matni">Haru, Sia va Moa laboratoriyada ovoz yaratdilar.</textarea></p>
+    <div class="ctl"><button data-hal="하루와 시아와 모아가 연구실에서 소리를 만들었습니다.">Oddiy gap</button><button data-hal="감사합니다 감사합니다 감사합니다 감사합니다 감사합니다 감사합니다 감사합니다 감사합니다">Takrorlash</button><button data-hal="시청해 주셔서 감사합니다.">Ishonchli bitta gap</button></div>
+    <div class="slid">
+      <span>O‘rtacha log ehtimoli</span><input type="range" id="halLp" min="-3" max="0" step="0.05" value="-0.3" aria-label="O‘rtacha log ehtimoli"><b id="halLpo">−0.30</b>
+      <span>Sukut ehtimoli</span><input type="range" id="halNs" min="0" max="1" step="0.05" value="0.1" aria-label="Sukut ehtimoli"><b id="halNso">0.10</b>
+    </div>
+    <canvas id="halCv" width="900" height="150" aria-label="Uch tekshiruv qiymati va chegara"></canvas>
+    <div class="out" id="halOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI hakam burchagi — "Transkripsiya natijasi toza, unga ishonsa bo‘ladi" degan gap eshitilganda</h4>
+    <p style="margin:0">"Tomosha qilganingiz uchun rahmat." degan bitta gapning siqilish darajasi past, va model ishonch bilan yozgan bo‘lsa o‘rtacha log ehtimoli ham yuqori. Uchala qoidadan ham o‘tadi. Demak, qoidadan o‘tish faqat "takrorlash va ishonchsizlik yo‘q" degani, "to‘g‘ri" degani emas. So‘rash kerak: "O‘sha vaqtda haqiqatan nutq bormidimi?" (1-bosqichdagi VAD bilan tekshiriladi), "Vizual tokenlar ovoz o‘rniga mos keladimi?", "Boshqa sozlamada qayta ishlatilsa ham bir xil matn chiqadimi?"</p>
+  </div>
+  <p><b>Izoh.</b> Takrorlovchi matn siqilish darajasi 2,4 dan oshib, darhol ushlanadi. O‘rtacha log ehtimoli −1 dan pastga tushsa, "haroratni oshirib qayta urinish"ga o‘tiladi. Sukut ehtimoli 0,6 dan oshib, o‘rtacha log ehtimoli −1 dan past bo‘lsa, bu oraliq butunlay bo‘shatiladi. Sukut ehtimoli yuqori, lekin model ishonchli bo‘lsa (o‘rtacha log ehtimoli −1 dan yuqori), matn qoldiriladi. Shuning uchun bitta ishonchli gapdagi gallyutsinatsiyani faqat shu qoida ushlay olmaydi. 8-bosqichda VAD tekshiruvi qo‘shiladi.</p>
+  <p class="limit">Bu bosqichning chegarasi: bu tekshiruv faqat Whisper chiqishining tashqi ko‘rinishiga qaraydi. Bizning ovozimiz "odamga o‘xshab eshitilishi" yoki "kimningdir ovozini eslatishi"ni 8-bosqichda boshqa usul bilan ko‘ramiz.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>import zlib
+text = "rahmat " * 8
+ratio = len(text.encode()) / len(zlib.compress(text.encode()))
+needs_retry = ratio > 2.4 or avg_logprob < -1.0
+is_silence = no_speech_prob > 0.6 and avg_logprob < -1.0</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Savol. Siqilish darajasi 1,3, o‘rtacha log ehtimoli −0,2, sukut ehtimoli 0,9 bo‘lgan natija qanday bo‘ladi?</div>
+    <div class="opts"><button>Sukut sifatida belgilash</button><button>Qayta urinish</button><button>Matnni qoldirish</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Sukut bilan belgilash faqat sukut ehtimoli &gt; 0,6 va o‘rtacha log ehtimoli &lt; −1 bo‘lganda qo‘llanadi. Bu yerda model ishonch bilan yozgan, shuning uchun matn qoldiriladi. Shu sababli uni VAD bilan alohida tekshirish kerak.</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>Bugungi ovoz — Whisper baholovchisiga tayyorgarlik</h2>
+  <p>8-qismda Haru, Sia va Moa ning to‘liq ovozlari Whisper orqali transkripsiya qilinadi va bugun o‘rganilgan raqamlar bilan baholanadi. Bugun baholash jadvali belgilanadi, va Whisper'siz ham bajarish mumkin bo‘lgan <b>oldindan tekshiruv</b> (nutq bo‘laklari, oldi-orqasidagi sukut uzunligi, eng baland ovoz, kesilish) 2-qismdagi uchta ism ovozlariga qo‘llanadi.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Baholash mezoni</th><th>Vosita</th><th>O‘tish chegarasi (taxminiy)</th><th>Sabab</th></tr>
+    <tr><td>Tushunarlilik</td><td>Whisper CER</td><td>Har gapda 10% yoki kam</td><td>Odam tushunadigan ovozmi — buning vakil ko‘rsatkichi</td></tr>
+    <tr><td>Takrorlash va ishonchsizlik</td><td>Siqilish darajasi · o‘rtacha log ehtimoli</td><td>2,4 yoki kam · −1 yoki yuqori</td><td>8-bosqichdagi Whisper mezoni aynan shu</td></tr>
+    <tr><td>Sukutdagi gallyutsinatsiya</td><td>VAD + vizual tokenlar</td><td>Nutq yo‘q bo‘laklarda 0 ta matn</td><td>8-bosqichdagi AI hakam burchagi</td></tr>
+    <tr><td>Kirish shakli</td><td>Oldindan tekshiruv</td><td>Oldi-orqada sukut 0,5 soniyadan kam, kesilish 0</td><td>Uzun sukut gallyutsinatsiyaga sabab bo‘ladi (2-bosqich)</td></tr>
+  </table></div>
+  <div class="panel">
+    <h4>Oldindan tekshiruv — 2-qismdagi uchta ism ovozi, 9 ta</h4>
+    <div class="ctl"><button id="preRun">Oldindan tekshiruvni ishga tushirish</button></div>
+    <div class="out" id="preOut">Tugmani bossangiz, audio/ep02 dagi 9 ta ovoz yuklanib tekshiriladi.</div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Mening ovozim Whisper'ga "Haru" bo‘lib eshitilsa — o‘tdi!</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>Baholovchi juda kuchli bo‘lsa, ovozimiz biroz xira bo‘lsa ham tushunadi degani. Juda ko‘ngilchan baholovchi bo‘lishi ham mumkin.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b>Demak, CER dan tashqari yana boshqa tekshiruv ham kerak ekan.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b>To‘g‘ri. 8-qismda 3-qismdagi tovush tasnifchisi va 2-qismdagi F0 quti diagrammasi ham ishlatiladi. Whisper kodi va model og‘irliklari MIT litsenziyasi bilan ochiq, shuning uchun baholovchi sifatida ishlatish muammo emas.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>ahnboat.xyz da yana o'qish</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Bugungi bosqichlar</th><th>Davom etib o'qish uchun sharhlar</th><th>Yana nimani ko'rish mumkin</th></tr>
+    <tr><td>3–4-bosqichlar</td><td><a href="https://adminmrobo.github.io/inference_engineering_study/week_02_article_01/">2-bob maqola · Transformer</a></td><td>Attention va kodlovchi-dekoderning asl maqolasi</td></tr>
+    <tr><td>3–4-bosqichlar</td><td><a href="https://adminmrobo.github.io/neural_network_atlas/">Neyron tarmoq tuzilmalari atlasi</a></td><td>Transformer boshqa neyron tarmoqlardan qanday farq qilishi</td></tr>
+    <tr><td>5-bosqich</td><td><a href="https://adminmrobo.github.io/LLM_summary_note/">Bir kunda tugatiladigan tabiiy til tahlili xulosa daftari</a></td><td>Tokenlar va til modeli</td></tr>
+    <tr><td>7–8-bosqichlar</td><td><a href="https://adminmrobo.github.io/LLM_evaluation/">AI ballari nimani o‘lchaydi?</a></td><td>Bitta ballga ishonishdan oldin so‘raladigan savollar</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Xulosa — keyingi darsga ko'prik</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Bugungi savol: <b>"Har qanday tovushni tushunadigan mashina qanday yasaladi?"</b> edi.</p>
+    <ol>
+      <li>Hajm va xilma-xillik: bo‘sh yozilgan 680 ming soat (1-bosqich)</li>
+      <li>O‘qish: 30 soniyalik log-mel rasm, kodlovchi-dekoder, vazifa tokenlari, attention (2–4-bosqichlar)</li>
+      <li>Yozish: bayt BPE tokenlari, nur qidiruvi (5–6-bosqichlar)</li>
+      <li>Ishonish: WER·CER, siqilish · log ehtimoli · sukut ehtimoli, baribir qolgan gallyutsinatsiya (7–8-bosqichlar)</li>
+    </ol>
+    <p style="margin-bottom:0">1-pardа (tinglash) shu yerda tugadi. 5-darsdan boshlab strelkani teskari aylantirib, <b>ovoz yaratamiz</b>. Birinchi material kutilmaganda shovqin. 3-darsgacha «yo‘qotish kerak» bo‘lgan shovqin ovozning nafasi, «s» ning shamol tovushi va 8-darsdagi diffuzion modelning boshlanish nuqtasi bo‘ladi.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Whisper bitta modelda ham ismimni, ham ingliz tilidagi tarjimani, ham vaqtni aytadi!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b>Toza bitta gap ham o‘ylab topilgan bo‘lishi mumkin ekan… Men toza ko‘rinishga juda ishonibman.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Transkripsiya yonida doim "o‘sha vaqtda tovush bormidi" degan savolni qo‘ying.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Doktor"><p><b>Doktor</b>Attention notanish bo‘lsa, "softmax bilan hosil qilingan og‘irlik bilan o‘rtacha olish" degan bitta jumlani eslang. 7-qismdagi sintezator ham shu bo‘laklardan foydalanadi.</p></div>
+  </div>
+  <p><a href="../../index.html">← Seriya mundarijasiga</a> · <a href="../03_learning_to_listen/index.html">← 3-qism</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/04_whisper.ipynb">4-qism amaliy daftari</a> · <a href="../05_noise/index.html">5-qism →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__04_whisper__index", "nodes": [{"id": "lab:term/token", "type": "Term", "label": {"ko": "토큰", "en": "token"}, "page": "episodes__04_whisper__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "분석의 최소 단위로 나눈 조각. 단어·형태소·글자·부분 단어 등."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__04_whisper__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "uz": "O'rtacha"}, "page": "episodes__04_whisper__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/attention", "type": "Concept", "label": {"ko": "어텐션", "en": "attention", "uz": "attention"}, "page": "episodes__04_whisper__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "llm", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "질의와 키의 맞음 정도로 가중치를 정해 값들을 가중 평균하는 계산.", "uz": "Soʻrov va kalitning mosligiga qarab vazn belgilab, qiymatlarning vaznli oʻrtachasini oladigan hisob."}}, {"id": "lab:concept/genai-strategy-01-how-genai-works/9", "type": "Concept", "label": {"ko": "환각", "en": "Hallucination"}, "page": "episodes__04_whisper__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["llm", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그럴듯하지만 사실이 아닌 생성"}}, {"id": "lab:method/encoder", "type": "Method", "label": {"ko": "인코더", "en": "Encoder"}, "page": "episodes__04_whisper__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "art", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "입력 64칸을 병목 값으로 줄이는 쪽. 이 편은 64-128-32-k 구조다."}}, {"id": "lab:concept/log-scale", "type": "Concept", "label": {"ko": "로그 눈금", "en": "Logarithmic scale", "uz": "Logarifm shkalasi"}, "page": "episodes__04_whisper__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "10배마다 같은 간격인 축. 같은 비율의 변화가 직선으로 보인다."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "uz": "shovqin"}, "page": "episodes__04_whisper__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__04_whisper__index", "anchor": "#halOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/softmax", "type": "Concept", "label": {"ko": "소프트맥스", "en": "Softmax", "uz": "softmax"}, "page": "episodes__04_whisper__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "점수 여러 개를 합이 1인 확률로"}}, {"id": "lab:term/temperature", "type": "Term", "label": {"ko": "온도", "en": "Temperature"}, "page": "episodes__04_whisper__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "biz", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "점수를 나누어 고르기를 날카롭게 또는 고르게 하는 챗봇 설정값."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "episodes__04_whisper__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:concept/connected", "type": "Concept", "label": {"ko": "연결", "en": "connected space"}, "page": "episodes__04_whisper__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간."}}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/attention-mechanism", "type": "Topic", "label": {"ko": "어텐션 메커니즘", "en": "Attention mechanism"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/hallucination", "type": "Topic", "label": {"ko": "환각", "en": "Hallucination"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["llm"], "match": []}, {"id": "lab:topic/autoencoder", "type": "Topic", "label": {"ko": "오토인코더", "en": "Autoencoder"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/chart-selection", "type": "Topic", "label": {"ko": "차트 고르기", "en": "Choosing charts"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/activation-function", "type": "Topic", "label": {"ko": "활성화 함수", "en": "Activation function"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/autoregressive-generation", "type": "Topic", "label": {"ko": "자기회귀 생성", "en": "Autoregressive generation", "uz": "Avtoregressiv generatsiya"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:term/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/attention", "p": "lab:broader", "o": "lab:topic/attention-mechanism", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/genai-strategy-01-how-genai-works/9", "p": "lab:broader", "o": "lab:topic/hallucination", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:method/encoder", "p": "lab:broader", "o": "lab:topic/autoencoder", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/log-scale", "p": "lab:broader", "o": "lab:topic/chart-selection", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#halOut", "confidence": "medium"}, {"s": "lab:concept/softmax", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#map", "confidence": "medium"}, {"s": "lab:term/temperature", "p": "lab:broader", "o": "lab:topic/autoregressive-generation", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/connected", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/softmax", "p": "lab:partOf", "o": "lab:topic/attention-mechanism", "anchor": "#map", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"4회차 · 어떤 소리도 알아듣는 기계 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:term/token"},{"@id":"lab:concept/token"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/attention"},{"@id":"lab:concept/genai-strategy-01-how-genai-works/9"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:term/token","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"토큰","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"분석의 최소 단위로 나눈 조각. 단어·형태소·글자·부분 단어 등.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/attention","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"어텐션","@language":"ko"},{"@value":"attention","@language":"en"}],"skos:definition":[{"@value":"질의와 키의 맞음 정도로 가중치를 정해 값들을 가중 평균하는 계산.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/attention-mechanism"}],"skos:broader":[{"@id":"lab:topic/attention-mechanism"}]},{"@id":"lab:concept/genai-strategy-01-how-genai-works/9","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"환각","@language":"ko"},{"@value":"Hallucination","@language":"en"}],"skos:definition":[{"@value":"그럴듯하지만 사실이 아닌 생성","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/hallucination"}],"skos:broader":[{"@id":"lab:topic/hallucination"}]},{"@id":"lab:method/encoder","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"인코더","@language":"ko"},{"@value":"Encoder","@language":"en"}],"skos:definition":[{"@value":"입력 64칸을 병목 값으로 줄이는 쪽. 이 편은 64-128-32-k 구조다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/autoencoder"}],"skos:broader":[{"@id":"lab:topic/autoencoder"}]},{"@id":"lab:concept/log-scale","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"로그 눈금","@language":"ko"},{"@value":"Logarithmic scale","@language":"en"}],"skos:definition":[{"@value":"10배마다 같은 간격인 축. 같은 비율의 변화가 직선으로 보인다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/chart-selection"}],"skos:broader":[{"@id":"lab:topic/chart-selection"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#halOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/softmax","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"소프트맥스","@language":"ko"},{"@value":"Softmax","@language":"en"}],"skos:definition":[{"@value":"점수 여러 개를 합이 1인 확률로","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}],"lab:partOf":[{"@id":"lab:topic/attention-mechanism"}]},{"@id":"lab:term/temperature","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"온도","@language":"ko"},{"@value":"Temperature","@language":"en"}],"skos:definition":[{"@value":"점수를 나누어 고르기를 날카롭게 또는 고르게 하는 챗봇 설정값.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/autoregressive-generation"}],"skos:broader":[{"@id":"lab:topic/autoregressive-generation"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}]},{"@id":"lab:concept/connected","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연결","@language":"ko"},{"@value":"connected space","@language":"en"}],"skos:definition":[{"@value":"서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/attention-mechanism","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"어텐션 메커니즘","@language":"ko"},{"@value":"Attention mechanism","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/hallucination","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"환각","@language":"ko"},{"@value":"Hallucination","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/autoencoder","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"오토인코더","@language":"ko"},{"@value":"Autoencoder","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/chart-selection","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"차트 고르기","@language":"ko"},{"@value":"Choosing charts","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/activation-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"활성화 함수","@language":"ko"},{"@value":"Activation function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/autoregressive-generation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"자기회귀 생성","@language":"ko"},{"@value":"Autoregressive generation","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "4-dars · Har qanday tovushni tushunadigan mashina — tovushni eshitadigan mashina, tovush yasaydigan mashina", "number": "05", "series": "Ovozni eshituvchi mashina, ovoz yaratuvchi mashina — nutq × sun'iy intellekt", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:term/token", "lab:concept/token", "lab:concept/mean", "lab:concept/attention", "lab:concept/genai-strategy-01-how-genai-works/9"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/04_whisper/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 4회차 · 어떤 소리도 알아듣는 기계 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "4회차 · 어떤 소리도 알아듣는 기계 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 4회차 · 어떤 소리도 알아듣는 기계 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · M-Robo kompaniyasi rahbari</p>
+  <p>Bu sahifadagi barcha tovushlar kod orqali yaratilgan (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>, CC0). Whisper modeli bu sahifada ishlatilmaydi; 3-bosqichdagi token qatori va 6-bosqichdagi ehtimollar tushuntirish uchun misollar. Haqiqiy Whisper (MIT litsenziyasi) ni ishga tushiruvchi kod amaliy daftarda.</p>
+  <p>Manba: Radford, A., Kim, J. W., Xu, T., Brockman, G., McLeavey, C. &amp; Sutskever, I. (2022). Robust Speech Recognition via Large-Scale Weak Supervision. arXiv:2212.04356. · Sennrich, R., Haddow, B. &amp; Birch, A. (2016). Neural Machine Translation of Rare Words with Subword Units. <i>ACL</i>. · Panayotov, V. va boshq. (2015). LibriSpeech. <i>ICASSP</i>.</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="../../assets/js/voice-ml.js"></script>
+<script src="ep04.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

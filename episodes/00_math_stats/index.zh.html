@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第0回 · 读懂声音的数学与统计——会听声音的机器，会发声音的机器</title>
+<meta name="description" content="正弦波、分贝、复数、傅里叶、向量、贝叶斯、正态分布、自相关、马尔可夫链、梯度下降。处理声音时反复出现的十个数学与统计概念，边听边动手来学。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第0回 · 读懂声音的数学与统计">
+<meta property="og:description" content="用声音听、用图看、用手动，学习十个数学与统计概念。这是哈鲁、西娅、茉雅声音制作的第一步。">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep00.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第0回 · 读懂声音的数学与统计——会听声音的机器，会发声音的机器">
+<meta name="dc.title" content="第0回 · 读懂声音的数学与统计——会听声音的机器，会发声音的机器">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="听声音的机器，做声音的机器 —— 语音 × 人工智能">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">会听声音的机器，会发声音的机器</a> · 第0回</div>
+  <h1>读懂声音的数学与统计</h1>
+  <p class="sub">从正弦波到梯度下降，边听边动手，学习处理声音时反复出现的十个概念。</p>
+  <p class="by">文：安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a>）· (株)M-Robo 代表 · v0.1（2026-12-18）</p>
+  <img class="hero-img" src="../../assets/img/cover_ep00.webp" width="1600" height="900" alt="博士在画正弦波与钟形分布，X1·X2·X3举着三张波形卡的实验室">
+</header>
+
+<section id="intro">
+  <div class="box key">
+    <h3>写给初次来访的你——三行看懂本页</h3>
+    <ol class="three">
+      <li><b>学什么：</b>把声音当作数字处理时必定出现的十个数学与统计概念，先通过声音和图画而不是公式来认识它们。</li>
+      <li><b>为什么重要：</b>语音识别和语音合成，归根结底都是这十个概念的组合。在这里先认识一遍，第1～8回会轻松很多。</li>
+      <li><b>实际用途：</b>制作哈鲁、西娅、茉雅的声音时，音高（正弦波）、响度（分贝）、音色（傅里叶·向量）、气声（正态分布）会直接当作旋钮来用。</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">不需要会编程或公式。声音用耳机听效果最好。刚开始请把音量调小。</p>
+    <details><summary>本页出现的英文缩写注释</summary>
+      <p style="margin:0">Hz（赫兹，每秒振动几次）· dB（分贝，用对数衡量响度的值）· FFT（快速傅里叶变换）· DFT（离散傅里叶变换，用于断开的数字序列的傅里叶变换）· F0（基频，声音的音高）· PSD（功率谱密度，各频率的能量分布）· HMM（隐马尔可夫模型）· MFCC（梅尔频率倒谱系数，声音的摘要数字）</p>
+    </details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>登场人物</h2>
+  <div class="cast">
+    <div class="who"><img src="../../assets/chars/doc_front.webp" alt="博士"><b>博士</b>实验室负责人。今天也兼任数学老师。</div>
+    <div class="who"><img src="../../assets/chars/asst_smile.webp" alt="小夏"><b>哈鲁</b>助手。遇到公式时替读者发问。第一个声音的主人。</div>
+    <div class="who"><img src="../../assets/chars/sia_smile.webp" alt="莉亚"><b>西娅</b>实习生。第二个声音的主人。</div>
+    <div class="who"><img src="../../assets/chars/moa_smile.webp" alt="茉雅"><b>茉雅</b>实习生。第三个声音的主人。</div>
+    <div class="who"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><b>算盘宝</b>计算很快，但下结论很急躁。扮演AI给出结果的角色。</div>
+    <div class="who"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><b>果蝇研究员</b>总是怀疑，说"点这个试试"。</div>
+    <div class="who"><img src="../../assets/chars/x1_smile.webp" alt="X1"><b>X1</b>新成员。每回整理<b>听懂</b>（听并理解）这一面。</div>
+    <div class="who"><img src="../../assets/chars/x2_smile.webp" alt="X2"><b>X2</b>新成员。每回整理<b>发声</b>（制作并说出）这一面。</div>
+    <div class="who"><img src="../../assets/chars/x3_smile.webp" alt="X3"><b>X3</b>新成员。用一句话串联听与说是怎样衔接的。</div>
+    <div class="who"><img src="../../assets/chars/teacher_smile.webp" alt="作画先生"><b>作画老师</b>实验室里的前辈老师。第8回声音公开时，以第四个声音一同参加。</div>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>按听懂与发声分开看 <span class="badge">基础——听懂与发声共用的工具</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>听懂——听声音并理解</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b>准备好把声音<b>读懂</b>的工具（傅里叶：正弦波之和；分贝；分布：正态分布·贝叶斯）。之后各回的机器耳朵都用这个公式来听。</p></div></div>
+    <div class="side speak"><h4>发声——制作声音并说出来</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b>把同样的正弦波<b>加起来</b>制作声音，并首次确定三个角色的声音音高。</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b>读懂的数学与制作的数学是同一个公式，只是方向相反。</p></div>
+</section>
+
+<section id="why">
+  <h2>为什么先从数学与统计开始</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>这个系列的终点，我们会亲手制作哈鲁、西娅、茉雅的声音。可是对电脑来说，声音只是一串数字。</p></div>
+    <div class="line"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p><b>哈鲁</b>数字？是我的声音吗？那是不是得学好数学？</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>计算电脑一秒钟就能完成。我们要做的是弄清"这个数字是什么意思"。所以今天不先讲公式，先听声音。</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>大图景——十个概念用在哪里</h2>
+  <p>本系列沿三幕展开。第一幕<b>听懂</b>声音，第二幕制作声音的原材料<b>噪声</b>，第三幕<b>制作</b>声音。点左侧概念，用到它的那一幕会亮起，再点一次就跳到那个步骤。</p>
+  <div class="panel">
+    <svg id="mapSvg" class="chart" viewBox="0 0 900 470" role="img" aria-label="十个数学与统计概念，以及第一幕识别、第二幕噪声、第三幕生成的关联图"></svg>
+    <p class="note" id="mapNote" style="margin:8px 0 0">点击概念框试试。</p>
+  </div>
+  <nav class="toc box soft" aria-label="步骤目录">
+    <b>今天的步骤</b>
+    <ol>
+      <li><a href="#s1">正弦波——声音的积木</a></li>
+      <li><a href="#s2">对数与分贝——衡量响度的尺子</a></li>
+      <li><a href="#s3">复数与欧拉公式——转动的箭头</a></li>
+      <li><a href="#s4">傅里叶变换——分开混合的声音</a></li>
+      <li><a href="#s5">向量与距离——声音的坐标</a></li>
+      <li><a href="#s6">条件概率与贝叶斯——听懂的计算</a></li>
+      <li><a href="#s7">均匀分布与正态分布——噪声的材料</a></li>
+      <li><a href="#s8">自相关——寻找重复的眼睛</a></li>
+      <li><a href="#s9">马尔可夫链——挑选下一个声音</a></li>
+      <li><a href="#s10">最大似然与梯度下降——错着错着就对了</a></li>
+    </ol>
+    <a href="#voice">→ 今天的声音</a> · <a href="#links">→ 在 ahnboat.xyz 继续阅读</a>
+  </nav>
+</section>
+
+<!-- ============ 단계 1 ============ -->
+<section class="step" id="s1">
+  <span class="badge tag">步骤1</span><span class="badge">方法：叠加正弦波</span><span class="badge">用于：第一幕</span>
+  <h2>正弦波——声音的积木（周期·频率·相位）</h2>
+  <p>博士提问："钢琴的“啦”和哈鲁说的“啊”即使音高相同，为什么听起来不一样？"答案是，声音是<b>多个正弦波叠加的结果</b>。混入了哪些正弦波、各占多少，就决定了音色。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：实际声音的波形坑坑洼洼，一眼很难读懂。</p>
+      <p>解法：以最平滑的振动——正弦波为积木，用"哪种积木用了几块"来描述声音。一个正弦波可以用三个数字（频率、振幅、相位）完整写下。</p>
+      <p><b>简单说：</b>声音就像同时推好几个秋千。每个秋千的节奏和高度都不同。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">sin后面的括号好长。请一个一个告诉我！</p></div>
+      <p class="note" style="margin:0">用学校数学来看：三角函数的图像（周期与振幅）</p>
+      <div class="eq">y(t) = A · sin(2π f t + φ)</div>
+      <table>
+        <tr><td>t</td><td>时间（秒）。现在是第几秒。</td></tr>
+        <tr><td>A</td><td>振幅。秋千能荡多高 = 声音大小。</td></tr>
+        <tr><td>f</td><td>频率（Hz）。每秒往返几次 = 声音音高。</td></tr>
+        <tr><td>φ</td><td>读作"派"的相位。出发时提前了多少。</td></tr>
+        <tr><td>2π</td><td>一圈（360°）。一次往返就是一圈的意思。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一试：</b>A = 1，f = 440，φ = 0 时，t = 1/1760 秒（一个周期的1/4）是多少？</p>
+        <p>2π × 440 × 1/1760 = 2π × 0.25 = π/2，而 sin(π/2) = 1。秋千正好在最高点。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">啊，f越高，秋千就越快到达最高点。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>，把吉他弦按短，它振得更快（f 变大），所以发出高音。</div>
+    <div><b>在声音制作中：</b>决定人声音高（F0），就是决定最低正弦波的 f。</div>
+  </div>
+  <h3>先听一听</h3>
+  <p>220Hz、440Hz、880Hz的频率每次翻倍。在音乐中，这被称为一个八度。边看图案是否每次翻倍变得更密，边听。</p>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep00/sine_220.wav" data-label="순음 220Hz (라3)"></div>
+    <div class="clip" data-src="../../audio/ep00/sine_440.wav" data-label="순음 440Hz (라4)"></div>
+    <div class="clip" data-src="../../audio/ep00/sine_880.wav" data-label="순음 880Hz (라5)"></div>
+    <div class="clip" data-src="../../audio/ep00/sum_220_440_880.wav" data-label="세 사인파의 합"></div>
+    <div class="clip" data-src="../../audio/ep00/chord_a_major.wav" data-label="라장조 화음"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>把三个正弦波加在一起，会是什么声音？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>算完了！三个加起来，所以三个声音各自分开听得见！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>真的吗？把频率设成220·440·880，按"合成播放"试试。跟和弦比较一下。</p></div>
+  </div>
+  <div class="panel">
+    <h4>正弦波合成器——亲手推三个秋千</h4>
+    <canvas id="synthCv" width="900" height="300" aria-label="三个正弦波及其和的波形"></canvas>
+    <div class="ctl" id="synthCtl"></div>
+    <div class="ctl">
+      <button id="synthPlay">合成播放</button>
+      <button id="synthStop">暂停</button>
+      <button id="synthAnim">观看叠加过程</button>
+      <button data-preset="oct">泛音（220·440·880）</button>
+      <button data-preset="chord">和弦（220·277·330）</button>
+      <button data-preset="beat">拍音（220·223）</button>
+    </div>
+    <div class="out" id="synthOut"></div>
+  </div>
+  <p><b>解说。</b>频率成整数倍（220·440·880）时，三个正弦波融成一团，听起来像"更丰富的一个220Hz"。这种整数倍成分叫作<b>泛音</b>。不成整数倍（和弦）时各自分开听得见；非常接近（220·223）时，会产生音量每秒起伏3次的<b>拍音</b>。算盘宝的结论只对了一半。</p>
+  <p class="limit">这一步的局限：真实的人声有几十个正弦波，而且其大小也时刻在变。因此在第4步需要"把混合的声音反向分开"的方法。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>y = np.sin(2*np.pi*440*t)   # 一个440Hz正弦波
+y = s1 + 0.5*s2 + 0.25*s3    # 改变振幅后三个相加</code></pre>
+    <p class="note" style="margin:0">第一行是把上面的公式原样写出；第二行表示"按规定的量把积木加起来"。</p>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">确认问题：把频率从440Hz改成880Hz，会改变什么？</div>
+    <div class="opts"><button>声音变大两倍</button><button>声音升高一个八度</button><button>只有音色改变</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>频率（f）决定音高。翻倍后就升高一个八度。大小由振幅（A）决定。</template>
+  </div>
+</section>
+
+<!-- ============ 단계 2 ============ -->
+<section class="step" id="s2">
+  <span class="badge tag">步骤2</span><span class="badge">方法：用对数测量</span><span class="badge">用于：第一幕</span>
+  <h2>对数与分贝——衡量响度的尺子</h2>
+  <p>博士问道：“耳语和飞机的声音，力量相差大约100亿倍。怎样把它们放到同一把刻度尺上呢？”如果说第1步处理的是高度，这次处理的就是<b>大小</b>。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：耳朵即使声能变为两倍，也不会觉得"大了两倍"。每乘一次，感觉只上升一格。</p>
+      <p>解法：把"是几倍"换成"是第几格"的计算就是对数。分贝（dB）就是用对数测量的响度。</p>
+      <p><b>简单说：</b>上楼梯时数层数一样，声音也是用倍数数"层"。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">一看到log我就头大。这是什么意思？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：对数函数（10乘了几次）</p>
+      <div class="eq">dB = 20 · log<sub>10</sub>(A / A<sub>0</sub>)</div>
+      <table>
+        <tr><td>A</td><td>现在声音的振幅。</td></tr>
+        <tr><td>A<sub>0</sub></td><td>基准振幅。数字声音中通常取最大值1。</td></tr>
+        <tr><td>log<sub>10</sub></td><td>问"乘以10几次得到这个值"的计算。</td></tr>
+        <tr><td>20</td><td>乘以2（把振幅变成能量的平方）和10（分贝的单位）的结果。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一试：</b>把振幅减半（A/A<sub>0</sub> = 0.5）会怎样？</p>
+        <p>log<sub>10</sub>0.5 ≈ −0.301，乘以20约为<b>−6.0dB</b>。每减半一次，下降6dB。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">乘法变成减法，刻度就均匀了啊。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>生活中来比喻：</b>手机音量条的每一格，大致是"多几倍"。所以在低档位也能听出差别。</div>
+    <div><b>在声音制作中：</b>第1回的对数梅尔频谱图正是用了这种对数。Whisper和Tacotron也都用这把刻度来看声音。</div>
+  </div>
+  <div class="clips"><div class="clip" data-src="../../audio/ep00/db_steps_440.wav" data-label="440Hz를 0 → −6 → −12 → −18dB로"></div></div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>刚才声音的振幅每次减半。大约在第几步几乎听不见？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>振幅0.125就是原来的八分之一！应该几乎听不见了！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>你不是说耳朵是按格数听的吗？用下面的把手亲自调小试试。</p></div>
+  </div>
+  <div class="panel">
+    <h4>振幅旋钮与分贝刻度</h4>
+    <canvas id="dbCv" width="900" height="260" aria-label="振幅与分贝的关系曲线"></canvas>
+    <div class="ctl">
+      <label>振幅 A <input type="range" id="dbA" min="0.001" max="1" step="0.001" value="0.5"><output id="dbAo"></output></label>
+      <button id="dbPlay">以这个音量听</button>
+    </div>
+    <div class="out" id="dbOut"></div>
+  </div>
+  <p><b>解说。</b>振幅0.125为−18dB，声音虽小但仍清晰可闻。耳朵感受到的响度接近对数（格数）而非乘法。这个实验的结论可以写成解释句：<b>振幅减半，听起来小6dB。</b></p>
+  <p class="limit">这一步的局限：分贝只告诉你整体的大小。无法得知哪个音高的声音大，因此需要第4步按频率拆分。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>db = 20 * np.log10(np.abs(y).max())   # 把最大振幅换算成dB</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">确认问题：把振幅降到1/4，是多少分贝？</div>
+    <div class="opts"><button>−4dB</button><button>−25dB</button><button>约−12dB</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>减半两次就是−6dB两次，约−12dB。（20 × log₁₀0.25 ≈ −12.04）</template>
+  </div>
+</section>
+
+<!-- ============ 단계 3 ============ -->
+<section class="step" id="s3">
+  <span class="badge tag">步骤3</span><span class="badge">方法：转动的箭头</span><span class="badge">用于：第一幕、第三幕</span>
+  <h2>复数与欧拉公式——转动的箭头</h2>
+  <p>博士提问："第1步的相位φ是“提前出发的程度”。有没有更方便计算的方法来把握它？"答案是把正弦波看作<b>绕圆转动的箭头的影子</b>。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：加减正弦波时，三角函数公式会变得很长。</p>
+      <p>解法：使用复数，用一个数同时表示箭头的长度（大小）和角度（相位）。推迟变成"旋转"，增大变成"拉长"。</p>
+      <p><b>简单来说：</b>用手电筒从侧面照射钟表指针的尖端，墙上投下的影子就会像正弦波一样上下移动。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">据说i平方等于−1，真的有这样的数字吗？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：复数、三角函数与单位圆</p>
+      <div class="eq">e<sup>iθ</sup> = cos θ + i · sin θ</div>
+      <table>
+        <tr><td>θ</td><td>读作"西塔"的角度。箭头转过的程度。</td></tr>
+        <tr><td>i</td><td>表示"横向"的符号。横轴是实数，纵轴是i。</td></tr>
+        <tr><td>cos θ</td><td>箭头末端的横向位置。</td></tr>
+        <tr><td>sin θ</td><td>箭头末端的纵向位置 = 正弦波。</td></tr>
+        <tr><td>e<sup>iθ</sup></td><td>长度为1、角度为θ的箭头，用一个字母写出。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试算一下</b> 如果 θ = π/2（90°）呢？</p>
+        <p>cos(π/2) = 0，sin(π/2) = 1，所以 e<sup>iπ/2</sup> = 0 + i·1 = <b>i</b>。箭头笔直指向上方。i 的意思就是“转过 90 度的方向”。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">原来 i 不是什么奇怪的数字，而是“向侧面转 90 度”的方向标记啊。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>生活中来比喻：</b>把摩天轮一个座舱的高度随时间画出来，就是正弦波。</div>
+    <div><b>在声音制作中：</b>第4步傅里叶变换的结果就是这些箭头。第3幕的Griffin-Lim是找回被丢弃的箭头角度（相位）的计算。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>如果箭头转得快两倍，影子会怎样？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>影子会大两倍！因为转得更快了！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>转速和长度是不同的旋钮。分别拨动看看。</p></div>
+  </div>
+  <div class="panel">
+    <h4>转动的箭头与它的影子</h4>
+    <canvas id="phCv" width="900" height="300" aria-label="箭头绕圆周旋转，其竖直方向的影子画出正弦波的动画"></canvas>
+    <div class="ctl">
+      <label>转动速度 <input type="range" id="phF" min="0.25" max="3" step="0.25" value="1"><output id="phFo"></output></label>
+      <label>箭头长度 <input type="range" id="phA" min="0.2" max="1" step="0.05" value="0.8"><output id="phAo"></output></label>
+      <label>起始角度 φ <input type="range" id="phP" min="0" max="360" step="15" value="0"><output id="phPo"></output></label>
+      <button id="phRun">暂停</button>
+    </div>
+  </div>
+  <p><b>解说。</b>转速加倍，影子的波纹变得两倍密（频率）；改变长度则改变波纹高度（振幅）。把起始角度设为90°，波纹提前1/4个周期（相位）。一个箭头同时握有正弦波的三个数字。</p>
+  <p class="limit">这一步的局限：一个箭头就是一个正弦波。如何从混合的声音中取出箭头，在下一步讲解。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>z = A * np.exp(1j * (2*np.pi*f*t + phi))   # 转动的箭头
+y = z.imag                                   # 纵向影子 = 正弦波</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">确认问题：箭头的“角度”对应正弦波的哪一项？</div>
+    <div class="opts"><button>相位（出发时刻）</button><button>振幅（大小）</button><button>采样频率</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>角度就是相位。长度是振幅，转动速度是频率。</template>
+  </div>
+</section>
+
+<!-- ============ 단계 4 ============ -->
+<section class="step" id="s4">
+  <span class="badge tag">步骤4</span><span class="badge">方法：傅里叶变换</span><span class="badge">用于：第一幕</span>
+  <h2>傅里叶变换——分开混合的声音</h2>
+  <p>博士提问："喝了果汁，能猜出里面放了什么水果吗？"第1步是<b>叠加</b>正弦波，这次是从混合的声音中<b>取出</b>正弦波。这是所有声音识别的第一步。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：只看波形，无法知道哪个音高的声音混入了多少（第2步的局限）。</p>
+      <p>解法：对每个候选频率，测量"与以该频率旋转的箭头节拍吻合程度"并打分。节拍吻合的频率才得高分。</p>
+      <p><b>简单来说：</b>依次打开不同速度的节拍器，找出与声音完全对上拍子的那一个。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">Σ（西格玛）上面还有e和i一起出现！</p></div>
+      <p class="note" style="margin:0">用学校数学来看：数列求和Σ，第3步的转动箭头</p>
+      <div class="eq">X[k] = Σ<sub>n</sub> x[n] · e<sup>−i2πkn/N</sup></div>
+      <table>
+        <tr><td>x[n]</td><td>测量声音得到的第n个数字。</td></tr>
+        <tr><td>N</td><td>测量数字的个数。</td></tr>
+        <tr><td>k</td><td>候选频率编号。"在N个点中转k圈的箭头"。</td></tr>
+        <tr><td>e<sup>−i2πkn/N</sup></td><td>第k个候选箭头在第n个瞬间指向的方向。</td></tr>
+        <tr><td>Σ</td><td>"西格玛"，表示把乘积全部加起来。</td></tr>
+        <tr><td>|X[k]|</td><td>结果箭头的长度 = 第k个频率混入的量。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一试：</b>x = [1, 0, −1, 0]（N = 4，即在4个点上转一圈的声音）时，k = 1是多少？</p>
+        <p>k = 1 时箭头方向依次为：1、−i、−1、i。相乘再相加得 1·1 + 0 + (−1)(−1) + 0 = <b>2</b>。k = 0 时为 1 + 0 − 1 + 0 = <b>0</b>。这说明只含一圈的成分。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">节拍对上时就一直朝同一方向累加，对不上时就互相抵消啊。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>生活中来比喻：</b>音乐应用的均衡器竖条，正是傅里叶变换的结果。</div>
+    <div><b>在声音制作中：</b>把每个短片段做傅里叶变换再接起来，就成了频谱图（第1回）。FFT是让这种计算变快的方法。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>对第1步合成器的声音做傅里叶变换，会出现几根柱子？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>波形那么复杂，柱子应该有好几十根！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>原料不是只有三种吗？用下面的按钮换着数一数。</p></div>
+  </div>
+  <div class="panel">
+    <h4>波形（上）与频谱（下）——与第1步合成器相连</h4>
+    <canvas id="specCv" width="900" height="340" aria-label="合成器声音的波形与傅里叶变换柱状图"></canvas>
+    <div class="ctl">
+      <button data-preset="oct">泛音（220·440·880）</button>
+      <button data-preset="chord">和弦（220·277·330）</button>
+      <button data-preset="beat">拍音（220·223）</button>
+      <button id="specNoise">混入噪声</button>
+      <button id="specPlay">听</button>
+    </div>
+    <div class="out" id="specOut"></div>
+  </div>
+  <p><b>解说。</b>看起来复杂的波形，柱子也只有三根。决定柱子数量的是原料的个数，而不是波形的形状。拍音（220·223Hz）的两根柱子几乎重叠，要分开这两个接近的声音，需要听更长的时间。这种取舍会延续到第1回的"窗口长度"实验。</p>
+  <p class="limit">这一步的局限：傅里叶变换告诉你"混入了什么"，但不告诉你"那是谁的声音"。要进行比较，需要数字组之间的距离（第5步）。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>X = np.fft.rfft(y)            # 快速傅里叶变换
+mag = np.abs(X)               # 箭头长度 = 混入的量</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">确认问题：频谱上竖起了三根柱子。这表示什么？</div>
+    <div class="opts"><button>声音长3秒</button><button>混入了三个正弦波</button><button>声音大小为3</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>一根柱子就是一个正弦波。横向位置是频率，高度是混入的量。</template>
+  </div>
+</section>
+
+<!-- ============ 단계 5 ============ -->
+<section class="step" id="s5">
+  <span class="badge tag">步骤5</span><span class="badge">方法：测量距离</span><span class="badge">用于：第一幕、第三幕</span>
+  <h2>向量与距离——声音的坐标</h2>
+  <p>博士提问："放一段录音，要判断“这是哈鲁的声音”，应该比较什么？"把声音概括成几个数字（向量），就能测量声音之间的<b>距离</b>。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：即使是同一个人，每次的波形也不同。直接比较波形，几乎总会得出"不同"。</p>
+      <p>解法：用音高（F0）、明亮度等特征数字概括，变成坐标平面上的点，然后找最近的点。</p>
+      <p><b>简单来说：</b>在地图上找出离我位置最近的地铁站。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">向量这个词好难。它是箭头还是数字？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：勾股定理（两点之间的距离）</p>
+      <div class="eq">d = √((x₁ − x₂)² + (y₁ − y₂)²)</div>
+      <table>
+        <tr><td>(x, y)</td><td>向量。按顺序排列的数字组 = 地图上的点。</td></tr>
+        <tr><td>x₁ − x₂</td><td>横向相差多少。</td></tr>
+        <tr><td>²</td><td>平方。消除负数，并放大较大的差异。</td></tr>
+        <tr><td>√</td><td>平方根。把平方后的单位还原。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一试：</b>点 (0, 0) 和 (3, 4) 之间的距离是多少？</p>
+        <p>√(3² + 4²) = √(9 + 16) = √25 = <b>5</b>。与直角三角形斜边的长度相同。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">向量就是“数字的组合”，把它画成点之后，就能量出距离了啊。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>生活中来比喻：</b>购物网站的“相似商品”，就是把商品变成数字组、挑选距离近的结果。</div>
+    <div><b>在声音制作中：</b>第1回的MFCC是13维向量，第7回的说话人嵌入是几百维向量。距离计算的方法是一样的。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>地图上标出了一个来历不明的声音。它离谁最近？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>距离计算完成！音高数字接近的话，肯定是同一个人！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>横轴是 Hz，纵轴是亮度。单位不同，直接相加可以吗？打开“对齐刻度”再关掉试试看。</p></div>
+  </div>
+  <div class="panel">
+    <h4>声音地图——点击空白处放置来历不明的声音</h4>
+    <canvas id="vecCv" width="900" height="380" aria-label="在音高与明亮度两轴上，哈鲁、西娅、茉雅的点与来历不明的声音的点"></canvas>
+    <div class="ctl">
+      <button id="vecScale">统一刻度：关</button>
+      <span class="note">横轴：音高 F0（Hz） · 纵轴：明亮度（高泛音保留的程度，0～1）</span>
+    </div>
+    <div class="out" id="vecOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI判断角——能相信算盘宝的答案吗？</h4>
+    <p style="margin:0">算盘宝没有统一刻度就测了距离。横轴相差几十Hz，纵轴只相差0.1～0.3，所以距离几乎完全由<b>音高一项</b>决定。打开统一刻度（每个轴除以"通常的散布"）后，明亮度也会发挥作用。看AI给出的"最接近的声音"时，请先问一句：<b>每个轴的单位是否相同？</b></p>
+  </div>
+  <p><b>解说。</b>即使是同一个点，统一刻度后，最近的角色也可能变化。距离取决于<b>测量了什么、用什么单位测量</b>，比计算本身更决定结果。这里为了说明，点的位置被简化设定。</p>
+  <p class="limit">这一步的局限：距离只能说"近"，不能说"有多确定"。要用数字处理确定性，需要概率（第6步）。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>d = np.linalg.norm(a - b)          # 两个向量之间的距离
+z = (x - x.mean()) / x.std()       # 统一刻度（标准化）</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">确认问题：各轴单位不同时，在测距离之前应该做什么？</div>
+    <div class="opts"><button>直接测量</button><button>去掉较大的轴</button><button>给每个轴统一刻度（标准化）</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>每个轴减去平均值、再除以散布程度，所有轴就会以相同的权重参与距离计算。</template>
+  </div>
+</section>
+
+<!-- ============ 단계 6 ============ -->
+<section class="step" id="s6">
+  <span class="badge tag">步骤6</span><span class="badge">方法：贝叶斯定理</span><span class="badge">用于：第一幕</span>
+  <h2>条件概率与贝叶斯定理——听懂的计算</h2>
+  <p>博士问道：“‘ㅅ’这个音会产生气流摩擦的噪声图样。那么，看到噪声图样就能断定是‘ㅅ’吗？”语音识别说到底，就是计算<b>“听到这个声音时，它最可能是哪个词”</b>。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：我们知道的是“如果是ㅅ，出现噪声图样的概率”，而想知道的却是反过来的“如果是噪声图样，那么是ㅅ的概率”。</p>
+      <p>解法：用贝叶斯定理把方向翻转过来。这时一定要一并使用“原本ㅅ有多常见（先验概率）”。</p>
+      <p><b>简单说：</b>火灾警报响了，不代表真的着火。火灾很少，而烤面包的烟却很常见。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">P(A|B)中间的竖线是什么意思？是除法吗？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：条件概率</p>
+      <div class="eq">P(ㅅ | 噪声) = P(噪声 | ㅅ) · P(ㅅ) / P(噪声)</div>
+      <table>
+        <tr><td>P(ㅅ)</td><td>先验概率。声音片段中原本是ㅅ的比例。</td></tr>
+        <tr><td>P(噪声 | ㅅ)</td><td>“是ㅅ时出现噪声图样的概率”。竖线表示“在……的条件下”。</td></tr>
+        <tr><td>P(噪声)</td><td>无论是什么，出现噪声纹理的总概率。</td></tr>
+        <tr><td>P(ㅅ | 噪声)</td><td>后验概率。看到噪声图样之后，它是ㅅ的概率。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试算一下</b> P(ㅅ) = 0.1，P(噪声|ㅅ) = 0.9，不是ㅅ时出现噪声图样的概率 = 0.2。</p>
+        <p>P(噪声) = 0.9 × 0.1 + 0.2 × 0.9 = 0.09 + 0.18 = 0.27。</p>
+        <p>P(ㅅ|噪声) = 0.09 / 0.27 ≈ <b>0.33</b>。即使看到了噪声图样，它是ㅅ的概率也只有三分之一。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">ㅅ本来就很少见，所以不能只凭图样就相信啊。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>生活中来比喻：</b>垃圾邮件过滤器，就是用贝叶斯定理计算"出现这个词时是垃圾邮件的概率"。</div>
+    <div><b>在声音制作中：</b>第2回的HMM识别器，正是把这个计算扩展到整个句子。"找出最像的句子"就是识别。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>出现了噪声图样。它是ㅅ的概率是多少呢？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>ㅅ的话有 90% 的噪声图样！所以这就是 90% 的ㅅ！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>初果蝇</b>方向反了吧。用 1,000 个声音片段亲自数一数。</p></div>
+  </div>
+  <div class="panel">
+    <h4>用 1,000 个声音片段数一数的贝叶斯</h4>
+    <canvas id="bayesCv" width="900" height="250" aria-label="1000个声音片段按“是否为ㅅ”和“是否有噪声纹”分类的示意图"></canvas>
+    <div class="ctl">
+      <label>原本ㅅ的比例 <input type="range" id="bP" min="0.01" max="0.5" step="0.01" value="0.1"><output id="bPo"></output></label>
+      <label>是ㅅ时的噪声纹 <input type="range" id="bS" min="0.5" max="1" step="0.01" value="0.9"><output id="bSo"></output></label>
+      <label>不是ㅅ时的噪声纹 <input type="range" id="bF" min="0" max="0.5" step="0.01" value="0.2"><output id="bFo"></output></label>
+    </div>
+    <div class="out" id="bayesOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI 判断角落——"90%"从哪里来的</h4>
+    <p style="margin:0">算盘宝把“是ㅅ时出现噪声纹的概率”说成了“出现噪声纹时是ㅅ的概率”。看AI给出的概率时，一定要问<b>“这是在什么条件下的概率？”</b>和<b>“它本来有多常见？”</b>。'ㅎ'、呼吸声、风声也会产生噪声纹。</p>
+  </div>
+  <p><b>解析。</b>在出现噪声纹的270个片段中，ㅅ只有90个，约为33%。若把原本比例提高到0.3，则会跳到约66%。同样的证据，<b>先验概率</b>不同，结论会大不相同。</p>
+  <p class="limit">本步骤的局限：实际声音中的"噪声纹路"不是是/否，而是连续的数字。要处理连续值的概率，需要分布（第 7 步）。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>post = sens*prior / (sens*prior + fa*(1-prior))   # 贝叶斯定理</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">确认问题。其他条件不变，若ㅅ本来就更少见，那么看到噪声纹时是ㅅ的概率是多少？</div>
+    <div class="opts"><button>降低</button><button>升高</button><button>不变</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>先验概率变小，后验概率也会变小。可以用上面的滑块确认。</template>
+  </div>
+</section>
+
+<!-- ============ 단계 7 ============ -->
+<section class="step" id="s7">
+  <span class="badge tag">第 7 步</span><span class="badge">方法：抽取随机数</span><span class="badge">用于：第 2 幕</span>
+  <h2>均匀分布与正态分布、期望与方差——噪声的材料</h2>
+  <p>博士问：“要用电脑做出‘嘘——’的声音，需要什么？”答案是<b>随机数（噪声）</b>。把随机数变成声音就是白噪声，它是气声、耳语和‘ㅅ’的原料。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：第 6 步的概率只处理了是/否。噪声是连续的值，所以需要画出"某个值多常出现"的图。</p>
+      <p>解法：用分布描述值出现的形状。在 0~1 上均匀出现是均匀分布，中间隆起的钟形是正态分布。Box-Muller 方法把两个均匀随机数变成两个正态随机数。</p>
+      <p><b>简单说：</b>掷一个骰子是均匀分布，掷多个骰子再相加，就接近钟形。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">期望和方差和平均值不一样吗？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：概率分布的平均与方差</p>
+      <div class="eq">E[X] = 平均，&nbsp;&nbsp; Var[X] = E[(X − E[X])²]</div>
+      <table>
+        <tr><td>E[X]</td><td>期望：大量抽取时的平均。</td></tr>
+        <tr><td>Var[X]</td><td>方差：离平均值的分散程度（距离平方的平均）。</td></tr>
+        <tr><td>σ</td><td>"西格玛"。方差的平方根 = 标准差。</td></tr>
+        <tr><td>U</td><td>0~1 的均匀随机数。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一试</b>值 2、4、6 的平均与方差是？</p>
+        <p>平均 = (2 + 4 + 6) / 3 = 4。方差 = ((2−4)² + 0² + (6−4)²) / 3 = 8 / 3 ≈ <b>2.67</b>。</p>
+        <p>0~1 的均匀随机数平均为 0.5，方差为 1/12 ≈ 0.083。与下面实验的数字比较一下。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">平均是中心，方差是分散程度。那在声音里，方差就是噪声的强度吧。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>身高或考试分数通常会分散成钟形。许多小的偶然因素相加，就会形成钟形。</div>
+    <div><b>在声音工作中</b>第 5 回会用 Box-Muller 生成白噪声，第 8 回的 DiffWave 则从正态分布噪声中塑造出声音。</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep00/noise_uniform.wav" data-label="균등 난수 잡음"></div>
+    <div class="clip" data-src="../../audio/ep00/noise_gauss.wav" data-label="정규 난수 잡음 (Box-Muller)"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>均匀噪声和正态噪声，耳朵能分辨出来吗？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>分布形状完全不同，声音也一定完全不同！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇</b>听听看，两个都是"嘶——"。形状用柱状图看，声音要用耳朵单独确认。</p></div>
+  </div>
+  <div class="panel">
+    <h4>随机数抽取机——柱状图逐渐堆积的样子</h4>
+    <canvas id="histCv" width="900" height="280" aria-label="抽取的随机数柱状图"></canvas>
+    <div class="ctl">
+      <button data-dist="uni" class="on">均匀随机数</button>
+      <button data-dist="sum">12 个均匀随机数之和</button>
+      <button data-dist="bm">Box-Muller 正态随机数</button>
+      <button id="histRun">抽取 2,000 个</button>
+      <button id="histPlay">把抽到的数字变成声音</button>
+    </div>
+    <div class="out" id="histOut"></div>
+  </div>
+  <p><b>解答。</b>均匀随机数的柱子是平的，把 12 个相加或用 Box-Muller 转换后，就变成钟形。但听起来两者都是相似的"嘶——"。耳朵反应的是<b>各频率的能量是否均匀</b>，而不是值的分布。这个性质与下一步的自相关相连。</p>
+  <p class="limit">本步骤的局限：分布只说明每个值如何分散，并不告诉我们相邻的值是否相似。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>r = np.sqrt(-2*np.log(u1)); z = r*np.cos(2*np.pi*u2)   # Box-Muller
+x.mean(), x.var()                                     # 估计期望·方差</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">确认题。方差变大时，噪声声音会怎样？</div>
+    <div class="opts"><button>变得更高</button><button>变得更大（更响）</button><button>消失</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>方差代表分散程度，也就是振幅的大小。方差越大，噪声越响。与音高无关。</template>
+  </div>
+</section>
+
+<!-- ============ 단계 8 ============ -->
+<section class="step" id="s8">
+  <span class="badge tag">第 8 步</span><span class="badge">方法：与自身比较</span><span class="badge">用于：第 2 幕，第 2 回 F0 寻找</span>
+  <h2>自相关与功率谱密度——寻找重复的眼睛</h2>
+  <p>博士问：“元音‘阿’有重复纹，而‘ㅅ’没有。用数字怎么判断有没有重复？”把信号稍微平移，<b>与自身重叠比较</b>，这就是自相关。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：第 7 步的分布无法告诉我们相邻的值是否相似。</p>
+      <p>解法：把信号平移 k 个点，与原信号相乘再相加。平移到重复周期时，会再次完全对齐，产生大的值。这个周期就是声音的音高（F0）。</p>
+      <p><b>简单说：</b>把两张壁纸叠起来慢慢错开，花纹会在某个位置刚好对上。那个间距就是花纹的重复周期。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">与自己比较是什么意思？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：数列的和，两个数列乘积的和</p>
+      <div class="eq">r[k] = Σ<sub>n</sub> x[n] · x[n + k]</div>
+      <table>
+        <tr><td>k</td><td>平移的点数（时间延迟）。</td></tr>
+        <tr><td>x[n]·x[n+k]</td><td>当前值与 k 个点之后的值相乘。同号则为正。</td></tr>
+        <tr><td>r[k]</td><td>平移 k 时有多相似。</td></tr>
+        <tr><td>PSD</td><td>r[k] 的傅里叶变换 = 各频率的能量。两者是一对。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一试</b>x = [1, −1, 1, −1] 时，r[0] 和 r[1] 是？</p>
+        <p>r[0] = 1+1+1+1 = 4。r[1] = (1)(−1) + (−1)(1) + (1)(−1) = <b>−3</b>。平移一格就相反，平移两格又对齐。周期是 2 格。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">再次大幅对齐的格数就是周期！</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>与心率计测量脉搏间隔的原理相同。</div>
+    <div><b>在声音作业中</b>，第2次课用自相关找出哈鲁、西娅、茉雅的F0；第5次课通过PSD斜率区分白噪声、粉红噪声和棕色噪声。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>白噪声平移一格，相似程度有多高？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>平移一格几乎不变，所以有 99% 相似！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇</b>白噪声每次都是新抽的数字。下面可以改变信号试试。</p></div>
+  </div>
+  <div class="panel">
+    <h4>信号（上）与自相关（下）</h4>
+    <canvas id="acCv" width="900" height="340" aria-label="信号波形及其自相关图"></canvas>
+    <div class="ctl">
+      <button data-ac="sine" class="on">正弦波 220Hz</button>
+      <button data-ac="voice">泛音声音 220Hz</button>
+      <button data-ac="noise">白噪声</button>
+      <button data-ac="mix">声音 + 噪声</button>
+    </div>
+    <div class="out" id="acOut"></div>
+  </div>
+  <p><b>解答。</b>正弦波与泛音声音每约 4.5ms（1/220 秒）峰值会再次出现。白噪声只在 0 格时很大，平移一格就几乎为 0。这说明相邻值不相似，也就是"各频率能量均匀（PSD 平坦）"的含义。即使混入噪声，峰值依然存在，所以在嘈杂环境中也能找到音高。</p>
+  <p class="limit">本步骤的局限：自相关能找出重复，但无法说明"接下来会出现什么声音"。处理顺序的工具是第 9 步。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>r = np.correlate(x, x, mode="full")[len(x)-1:]   # 自相关
+f0 = sr / (r[40:].argmax() + 40)                # 以第一个峰值估计音高</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">确认题。自相关峰值每 5ms 出现一次。这个声音的音高是？</div>
+    <div class="opts"><button>5Hz</button><button>50Hz</button><button>200Hz</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>周期 0.005 秒的倒数，1 / 0.005 = 200Hz。</template>
+  </div>
+</section>
+
+<!-- ============ 단계 9 ============ -->
+<section class="step" id="s9">
+  <span class="badge tag">第 9 步</span><span class="badge">方法：状态转移</span><span class="badge">用于：第 1 幕，第 3 幕</span>
+  <h2>马尔可夫链——选择下一个声音</h2>
+  <p>博士提问："语音中静音之后，通常接什么？"说话是静音、元音、辅音按<b>有规律的顺序变化</b>的流程。只看当前状态来决定下一状态概率的模型，就是马尔可夫链。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：到第 8 步为止，我们只看了某一瞬间的声音。说话是有顺序的，前面的声音会限制后面的声音。</p>
+      <p>解法：用一张表（转移概率）处理顺序，例如"当前是元音，则下一个是元音 70%、辅音 20%、静音 10%"。假设只看前一个状态，计算就很简单。</p>
+      <p><b>简单说：</b>就像只看今天的天气来预测明天的天气。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">s 下面的 t、t+1、t−1 混在一起，有点乱。</p></div>
+      <p class="note" style="margin:0">用学校数学来看：递推式，独立事件的概率乘积</p>
+      <div class="eq">P(s<sub>t+1</sub> | s<sub>t</sub>, s<sub>t−1</sub>, …) = P(s<sub>t+1</sub> | s<sub>t</sub>)</div>
+      <table>
+        <tr><td>s<sub>t</sub></td><td>第 t 个时刻的状态（静音、元音、辅音）。</td></tr>
+        <tr><td>s<sub>t+1</sub></td><td>紧接着的下一时刻的状态。</td></tr>
+        <tr><td>= 右侧</td><td>"忘掉遥远的过去，只看现在"的假设。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一试</b>当前是元音。元音→元音 0.7，元音→辅音 0.2 时，"元音、元音、辅音"的概率是？</p>
+        <p>0.7 × 0.2 = <b>0.14</b>。顺序的概率是把每一步的概率相乘。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">只要一张表，就能生成无尽的序列。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>手机输入法推荐下一个词，就是选择"在当前词之后常出现的词"。</div>
+    <div><b>在声音工作中</b>第 2 回的 HMM 是在这条链上加上"看不见的状态"；第 7 回的 WaveNet 也用前面的样本预测下一个样本（自回归）。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>把停留在元音的概率提高到 0.95，听起来会怎样？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>只会不停地出现元音！辅音都消失了！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇</b>5% 不是 0。多抽几次这条链，用声音听一听。</p></div>
+  </div>
+  <div class="panel">
+    <h4>静音·元音·辅音链——抽取并听声音</h4>
+    <canvas id="mkCv" width="900" height="200" aria-label="用马尔可夫链抽取的 40 格状态带"></canvas>
+    <div class="ctl">
+      <label>停留在元音的概率 <input type="range" id="mkV" min="0.3" max="0.95" step="0.05" value="0.7"><output id="mkVo"></output></label>
+      <button id="mkRun">重新抽取</button>
+      <button id="mkPlay">听声音</button>
+    </div>
+    <div class="out" id="mkOut"></div>
+  </div>
+  <p><b>解答。</b>若停留概率为 p，则平均停留 1 / (1 − p) 格。0.7 时约 3.3 格，0.95 时 20 格。辅音减少但不会消失，元音长长地延伸，形成"像说话一样的节奏"变化。声音中，元音 = 220Hz 泛音，辅音 = 噪声，静音 = 无声，这里是简单合成的。</p>
+  <p class="limit">本步骤的局限：转移概率是人定的。要让概率与真实数据吻合，需要"找出最能解释数据的值"（第 10 步）。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>s = rng.choice(3, p=P[s])    # 从当前状态的行中抽取下一状态</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">确认题。停留概率为 0.8 时，平均停留多少格？</div>
+    <div class="opts"><button>0.8 格</button><button>5 格</button><button>8 格</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>1 / (1 − 0.8) = 1 / 0.2 = 5 格。</template>
+  </div>
+</section>
+
+<!-- ============ 단계 10 ============ -->
+<section class="step" id="s10">
+  <span class="badge tag">第 10 步</span><span class="badge">方法：梯度下降</span><span class="badge">用于：第 1 幕、第 3 幕整体</span>
+  <h2>最大似然与导数·梯度下降——边犯错边猜对</h2>
+  <p>博士提问："假设我们不知道录音声音的振幅，要怎么求出来？"先猜一个值，测量错了多少，然后<b>朝着less wrong的方向一点点修正</b>。第 1 幕到第 3 幕所有的学习都是这个方法。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：像第 9 步的转移概率那样，如果模型的数字由人来定，就会与数据不符。</p>
+      <p>解法：计算"如果参数是这个值，当前数据出现的可能性（似然）有多大"，选取最大的那个（最大似然）。若噪声服从正态分布，这等价于"使误差平方和最小"。最小值位置沿着斜率（导数）下降找到。</p>
+      <p><b>简单说：</b>在雾中的山上，朝脚下向下的方向一步步走，就能走到山谷。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">a 上面有箭头，而且我第一次见到 η。</p></div>
+      <p class="note" style="margin:0">用学校数学来看：导数（切线的斜率），二次函数的顶点</p>
+      <div class="eq">a ← a − η · dL/da</div>
+      <table>
+        <tr><td>a</td><td>要求的数（这里是振幅）。</td></tr>
+        <tr><td>L(a)</td><td>损失。当前 a 与数据相差多少。</td></tr>
+        <tr><td>dL/da</td><td>导数 = 斜率。稍微增加 a，L 变化多少。</td></tr>
+        <tr><td>η</td><td>读作"eta"的学习率。每一步的大小。</td></tr>
+        <tr><td>←</td><td>"用右边的值替换"。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一试</b>L(a) = (a − 3)²，斜率 2(a − 3)，η = 0.25，初始 a = 1。</p>
+        <p>第 1 步：斜率 2(1 − 3) = −4，a = 1 − 0.25 × (−4) = <b>2</b>。</p>
+        <p>第 2 步：斜率 2(2 − 3) = −2，a = 2 − 0.25 × (−2) = <b>2.5</b>。每次向答案 3 靠近一半。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">斜率为负就往右，为正就往左。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>就像慢慢调节淋浴水温。调得太猛，就会忽热忽凉。</div>
+    <div><b>在声音工作中</b>第 2 回 HMM 的 Baum-Welch 使用最大似然，第 3 回之后的神经网络使用梯度下降。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>把学习率 η 调大，就能更快找到答案吗？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>步子大，就一定能更快到达！把它调到最大！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇</b>可能会跨过山谷啊。调到 1.1，然后一步步按下去试试。</p></div>
+  </div>
+  <div class="panel">
+    <h4>从含噪声声音中求振幅——左：与数据吻合的正弦波，右：损失曲线与步伐</h4>
+    <canvas id="gdCv" width="900" height="300" aria-label="在含噪数据上拟合正弦波振幅的图，以及损失曲线上的梯度下降步伐"></canvas>
+    <div class="ctl">
+      <label>学习率 η <input type="range" id="gdLr" min="0.05" max="1.2" step="0.05" value="0.3"><output id="gdLro"></output></label>
+      <button id="gdStep">一步</button>
+      <button id="gdAuto">10 步</button>
+      <button id="gdReset">从头开始</button>
+    </div>
+    <div class="out" id="gdOut"></div>
+  </div>
+  <p><b>解答。</b>学习率小则慢慢确实地靠近，0.5 时几乎一步到达。在 0.5 与 1 之间，会在山谷两侧来回靠近；超过 1 后，每次来回反而会越来越远。步长是"快"与"稳"之间的权衡。本实验的损失是关于振幅一个数的二次函数，所以边界（0.5 和 1）很清楚。在神经网络中，情况没有这么简单。</p>
+  <p class="limit">本步骤的局限：一个振幅很容易，但神经网络要同时拟合数百万个数字。这个话题将在 ahnboat.xyz 的「神经网络边犯错边学习」中继续。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>grad = -2*np.mean((y - a*s) * s)   # 损失的梯度
+a = a - lr*grad                    # 一步</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">确认题。导数 dL/da 为 +3 时，应该把 a 往哪个方向移动？</div>
+    <div class="opts"><button>减小</button><button>增大</button><button>保持不变</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>斜率为正时，a 越大损失越大，所以应往相反方向，即减小的方向前进。</template>
+  </div>
+</section>
+
+<!-- ============ 오늘의 목소리 ============ -->
+<section id="voice">
+  <h2>今日的声音——确定哈鲁、西娅、茉雅的音高</h2>
+  <p>只用今天学到的第 1 步（正弦波）和第 4 步（泛音），就能确定三个声音的<b>音高</b>。虽然还不会说话，只是"嗯——"的声音，但这些数字将成为第 8 回完成声音的出发点。用滑块调节音高（F0）和明亮度，听听看。</p>
+  <div class="voice-cards" id="voiceCards"></div>
+  <p class="note">目前的数值是拿到角色设定之前的<b>草案</b>（<a href="../../voices/voice_design.json">voices/voice_design.json</a>）。预先制作的声音文件也是用代码以相同数值生成的。第 2 回加上共振峰，第 5 回加上呼吸噪声，第 6 回加上音色设计表。</p>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p><b>哈鲁</b>你的音高从220Hz开始呢。茉雅稍低一点，西娅稍高一点。</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="茉雅"><p><b>茉雅</b>我把亮度调低了，让声音更柔和。高次泛音没那么明显了。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>这些数字是"声音的骨架"。今天确定的音高听起来怎样，将成为后续各回的基准线。</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>在 ahnboat.xyz 继续阅读</h2>
+  <p>机器学习、深度学习与数学的一般概念，可以在研究室的其他解说中接着读。本系列专注于这些概念在<b>声音中</b>如何应用。</p>
+  <div class="scroll"><table class="t">
+    <tr><th>今天的步骤</th><th>接着读的解说</th><th>还能看什么</th></tr>
+    <tr><td>全部</td><td><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/">数学图鉴——人工智能的数学基础</a></td><td>函数、向量·矩阵、概率、导数，一本书全部搞定</td></tr>
+    <tr><td>全部</td><td><a href="https://adminmrobo.github.io/math_for_ai_lab/">人工智能的数学基础</a></td><td>读懂公式的方法与基础练习</td></tr>
+    <tr><td>第 1·4·8 步</td><td><a href="https://adminmrobo.github.io/numpy_basic_lab/">边看边学 NumPy</a></td><td>处理实验笔记本中的数字组</td></tr>
+    <tr><td>第 5 步</td><td><a href="https://adminmrobo.github.io/data_to_numbers_lab/">所有数据都会变成数字</a></td><td>声音、文字、图像变成向量的大图景</td></tr>
+    <tr><td>第 6·10 步</td><td><a href="https://adminmrobo.github.io/likelihood_vs_probability/">概率 vs 似然（似然度）</a></td><td>概率与似然的区别，最大似然</td></tr>
+    <tr><td>第 6·7 步</td><td><a href="https://adminmrobo.github.io/statistics_note/">偶然的科学 统计学</a></td><td>条件概率，期望与方差</td></tr>
+    <tr><td>第 7 步</td><td><a href="https://adminmrobo.github.io/probability_distribution_dictionary/">概率分布词典与分布表研究室</a></td><td>均匀·正态分布与各种分布的形状</td></tr>
+    <tr><td>第 9 步</td><td><a href="https://adminmrobo.github.io/timeseries-trilogy/">时间序列三部曲 · ARIMA 与 LSTM</a></td><td>自回归，用前值预测下一值</td></tr>
+    <tr><td>第 10 步</td><td><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/">神经网络边犯错边学习</a></td><td>梯度下降扩展到整个神经网络的过程</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>总结——通往下一回的桥梁</h2>
+  <div class="box soft">
+    <p style="margin-top:0">今天的十个步骤，回答一个统一的问题：<b>"把声音变成数字之后，能从这些数字中读出什么？"</b></p>
+    <ol>
+      <li>高度与大小：正弦波的 f 与 A，以及分贝（第 1·2 步）</li>
+      <li>混合的材料：旋转箭头与傅里叶变换（第 3·4 步）</li>
+      <li>这是谁的声音：向量与距离，贝叶斯（第 5·6 步）</li>
+      <li>噪声与重复：分布与自相关（第 7·8 步）</li>
+      <li>顺序与学习：马尔可夫链与梯度下降（第 9·10 步）</li>
+    </ol>
+    <p style="margin-bottom:0">第 1 回「声音即数字」中，我们将对真实录音进行采样，切成短片段，逐段做傅里叶变换，画出频谱图。今天的第 1·2·4 步会直接用到。</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="莉亚"><p><b>西娅</b>公式没能全部记住，但每个数字在声音里是什么意思，我听懂了。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="算盘宝"><p><b>算盘宝</b>今天我犯了十次急躁的错误……下次我也要像果蝇一样先按下去试试。</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="果蝇"><p><b>果蝇</b>计算交给它，只要一直问"这是在什么条件下的值"就行。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="博士"><p><b>博士</b>就算有卡住的地方也没关系。下一回会在真实的声音中再次遇到同样的概念。</p></div>
+  </div>
+  <p><a href="../../index.html">← 返回系列目录</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/00_math_stats.ipynb">第 0 回实验笔记本</a> · <a href="../01_sound_is_numbers/index.html">第 1 回「声音即数字」→</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__00_math_stats__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "zh": "噪声"}, "page": "episodes__00_math_stats__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "episodes__00_math_stats__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "episodes__00_math_stats__index", "anchor": "#s5", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:concept/autocorrelation", "type": "Concept", "label": {"ko": "자기상관(ACF·PACF)", "en": "autocorrelation (ACF, PACF)"}, "page": "episodes__00_math_stats__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "현재 값이 자기 자신의 과거 값과 얼마나 닮았는지."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance"}, "page": "episodes__00_math_stats__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "zh": "平均"}, "page": "episodes__00_math_stats__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:method/gradient-descent", "type": "Method", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "episodes__00_math_stats__index", "anchor": "#s10", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "fin", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "예측 → 오차 → 책임 나누기 → 반대 방향으로 조금 옮기기를 반복한다."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "episodes__00_math_stats__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "zh": "状态"}, "page": "episodes__00_math_stats__index", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/normal-distribution", "type": "Concept", "label": {"ko": "정규분포", "en": "normal distribution"}, "page": "episodes__00_math_stats__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__00_math_stats__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/derivative", "type": "Concept", "label": {"ko": "미분", "en": "Derivative"}, "page": "episodes__00_math_stats__index", "anchor": "#s10", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "곡선 위 한 점에서의 기울기를 극한으로 다루는 개념이다."}}, {"id": "lab:concept/conditional-probability", "type": "Concept", "label": {"ko": "조건부확률", "en": "conditional probability"}, "page": "episodes__00_math_stats__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "B가 일어났다는 조건 아래에서 A가 일어날 확률. P(A|B) = P(A∩B)/P(B)."}}, {"id": "lab:term/maximum-likelihood", "type": "Term", "label": {"ko": "최대우도", "en": "maximum likelihood"}, "page": "episodes__00_math_stats__index", "anchor": "#s10", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "관측한 데이터가 나올 확률(우도)을 가장 크게 만드는 모수를 고르는 방법."}}, {"id": "lab:concept/expectation", "type": "Concept", "label": {"ko": "기댓값과 분산", "en": "expectation and variance"}, "page": "episodes__00_math_stats__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "결과가 우연에 달린 수와, 값 × 확률을 모두 더한 긴 평균."}}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "loss"}, "page": "episodes__00_math_stats__index", "anchor": "#s10", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균."}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/autocorrelation", "type": "Topic", "label": {"ko": "자기상관", "en": "Autocorrelation"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/gradient-descent", "type": "Topic", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "zh": "循环神经网络"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/continuous-distributions", "type": "Topic", "label": {"ko": "연속분포", "en": "Continuous distributions"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/conditional-probability", "type": "Topic", "label": {"ko": "조건부확률", "en": "Conditional probability"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/maximum-likelihood", "type": "Topic", "label": {"ko": "최대우도", "en": "Maximum likelihood"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/expectation-variance", "type": "Topic", "label": {"ko": "기댓값·분산", "en": "Expectation and variance"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#s5", "confidence": "medium"}, {"s": "lab:concept/autocorrelation", "p": "lab:broader", "o": "lab:topic/autocorrelation", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:method/gradient-descent", "p": "lab:broader", "o": "lab:topic/gradient-descent", "anchor": "#s10", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:concept/normal-distribution", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/derivative", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s10", "confidence": "medium"}, {"s": "lab:concept/conditional-probability", "p": "lab:broader", "o": "lab:topic/conditional-probability", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:term/maximum-likelihood", "p": "lab:broader", "o": "lab:topic/maximum-likelihood", "anchor": "#s10", "confidence": "medium"}, {"s": "lab:concept/expectation", "p": "lab:broader", "o": "lab:topic/expectation-variance", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#s10", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:prerequisiteOf", "o": "lab:concept/gradient", "anchor": "#s10", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/gradient", "p": "lab:partOf", "o": "lab:method/gradient-descent", "anchor": "#s8", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/gradient-descent", "p": "lab:relatedTo", "o": "lab:concept/gradient", "anchor": "#s10", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/expectation", "p": "lab:prerequisiteOf", "o": "lab:concept/variance", "anchor": "#s7", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"0회차 · 소리를 읽는 수학·통계 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/vector-2d"},{"@id":"lab:concept/vector"},{"@id":"lab:concept/autocorrelation"},{"@id":"lab:concept/variance"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s5","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}]},{"@id":"lab:concept/autocorrelation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"자기상관(ACF·PACF)","@language":"ko"},{"@value":"autocorrelation (ACF, PACF)","@language":"en"}],"skos:definition":[{"@value":"현재 값이 자기 자신의 과거 값과 얼마나 닮았는지.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/autocorrelation"}],"skos:broader":[{"@id":"lab:topic/autocorrelation"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:method/gradient-descent","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"skos:definition":[{"@value":"예측 → 오차 → 책임 나누기 → 반대 방향으로 조금 옮기기를 반복한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s10","lab:broader":[{"@id":"lab:topic/gradient-descent"}],"skos:broader":[{"@id":"lab:topic/gradient-descent"}],"lab:relatedTo":[{"@id":"lab:concept/gradient"}],"skos:related":[{"@id":"lab:concept/gradient"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"lab:partOf":[{"@id":"lab:method/gradient-descent"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/normal-distribution","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정규분포","@language":"ko"},{"@value":"normal distribution","@language":"en"}],"skos:definition":[{"@value":"종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/derivative","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"미분","@language":"ko"},{"@value":"Derivative","@language":"en"}],"skos:definition":[{"@value":"곡선 위 한 점에서의 기울기를 극한으로 다루는 개념이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s10","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/conditional-probability","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조건부확률","@language":"ko"},{"@value":"conditional probability","@language":"en"}],"skos:definition":[{"@value":"B가 일어났다는 조건 아래에서 A가 일어날 확률. P(A|B) = P(A∩B)/P(B).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/conditional-probability"}],"skos:broader":[{"@id":"lab:topic/conditional-probability"}]},{"@id":"lab:term/maximum-likelihood","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"최대우도","@language":"ko"},{"@value":"maximum likelihood","@language":"en"}],"skos:definition":[{"@value":"관측한 데이터가 나올 확률(우도)을 가장 크게 만드는 모수를 고르는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s10","lab:broader":[{"@id":"lab:topic/maximum-likelihood"}],"skos:broader":[{"@id":"lab:topic/maximum-likelihood"}]},{"@id":"lab:concept/expectation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기댓값과 분산","@language":"ko"},{"@value":"expectation and variance","@language":"en"}],"skos:definition":[{"@value":"결과가 우연에 달린 수와, 값 × 확률을 모두 더한 긴 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/expectation-variance"}],"skos:broader":[{"@id":"lab:topic/expectation-variance"}],"lab:prerequisiteOf":[{"@id":"lab:concept/variance"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"loss","@language":"en"}],"skos:definition":[{"@value":"그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s10","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}],"lab:prerequisiteOf":[{"@id":"lab:concept/gradient"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/autocorrelation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"자기상관","@language":"ko"},{"@value":"Autocorrelation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/gradient-descent","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/continuous-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"연속분포","@language":"ko"},{"@value":"Continuous distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/conditional-probability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"조건부확률","@language":"ko"},{"@value":"Conditional probability","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/maximum-likelihood","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"최대우도","@language":"ko"},{"@value":"Maximum likelihood","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/expectation-variance","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"기댓값·분산","@language":"ko"},{"@value":"Expectation and variance","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第0回 · 读懂声音的数学与统计——会听声音的机器，会发声音的机器", "number": "01", "series": "听声音的机器，做声音的机器 —— 语音 × 人工智能", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/vector-2d", "lab:concept/vector", "lab:concept/autocorrelation", "lab:concept/variance"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/00_math_stats/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 0회차 · 소리를 읽는 수학·통계 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "0회차 · 소리를 읽는 수학·통계 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 0회차 · 소리를 읽는 수학·통계 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["zh"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>文 · 安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a>） · M-Robo 公司 CEO</p>
+  <p>本页面的声音全部由代码生成（<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep00.py">tools/make_audio_ep00.py</a>，CC0）。未使用真人录音。图表与动画不借助外部库，直接在本页面计算。</p>
+  <p>参考文献：Box, G. E. P. &amp; Muller, M. E. (1958). A Note on the Generation of Random Normal Deviates. <i>Annals of Mathematical Statistics</i>, 29(2), 610–611. · Rabiner, L. R. (1989). A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition. <i>Proceedings of the IEEE</i>, 77(2), 257–286.</p>
+</footer>
+</div>
+<script src="ep00.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

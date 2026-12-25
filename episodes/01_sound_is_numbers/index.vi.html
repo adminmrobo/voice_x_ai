@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hồi 1 · Âm thanh là số — máy nghe âm thanh, máy tạo âm thanh</title>
+<meta name="description" content="Đọc dạng sóng, lấy mẫu và định lý Nyquist, căn chỉnh, pre-emphasis, hàm cửa sổ, STFT, bộ lọc mel và log, MFCC·F0, tăng cường. Từng bước xử lý trước biến âm thanh thành số mà cả bộ nhận dạng và bộ tổng hợp cùng dùng, chạy trực tiếp.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Hồi 1 · Âm thanh là số">
+<meta property="og:description" content="Từ dạng sóng đến phổ log-mel. Nghe và thao tác từng bước xử lý trước mà cả nhận dạng và tạo âm cùng dùng.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep01.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Hồi 1 · Âm thanh là số — máy nghe âm thanh, máy tạo âm thanh">
+<meta name="dc.title" content="Hồi 1 · Âm thanh là số — máy nghe âm thanh, máy tạo âm thanh">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Máy nghe âm thanh, máy tạo âm thanh — Giọng nói × Trí tuệ nhân tạo">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Máy nghe âm thanh, máy tạo âm thanh</a> · Hồi 1 · <a href="../00_math_stats/index.html">← Hồi 0</a></div>
+  <h1>Âm thanh là số</h1>
+  <p class="sub">Từ dạng sóng đến phổ log-mel, chạy trực tiếp từng bước xử lý trước mà bộ nhận dạng và bộ tổng hợp cùng dùng.</p>
+  <p class="by">Biên soạn · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu tác giả</a>) · Giám đốc điều hành M-Robo · v0.1 (2026-12-18)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep01.webp" width="1600" height="900" alt="Giọng của Haru đổi từ dạng sóng sang phổ đồ, X1·X2·X3 hỗ trợ ghi âm·quan sát·cắt">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>Gửi người mới đọc — trang này trong 3 dòng</h3>
+    <ol class="three">
+      <li><b>Làm gì:</b> chạy từng bước trong chín bước biến rung động vào micro thành hình số (phổ log-mel) mà máy tính dùng.</li>
+      <li><b>Vì sao quan trọng:</b> bộ nhận dạng như Whisper <b>đọc</b> hình này, còn bộ tổng hợp như Tacotron <b>viết</b> hình này. Đây là điểm gặp nhau của nhận dạng và tạo sinh.</li>
+      <li><b>Trong thực tế:</b> chất lượng ghi âm kém thì mô hình tốt đến đâu cũng sai. Thói quen kiểm tra xử lý trước trước khi đổi mô hình thường làm thay đổi kết quả nhiều nhất.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">Không cần biết code hay công thức. Âm "sa-a" trên trang này không phải giọng người thu sẵn mà được tạo bằng code (tổng hợp nguồn-bộ lọc, sẽ nói kỹ ở hồi 6).</p>
+    <details><summary>Giải thích các chữ viết tắt tiếng Anh trong trang này</summary>
+      <p style="margin:0">kHz (kilohertz, 1.000 lần mỗi giây) · DC (dòng một chiều, giá trị lệch về một phía quanh 0) · VAD (tìm đoạn có tiếng nói) · LUFS (đơn vị độ to theo cảm nhận của con người) · FFT (biến đổi Fourier nhanh) · STFT (biến đổi Fourier trên từng đoạn ngắn) · MFCC (hệ số cepstrum tần số mel) · F0 (tần số cơ bản, cao độ giọng) · ZCR (tỷ lệ qua không) · SNR (tỷ số tín hiệu trên nhiễu) · ASR (nhận dạng tiếng nói) · TTS (tổng hợp tiếng nói)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Chia theo nghe và phát âm <span class="badge">Các hồi phía nghe</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Nghe — nghe âm thanh và hiểu</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Biến rung động của micro thành dạng sóng → đoạn ngắn → phổ log-mel → MFCC. Đây là xử lý trước để máy "tai" tiếp nhận âm thanh.</p></div></div>
+    <div class="side speak"><h4>Phát âm — tạo âm thanh và nói ra</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> Cùng một phổ đồ, ở phía nói trở thành <b>hình đích</b>. Âm sắc của giọng cần tạo được định bằng hình này.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> Một tấm phổ đồ vừa là đầu vào của việc nghe vừa là đích của việc nói.</p></div>
+</section>
+
+<section id="why">
+  <h2>Vì sao phải xử lý trước</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Ở hồi 0 ta đã nói âm thanh là tổng các sóng sin và có thể tách bằng biến đổi Fourier. Hôm nay sẽ áp dụng điều đó lần lượt lên giọng nói thật.</p></div>
+    <div class="line"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p><b>Haru</b>Chẳng lẽ không thể đưa thẳng file ghi âm vào mô hình sao?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Mỗi bản ghi có độ to, độ dài và nhiễu khác nhau. Phải chỉnh về cùng một chuẩn thì mô hình mới thấy "cùng một lời" dưới cùng một hình. Thứ tự chỉnh đó chính là chiếc thang hôm nay.</p></div>
+  </div>
+</section>
+
+<section id="ladder">
+  <h2>Bức tranh lớn — thang xử lý trước</h2>
+  <p>Nhận dạng đi từ trên xuống dưới, thu gọn thông tin; tạo sinh đi ngược lên qua cùng các bậc. Bấm một bậc để đến bước đó. <b>⑦ log-mel</b> là điểm gặp nhau của hai chiều.</p>
+  <div class="panel">
+    <svg id="ladderSvg" class="chart" viewBox="0 0 900 520" role="img" aria-label="Thang xử lý trước chín bậc từ dạng sóng đến đặc trưng và chiều nhận dạng·tạo sinh"></svg>
+  </div>
+  <nav class="toc box soft" aria-label="Mục lục các bước">
+    <b>Các bước hôm nay</b>
+    <ol>
+      <li><a href="#s1">Đọc dạng sóng</a></li>
+      <li><a href="#s2">Lấy mẫu và Nyquist</a></li>
+      <li><a href="#s3">Căn chỉnh: lệch·độ lớn·im lặng·cắt biên</a></li>
+      <li><a href="#s4">Pre-emphasis</a></li>
+      <li><a href="#s5">Khung và hàm cửa sổ</a></li>
+      <li><a href="#s6">STFT và phổ đồ</a></li>
+      <li><a href="#s7">Bộ lọc mel và log</a></li>
+      <li><a href="#s8">Đặc trưng cổ điển: MFCC·F0·tỷ lệ qua không</a></li>
+      <li><a href="#s9">Tăng cường: cố ý làm rung</a></li>
+    </ol>
+    <a href="#voice">→ Giọng nói hôm nay</a> · <a href="#links">→ Đọc thêm trên ahnboat.xyz</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Bước 1</span><span class="badge">Phương pháp: đọc dạng sóng</span><span class="badge">Liên hệ với Bước 1 của vòng 0</span>
+  <h2>Nhìn vào dạng sóng — độ lớn, độ cao, khoảng lặng</h2>
+  <p>Tiến sĩ hỏi: "Tôi mở file ghi âm và thấy một đường cong ngoằn ngoèo. Ta có thể đọc được gì từ đó?" Dạng sóng là <b>áp suất không khí theo thời gian</b>. Bề rộng theo chiều dọc là độ lớn, khoảng cách giữa các hoa văn lặp lại là độ cao, và chỗ phẳng là khoảng lặng.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: trước khi đưa vào mô hình, cần biết bản ghi âm có ổn không.</p>
+      <p>Giải pháp: phóng to dạng sóng để phân biệt hai loại hoa văn. Nguyên âm lặp đi lặp lại cùng một hình, còn phụ âm như 'ㅅ' là tiếng ồn không có hoa văn.</p>
+      <p><b>Nói đơn giản:</b> giống như xem điện tâm đồ để biết nhịp tim có đều hay không.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Sóng có bao nhiêu con số?</p></div>
+      <p class="note" style="margin:0">Theo toán học trường học: tỉ lệ thuận, nghịch đảo</p>
+      <div class="eq">Số lượng mẫu = tần số lấy mẫu × độ dài, chu kỳ (ô) = tần số lấy mẫu / F0</div>
+      <table>
+        <tr><td>16 kHz</td><td>Nghĩa là đo 16.000 lần mỗi giây (chuẩn của nhận dạng giọng nói).</td></tr>
+        <tr><td>F0</td><td>Độ cao giọng. Dây thanh rung bao nhiêu lần trong một giây.</td></tr>
+        <tr><td>Chu kỳ</td><td>Số ô mẫu mà một hoa văn lặp lại chiếm.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> Với 16 kHz, đo 0,25 giây im lặng ta được 16.000 × 0,25 = <b>4.000 con số</b>.</p>
+        <p>Nếu cao độ của "a" là 220 Hz thì một hoa văn lặp lại dài 16.000 / 220 ≈ <b>72,7 ô</b> (khoảng 4,5 ms).</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Một tiếng "sa-a" dài 1 giây cũng có hơn mười nghìn con số. Vì vậy cần một cách tóm tắt.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> chỉ cần nhìn thanh sóng trong ứng dụng ghi âm là biết bạn bắt đầu nói ở đâu.</div>
+    <div><b>Trong công việc âm thanh</b> trước khi dùng hàng nghìn mẫu dữ liệu huấn luyện, người ta mở vài mẫu để xem sóng bằng mắt. Các file bị cắt, file im lặng và file tạp âm được loại bỏ ở bước này.</div>
+  </div>
+  <div class="clips"><div class="clip" data-src="../../audio/ep01/saa_22k.wav" data-label="코드로 만든 '사아' (22.05kHz)"></div></div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Khi phóng to đoạn 'ㅅ' và đoạn 'a', chúng khác nhau thế nào?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Cả hai đều ngoằn ngoèo nên giống nhau thôi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Cắt đúng 20 ms rồi xếp cạnh nhau. Xem có hình dạng lặp lại không.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Kính lúp dạng sóng</h4>
+    <canvas id="wvCv" width="900" height="330" aria-label="Toàn bộ dạng sóng &quot;sa-a&quot; và đoạn 20 ms được phóng to"></canvas>
+    <div class="ctl">
+      <button data-zoom="s">Đoạn 'ㅅ' 20ms</button>
+      <button data-zoom="a" class="on">Đoạn 'a' 20 ms</button>
+      <button data-zoom="sil">Đoạn im lặng 20 ms</button>
+      <button id="wvPlay">Nghe toàn bộ</button>
+    </div>
+    <div class="out" id="wvOut"></div>
+  </div>
+  <p><b>Lời giải.</b> 'a' lặp lại cùng một hình dạng khoảng mỗi 4,5 ms. Đó là một lần rung dây thanh của giọng 220 Hz. 'ㅅ' là tạp âm không lặp lại, dao động lên xuống dày đặc hơn nhiều (tần số cao). Phần im lặng gần bằng 0. Tóm lại thành câu diễn giải: <b>"Có hoa văn lặp lại thì là âm có cao độ, không có thì là tiếng gió"</b>.</p>
+  <p class="limit">Giới hạn của bước này: chỉ đọc được bằng mắt đến đây. Có quá nhiều con số, và cũng không thấy được có bao nhiêu tần số trộn lẫn.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>y, sr = librosa.load("saa.wav", sr=None)   # dòng số và tần số lấy mẫu
+plt.plot(y[8000:8320])                     # phóng to 20 ms</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Câu hỏi kiểm tra. Một bản ghi âm dài 2 giây lấy mẫu ở 16 kHz có bao nhiêu con số?</div>
+    <div class="opts"><button>2.000 con số</button><button>16.000 con số</button><button>32.000 con số</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>16.000 × 2 = 32.000 con số.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Bước 2</span><span class="badge">Phương pháp: lấy mẫu và lượng tử hóa</span><span class="badge">Cài đặt: nhận dạng 16 kHz, tổng hợp 22,05~24 kHz</span>
+  <h2>Lấy mẫu và Nyquist — phải đo bao nhiêu lần</h2>
+  <p>Tiến sĩ hỏi: "Phải đo bao nhiêu lần mỗi giây thì không bỏ sót âm thanh?" Nếu đo quá thưa, âm cao sẽ <b>bị biến thành âm thấp sai lệch</b>. Hiện tượng này gọi là aliasing (chồng phổ).</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: mỗi thiết bị ghi âm có tốc độ đo (tần số lấy mẫu) khác nhau như 44,1 kHz, 48 kHz, 8 kHz.</p>
+      <p>Cách giải: theo định lý Nyquist, "chỉ chứa được tới nửa tần số lấy mẫu", nên đưa tất cả về cùng một tốc độ (lấy mẫu lại). Khi giảm tốc độ, phải <b>lọc bỏ trước</b> các âm cao không thể chứa để tránh biến dạng. Âm nổi (stereo) được gộp thành mono.</p>
+      <p><b>Nói đơn giản:</b> giống hiện tượng bánh xe trong phim có vẻ quay ngược. Camera chụp quá thưa nên xảy ra như vậy.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Âm bị biến dạng thành bao nhiêu Hz?</p></div>
+      <p class="note" style="margin:0">Theo toán học trường học: giá trị tuyệt đối, tìm bội gần nhất</p>
+      <div class="eq">Độ cao tối đa chứa được = f<sub>s</sub> / 2,&nbsp; độ cao bị biến dạng = | f − k·f<sub>s</sub> |</div>
+      <table>
+        <tr><td>f<sub>s</sub></td><td>Tần số lấy mẫu. Số lần đo trong một giây.</td></tr>
+        <tr><td>f<sub>s</sub>/2</td><td>Tần số Nyquist. Âm cao hơn mức này không được lưu.</td></tr>
+        <tr><td>k</td><td>Số nguyên k tạo ra bội của f<sub>s</sub> gần f nhất.</td></tr>
+        <tr><td>bit</td><td>Số mức đo mỗi lần lấy mẫu. 16 bit = 65.536 mức.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> Đo ở 8 kHz thì chỉ chứa được tới 4.000 Hz. Nếu không lọc mà đo âm 5.000 Hz thì |5.000 − 1 × 8.000| = <b>3.000 Hz</b> bị biến dạng.</p>
+        <p>Số mức tăng gấp đôi mỗi bit, nên dự trữ tạp âm khoảng 6 dB mỗi bit. Với 16 bit là khoảng <b>96 dB</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Âm cao bị gấp lại và đi xuống. Vì vậy phải lọc trước.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> giọng nói qua điện thoại nghe bị nghèn nghẹt vì mạng điện thoại cũ lấy mẫu ở 8 kHz nên không có phần trên 4 kHz.</div>
+    <div><b>Khi làm việc với âm thanh</b>, nhận dạng giọng nói dùng 16kHz (đến 8kHz), còn tổng hợp dùng 22,05~24kHz (đến 11~12kHz). Âm sắc của 'ㅅ'·'ㅊ' nằm ở vùng cao, nên tổng hợp lấy mẫu dày hơn.</div>
+  </div>
+  <h3>Nghe trước</h3>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep01/saa_22k.wav" data-label="'사아' 22.05kHz (원본)"></div>
+    <div class="clip" data-src="../../audio/ep01/saa_16k.wav" data-label="'사아' 16kHz (인식용)"></div>
+    <div class="clip" data-src="../../audio/ep01/saa_8k.wav" data-label="'사아' 8kHz (전화 음질)"></div>
+    <div class="clip" data-src="../../audio/ep01/sweep_22k.wav" data-label="스윕 100Hz→10kHz (원본)"></div>
+    <div class="clip" data-src="../../audio/ep01/sweep_7k_alias.wav" data-label="7.35kHz, 거르지 않고 줄임"></div>
+    <div class="clip" data-src="../../audio/ep01/sweep_7k_clean.wav" data-label="7.35kHz, 먼저 걸러서 줄임"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Hãy nghe quét "không lọc, giảm tần số lấy mẫu". Âm có tiếp tục đi lên không?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Gốc đi lên thì đương nhiên cũng đi lên tới cùng!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Có âm đi xuống giữa chừng nghe được đó. Dùng núm dưới để đưa tần số vượt Nyquist lên xem.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Lấy mẫu và biến dạng — trên: sóng sin gốc và các điểm đo, dưới: thang lượng tử hóa</h4>
+    <canvas id="smpCv" width="900" height="380" aria-label="Sóng sin, các điểm đo, sóng sin bị biến dạng, bậc thang lượng tử hóa"></canvas>
+    <div class="ctl">
+      <label>Độ cao âm f <input type="range" id="smpF" min="200" max="15000" step="100" value="5000"><output id="smpFo"></output></label>
+      <label>Tần số lấy mẫu f<sub>s</sub> <input type="range" id="smpS" min="4000" max="24000" step="1000" value="8000"><output id="smpSo"></output></label>
+      <label>bit <input type="range" id="smpB" min="2" max="16" step="1" value="4"><output id="smpBo"></output></label>
+      <button id="smpPlay">Nghe 'sa-a' với số bit này</button>
+    </div>
+    <div class="out" id="smpOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>Góc phán đoán AI — "8 kHz là đủ"</h4>
+    <p style="margin:0">Dù hướng dẫn của mô hình nhận dạng giọng nói ghi "ghi âm 8kHz cũng được", nếu đưa bản ghi đó vào mô hình 16kHz thì phần 4~8kHz sẽ là một hình trống rỗng. Lỗi nhầm 'ㅅ'·'ㅆ' có thể tăng. Trước khi tin kết quả, hãy kiểm tra trước <b>"tần số lấy mẫu mà mô hình đã học có giống với bản ghi của bạn không?"</b>.</p>
+  </div>
+  <p><b>Lời giải.</b> Đo 5.000 Hz ở 8 kHz thì các điểm nằm trên sóng sin 3.000 Hz. Chỉ nhìn các điểm thì không phân biệt được âm gốc là gì. Vì vậy quét không lọc sẽ gãy xuống ở giữa. Giảm bit xuống 4 làm bậc thang thô, sinh ra tạp âm "rè rè".</p>
+  <p class="limit">Giới hạn của bước này: dù đã đưa về cùng tốc độ, mỗi bản ghi vẫn có độ lớn, lệch DC và khoảng lặng đầu cuối khác nhau.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>y16 = librosa.resample(y, orig_sr=sr, target_sr=16000)   # lọc rồi đo lại
+y = librosa.to_mono(y_stereo)                            # stereo thành mono</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Câu hỏi kiểm tra. Âm cao nhất mà bản ghi lấy mẫu ở 16 kHz có thể chứa là bao nhiêu?</div>
+    <div class="opts"><button>16,000Hz</button><button>8,000Hz</button><button>32,000Hz</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Tần số Nyquist bằng một nửa tần số lấy mẫu, tức 8.000 Hz.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Bước 3</span><span class="badge">Phương pháp: chỉnh lệch, độ lớn, khoảng lặng, cắt xén</span>
+  <h2>Chỉnh lý — tinh chỉnh theo cùng một chuẩn</h2>
+  <p>Tiến sĩ hỏi: "Có 100 bản ghi, cái thì nhỏ, cái thì có 3 giây im lặng ở đầu. Dùng luôn được không?" Bước chỉnh lý làm đồng nhất bốn việc: ① Loại bỏ lệch 0 (lệch DC) ② Chuẩn hóa độ lớn (chính quy hóa) ③ Cắt khoảng lặng đầu và cuối (VAD) ④ Tìm sóng bị cắt xén (clipping).</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: đã đồng bộ tốc độ ở Bước 2, nhưng micro, khoảng cách và thói quen ghi âm khiến cùng một câu có số liệu rất khác nhau.</p>
+      <p>Cách giải: trừ trung bình để đưa về 0, lấy giá trị lớn nhất (hoặc âm lượng LUFS) làm chuẩn để chỉnh độ lớn, cắt phần đầu và cuối có năng lượng khối ngắn thấp hơn ngưỡng. File bị phẳng hai đầu trên và dưới (clipping) không khôi phục được, nên phải loại bỏ.</p>
+      <p><b>Nói đơn giản:</b> trước khi dùng ảnh, ta chỉnh lại độ nghiêng, chỉnh độ sáng và cắt lề.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Sao lại trừ trung bình? Âm thanh không bị thay đổi sao?</p></div>
+      <p class="note" style="margin:0">Theo toán học trường học: trung bình, tỉ lệ</p>
+      <div class="eq">x′ = x − trung bình(x),&nbsp;&nbsp; x″ = x′ × (0.9 / max|x′|)</div>
+      <table>
+        <tr><td>trung bình(x)</td><td>Lệch DC. Là thành phần 0 Hz nên tai không nghe được, nhưng làm hình sóng lệch về một phía.</td></tr>
+        <tr><td>max|x′|</td><td>Biên độ lớn nhất. Đặt 0.9 để chừa một chút dư.</td></tr>
+        <tr><td>Ngưỡng năng lượng</td><td>Nếu độ lớn (dB) của khối 20 ms nhỏ hơn mức này thì coi là im lặng.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> Trung bình của [0,3, 0,5, 0,1] là 0,3. Trừ đi ta được [0, 0,2, −0,2].</p>
+        <p>Giá trị lớn nhất là 0,2 nên nhân với 0,9 / 0,2 = 4,5 ta được [0, <b>0,9</b>, <b>−0,9</b>].</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">0 Hz không nghe được nên trừ đi âm thanh vẫn y nguyên, chỉ có hình sóng dịch về giữa.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> chức năng khiến ứng dụng nhạc làm âm lượng các bài gần nhau chính là chuẩn hóa.</div>
+    <div><b>Trong công việc âm thanh</b> dữ liệu tổng hợp (TTS) còn chỉnh độ dài im lặng đầu và cuối câu. Nếu khoảng lặng không đều, bộ tổng hợp sẽ học cả "thói quen ngừng trước khi nói".</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Bản ghi bẩn này, chỉ cần chỉnh độ lớn là đủ sao?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Chuẩn hóa một lần là hoàn hảo!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Thấy vạch đỏ không? Chỗ bị cắt phía trên có giảm độ lớn cũng vẫn phẳng. Bật từng cái lên xem.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Chỉnh lý bản ghi bẩn</h4>
+    <canvas id="clnCv" width="900" height="300" aria-label="Dạng sóng bản ghi bẩn và kết quả từng bước chỉnh lý"></canvas>
+    <div class="ctl">
+      <button data-cln="dc">① Trừ lệch</button>
+      <button data-cln="norm">② Chỉnh độ lớn</button>
+      <button data-cln="vad">③ Cắt khoảng lặng đầu cuối</button>
+      <label>Ngưỡng im lặng <input type="range" id="clnT" min="-60" max="-10" step="1" value="-35"><output id="clnTo"></output></label>
+      <button id="clnPlay">Nghe trạng thái hiện tại</button>
+    </div>
+    <div class="out" id="clnOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Khi bỏ độ lệch, dạng sóng nằm giữa; khi chỉnh biên độ, nó có cùng độ cao với các bản ghi khác. Nếu đặt ngưỡng im lặng quá cao (phía −10dB), 'ㅅ' cũng bị cắt mất. Cắt xén (clipping) không thể khôi phục bằng chỉnh sửa, nên với tệp có nhiều dấu đỏ, cách đúng là <b>loại khỏi dữ liệu</b>.</p>
+  <p class="limit">Giới hạn của bước này: đã đồng bộ, nhưng giọng người có âm thấp mạnh và âm cao yếu nên hình ảnh bị lệch về một phía.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>y = y - y.mean()                          # trừ lệch
+y = y / np.abs(y).max() * 0.9             # chỉnh độ lớn
+y, _ = librosa.effects.trim(y, top_db=35) # cắt khoảng lặng đầu cuối
+clipped = np.mean(np.abs(y) > 0.999)      # tỉ lệ cắt xén</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Câu hỏi kiểm tra. Với bản ghi bị cắt xén (phẳng trên và dưới), cách nào an toàn nhất?</div>
+    <div class="opts"><button>Loại khỏi dữ liệu huấn luyện</button><button>Giảm độ lớn là giải quyết được</button><button>Cắt khoảng lặng là giải quyết được</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Hình dạng gốc của phần bị cắt không còn. Giảm độ lớn thì hình phẳng vẫn y nguyên.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Bước 4</span><span class="badge">Phương pháp: pre-emphasis</span>
+  <h2>Pre-emphasis — tăng trước âm cao</h2>
+  <p>Tiến sĩ hỏi: "Nhìn phổ của 'a', bên trái (âm trầm) cao còn bên phải thì gần như bằng 0. Thông tin phía âm cao có vô ích không?" Giọng người có năng lượng yếu dần khi tần số tăng. Vì vậy ta <b>tăng trước âm cao</b> để cân bằng.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: ngay cả sau Bước 3, âm trầm vẫn quá mạnh, làm lấp thông tin formant và phụ âm ở vùng cao.</p>
+      <p>Cách giải: lấy giá trị hiện tại trừ đi 0,97 lần giá trị ngay trước đó. Phần thay đổi chậm (âm trầm) gần như bị xóa, phần thay đổi nhanh (âm cao) được tăng lên.</p>
+      <p><b>Nói đơn giản:</b> giống như đẩy núm "treble" trên loa lên trước một chút.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">n−1 là gì? Vì sao lại là 0,97?</p></div>
+      <p class="note" style="margin:0">Theo toán học trường học: hiệu của các phần tử kề nhau trong dãy</p>
+      <div class="eq">y[n] = x[n] − 0.97 · x[n−1]</div>
+      <table>
+        <tr><td>x[n]</td><td>Số thứ n (hiện tại).</td></tr>
+        <tr><td>x[n−1]</td><td>Số ngay trước đó.</td></tr>
+        <tr><td>0.97</td><td>Mức trừ đi. Càng gần 1 thì xóa càng nhiều âm trầm. Thường dùng 0,95~0,97.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> Dãy không đổi [1, 1, 1, 1] (âm thấp nhất) thành [1, <b>0,03</b>, 0,03, 0,03]. Gần như bị xóa.</p>
+        <p>Dãy đảo dấu liên tục [1, −1, 1, −1] (âm cao nhất) thành [1, <b>−1,97</b>, 1,97, −1,97]. Tăng gần gấp đôi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Giống với giá trị trước thì bị xóa, khác thì được tăng.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> đĩa than cũ được ghi với âm cao được tăng lên, rồi khi phát lại lại giảm xuống. Cùng một ý tưởng.</div>
+    <div><b>Trong công việc âm thanh</b> bộ nhận dạng cổ điển dùng MFCC và một số bộ tổng hợp đi qua bước này. Mô hình học sâu gần đây đôi khi bỏ qua, nên việc khớp với cách mô hình đã học là quan trọng.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Nâng hệ số từ 0 lên 0,97 thì phổ nghiêng ra sao?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Trừ đi nên tất cả đều nhỏ lại!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Xem riêng phía âm trầm và phía âm cao. Di chuyển núm xem.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Phổ trung bình của 'a': xám = gốc, xanh lục = sau pre-emphasis</h4>
+    <canvas id="preCv" width="900" height="300" aria-label="Phổ trung bình trước và sau pre-emphasis"></canvas>
+    <div class="ctl">
+      <label>Hệ số α <input type="range" id="preA" min="0" max="0.99" step="0.01" value="0.97"><output id="preAo"></output></label>
+      <button id="prePlay">Nghe âm sau pre-emphasis</button>
+    </div>
+    <div class="out" id="preOut"></div>
+  </div>
+  <p><b>Lời giải.</b> Âm trầm (gần 200 Hz) hạ xuống và âm cao (3~6 kHz) tăng lên, nên phổ phẳng hơn. Không phải tất cả đều nhỏ đi mà <b>độ nghiêng thay đổi</b>. Khi nghe, âm trở nên hơi "chói" hơn.</p>
+  <p class="limit">Giới hạn của bước này: vẫn xem toàn bộ âm như một khối. Lời nói thay đổi theo thời gian nên phải cắt ngắn.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>y = np.append(y[0], y[1:] - 0.97 * y[:-1])</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Câu hỏi kiểm tra. Pre-emphasis làm gì?</div>
+    <div class="opts"><button>Giảm mọi âm thanh</button><button>Giảm âm trầm và tăng âm cao</button><button>Loại bỏ tạp âm</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Âm trầm thay đổi chậm gần giống giá trị kề nhau nên bị xóa, còn âm cao thay đổi nhanh được tăng lên.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">Bước 5</span><span class="badge">Cài đặt: khung 25 ms, dịch 10 ms</span>
+  <h2>Framing và hàm cửa sổ — cắt ngắn và làm mượt mép</h2>
+  <p>Tiến sĩ hỏi: "Nếu biến đổi Fourier cả 'sa-a' một lần thì 'ㅅ' và 'a' trộn vào một hình. Ta nên làm thế nào?" Âm thanh giọng nói hầu như không đổi trong khoảng 20~30 ms. Vì vậy ta <b>cắt thành khung 25 ms</b> và xem từng khung riêng.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: cắt thẳng làm hai đầu khung bị đứt. Biến đổi Fourier coi chỗ đứt này là âm cao không hề có (rò rỉ phổ).</p>
+      <p>Cách giải: nhân với cửa sổ (Hamming hoặc Hann) có giữa là 1 và hai đầu giảm mượt về 0. Các khung được dịch 10 ms và chồng lên nhau để không bỏ sót chỗ nào.</p>
+      <p><b>Nói đơn giản:</b> giống khi cắt mẫu vải từ tấm vải dài, ta gấp mép để chỉ không bị bung ra.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Sẽ có bao nhiêu khung? Còn cửa sổ là gì?</p></div>
+      <p class="note" style="margin:0">Theo toán học trường học: số hạng của cấp số cộng, đồ thị cosin</p>
+      <div class="eq">Số khung = 1 + ⌊(tổng − độ dài khung) / bước dịch⌋,&nbsp; w[n] = 0.5 − 0.5·cos(2πn / (N−1))</div>
+      <table>
+        <tr><td>⌊ ⌋</td><td>Bỏ phần thập phân.</td></tr>
+        <tr><td>N</td><td>Độ dài khung (ô). Với 16 kHz, 25 ms = 400 ô.</td></tr>
+        <tr><td>w[n]</td><td>Cửa sổ Hann. Bằng 0 tại n = 0, bằng 1 ở giữa.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> 16kHz 1 giây = 16.000 mẫu, đoạn 400 mẫu, bước nhảy 160 mẫu thì 1 + ⌊(16.000 − 400) / 160⌋ = 1 + 97 = <b>98 đoạn</b>.</p>
+        <p>Cửa sổ tại n = 0 là 0,5 − 0,5 × cos 0 = <b>0</b>, ở giữa n ≈ 200 là 0,5 − 0,5 × cos π = <b>1</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">1 giây thành 98 ảnh, mỗi ảnh có viền được làm mờ.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> giống video gồm hàng chục ảnh tĩnh mỗi giây.</div>
+    <div><b>Trong công việc âm thanh</b> Whisper dùng khung 25 ms dịch 10 ms, còn các bộ tổng hợp thường dùng khung 46 ms (1.024 ô) dịch khoảng 12 ms. Mỗi mô hình khác nhau nên cần khớp đúng.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Nếu cắt một sóng sin bằng cửa sổ chữ nhật thì phổ chỉ có một cột thôi phải không?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Chỉ một sóng sin nên cũng chỉ một cột! Đã học ở vòng 0 rồi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Đó là khi cắt không đứt và vừa khít. Đổi cửa sổ và xem phần chân.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Trên: khung di chuyển trên dạng sóng · Dưới: phổ (dB) của một khung sóng sin 1.030 Hz</h4>
+    <canvas id="winCv" width="900" height="380" aria-label="Khung 25 ms di chuyển trên dạng sóng và so sánh rò rỉ theo từng hàm cửa sổ"></canvas>
+    <div class="ctl">
+      <button data-win="rect">Cửa sổ chữ nhật (cắt thẳng)</button>
+      <button data-win="hamming">Cửa sổ Hamming</button>
+      <button data-win="hann" class="on">Cửa sổ Hann</button>
+      <button id="winRun">Di chuyển khung</button>
+    </div>
+    <div class="out" id="winOut"></div>
+  </div>
+  <p><b>Lời giải.</b> Cửa sổ chữ nhật để chân rộng ở hai bên đỉnh. Đó là rò rỉ làm trông như có tần số không có thật. Cửa sổ Hann và Hamming làm đỉnh rộng hơn một chút nhưng chân thấp hơn nhiều. Đây là sự đánh đổi giữa độ rộng và độ sạch.</p>
+  <p class="limit">Giới hạn của bước này: phổ của một khung chỉ là một thời điểm. Muốn thấy thay đổi theo thời gian phải nối các khung lại.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>frames = librosa.util.frame(y, frame_length=400, hop_length=160)
+frames = frames * np.hanning(400)[:, None]</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Câu hỏi kiểm tra. Lý do lớn nhất để nhân với hàm cửa sổ là gì?</div>
+    <div class="opts"><button>Để làm âm to lên</button><button>Để giảm số khung</button><button>Để giảm tần số giả (rò rỉ) gây ra bởi chỗ đứt ở hai đầu</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Giảm mượt hai đầu về 0 làm mất chỗ đứt nên giảm rò rỉ.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">Bước 6</span><span class="badge">Phương pháp: STFT</span><span class="badge">Liên hệ với Bước 4 của vòng 0</span>
+  <h2>STFT và spectrogram — hình thời gian × tần số</h2>
+  <p>Tiến sĩ hỏi: "Nếu xếp 98 phổ của các khung cạnh nhau thì sẽ thành gì?" Hình có trục ngang là thời gian, trục dọc là tần số, độ sáng là cường độ, đó là <b>spectrogram</b>.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: chỉ một khung ở Bước 5 không cho biết "lúc nào" có âm gì.</p>
+      <p>Cách giải: biến đổi Fourier nhanh (FFT) cho từng khung, xếp thành cột dọc rồi nối lại. Cắt khung dài thì tần số dày nhưng thời gian mờ, cắt ngắn thì ngược lại.</p>
+      <p><b>Nói đơn giản:</b> giống bản nhạc. Trục ngang là thời gian trôi, vị trí dọc là cao độ của nốt.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Sao không thể cả hai đều dày?</p></div>
+      <p class="note" style="margin:0">Theo toán học trường học: tỉ lệ nghịch</p>
+      <div class="eq">Khoảng cách tần số Δf = f<sub>s</sub> / N,&nbsp;&nbsp; độ rộng thời gian = N / f<sub>s</sub></div>
+      <table>
+        <tr><td>N</td><td>Độ dài khung (ô).</td></tr>
+        <tr><td>Δf</td><td>Độ rộng tần số của một ô dọc. Càng nhỏ càng phân biệt được cao độ tốt.</td></tr>
+        <tr><td>Độ rộng thời gian</td><td>Thời gian mà một khung chiếm. Càng ngắn càng bắt được khoảnh khắc.</td></tr>
+        <tr><td>nhân</td><td>Δf × độ rộng thời gian = 1. Giảm cái này thì cái kia tăng.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> Với 16 kHz, 25 ms (400 ô) thì Δf = 16.000 / 400 = <b>40 Hz</b>.</p>
+        <p>Tăng lên 100 ms (1.600 ô) thì Δf = <b>10 Hz</b> dày hơn, nhưng mỗi khung phủ 0,1 giây nên âm ngắn bị loang.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Tích hai cái luôn bằng 1 nên giống như bập bênh, lên cái này thì xuống cái kia.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> giống như chụp phơi sáng lâu: chỗ tối nhìn rõ nhưng vật chuyển động bị nhòe.</div>
+    <div><b>Trong công việc âm thanh</b> lời nói trộn phụ âm ngắn và nguyên âm dài nên người ta chọn thỏa hiệp ở 20~50 ms. Griffin-Lim ở Phần 3 khôi phục âm thanh từ hình này theo chiều ngược lại.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> 440 Hz và 500 Hz vang lên cùng lúc, thỉnh thoảng có tiếng "tách". Nên chọn độ dài khung thế nào?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Càng dài thì thấy càng rõ! 100 ms đi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Vậy tiếng tách đâu rồi? Kéo núm xuống 5 ms xem.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Núm độ dài cửa sổ và spectrogram (hai nốt được phóng to ở 250~650 Hz)</h4>
+    <canvas id="stftCv" width="900" height="360" aria-label="Spectrogram thay đổi theo độ dài cửa sổ và hoạt cảnh cửa sổ đi qua sóng và tô dần"></canvas>
+    <div class="ctl">
+      <button data-sig="tones" class="on">Hai nốt + tiếng tách</button>
+      <button data-sig="saa">'sa-a' (dọc 0~8 kHz)</button>
+      <label>Độ dài cửa sổ <input type="range" id="stftN" min="5" max="120" step="1" value="25"><output id="stftNo"></output></label>
+      <button id="stftRun">Cửa sổ trôi qua và tô dần</button>
+      <button id="stftPlay">Nghe</button>
+    </div>
+    <div class="out" id="stftOut"></div>
+  </div>
+  <p><b>Lời giải.</b> Với 5 ms, tiếng tách rõ thành vạch dọc nhưng hai nốt gộp thành một khối. Với 100 ms, hai nốt tách thành hai vạch nhưng tiếng tách bị loang rộng. Để tách hai nốt cách nhau 60 Hz, độ rộng đỉnh của một cửa sổ (khoảng hai lần Δf) phải nhỏ hơn 60 Hz, cần hơn khoảng 35 ms. Không có đáp án duy nhất mà là <b>núm chọn tùy vào điều muốn xem</b>.</p>
+  <p class="limit">Giới hạn của bước này: trục dọc không khớp với cảm nhận của tai. Tai nghe chênh lệch giữa 100 Hz và 200 Hz rất rõ, nhưng gần như không nhận ra giữa 7.000 Hz và 7.100 Hz.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>S = np.abs(librosa.stft(y, n_fft=512, win_length=400, hop_length=160))
+S_db = librosa.amplitude_to_db(S)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Câu hỏi kiểm tra. Nếu làm cửa sổ dài thì sao?</div>
+    <div class="opts"><button>Tần số dày, thời gian mờ</button><button>Cả hai đều dày</button><button>Thời gian dày, tần số mờ</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Vì Δf = fs / N, N lớn thì ô tần số hẹp lại và mỗi khung chiếm thời gian dài hơn.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">Bước 7</span><span class="badge">Phương pháp: bank bộ lọc Mel + log</span><span class="badge">Điểm giao của nhận dạng và tạo sinh</span>
+  <h2>Bank bộ lọc Mel và log — gộp như tai và đo như tai</h2>
+  <p>Tiến sĩ hỏi: "Có nên coi 257 ô dọc của spectrogram đều quan trọng như nhau không?" Tai nhạy với chênh lệch âm trầm và kém với âm cao. Vì vậy âm trầm được gộp dày, âm cao gộp rộng bằng <b>80 bộ lọc tam giác</b>, và áp dụng log như ở vòng 0 để có cảm nhận decibel.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: ở hình Bước 6, ô phía âm cao quá nhiều và cường độ chênh nhau hàng nghìn lần nên chỉ thấy vùng sáng.</p>
+      <p>Cách giải: ① uốn trục dọc theo thang Mel để chia lại theo khoảng cách tai cảm nhận. ② mỗi ô gom năng lượng bằng trọng số tam giác. ③ áp dụng log để âm nhỏ cũng nhìn thấy.</p>
+      <p><b>Nói đơn giản:</b> như phím đàn piano, nốt thấp thì cùng một chênh lệch Hz nghe thành khoảng cao độ lớn hơn.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">2595 lấy từ đâu ra?</p></div>
+      <p class="note" style="margin:0">Theo toán học trường học: hàm logarit</p>
+      <div class="eq">mel(f) = 2595 · log<sub>10</sub>(1 + f / 700)</div>
+      <table>
+        <tr><td>f</td><td>Tần số (Hz).</td></tr>
+        <tr><td>700</td><td>Điểm gấp khúc: dưới mức này gần như thẳng, trên mức này cong như logarit.</td></tr>
+        <tr><td>2595</td><td>Hệ số chỉnh để 1.000 Hz bằng 1.000 mel.</td></tr>
+        <tr><td>Log-Mel</td><td>Giá trị năng lượng đầu ra bộ lọc đem áp 10·log<sub>10</sub> (decibel).</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> mel(1.000) = 2595 × log<sub>10</sub>(2,43) ≈ <b>1.000 mel</b>. mel(2.000) ≈ <b>1.521 mel</b>.</p>
+        <p>Hz tăng gấp đôi nhưng mel chỉ tăng 521. Đó là lý do ô phía âm cao rộng hơn. Năng lượng 0,0001 thành 10 × log<sub>10</sub>(0,0001) = <b>−40 dB</b> để hiện trên hình.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Vùng tai kém nhạy được gộp lớn để tiết kiệm số liệu.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> khi nhìn bản đồ, khu phố mình vẽ chi tiết còn thành phố xa vẽ thành một chấm.</div>
+    <div><b>Trong công việc âm thanh</b> Whisper <b>đọc</b> 80 ô log-mel, còn Tacotron <b>ghi ra</b> 80 ô log-mel. Vocoder như HiFi-GAN khôi phục sóng từ hình này.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Nếu vẽ mà không lấy log thì sẽ trông thế nào?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Log chỉ đổi số thôi nên hình vẫn y vậy!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b> Thử bấm 'tắt log' đi. 'ㅅ' còn không?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Trên: bộ lọc tam giác Mel · Dưới: so sánh 3 tầng sóng / spectrogram / log-mel spectrogram</h4>
+    <canvas id="melCv" width="900" height="560" aria-label="Bộ lọc tam giác Mel và so sánh sóng, spectrogram, log-mel spectrogram"></canvas>
+    <div class="ctl">
+      <label>Số bộ lọc <input type="range" id="melN" min="10" max="80" step="1" value="40"><output id="melNo"></output></label>
+      <button id="melLog" class="on">Bật log</button>
+    </div>
+    <div class="out" id="melOut"></div>
+  </div>
+  <p><b>Lời giải.</b> Bộ lọc hẹp và dày ở âm trầm, rộng dần lên âm cao. Khi tắt log, đỉnh âm trầm của 'a' sáng còn 'ㅅ' gần như biến mất. Log giúp âm nhỏ cũng hiện trên cùng một hình. 257 ô đã giảm còn 80 mà vẫn nhận ra hình dạng 'sa-a'.</p>
+  <p class="limit">Giới hạn của bước này: 80 ô vẫn nhiều với mô hình cổ điển (HMM), và các ô kề nhau giống nhau. Cần một số tóm tắt hơn nữa.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>M = librosa.feature.melspectrogram(y=y, sr=16000, n_fft=512, hop_length=160, n_mels=80)
+logM = librosa.power_to_db(M)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Câu hỏi kiểm tra. Vì sao bộ lọc Mel rộng ở phía âm cao?</div>
+    <div class="opts"><button>Vì âm cao không quan trọng</button><button>Vì tai khó cảm nhận chênh lệch nhỏ ở âm cao</button><button>Vì lỗi tính toán</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Gộp rộng vùng tai kém nhạy theo cảm nhận của tai. Âm cao không bị bỏ mà được gộp vào một ô rộng.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">Bước 8</span><span class="badge">Phương pháp: MFCC·F0·tỉ lệ qua 0·năng lượng</span><span class="badge">Với HMM của vòng 2 · bảng thiết kế vòng 6</span>
+  <h2>Đặc trưng cổ điển — một khung thành vài con số</h2>
+  <p>Tiến sĩ hỏi: "Dù 80 ô mỗi khung đã nhiều, vậy 'dấu vân tay' của giọng nói chỉ cần vài con số thì sao?" Bộ nhận dạng cổ điển dùng cho mỗi khung các <b>con số tóm tắt do người chọn</b> như ① 13 MFCC ② cao độ F0 ③ năng lượng ④ tỉ lệ qua 0.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: 80 ô ở Bước 7 giống nhau giữa các ô kề nhau nên thông tin bị trùng.</p>
+      <p>Cách giải: áp biến đổi cosin rời rạc (DCT) lên log-mel để gom "hình dạng tổng thể" vào 13 số đầu (MFCC). Thêm F0 bằng tự tương quan ở vòng 0 và tỉ lệ qua 0 bằng số lần dấu đổi.</p>
+      <p><b>Nói đơn giản:</b> giống như nhớ một người bằng vài số đo như "khoảng cách hai mắt, độ dài mũi" thay vì ảnh khuôn mặt.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Tỉ lệ qua 0 đếm cái gì?</p></div>
+      <p class="note" style="margin:0">Theo toán học trường học: đếm trường hợp, tỉ lệ</p>
+      <div class="eq">ZCR = (số cặp kề nhau có đổi dấu) / (số cặp kề nhau)</div>
+      <table>
+        <tr><td>ZCR</td><td>Tỉ lệ qua 0. Sóng cắt trục 0 bao nhiêu lần = dao động dày bao nhiêu.</td></tr>
+        <tr><td>F0</td><td>Nghịch đảo của đỉnh đầu tiên của tự tương quan (Bước 8 vòng 0).</td></tr>
+        <tr><td>MFCC</td><td>Áp dụng DCT lên log-mel rồi chỉ giữ 13 hệ số đầu. Hệ số đầu cho hình dáng lớn hơn.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> Trong [1, −1, −1, 1, 1], có 4 cặp kề nhau, và <b>2 cặp</b> đổi dấu là (1,−1) và (−1,1). ZCR = 2/4 = <b>0.5</b>.</p>
+        <p>Nếu vân lặp của 'a' cách nhau 72.7 ô thì F0 = 16,000 / 72.7 ≈ <b>220Hz</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">'ㅅ' có ZCR cao vì rung dày đặc, còn 'a' có F0.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> thanh nhạc karaoke đo F0 theo thời gian thực.</div>
+    <div><b>Trong công việc giọng nói</b> DTW·HMM ở bài 2 dùng MFCC, còn bảng thiết kế âm sắc ở bài 6 dùng F0 và formant. Học sâu tự học bản tóm tắt này (bài 3).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Trên đồ thị F0, đoạn 'ㅅ' ở khoảng bao nhiêu Hz?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Có số tức là có cao độ! Chắc khoảng 6,000Hz!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Bài 0 đã nói: không lặp thì không có cao độ. Thử nâng ngưỡng đỉnh tự tương quan lên.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Đặc trưng từng khung của 'sa-a': năng lượng · ZCR · F0 · 13 hệ số MFCC</h4>
+    <canvas id="featCv" width="900" height="460" aria-label="Năng lượng, ZCR, F0 từng khung và bản đồ nhiệt MFCC"></canvas>
+    <div class="ctl">
+      <label>Ngưỡng âm hữu thanh (đỉnh tự tương quan) <input type="range" id="featV" min="0.1" max="0.9" step="0.05" value="0.5"><output id="featVo"></output></label>
+    </div>
+    <div class="out" id="featOut"></div>
+  </div>
+  <p><b>Giải.</b> 'ㅅ' có năng lượng vừa phải nhưng tỷ lệ qua零 (ZCR) rất cao, và không lặp lại nên không có F0. 'a' có ZCR thấp và F0 khoảng 220Hz đi xuống từ từ. Nếu hạ ngưỡng âm hữu thanh quá thấp, 'ㅅ' cũng sẽ bị gán một F0 vô nghĩa. <b>F0 chỉ đáng tin khi có sự lặp lại</b>.</p>
+  <p class="limit">Giới hạn của bước này: các con số do người chọn không chứa thông tin người ta bỏ sót. Nhiễu hay ngữ điệu thay đổi là dễ làm chúng dao động. Vì vậy ta chủ động làm nhiễu dữ liệu học (bài 9).</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>mfcc = librosa.feature.mfcc(y=y, sr=16000, n_mfcc=13)
+zcr  = librosa.feature.zero_crossing_rate(y)
+f0, voiced, _ = librosa.pyin(y, fmin=80, fmax=400, sr=16000)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Câu hỏi kiểm tra. Khung có ZCR cao và không có F0 thường là âm gì?</div>
+    <div class="opts"><button>Âm vô thanh như tiếng gió 'ㅅ'</button><button>Nguyên âm như 'a'</button><button>Im lặng hoàn toàn</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Âm rung dày nhưng không lặp, tức ma sát vô thanh. Im lặng thì năng lượng gần 0.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 9 ===== -->
+<section class="step" id="s9">
+  <span class="badge tag">Bài 9</span><span class="badge">Phương pháp: trộn nhiễu·đổi tốc độ·che</span><span class="badge">Lần đầu nhiễu xuất hiện ở Hồi 2</span>
+  <h2>Tăng cường — cố ý làm nhiễu để trở nên mạnh hơn</h2>
+  <p>Tiến sĩ hỏi: "Nhận dạng học từ dữ liệu chỉ thu trong phòng yên tĩnh có nghe được trên tàu điện ngầm không?" Khi học, ta <b>cố ý trộn nhiễu, đổi tốc độ, và che một phần hình</b> để quen với sự dao động. Đó là tăng cường.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: đặc trưng ở bài 8 dễ dao động khi nhiễu hoặc tốc độ nói thay đổi.</p>
+      <p>Cách giải: từ cùng một bản ghi, tạo nhiều phiên bản hơi khác nhau để học. Trộn nhiễu trắng theo tỉ lệ đã định (SNR), đổi tốc độ 0.9~1.1 lần, và che các dải thời gian·tần số của phổ (SpecAugment).</p>
+      <p><b>Nói dễ hiểu:</b> như luyện chính tả ngay trong lớp ồn ào.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">SNR 10dB nghĩa là trộn nhiễu bao nhiêu?</p></div>
+      <p class="note" style="margin:0">Theo toán học trường học: hàm logarit, lũy thừa</p>
+      <div class="eq">SNR = 10 · log<sub>10</sub>(P<sub>tín hiệu</sub> / P<sub>nhiễu</sub>)</div>
+      <table>
+        <tr><td>P</td><td>Công suất. Trung bình bình phương của con số (phương sai ở bài 0).</td></tr>
+        <tr><td>SNR</td><td>Tín hiệu mạnh hơn nhiễu bao nhiêu dB. Càng lớn càng sạch.</td></tr>
+        <tr><td>0dB</td><td>Tín hiệu và nhiễu có công suất bằng nhau.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> Với 10dB, P<sub>tín hiệu</sub> / P<sub>nhiễu</sub> = 10<sup>10/10</sup> = 10 lần.</p>
+        <p>Nếu công suất tín hiệu là 0.1 thì công suất nhiễu là <b>0.01</b>, và lấy độ lệch chuẩn nhiễu = √0.01 = <b>0.1</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Số ngẫu nhiên chuẩn và decibel ở bài 0 được dùng chung ở đây.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> giống như khi dạy nhận diện ảnh, ta xoay và đổi độ sáng để nhân thành nhiều ảnh.</div>
+    <div><b>Trong công việc giọng nói</b> ở đây nhiễu trắng là <b>vật cản</b>. Ở bài 5 ta tự tạo nhiễu này, ở bài 8 nhiễu sẽ được lật thành <b>nguyên liệu</b> của giọng nói.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Hạ SNR xuống 0dB thì còn nhận ra 'sa-a' không?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Nhiễu và tín hiệu cùng độ lớn thì chẳng thấy gì cả!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Nhiễu trắng trải đều, còn 'a' dồn vào vài vạch. Nhìn trên hình đi.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Phổ log-mel của 'sa-a' đã tăng cường</h4>
+    <canvas id="augCv" width="900" height="300" aria-label="Phổ log-mel sau khi áp dụng nhiễu, đổi tốc độ, và che"></canvas>
+    <div class="ctl">
+      <label>SNR <input type="range" id="augS" min="-5" max="40" step="1" value="40"><output id="augSo"></output></label>
+      <label>Tốc độ <input type="range" id="augR" min="0.8" max="1.2" step="0.05" value="1"><output id="augRo"></output></label>
+      <button id="augMask">Tắt che (SpecAugment)</button>
+      <button id="augPlay">Nghe âm đã tăng cường</button>
+    </div>
+    <div class="out" id="augOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>Góc phán đoán AI — "Độ chính xác 99%" đo ở đâu?</h4>
+    <p style="margin:0">Nếu chỉ thử trên bản ghi yên tĩnh, mô hình không tăng cường vẫn cho độ chính xác cao. Trước khi đo lại trên dữ liệu thử có nhiễu giống nơi thực sự dùng (tàu điện, phòng họp, điện thoại), hãy hỏi trước: <b>"99% này đo trong điều kiện nào?"</b>.</p>
+  </div>
+  <p><b>Giải.</b> Ở 0dB, các vạch hài âm của 'a' vẫn lộ ra trên nền nhiễu, vì năng lượng tập trung vào vài vạch. Ngược lại, 'ㅅ' trải rộng nên bị nhiễu che trước. Khi đổi tốc độ (ở đây chỉ đo lại đơn giản), độ dài thay đổi kèm theo cao độ. Cách đổi tốc độ mà giữ nguyên cao độ sẽ được trình bày ở bài 6.</p>
+  <p class="limit">Giới hạn của bài này: đã biết cách đổi âm thành số, nhưng chưa biết dùng các số đó để quyết định "nói gì". Bài 2 sẽ làm nhận dạng đầu tiên bằng MFCC và DTW·HMM.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>noise = rng.standard_normal(len(y)) * np.sqrt(np.mean(y**2) / 10**(snr/10))
+y_aug = y + noise                                       # trộn nhiễu theo SNR
+M[:, t0:t0+20] = M.min()                                 # che dải thời gian</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Câu hỏi kiểm tra. SNR 20dB nghĩa là công suất tín hiệu gấp bao nhiêu lần nhiễu?</div>
+    <div class="opts"><button>2 lần</button><button>20 lần</button><button>100 lần</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>10^(20/10) = 10² = 100 lần.</template>
+  </div>
+</section>
+
+<!-- ===== 오늘의 목소리 ===== -->
+<section id="voice">
+  <h2>Âm sắc mục tiêu của ba nhân vật — bằng hình</h2>
+  <p>Từ cao độ đã chọn ở bài 0 cộng thêm <b>hệ số formant</b>, ta tạo âm tổng hợp bằng mã để ba nhân vật nói 'sa-a'. Vẽ cùng tiền xử lý (16kHz, 25ms·10ms, 80 ô mel) thì khác biệt ba giọng hiện rõ trên hình. Khoảng cách vạch ngang (hài) cho thấy cao độ, vị trí dải sáng (formant) cho thấy âm sắc.</p>
+  <div class="voice-cards" id="voiceCards"></div>
+  <p class="note">Các giá trị đều là <b>bản nháp</b> (<a href="../../voices/voice_design.json">voices/voice_design.json</a>: Haru 220Hz·hệ số 1.00, Sia 262Hz·1.08, Moa 196Hz·0.94). Hệ số formant là hệ số nhân lên các formant chuẩn của 'a' (800·1,200·2,500Hz). Sẽ sửa khi nhận được thiết lập nhân vật.</p>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b> Hình của tôi vạch thưa và dải sáng ở trên. Nghĩa là giọng tôi cao và sáng hơn, đúng không?</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b> Của tôi vạch dày hơn và dải sáng thấp hơn một chút. Âm sắc trầm và tròn cũng hiện trên hình.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Đây là hình đích của cả loạt bài. Ở bài 8, ta sẽ so giọng thật tạo ra với hình này.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>Đọc thêm trên ahnboat.xyz</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Bước hôm nay</th><th>Bài giải thích để đọc tiếp</th><th>Có thể xem thêm gì</th></tr>
+    <tr><td>Tất cả</td><td><a href="https://adminmrobo.github.io/data_to_numbers_lab/">Mọi dữ liệu đều thành số</a></td><td>Bức tranh lớn: âm thanh·chữ·hình ảnh đều thành số</td></tr>
+    <tr><td>Bài 1·5·6</td><td><a href="https://adminmrobo.github.io/numpy_basic_lab/">Học NumPy qua thực hành</a></td><td>Cắt dãy số·cắt chồng·nhân</td></tr>
+    <tr><td>Bài 2·7</td><td><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/">Từ điển toán học — nền tảng toán cho AI</a></td><td>Nền tảng hàm logarit, lượng giác, Fourier</td></tr>
+    <tr><td>Bước 9</td><td><a href="https://adminmrobo.github.io/probability_distribution_dictionary/">Từ điển phân phối xác suất và phòng bảng phân phối</a></td><td>Nhiễu phân phối chuẩn và phương sai</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Tổng kết — cầu nối sang hồi tiếp theo</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Câu hỏi hôm nay: <b>"Làm sao biến một file ghi âm thành hình mà mô hình đọc được?"</b></p>
+    <ol>
+      <li>Đo: đọc dạng sóng, căn cùng tốc độ, lọc tần số cao trước (bài 1·2)</li>
+      <li>Làm sạch: sửa lệch, biên độ, im lặng, cắt xén, nâng cao tần trước (bài 3·4)</li>
+      <li>Vẽ: cắt ngắn và áp cửa sổ rồi STFT, gom theo mel và lấy log (bài 5·6·7)</li>
+      <li>Tóm tắt và đối chiếu: MFCC·F0·ZCR, rồi tăng cường (bài 8·9)</li>
+    </ol>
+    <p style="margin-bottom:0">Ở bài 2 "Nghe bằng quy tắc người viết", ta sẽ dùng MFCC vừa làm để tạo nhận dạng DTW và HMM, và dùng F0 và formant để đặt tiêu chuẩn phân biệt ba giọng.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b> Một file ghi âm đã đi qua chín bước để thành hình 80 dòng.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b> Tôi cứ tưởng chỉ cần mô hình tốt, nhưng hình hỏng thì mô hình cũng vô dụng…</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Kết quả lạ thì kiểm tra tần số lấy mẫu và độ dài cửa sổ trước, đừng kiểm tra mô hình.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Dù mỗi bước hôm nay có lạ, cũng không sao. Chiếc thang này sẽ được leo lên leo xuống suốt các bài còn lại.</p></div>
+  </div>
+  <p><a href="../../index.html">← Mục lục loạt bài</a> · <a href="../00_math_stats/index.html">← Bài 0</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/01_sound_is_numbers.ipynb">Sổ tay thực hành bài 1</a> · <a href="../02_rule_based_listening/index.html">Bài 2 →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__01_sound_is_numbers__index", "nodes": [{"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s5", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "vi": "Tiếng ồn"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/spectrogram", "type": "Term", "label": {"ko": "스펙트로그램", "en": "Spectrogram"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "소리를 시간×높낮이로 펼친 그림"}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "vi": "Trung bình"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/energy-function", "type": "Concept", "label": {"ko": "에너지", "en": "Energy function"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "답안마다 매기는 높이. 낮을수록 좋은 답."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#smpOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:method/quantization", "type": "Method", "label": {"ko": "양자화", "en": "Quantization"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가중치를 2ᵇ개 눈금 중 가장 가까운 값으로"}}, {"id": "lab:metric/accuracy", "type": "Metric", "label": {"ko": "정확도", "en": "Accuracy"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#augOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "맞힌 비율. 불균형 데이터에서 속기 쉽다."}}, {"id": "lab:method/upscale", "type": "Method", "label": {"ko": "키우기(업스케일)", "en": "Upscaling"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "4x-AnimeSharp로 4배 키운 뒤 절반으로 줄여 2배. 832×1216 → 1664×2432."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#preOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/feature", "type": "Concept", "label": {"ko": "특징", "en": "feature"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#melOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "길이와 무게 같은 변수에서 분류에 쓸 단서로 뽑아낸 값이다."}}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/audio-signal", "type": "Topic", "label": {"ko": "소리 신호의 수치화", "en": "Digitizing audio"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/asset-pipeline", "type": "Topic", "label": {"ko": "에셋 파이프라인", "en": "Asset pipelines"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/feature-engineering", "type": "Topic", "label": {"ko": "특징 공학", "en": "Feature engineering"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s5", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:concept/spectrogram", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/energy-function", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#smpOut", "confidence": "medium"}, {"s": "lab:method/quantization", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:metric/accuracy", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#augOut", "confidence": "medium"}, {"s": "lab:method/upscale", "p": "lab:broader", "o": "lab:topic/asset-pipeline", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#preOut", "confidence": "medium"}, {"s": "lab:concept/feature", "p": "lab:broader", "o": "lab:topic/feature-engineering", "anchor": "#melOut", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"1회차 · 소리는 숫자다 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/token"},{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/spectrogram"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/energy-function"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s5","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/spectrogram","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"스펙트로그램","@language":"ko"},{"@value":"Spectrogram","@language":"en"}],"skos:definition":[{"@value":"소리를 시간×높낮이로 펼친 그림","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/energy-function","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"에너지","@language":"ko"},{"@value":"Energy function","@language":"en"}],"skos:definition":[{"@value":"답안마다 매기는 높이. 낮을수록 좋은 답.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#smpOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:method/quantization","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"양자화","@language":"ko"},{"@value":"Quantization","@language":"en"}],"skos:definition":[{"@value":"가중치를 2ᵇ개 눈금 중 가장 가까운 값으로","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:metric/accuracy","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"정확도","@language":"ko"},{"@value":"Accuracy","@language":"en"}],"skos:definition":[{"@value":"맞힌 비율. 불균형 데이터에서 속기 쉽다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#augOut","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:method/upscale","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"키우기(업스케일)","@language":"ko"},{"@value":"Upscaling","@language":"en"}],"skos:definition":[{"@value":"4x-AnimeSharp로 4배 키운 뒤 절반으로 줄여 2배. 832×1216 → 1664×2432.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/asset-pipeline"}],"skos:broader":[{"@id":"lab:topic/asset-pipeline"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#preOut","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/feature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"특징","@language":"ko"},{"@value":"feature","@language":"en"}],"skos:definition":[{"@value":"길이와 무게 같은 변수에서 분류에 쓸 단서로 뽑아낸 값이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#melOut","lab:broader":[{"@id":"lab:topic/feature-engineering"}],"skos:broader":[{"@id":"lab:topic/feature-engineering"}]},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/audio-signal","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"소리 신호의 수치화","@language":"ko"},{"@value":"Digitizing audio","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/asset-pipeline","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"에셋 파이프라인","@language":"ko"},{"@value":"Asset pipelines","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/feature-engineering","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"특징 공학","@language":"ko"},{"@value":"Feature engineering","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Hồi 1 · Âm thanh là số — máy nghe âm thanh, máy tạo âm thanh", "number": "02", "series": "Máy nghe âm thanh, máy tạo âm thanh — Giọng nói × Trí tuệ nhân tạo", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/token", "lab:concept/mc-noise", "lab:concept/spectrogram", "lab:concept/mean", "lab:concept/energy-function"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/01_sound_is_numbers/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 1회차 · 소리는 숫자다 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "1회차 · 소리는 숫자다 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 1회차 · 소리는 숫자다 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["vi"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu tác giả</a>) · Giám đốc điều hành M-Robo</p>
+  <p>Mọi âm thanh trên trang này được tạo bằng mã (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep01.py">tools/make_audio_ep01.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>, CC0). Bảng thực nghiệm cũng tạo lại 'sa-a' 16kHz trên trang bằng cách tương tự rồi phân tích. Không dùng bản ghi giọng người.</p>
+  <p>Tham khảo: Davis, S. &amp; Mermelstein, P. (1980). Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences. <i>IEEE Trans. ASSP</i>, 28(4), 357–366. · Park, D. S. và cs. (2019). SpecAugment: A Simple Data Augmentation Method for Automatic Speech Recognition. <i>Interspeech 2019</i>. · Radford, A. và cs. (2022). Robust Speech Recognition via Large-Scale Weak Supervision (Whisper).</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="ep01.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

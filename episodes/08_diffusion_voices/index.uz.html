@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8-qism · Shovqindan ovozgacha — tovushni eshitadigan mashina, tovush yasaydigan mashina</title>
+<meta name="description" content="Diffuziya modelini (DDPM·DiffWave) teskari aylantirib, sof shovqindan Haru, Sia va Moaning unli to'lqinini tiklaymiz, qadamlar soni va yodlash muammosini sinaymiz. So'ng uch qahramonning yakuniy ovozini tasdiqlaymiz va tekshiramiz.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="8-qism · Shovqindan ovozgacha">
+<meta property="og:description" content="Shovqindan ovozni tiklaydigan diffuziya modeli va Haru, Sia, Moaning yakuniy ovozlari.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep08.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
+.reveal{background:linear-gradient(135deg,#f3fbfa,#fbf5ff);border:2px solid var(--line);border-radius:18px;padding:22px 22px 18px;margin:8px 0 28px}
+.reveal h2{margin-top:0}
+.vc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.vc{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.vc .top{display:flex;gap:10px;align-items:center}
+.vc img{width:64px;height:64px;object-fit:contain;border-radius:12px;background:#f4f6f9}
+.vc .nm{font-size:20px;font-weight:700}
+.vc .md{font-size:13px;color:var(--muted)}
+.vc .big{font-size:16px;padding:10px 12px;font-weight:700}
+.emo{display:flex;flex-wrap:wrap;gap:6px}
+.emo button{font-size:13px;padding:5px 9px}
+.vc .lg{font-size:12px;font-weight:700;color:var(--muted);margin-top:4px;letter-spacing:.04em}
+.trio{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.trio button{font-size:17px;padding:12px 16px;font-weight:700}
+#sayText{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+@media(max-width:1100px){.vc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.vc-grid{grid-template-columns:1fr}}
+.say-wrap{display:grid;grid-template-columns:1fr minmax(220px,300px);gap:14px;align-items:start}
+@media(max-width:760px){.say-wrap{grid-template-columns:1fr}}
+#fvText{width:100%;max-width:620px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="8-qism · Shovqindan ovozgacha — tovushni eshitadigan mashina, tovush yasaydigan mashina">
+<meta name="dc.title" content="8-qism · Shovqindan ovozgacha — tovushni eshitadigan mashina, tovush yasaydigan mashina">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Ovozni eshituvchi mashina, ovoz yaratuvchi mashina — nutq × sun'iy intellekt">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Tovushni eshitadigan mashina, tovush yasaydigan mashina</a> · 8-qism · <a href="../07_neural_speech/index.html">← 7-qism</a></div>
+  <h1>Shovqindan ovozgacha</h1>
+  <p class="sub">5-qismda ovozga shovqinni asta-sekin aralashtirib, oxirida faqat "shshsh" qolishini ko'rgan edik. Bugun bu jarayonni teskari aylantiramiz. Shovqindan qadam-baqadam shovqinni olib tashlasak, Haru, Sia va Moaning ovozlari paydo bo'ladimi? Va bu seriyaning oxirgi ishi — uch qahramonning yakuniy ovozini tasdiqlab tekshiramiz.</p>
+  <p class="by">Muallif · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · (주)M-Robo rahbari · v0.1(2026-12-19) · Asosiy maqolalar: Ho va boshq. DDPM (2020), Kong va boshq. DiffWave (2021), Song va boshq. DDIM (2021), Carlini va boshq. (2023)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep08.webp" width="1600" height="900" alt="Shovqin bulutlari tarqalib, ovoz lentasi Haru, Sia va Moaga ulanadi, Chizmachi o'qituvchi dirijyorlik qiladigan sahna">
+</header>
+
+
+<section class="reveal" id="reveal" aria-label="To'rtala ovozni oshkor qilish">
+  <h2>Ovozni oshkor qilish — Haru, Sia, Moa va Chizmachi o'qituvchi</h2>
+  <p style="margin-top:0">0-qismdagi bitta sinusoidadan boshlangan ovoz shu yerga yetdi. Moa — tadqiqot laboratoriyasi yaratgan qahramon videosi (real odam emas) ovozidan olingan balandlik va rezonansga moslandi, Haru undan kattaroq ohangga, Sia uchalasi ichida eng kattalarcha ohangga o'tkazildi. Chizmachi o'qituvchi katta ustoz ovozi bilan to'rtinchi qilib qo'shildi. Gap ikki tilda — ingliz va koreys tillarida, aralashtirilmaydi. Avval tinglab ko'ring.</p>
+  <div class="trio">
+    <button type="button" class="pl" data-src="../../audio/v7/trio_hello_en.wav">▶ To'rt kishining salomi (English)</button>
+    <button type="button" class="pl" data-src="../../audio/v7/trio_hello_ko.wav">▶ To'rt kishining salomi (한국어)</button>
+  </div>
+  <div class="vc-grid">
+    <div class="vc" style="border-color:#0f8f84">
+      <div class="top"><img src="../../assets/chars/asst_smile.webp" alt="Haru"><div><div class="nm" style="color:#0f8f84">Haru</div><div class="md">Yordamchi · Moadan kattaroq ohang · 277Hz</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/haru_hello_en.wav">▶ "Hello! I'm Haru."</button>
+      <div class="emo" data-who="haru" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/haru_hello_ko.wav">▶ "Salom, men Harudaman."</button>
+      <div class="emo" data-who="haru" data-lang="ko"></div>
+    </div>
+    <div class="vc" style="border-color:#d6336c">
+      <div class="top"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><div><div class="nm" style="color:#d6336c">Sia</div><div class="md">Stajyor · eng kattalarcha ohang · 233Hz</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/sia_hello_en.wav">▶ "Hello. I'm Sia."</button>
+      <div class="emo" data-who="sia" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/sia_hello_ko.wav">▶ "Salom. Men Siaman."</button>
+      <div class="emo" data-who="sia" data-lang="ko"></div>
+    </div>
+    <div class="vc" style="border-color:#5f3dc4">
+      <div class="top"><img src="../../assets/chars/moa_smile.webp" alt="Moa"><div><div class="nm" style="color:#5f3dc4">Moa</div><div class="md">Stajyor · qahramon videosi ohangi · 329Hz</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/moa_hello_en.wav">▶ "Hello... I'm Moa."</button>
+      <div class="emo" data-who="moa" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/moa_hello_ko.wav">▶ "Salom, men Moaman."</button>
+      <div class="emo" data-who="moa" data-lang="ko"></div>
+    </div>
+    <div class="vc" style="border-color:#495057">
+      <div class="top"><img src="../../assets/chars/teacher_smile.webp" alt="Rassom tanlovi"><div><div class="nm" style="color:#495057">Rassom tanlovi</div><div class="md">Katta ustoz · eng past va sokin ohang · 200Hz</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/teacher_hello_en.wav">▶ "Hello. I'm the drawing teacher."</button>
+      <div class="emo" data-who="teacher" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/teacher_hello_ko.wav">▶ "Salom. Men Chizmachi o'qituvchiman."</button>
+      <div class="emo" data-who="teacher" data-lang="ko"></div>
+    </div>
+  </div>
+    <h3 style="margin-bottom:6px">Gapirtirish — og'iz harakati bilan birga</h3>
+  <div class="say-wrap">
+    <div>
+  <input id="sayText" type="text" value="Hello! Let's make some sounds together." aria-label="Qahramonlarga aytiladigan gaplar">
+  <div class="ctl"><span>Gap</span><button data-sl="en" class="on">English</button><button data-sl="ko">한국어</button></div>
+  <div class="ctl"><span>Kim</span><button data-sw="haru" class="on">Haru</button><button data-sw="sia">Sia</button><button data-sw="moa">Moa</button><button data-sw="teacher">Rassom tanlovi</button>
+    <span>Hissiyot</span><button data-se="기본" class="on">Asosiy</button><button data-se="기쁨">Quvonch</button><button data-se="놀람">Hayrat</button><button data-se="슬픔">Qayg'u</button><button data-se="화남">G'azab</button><button data-se="속삭임">Pichirlash</button>
+    <button id="sayGo" style="font-weight:700">▶ Gapirish</button></div>
+  <p class="note" style="margin:10px 0 0">Ingliz tilini CMU talaffuz lug'ati (Carnegie Mellon universiteti, erkin foydalanish litsenziyasi) so'zlarni tovush belgilariga aylantiradi va ingliz unli-undosh birliklari va urg'u-ohang qoidalari bilan gapiradi. Lug'at birinchi marta gapirishda bir marta yuklanadi (taxminan 3MB). Bu odam yozuvi bilan o'rgatilgan model emas, qoidaga asoslangan sintez, shuning uchun gapirish mashinaga o'xshash. 6 xil hissiyot oldindan belgilangan taxminiy qiymatlar, har bir hissiyot uchun o'lchangan natija emas. iPhone'da ovoz past yoki chiqmasa, jim tugmasi va ovoz balandligini tekshiring.</p>
+    </div>
+    <div><div id="sayMouth"></div><p class="note" style="margin:4px 0 0">Gapirganda til, lab va jag' harakatlanadi, hozirgi tovushning talaffuz belgisi pastda chiqadi (6-qism "Talaffuz belgisi va til"dagi bilan bir xil rasm).</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="box key">
+    <h3>Birinchi marta kirganlar uchun — bu sahifa 3 qatorda</h3>
+    <ol class="three">
+      <li><b>Nima:</b> shovqin ichidagi "shovqinning o'zini" bashorat qilishga o'rgatilgan kichik neyron tarmoq bilan sof shovqindan uch qahramonning unli to'lqinini qadam-baqadam tiklaymiz. Keyin uch qahramonning yakuniy ovozini belgilab, tekshiruv jadvalini tuzamiz.</li>
+      <li><b>Nega muhim:</b> bugungi rasm va ovoz yasaydigan AI larning ko'pchiligi shu "shovqinni olib tashlash" (diffuziya modeli) ustiga qurilgan. Prinsipni bilsangiz, nega sekin ekanini va nega o'quv materialini aynan takrorlash xavfi borligini hukm qilishingiz mumkin.</li>
+      <li><b>Amalda:</b> bizning diffuziya modeli prinsip tajribasi uchun. Yakuniy ovoz 6-qismdagi qoidaga asoslangan sintezatorga "inson ovozi tugmasi" qo'shib belgilandi va sababi raqamlar bilan ko'rsatiladi.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">Kod va formulani bilish shart emas. Oldindan o'rgatilgan model sahifa bilan birga yuklanadi, tugmani bosganingizda shovqindan ovoz darhol yasaladi.</p>
+    <details><summary>Bu sahifadagi ingliz qisqartmalari izohi</summary>
+      <p style="margin:0">DDPM (shovqinni olib tashlash diffuziya ehtimoliy modeli) · DDIM (qadamlarni o'tkazib yuboradigan diffuziya yasash usuli) · SNR (signal-shovqin nisbati) · DTW (dinamik vaqt moslash, 2-qism) · MFCC (mel chastotali kepstral koeffitsientlar, 1-qism) · TTS (matndan ovozga)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Eshitish va gapirish bo'limlariga bo'lib ko'rish <span class="badge">gapirish tomonidagi qism (seriya yakuni)</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Eshitish — tovushni tinglab tushunish</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Tekshiruv jadvali (balandlik, so'z tushunish, faqat ovozdan kim ekanini topish) bilan natijani tinglab hukm qilasiz.</p></div></div>
+    <div class="side speak"><h4>Nutq — tovushni yaratib gapirish</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> Shovqindan ovoz davrini tiklaydigan diffuziya modeli orqali Haru, Sia, Moaning yakuniy ovozini tasdiqlaymiz.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> Birinchi qismdagi tinglash vositasi oxirgi qismdagi ovozni baholaydi.</p></div>
+</section>
+
+<section id="why">
+  <h2>Nega shovqindan boshlanadi</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b> 7-qismdagi GAN bellashuv bo'lgani uchun o'rganish tebranardi, avtoregressiv tarmoq namunani bir-bir yasagani uchun sekin edi. Diffuziya modeli boshqa yo'ldan boradi: "shovqinni biroz olib tashlash" degan bitta narsani o'rganib, uni ko'p marta takrorlaydi.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b> shovqinni olib tashlashni tushundim, lekin olib tashlangan joyda nega aynan ovoz paydo bo'ladi?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> yaxshi savol. Tarmoq "ovoz tomon" olib tashlashni o'rgangan. Bugun o'sha o'rganish nimani eslab qolishi va nimani to'qishini ham ko'ramiz. Dastlab yot tuyulishi mumkin, shuning uchun har bosqichda to'xtab ko'rishingiz mumkin.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>Katta rasm — bugun ketma-ketlikni yigʻamiz</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① Shovqin aralashtirish jadvalini qayta ko'rish → ② Shovqinni bashorat qiluvchi tarmoq → ③ Qadamma-qadam teskari → ④ Kimning qaysi unli ekanini shart qilish → ⑤ Qadamlar sonini kamaytirish → ⑥ Yodlab qo'yish muammosi → ⑦ Yakuniy ovozni belgilash → ⑧ Tekshiruv jadvali</p>
+    <p style="margin-bottom:0">5-qismdagi <b>normal taqsimot tasodifiy sonlari va diffuziyaning oldinga qadamlari</b>, 7-qismdagi <b>neyron tarmoq o'rgatish · ovoz fazosi · spiker o'xshashligi</b>, 2-qismdagi <b>DTW</b>, 6-qismdagi <b>qoidaga asoslangan TTS</b> bugungi asos.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Bosqichlar mundarijasi">
+    <b>Bugungi bosqichlar</b>
+    <ol>
+      <li><a href="#s1">Shovqin aralashtirish jadvali — oldingi jarayonni qayta ko'rish</a></li>
+      <li><a href="#s2">Shovqinni bashorat qiluvchi tarmoq</a></li>
+      <li><a href="#s3">Qadamma-qadam teskari</a></li>
+      <li><a href="#s4">Kimning qaysi unli? — shart qo'yish</a></li>
+      <li><a href="#s5">Qadamlar sonini kamaytirish</a></li>
+      <li><a href="#s6">Yodlab qo'yish muammosi</a></li>
+      <li><a href="#s7">Yakuniy ovoz — inson ovozi tutqichi</a></li>
+      <li><a href="#s8">Tekshiruv jadvali — balandlik, tushunish, o'xshashlik</a></li>
+    </ol>
+    <a href="#voice">→ Uch qahramonning yakuniy ovozi</a> · <a href="#links">→ ahnboat.xyz da ko'proq o'qish</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">1-bosqich</span><span class="badge">Usul: diffuziyaning oldinga jarayoni (DDPM)</span><span class="badge">5-qism 8-bosqich bilan bog'liq</span>
+  <h2>Shovqin aralashtirish jadvali — oldingi jarayonni qayta ko'rish</h2>
+  <p>Doktor so'raydi: "Teskari aylantirish uchun avval oldinga qanday aralashtirilganini aniq bilishimiz kerak-ku?" Diffuziya modelining oldinga jarayoni belgilangan jadval (β) bo'yicha shovqin aralashtiradi. Bugungi material gap emas, <b>unli tovushning bir davri</b>. Haru, Sia va Moa a, e, i, o, u ni aytganda ovoz paychalari bir marta ochilib yopilgan davr to'lqini 48 nuqtaga bo'lingan.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega aynan shu jadval</h4>
+      <p>Muammo: teskari aylantirishda sof shovqindan boshlanamiz. Lekin oldinga jarayonning oxirgi qadamida asl signal ko'p qolsa, boshlang'ich nuqta (sof shovqin) va oldinga jarayon oxiri bir-biriga mos kelmaydi.</p>
+      <p>Yechim: DiffWave standart jadvalida (β oxiri 0.05) 50 qadamdan keyin ham asl signal √ᾱ = 0.53 ulushda qoladi. DiffWave mel-spektrogramma shaklidagi kuchli shart bilan ishlagani uchun bu yetarli. Bizning o‘yinchoqda shart faqat «personaj va unli yorlig‘i» bo‘lgani uchun u zaif; shuning uchun β oxirini 0.2 ga oshirib, oxirida faqat 0.07 qoldirdik.</p>
+      <p><b>Oddiy qilib aytsak:</b> yo'lni qaytib bosib o'tish uchun boshlang'ich nuqta haqiqatan ham xaritaning oxiri bilan bir joy bo'lishi kerak.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">25 qadamdan keyin asl ovoz qancha qoladi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: ko'paytmalarning yig'indisi (ketma-ketlik), Pifagor teoremasi</p>
+      <div class="eq">x_t = √ᾱ_t × x₀ + √(1 − ᾱ_t) × ε, &nbsp; ᾱ_t = (1 − β₁)(1 − β₂)…(1 − β_t)</div>
+      <table>
+        <tr><td>x₀, x_t</td><td>asl davr, t qadam aralashgan davr.</td></tr>
+        <tr><td>ε (epsilon)</td><td>o'rtacha 0, standart og'ish 1 bo'lgan normal taqsimot shovqini (5-qism Box-Muller).</td></tr>
+        <tr><td>β_t (beta)</td><td>t-qadamda qo'shiladigan shovqin ulushi. 0.0001 dan 0.2 gacha teng oshiriladi.</td></tr>
+        <tr><td>ᾱ_t (alfa bar)</td><td>t qadam davomida asl signal omon qolgan ulush (1 − β ko'paytmasi).</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlar bilan bir marta hisoblab ko'ring</b> Bu sahifa jadvalida ᾱ₂₅ = 0.281 → asl ulush √0.281 = <b>0.53</b>, shovqin ulushi √0.719 = 0.85. Ikki ulushning kvadratlarini qo'shsak 0.281 + 0.719 = 1, ya'ni ovoz kuchi saqlanadi.</p>
+        <p>SNR = 10 log₁₀(0.281 ÷ 0.719) ≈ <b>−4.1dB</b>. DiffWave standart jadvalida xuddi shu 25 qadamda ᾱ = 0.733, SNR +4.4dB. 50 qadam oxirida bu sahifa −23.3dB, DiffWave −4.1dB.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Kvadratlari qo'shilganda 1 bo'ladigan qilib ulushlarni bo'lar ekan-da.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> qog'ozga siyohni tomchilab tomizib, yozuv ko'rinmay qolguncha tarqatish jarayoni. Tomchi miqdori (β) va soni oldindan belgilanadi.</div>
+    <div><b>Ovoz ishida</b> jadval model sifatiga katta ta'sir qiladi. Jadval oxirida signal juda ko'p qolsa, yaratish bir tomonga og'adi, shovqin juda tez bo'lsa, oldingi qadamlar behuda ketadi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> t qadamni surib, ikki jadvalni solishtiring. "Aralash ovozni eshitish" bilan quloq bilan ham tekshiring.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> DiffWave ham 50 qadam, bizda ham 50 qadam! Qadamlar soni teng, oxiri ham teng-da!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> t = 50 da jadvalni almashtirib ko'r. Kulrang egri chiziqning oxiri qayerda turganini ko'r.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Aralashgan davr (chapda) va asl signal qolgan ulush (o'ngda)</h4>
+    <canvas id="fwCv" width="900" height="300" aria-label="Diffuziyaning oldinga jarayoni: aralashgan davr va jadval egri chizig'i"></canvas>
+    <div class="slid"><span>Qadam t</span><input type="range" id="fwT" min="0" max="50" step="1" value="25" aria-label="Qadam t"><b id="fwTo">25</b></div>
+    <div class="ctl"><span>Qahramon</span><button data-fwc="0">Haru</button><button data-fwc="1" class="on">Sia</button><button data-fwc="2">Moa</button><span>Jadval</span><button data-fws="ours" class="on">Bu sahifa (β oxiri 0.2)</button><button data-fws="dw">DiffWave standart (0.05)</button><button id="fwPlay">Aralash ovozni eshitish</button></div>
+    <div class="out" id="fwOut"></div>
+  </div>
+  <p><b>Yechim.</b> Ushbu sahifadagi jadvalda t = 25 atrofida asl signal va shovqin kuchi tenglashadi (SNR −4dB), t = 50 da esa asl ulush faqat 0.07 qoladi va quloqqa deyarli «shivirlash» bo‘ladi. DiffWave standart jadvali 50 qadam oxirida ham SNR −4dB da bo‘lib, unli eshitiladi. Qadamlar soni bir xil bo‘lsa ham, jadvalga qarab oxir butunlay boshqacha bo‘ladi. 5-bobning 8-bosqichida ko‘rgan raqam (t = 25 da +4dB) DiffWave standart jadvalining qiymati edi.</p>
+  <p class="limit">Bu bosqichning chegarasi: oldinga jarayon hisoblash oson tomon. Teskari yo'l esa "aralashganda qaysi qismi shovqin"ni bilishni talab qiladi va buni neyron tarmoq o'rganishi kerak.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>beta = np.linspace(1e-4, 0.2, 50); abar = np.cumprod(1 - beta)
+xt = np.sqrt(abar[t-1]) * x0 + np.sqrt(1 - abar[t-1]) * np.random.randn(48)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Tekshiruv savoli. ᾱ_t 0 ga yaqinlashsa, x_t qanday bo'ladi?</div>
+    <div class="opts"><button>Asl davrga deyarli o'xshaydi</button><button>Deyarli sof shovqin</button><button>Ovoz nolga aylanadi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Asl signal kamayib, shovqin ulushi 1 ga yaqinlashadi. Intensivlik o'zgarmaydi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">2-bosqich</span><span class="badge">Usul: shovqinni taxmin qilib o'rganish (DDPM maqsadi)</span><span class="badge">7-mashg'ulot 4-bosqich bilan bog'liq</span>
+  <h2>Shovqinni taxmin qiluvchi neyron tarmoq</h2>
+  <p>Doktor so'raydi: "Aralashgan davrni ko'rsatib, asl davrni taxmin qilishni so'raymizmi yoki aralashgan shovqinni taxmin qilishnimi?" DDPM (2020) <b>shovqin tomonini</b> taxmin qildirgan. O'rganish oddiy: bitta material tanlanadi, qadam t ixtiyoriy tanlanadi, shovqin ε aralashtirilib neyron tarmoqqa beriladi, so'ng taxmin qilingan shovqin ε̂ bilan haqiqiy ε orasidagi farq kamaytiriladi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: 7-mashg'ulotdagi GAN'da ikki neyron tarmoq raqobatlashgani uchun o'rganish tebranardi va yo'qotish raqamiga qarab yaxshi o'rganayotganini bilish qiyin edi.</p>
+      <p>Yechim: shovqinni taxmin qilish — to'g'ri javobi (aralashgan shovqin) doim aniq bo'lgan oddiy regressiya masalasi. Yo'qotish kamaysa, haqiqatan ham yaxshi o'rganilmoqda demak. Bundan tashqari, barcha t qadamlarni bitta tarmoq boshqaradi, shuning uchun unga "hozir qaysi qadam" ekanini ham aytamiz.</p>
+      <p><b>Oddiy qilib aytganda:</b> dog'li rasmga qarab "dog'ni alohida chizish"ni mashq qilasiz. Dog'ni bilsangiz, uni shunchaki ayirasiz.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Yo'qotish qanday hisoblanadi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasida: xatolar kvadratining o'rtachasi (dispersiya)</p>
+      <div class="eq">yo'qotish = (ε − ε̂(x_t, t, shart))² ning o'rtachasi</div>
+      <table>
+        <tr><td>ε</td><td>haqiqatda aralashtirilgan shovqin, 48 nuqta.</td></tr>
+        <tr><td>ε̂ (epsilon-xat)</td><td>neyron tarmoq taxmin qilgan shovqin. Kirish: aralashgan davr 48 nuqta + shart 8 katak + qadam 8 katak = 64 katak.</td></tr>
+        <tr><td>shart</td><td>Qahramon 3 katak + unli 5 katak (tegishli katak 1). 4-bosqichda batafsil.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamda bir marta hisoblab ko'ring</b> Ikki nuqta uchun: ε = (0.5, −1.0), ε̂ = (0.3, −0.6) → farq (0.2, −0.4) → kvadratlar 0.04, 0.16 → o'rtacha <b>0.10</b>.</p>
+        <p>Hech narsa bilmay doim 0 deb javob bersa, yo'qotish shovqin dispersiyasi, ya'ni <b>1</b> bo'ladi. Oldindan o'rgatilgan modelning oxirgi yo'qotishi 0.085.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Demak, 1 dan qancha pastga tushgani mahorat ko'rsatkichi.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> smartfon kamerasidagi "tungi rejim" yoki shovqin tozalash funksiyalari ham ko'pincha shunga o'xshash regressiya bilan o'rgatiladi.</div>
+    <div><b>Ovoz ishida</b> diffuziya modelining yo'qotishi har bir t qadamda turlicha kattalikda bo'ladi (t kichik bo'lganda shovqin kam, taxmin qilish qiyin). Shuning uchun yo'qotish raqamlarini faqat bir xil sozlamalar orasida solishtiramiz.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>360 ta material bilan kichik neyron tarmoqni (yashirin 64 katak) o'zingiz 40 marta o'rgating. Kulrang egri chiziq — 3282 ta material bilan 250 marta oldindan o'rgatilgan model (yashirin 256 katak).</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Yo'qotish 0.2 bo'lsa, 80% to'g'ri topdi degani-ku! Deyarli yetib keldik!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>O'ngda ikki model shovqindan yasagan davrni material o'rtachasi bilan ustma-ust ko'ring. Yo'qotish farqi shaklda qanday ko'rinishini.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Yo'qotish egri chizig'i (chapda) va har bir model shovqindan yasagan Sia "a" davri (o'ngda)</h4>
+    <canvas id="trCv" width="900" height="300" aria-label="Shovqinni taxmin qilib o'rganish yo'qotish egri chizig'i"></canvas>
+    <div class="ctl"><button id="trRun">To'g'ridan-to'g'ri o'rganish (360 material × 40 marta, 1 soniya atrofida)</button></div>
+    <div class="out" id="trOut"></div>
+  </div>
+  <p><b>Izoh.</b> To'g'ridan-to'g'ri o'rgatilgan kichik model 1 soniya atrofida yo'qotishni 1 yaqinidan 0.25 atrofigacha tushiradi. Shunga qaramay yasagan davri material o'rtachasidan ancha farq qiladi (masofa taxminan 0.9). Oldindan o'rgatilgan model yo'qotishi 0.085 bo'lib, material o'rtachasiga ancha yaqin davr yasaydi (masofa taxminan 0.5; har bir material ham nafas tufayli o'rtachadan 0.2–0.3 farq qiladi). Yo'qotish 0.2 bu "80% to'g'ri" emas, balki "shovqin dispersiyasi 1 dan 0.2 ga to'g'ri topilmadi" degani. Bu qolgan xato 50 qadam davomida to'planib, shaklni buzadi.</p>
+  <p class="limit">Bu bosqichning chegarasi: shovqinni taxmin qilishni o'rgandik, lekin sof shovqindan nimani yasashni hali ko'rsatmadik.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>t = rng.integers(1, 51, B); eps = rng.standard_normal((B, 48))
+xt = np.sqrt(abar[t-1])[:, None] * x0 + np.sqrt(1 - abar[t-1])[:, None] * eps
+loss = np.mean((net(xt, cond, t) - eps) ** 2)        # tools/diffusion_toy.py train()</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Tekshiruv savoli. Bu neyron tarmoq nimani taxmin qiladi?</div>
+    <div class="opts"><button>Aralashgan shovqin</button><button>Qahramon nomi</button><button>Keyingi bitta namuna</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Aralashgan davrdan shovqin ε ni taxmin qiladi. Keyingi namunani taxmin qilish 7-mashg'ulotdagi avtoregressiv usul.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">3-bosqich</span><span class="badge">Usul: teskari jarayon namuna olish (DDPM)</span>
+  <h2>Bir qadamdan teskari</h2>
+  <p>Doktor so'raydi: "Shovqinni taxmin qila olsak, sof shovqindan bir zumda ayirib tashlasak bo'lmaydimi?" Bir zumda ayirsangiz, xira o'rtacha shakl chiqadi. Shuning uchun taxmin qilingan shovqinning <b>faqat bir qismini</b> ayiramiz, ustiga juda kichik yangi shovqin qo'shamiz va keyingi qadamda yana taxmin qilamiz. Buni 50 marta takrorlaymiz.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: t = 50 da shovqin asl signaldan taxminan o'n to'rt marta katta. Bu paytda tarmoq taxmin qilgan shovqin "ehtimoliy narsalarning o'rtachasi" bo'lib, bir zumda ayirsak xususiyatsiz o'rtacha davr chiqadi.</p>
+      <p>Yechim: oz-ozdan ayirib, qayta ko'rsak, keyingi qadamda signal biroz aniqlashadi va tarmoq aniqroq taxmin qiladi. Oraliqda qo'shilgan kichik shovqin har safar boshqa yo'ldan borishga olib keladi, shuning uchun bir xil shartda ham davrlar bir oz farq qiladi.</p>
+      <p><b>Oddiy qilib aytganda:</b> tuman bosgan yo'lni bir zumda emas, bir necha qadam yurib, har safar atrofga qarab takrorlab yurish.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Bir qadamda qancha ayiramiz?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasida: chiziqli hisob, rekurrent formula</p>
+      <div class="eq">x_{t−1} = (x_t − β_t ÷ √(1 − ᾱ_t) × ε̂) ÷ √(1 − β_t) + σ_t × z</div>
+      <table>
+        <tr><td>ε̂</td><td>neyron tarmoq hozir taxmin qilgan shovqin.</td></tr>
+        <tr><td>β_t ÷ √(1 − ᾱ_t)</td><td>bu qadamda ayiriladigan ulush.</td></tr>
+        <tr><td>σ_t × z</td><td>qo'shilayotgan kichik yangi shovqin (z — normal taqsimot tasodifiy soni). Oxirgi qadamda qo'shilmaydi.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamda bir marta hisoblab ko'ring</b> t = 50 (β = 0.2, ᾱ = 0.0046), bitta nuqta x = 1.0, taxmin ε̂ = 0.9 bo'lsa: ayiriladigan ulush 0.2 ÷ √0.9954 = 0.200 → 1.0 − 0.200 × 0.9 = 0.820 → ÷ √0.8 = <b>0.916</b>.</p>
+        <p>Bunga σ₅₀ ≈ 0.447 ga tasodifiy son ko'paytirilib qo'shiladi. Dastlabki qadamlarda yangi shovqin ham katta, shuning uchun yo'llar keskin ajraladi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Ayirib, bir oz aralashtirib, yana taxmin qilish. Buni 50 marta qilar ekan-da.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> haykaltarosh toshdan asta-sekin yo'nib, har safar qayta qarab turishiga o'xshaydi. Bir zumda hammasini yo'nsa, muvaffaqiyatsiz bo'ladi.</div>
+    <div><b>Ovoz ishida</b> DiffWave bu 50 qadamni butun to'lqin shaklini (minglab namuna) birdaniga qiladi. Namunani birma-bir yasaydigan WaveNet'dan tezroq, lekin tarmoqni 50 marta ishlatishi uchun GAN vokoderidan sekinroq.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>Qahramon va unlini tanlang va "shovqindan boshlash"ni bosing. 50 qadam davomida pastdagi katakchalarda har 10 qadamdagi shakl qoladi.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Shovqin har safar boshqacha-ku, natija ham har safar xunuk va boshqacha chiqadi-da!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Uch marta bosib ko'r. Oxirgi shakl har safar bir xilmi, yoki "bir unlining boshqa davri" kabi bir oz boshqacha bo'ladimi.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Shovqindan davrgacha — 50 qadam</h4>
+    <canvas id="rvCv" width="900" height="330" aria-label="Teskari jarayon bilan shovqindan davrni qaytarish animatsiyasi"></canvas>
+    <div class="ctl"><span>Qahramon</span><button data-rvc="0">Haru</button><button data-rvc="1" class="on">Sia</button><button data-rvc="2">Moa</button><span>Unli</span><button data-rvv="0" class="on">a</button><button data-rvv="1">e</button><button data-rvv="2">i</button><button data-rvv="3">o</button><button data-rvv="4">u</button></div>
+    <div class="ctl"><button id="rvRun">Shovqindan boshlash</button><button id="rvPlay">Hozirgi shaklni eshitish</button></div>
+    <div class="out" id="rvOut"></div>
+  </div>
+  <p><b>Izoh.</b> Dastlabki 20 qadamga yaqin shovqinga o'xshaydi, t 20 dan pastga tushganda davrning katta shakli birdan ko'rinadi, oxirgi 10 qadamda mayda to'lqinlar (yuqori garmonikalar) silliqlanadi. Bir necha marta bossangiz, oxirgi shakl har safar biroz boshqacha, lekin hammasi bir unlining davri. Haqiqiy ovozda ham davrlar bir-biridan biroz farq qiladi, shuning uchun bu farq kamchilik emas, afzallik.</p>
+  <p class="limit">Bu bosqichning chegarasi: bitta unlining bitta davri atigi 48 nuqta. Haqiqiy DiffWave butun gap to'lqinini (o'nlab ming nuqta) mel-spektrogramma sharti bilan birdaniga yasaydi.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>for t in range(50, 0, -1):
+    e = net(x, cond, t)
+    x = (x - beta[t-1] / np.sqrt(1 - abar[t-1]) * e) / np.sqrt(1 - beta[t-1])
+    if t > 1: x += sigma[t-1] * rng.standard_normal(48)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Teskari yurgan har bir qadamda kichik shovqin qayta qo'shilishi nimaga kerak?</div>
+    <div class="opts"><button>Ovozni baland qilish uchun</button><button>Hisoblashni tezlashtirish uchun</button><button>Har safar boshqa yo'ldan borib, turli natija olish uchun</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Yangi shovqin tufayli bir xil shartda ham turli davrlar chiqadi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">4-bosqich</span><span class="badge">Usul: shartli yaratish</span><span class="badge">3-mashg'ulot bir-issiq kodlash bilan bog'liq</span>
+  <h2>Kimning qaysi unlisi? — shart qo'shish</h2>
+  <p>Doktor so'raydi: "Shovqindan "Moaning i"sini chiqarmoqchi bo'lsak, neyron tarmoqqa nimani aytish kerak?" Neyron tarmoq kirishiga <b>shart</b> qo'shiladi. DiffWave mel-spektrogrammani, biz qahramon 3 katak va unli 5 katakdan iborat yorliqni qo'shdik. Bir xil shovqindan boshlansa ham, yorliq boshqa bo'lsa, davr boshqa chiqadi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: shart bo'lmasa, neyron tarmoq butun material (uch qahramon × besh unli) orasidan ishonarli narsani tasodifiy yasaydi. Kerakli ovozni tanlab bo'lmaydi.</p>
+      <p>Yechim: o'rgatishda har bir materialga yorliqni birga ko'rsatsak, tarmoq "shu yorliq bo'lgandagi shovqinni olib tashlash"ni o'rganadi. Yaratishda faqat yorliqni almashtirish kifoya.</p>
+      <p><b>Oddiy qilib aytganda:</b> tuman ichida yurganda "Moaning uyi tomonga" deb manzilni aytib qo'yish.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Yorliq raqamlar bilan qanday kiradi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasida: tartiblangan juftlik (vektor), chiziqli funksiya</p>
+      <div class="eq">shart = (Haru, Sia, Moa | a, e, i, o, u) katakchalaridan tegishli kataklar 1</div>
+      <table>
+        <tr><td>Moa·i</td><td>(0, 0, 1 | 0, 0, 1, 0, 0)</td></tr>
+        <tr><td>kirish katakchalari soni</td><td>davr 48 + shart 8 + qadam 8 = 64</td></tr>
+        <tr><td>og'irliklar soni</td><td>64 × 256 + 256 + 256 × 48 + 48</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamda bir marta hisoblab ko'ring</b> og'irliklar soni = 16,384 + 256 + 12,288 + 48 = <b>28,976 ta</b>. 7-mashg'ulotdagi avtoregressiv tarmoqdan katta, lekin DiffWave (taxminan 2.5 mln)ning 1% atrofida.</p>
+        <p>Shart katagidagi 1 birinchi qatlamda o'sha katakka tegishli 256 ta og'irlikni yashirin qatlamga qo'shadi. Har bir yorliq boshlang'ich nuqtani biroz siljitadi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">3-mashg'ulotda unli javobini 1 deb belgilagandek usul ekan-da.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> rasm yaratuvchi AI'ga matn bilan "mushuk" deb yozish ham shart hisoblanadi. Matn raqamli vektorga aylanib, xuddi shunday kiradi.</div>
+    <div><b>Ovoz ishida</b> shart qanchalik kuchli bo'lsa (mel-spektrogramma kabi ko'p ma'lumot bo'lsa), kam qadam va kichik model bilan ham kerakli ovoz chiqadi. Yorliq kabi kuchsiz shartda natija tarqoqroq bo'ladi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>Qahramon va unlini almashtirib, har biridan 8 tadan yasang. O'ngda garmonik kuch (1-mashg'ulot spektri). So'ng shovqindan topilgan davr bilan "a"ni eshiting.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Yorliq qo'ydik, endi 100% kerakli qahramon chiqadi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Sia va Moa bilan bir necha marta ko'ring. Unli raqamlari va qahramon raqamlari bir xil yaxshimi?</p></div>
+  </div>
+  <div class="panel">
+    <h4>So'ralgan shart bo'yicha yasalgan 8 ta davr (chapda) va garmonik kuch (o'ngda)</h4>
+    <canvas id="cdCv" width="900" height="300" aria-label="Shartli yaratish natijasi va garmonikalar solishtirish"></canvas>
+    <div class="ctl"><span>Qahramon</span><button data-cdc="0" class="on">Haru</button><button data-cdc="1">Sia</button><button data-cdc="2">Moa</button><span>Unli</span><button data-cdv="0" class="on">a</button><button data-cdv="1">e</button><button data-cdv="2">i</button><button data-cdv="3">o</button><button data-cdv="4">u</button></div>
+    <div class="ctl"><button id="cdRun">8 ta yasash</button><button id="cdPlay">Shovqindan topilgan davr bilan eshitish</button><button id="cdRule">Qoidaviy sintezator bilan bir xil unlini eshitish</button></div>
+    <div class="out" id="cdOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI hukm burchagi — "yorliq qo'yganimiz uchun kerakli ovoz chiqadi" degan gapni eshitganda</h4>
+    <p style="margin:0">Oldindan tekshirilgan 300 ta natijada unli 98% to'g'ri, qahramon esa faqat 80% to'g'ri chiqdi. Savol: "Modelda ajratish uchun belgi qolganmidi?" Biz davrni 48 nuqtaga cho'zib-qisqartirdik (balandlik ma'lumoti yo'qoldi) va kuchni moslashtirdik (kattalik ma'lumoti yo'qoldi). Qolgan belgi faqat formant nisbati va yorqinlik, Sia (1.00) va Moa (0.95) formant nisbati yaqin. Natijaga qarab, "model o'rganmadi"dan oldin "material yasashda belgini o'chirib yubordik"ni shubha qilish kerak.</p>
+  </div>
+  <p><b>Izoh.</b> Unli deyarli doim to'g'ri topiladi, chunki unlilar formantlari (og'iz shakli) katta farq qilib, davr shakllari aniq ajraladi. Qahramonda Haru eng yaxshi topiladi, Sia va Moa ba'zan almashib qoladi. Eshitsangiz, topilgan davrdan yasalgan "a" qoidaviy sintezatordagi "a"ga o'xshash, lekin biroz qo'polroq. Davrlar alohida yasalib ulanganligi sababli, davrlar orasidagi shakl farqi haqiqatdagidan kattaroq.</p>
+  <p class="limit">Bu bosqichning chegarasi: balandlik (davr uzunligi) biz tanlab cho'zdik. Balandlikni ham o'rgatish uchun davr emas, butun to'lqin shaklini ko'rish kerak.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>c = np.zeros(8); c[char_id] = 1; c[3 + vowel_id] = 1
+inp = np.concatenate([xt, c, temb(t)])               # 48 + 8 + 8 = 64 katak</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Tekshiruv savoli. Bizning model qahramondan ko'ra unlini nega yaxshiroq topadi?</div>
+    <div class="opts"><button>Unli katakchalari ko'proq bo'lgani uchun</button><button>Unlilarning davr shakli farqi katta, qahramon belgilari (balandlik, kattalik) material tayyorlashda o'chirilgani uchun</button><button>Kam o'rgatilgani uchun</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>48 nuqtaga cho'zib, kuchni moslashtirganimiz uchun qahramonni ajratish belgilari kamaydi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">5-bosqich</span><span class="badge">Usul: qadamlarni o'tkazib yuborish (DDIM)</span>
+  <h2>Qadamlar sonini kamaytirish</h2>
+  <p>Doktor so'raydi: "Neyron tarmoqni 50 marta ishlatib bir parcha ovoz chiqsa, jonli suhbat uchun juda sekin emasmi?" DDIM (2021) xuddi shu neyron tarmoqni o'zgartirmasdan, <b>qadamlarni o'tkazib yuboradigan</b> hisoblash usulini taklif qildi. Taxmin qilingan shovqin bilan avval "asl davr shunday bo'lgan bo'lishi kerak"ni taxmin qilib, undan bir necha qadam pastga bevosita tushiladi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: 3-bosqichdagi usulda har qadamda yangi shovqin qo'shiladi, shuning uchun qadamlarni o'tkazib yuborsak hisob mos kelmaydi.</p>
+      <p>Yechim: yangi shovqin qo'shmaydigan aniq yangilanishdan foydalansak, 50 qadamlik jadvalda 10 yoki 5 qadamni tanlab bosib o'tish mumkin. Qayta o'rgatish shart emas. DiffWave maqolasi ham tez yaratish uchun 6 qadamli jadvalni taklif qilgan.</p>
+      <p><b>Oddiy qilib aytganda:</b> zinadan bir pog'onadan tushmasdan, pastki qavat qayerda ekanini taxmin qilib bir necha pog'ona sakrab tushish.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Qanday qilib bir necha qadamni birdaniga tushasiz?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasida: chiziqli tenglamani yechish (1-bosqich formulasini x₀ bo'yicha yechish)</p>
+      <div class="eq">x̂₀ = (x_t − √(1 − ᾱ_t) × ε̂) ÷ √ᾱ_t, &nbsp; x_s = √ᾱ_s × x̂₀ + √(1 − ᾱ_s) × ε̂</div>
+      <table>
+        <tr><td>x̂₀</td><td>hozir taxmin qilingan shovqin bilan teskari yechilgan "asl davr" bahosi.</td></tr>
+        <tr><td>s</td><td>keyin bosib o'tiladigan qadam (t dan kichik). 5 qadam bo'lsa: 50 → 38 → 26 → 13 → 1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamda bir marta hisoblab ko'ring</b> t = 50 (ᾱ = 0.0046), x = 1.0, ε̂ = 0.9: x̂₀ = (1.0 − 0.998 × 0.9) ÷ 0.068 ≈ <b>1.50</b>.</p>
+        <p>s = 38 (ᾱ = 0.048) ga bevosita o'tsak x = 0.22 × 1.50 + 0.976 × 0.9 ≈ <b>1.21</b>. Neyron tarmoqning bir marta ishlatilishi bilan 12 qadam pastga tushdik.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Demak, 1-bosqich formulasini teskari yechib ishlatilar ekan-da.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> rasm yaratish xizmatidagi "tez rejim" odatda qadamlar sonini kamaytirgan bo'ladi. Tez, lekin tafsilotlari biroz kamroq silliqlanadi.</div>
+    <div><b>Ovoz ishida</b> qadamlar soni tezlik va sifat o'rtasidagi tugmadir. Qancha qadamgacha kamaytirish mumkinligini har bir model va jadval uchun o'zingiz o'lchab ko'rish kerak.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>Qadamlar sonini o'zgartirib, uch qahramon × besh unlidan har biridan 4 tadan, jami 60 ta yasab ko'ramiz. So'rovga mos keladigan ulush va vaqtni solishtiramiz.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>2 qadam 25 marta tezroq-ku, demak 2 qadam eng yaxshi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>2 qadamni ham bosib ko'r. Faqat ustunlarga qarama, to'q sariq nuqtalarga (materialgacha masofa) ham qara.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Qadamlar soniga qarab to'g'rilik ulushi va materialgacha masofa</h4>
+    <canvas id="stCv" width="900" height="300" aria-label="Qadamlar soni va yaratish sifatini solishtiruvchi ustunli diagramma"></canvas>
+    <div class="ctl"><button data-st="50">50 qadam (asosiy)</button><button data-st="25">25 qadam</button><button data-st="10">10 qadam</button><button data-st="5">5 qadam</button><button data-st="2">2 qadam</button></div>
+    <div class="out" id="stOut"></div>
+  </div>
+  <p><b>Izoh.</b> Oldindan tekshirilgan 300 ta natijada 50 qadam 82%, 10 va 5 qadam 77% atrofida, ozgina pasayadi. Neyron tarmoq 5 marta ishlaydi, shuning uchun 10 marta tezroq. Lekin 2 qadamda 45% ga keskin tushadi va materialgacha masofa 1.8 ga sakrab, davr shakli butunlay buziladi. Kamaytirish mumkin bo'lgan chegara bor va uning oxirini o'lchab ko'rish kerak.</p>
+  <p class="limit">Bu bosqichning chegarasi: qadamlarni kamaytirishning yaxshiroq usullari (o'rganilgan jadval, distillash va h.k.) ham bor, lekin bu yerda eng oddiy o'tkazib yuborishni ko'rdik.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>x0 = (x - np.sqrt(1 - abar[t-1]) * e) / np.sqrt(abar[t-1])
+x = np.sqrt(abar[s-1]) * x0 + np.sqrt(1 - abar[s-1]) * e      # sample(..., steps=5)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Tekshiruv savoli. Qadamlarni o'tkazib yuborganda neyron tarmoq nima qiladi?</div>
+    <div class="opts"><button>Qayta o'rgatilmaydi, xuddi shunday ishlatiladi</button><button>Har qadam sonida qayta o'rgatiladi</button><button>Kerak emas</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Xuddi shu shovqinni taxmin qiluvchi neyron tarmoq ishlatiladi, faqat yangilanish hisobi o'zgaradi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">6-bosqich</span><span class="badge">Usul: eng yaqin masofa bilan yodlashni tekshirish</span><span class="badge">Mualliflik huquqi va shaxsiy ma'lumot bilan bog'liq</span>
+  <h2>Yodlab qo'yish muammosi</h2>
+  <p>Doktor so'raydi: "Shovqinni taxmin qilishni <b>mukammal</b> o'rgangan model nimani yasaydi?" Hayratlanarli, materialni aynan ko'chirib beradi. Material cheklangan bo'lgani uchun, mukammal shovqin taxmini "eng yaqin materialga qarab tozalash"ga aylanadi. Haqiqatda katta tasvir diffuziya modellarida o'rgatish tasvirlarini deyarli aynan qaytargan tadqiqot ham bor (Carlini va b. 2023).</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu tekshiruvni qilamiz</h4>
+      <p>Muammo: odam ovozi yozuvi bilan o'rgatilgan model o'sha odamning ovozini aynan tiklasa, mualliflik huquqi, shaxsiy tasvir va shaxsiy ma'lumot muammosi bo'ladi. Yo'qotish past bo'lishi yaxshi degani emas.</p>
+      <p>Yechim: yaratilgan natijaning o'rganish materiallari orasidagi eng yaqin masofasini o'lchab, materiallar orasidagi masofa bilan solishtiramiz. Materiallardan ancha yaqin bo'lsa, ko'chirilganidan shubhalanamiz. Bizning materiallar kod bilan yasalgan ovoz, shuning uchun xavf yo'q, lekin tekshirish usuli bir xil.</p>
+      <p><b>Oddiy qilib aytganda:</b> o'quvchi javobini darslik jumlalari bilan birma-bir solishtiradigan plagiat tekshiruvi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Mukammal model nega ko'chiradi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasida: eksponenta funksiyasi, tortilgan o'rtacha</p>
+      <div class="eq">x̂₀ = Σ og'irlik_i × material_i, &nbsp; og'irlik_i ∝ exp(−(x_t − √ᾱ × material_i)² ÷ (2(1 − ᾱ)))</div>
+      <table>
+        <tr><td>og'irlik_i</td><td>hozirgi x_t aynan material i dan kelgan ehtimoli. Yaqinroq bo'lsa katta.</td></tr>
+        <tr><td>x̂₀</td><td>Mukammal modelning "asl davr" bahosi = materiallarning tortilgan o'rtachasi.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamda bir marta hisoblab ko'ring</b> Materiallar 1 va −1, ᾱ = 0.5, x_t = 0.5 bo'lsa: masofa kvadratlari (0.5 − 0.707)² = 0.043, (0.5 + 0.707)² = 1.457 → exp(−0.043) = 0.958, exp(−1.457) = 0.233 → og'irlik <b>0.80 : 0.20</b> → x̂₀ = 0.61.</p>
+        <p>t kichrayganda 1 − ᾱ kichrayib, eksponenta ichi kattalashadi va og'irlik eng yaqin bitta materialga to'planadi. Oxirida bitta material aynan qoladi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Demak, mukammal bo'lgan sari yangi narsa yasolmas ekan-da. Qiziq.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> imtihon mavzusidagi masalalarni butunlay yodlagan o'quvchi o'sha masalalarni mukammal yechadi, lekin yangi masalani yecholmaydi. Yaratuvchi modelda "yodlaganini aynan qaytarish" xavfli bo'ladi.</div>
+    <div><b>Ovoz ishida</b> ovoz modelini e'lon qilishdan oldin yaratilgan natija bilan o'rganish yozuvlari orasidagi o'xshashlikni tekshirish va o'rganish materiallarining manbasi hamda roziligini qayd etish asosiy qoida.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>Materialni mukammal yodlagan model (hisob bilan yasalgan ideal shovqin taxmin qiluvchi) va bizning neyron tarmoqni solishtiraylik. Ustunlar chapdagi 0 nuqtasiga to'plansa, bu ko'chirish.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Mukammal model albatta eng yaxshi-da! Materialgacha masofa 0 bo'lsa, sifat mukammal!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Masofa 0 sifatmi, ko'chirishmi? Bizning neyron tarmoq to'q sariq chiziqqa (materiallar orasidagi masofa) nisbatan qayerda ekanini ko'r.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Yaratilgan davr bilan eng yaqin material orasidagi masofa</h4>
+    <canvas id="mmCv" width="900" height="330" aria-label="Yodlashni tekshirish masofa ustunli diagrammasi"></canvas>
+    <div class="ctl"><button data-mm="i15">Mukammal yodlagan model · 15 material</button><button data-mm="i360">Mukammal yodlagan model · 360 material</button><button data-mm="net">Bizning neyron tarmoq</button></div>
+    <div class="out" id="mmOut"></div>
+  </div>
+  <p><b>Izoh.</b> Mukammal yodlagan model materiallar 15 ta bo'lsa ham, 360 ta bo'lsa ham masofa 0 atrofiga to'planadi. 30 ta natijaning hammasi materiallardan birining nusxasi. Bizning neyron tarmoq o'rtacha 0.2 atrofida, bu materiallar orasidagi masofadan (0.08) uzoqroq. Ko'chirmaydi, lekin materialdan biroz aniqligi kam yangi davr yasaydi. Bu tajribaning xulosasi: yaratuvchi model "yangilik"ni mukammal bo'lmaslikdan oladi. Material juda kam, model juda katta bo'lsa, neyron tarmoq ham yodlab qo'yishi oson bo'ladi.</p>
+  <p class="limit">Bu bosqichning chegarasi: bitta masofa bilan barcha ko'chirishni ushlab bo'lmaydi. Biroz kech yoki faqat kattaligi boshqa ko'chirishlar bu masofa bilan uzoq chiqishi mumkin.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>w = softmax(-((xt - np.sqrt(ab) * Xs) ** 2).sum(1) / (2 * (1 - ab)))
+x0_hat = w @ Xs                                       # tools/diffusion_toy.py ideal_eps()
+nn = np.sqrt(((gen[:, None] - Xs[None]) ** 2).mean(2)).min(1)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Tekshiruv savoli. Yaratilgan natija bilan o'rganish materiali orasidagi masofa materiallar orasidagi masofadan ancha kichik bo'lsa?</div>
+    <div class="opts"><button>Sifat juda yaxshi ekanining aniq isboti</button><button>Model kichik ekanini bildiradi</button><button>Materialni ko'chirgan bo'lish ehtimolini shubha qilish kerak</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Yangi yaratilgan bo'lsa, materiallar orasidagi masofa kabi uzoqda bo'lishi tabiiy.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">7-bosqich</span><span class="badge">Sozlama: voice_design.json v5</span><span class="badge">5, 6, 7-mashg'ulotlar bilan bog'liq</span>
+  <h2>Yakuniy ovoz — insoniylik tugmalari</h2>
+  <p>Doktor aytadi: "Endi qaror qilish vaqti. Haru, Sia va Moaning yakuniy ovozini qanday qilamiz?" 4–6-bosqichlarda ko'rganimizdek, bizning diffuziya model o'rgangan materialdan (qoidaviy ovoz) o'tolmaydi va faqat bitta unlining bitta davrini ishlaydi. Shuning uchun yakuniy ovoz <b>6-mashg'ulot qoidaviy TTS + 7-mashg'ulot ovoz fazosi koordinatalari</b>ga, 6-mashg'ulot oxirida "mashinaga o'xshaydi" deganimiz kamchilikni tuzatadigan <b>uchta insoniylik tugmasi</b> qo'shilib belgilandi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: qoidaviy ovozda bo'g'in tebranishi har safar aniq bir xil oraliq va kuchda bo'lib, mashinaga o'xshaydi. Haqiqiy bo'g'in har davrda uzunlik va kuchda biroz tebranadi, balandlik ham sekin to'lqinlanadi.</p>
+      <p>Yechim: 5-mashg'ulotdagi normal taqsimot tasodifiy sonlari bilan ① davr uzunligi tebranishi (jitter), ② davr kuchi tebranishi (shimmer), ③ sekin balandlik tebranishi (0.2 soniya kengligida tekislangan shovqin) qo'shiladi. 3-bosqichda "har davr biroz boshqacha bo'lishi afzallik" deganimizni tugmaga aylantirdik. Qiymatlar ovoz tahlil vositasi Praat patologik ovoz uchun ko'rsatadigan chegaradan kichik qilib tanlandi.</p>
+      <p><b>Oddiy qilib aytganda:</b> metronom zarbiga odam qo'lining mayda titrashini qo'shish.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Jitter 0.6% qancha tebranish?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasida: normal taqsimot, standart og'ish, o'rtacha</p>
+      <div class="eq">lokal jitter = |T₁ − T₂| ning o'rtachasi ÷ T ning o'rtachasi ≈ 1.13 × σ</div>
+      <table>
+        <tr><td>T₁, T₂</td><td>ketma-ket ikki davrning uzunligi.</td></tr>
+        <tr><td>σ (sigma)</td><td>davr uzunligini tebratuvchi normal taqsimot tasodifiy sonining standart og'ishi (nisbat). Haru uchun 0.006.</td></tr>
+        <tr><td>1.13</td><td>mustaqil ikki normal qiymat farqi modulining o'rtachasi = σ × √2 × √(2/π) ≈ 1.128σ.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamda bir marta hisoblab ko'ring</b> Haru (250 Hz) ning bir davri 4 ms. σ = 0.006 bo'lsa, har davr taxminan 0.024 ms tebranadi va lokal jitter 1.128 × 0.6% ≈ <b>0.68%</b>. Praat chegarasi 1.04% dan kichik.</p>
+        <p>Shimmer ham xuddi shunday: Haru 2.8% → 3.16%, Sia 2.2% → 2.48%, Moa 3.2% → <b>3.61%</b>. Chegara 3.81% dan kichik.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Juda oz tebranadi, lekin quloq buni sezadi-ku.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> quloq-burun-tomoq shifoxonasidagi ovoz tekshiruvida jitter va shimmer o'lchanadi. Qiymat juda katta bo'lsa, ovoz qo'pol yoki xirillagan eshitiladi.</div>
+    <div><b>Ovoz ishida</b> eski qoidaviy sintezatorlar ham tabiiylik uchun shunday tebranishlar qo'shgan. Juda katta qo'shilsa, qari yoki kasal ovozga o'xshaydi, shuning uchun normal chegarada qahramonga moslab sozlanadi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>Gap yozib, qahramonni tanlang, so'ng v4 (tugmasiz) va v5 (yakuniy) ni navbat bilan eshiting. Rasm balandlik chizig'i.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Tebranish qo'shsak aniqlik pasayadi-ku, zarar! Silliq bo'lgani eng yaxshi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Moa bilan uzun gap eshitib ko'r. Oxirgi unli cho'zilganda farqi eng yaxshi seziladi.</p></div>
+  </div>
+  <div class="panel">
+    <h4>v4 va v5 (yakuniy) balandlik chiziqlari</h4>
+    <canvas id="fvCv" width="900" height="260" aria-label="Yakuniy ovozning balandlik chizig'i solishtirishi"></canvas>
+    <input id="fvText" type="text" value="오늘부터 이 목소리로 여러분을 만나요. 반가워요!" aria-label="Aytiladigan gap">
+    <div class="ctl"><span>Qahramon</span><button data-fv="haru" class="on">Haru</button><button data-fv="sia">Sia</button><button data-fv="moa">Moa</button><button id="fvMake">Qayta yasash</button><button id="fvA">v4 eshitish</button><button id="fvB">v5 (yakuniy) eshitish</button></div>
+    <div class="out" id="fvOut"></div>
+  </div>
+  <p><b>Izoh.</b> Balandlik chizig'ida v5 v4 atrofida sekin tebranadi (sekin tebranish). Har davrdagi tebranish (jitter, shimmer) juda mayda, rasmda ko'rinmaydi, lekin cho'ziladigan unlilarda ovoz kamroq "chiz" etib, kamroq tekis chiqadi. Tugma qiymatlari qahramon kayfiyatiga moslandi: Sia eng kam (aniqlik), Haru balandlik tebranishi eng katta (jonlilik), Moa kuch tebranishi biroz ko'proq (yumshoqlik, uyatchanlik).</p>
+  <p class="limit">Bu bosqichning chegarasi: insoniylik tugmalari qo'yilsa ham, qoidaviy sintezatorning ovoz sifati odam yozuvi darajasiga chiqmaydi. Undan keyingi bosqich — roziligi olingan yozuv yoki shu ovoz bilan yasalgan katta sintetik material bilan katta neyron TTS o'rgatish.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>v = load_voices()["haru"]            # voices/voice_design.json v5 (jitter, shimmer, drift kiradi)
+y, info = speak("Bugundan boshlab sizlar bilan shu ovozda ko'rishamiz.", v, sr=22050)   # tools/voice_tts.py</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Tekshiruv savoli. Jitter (jitter) nimaning tebranishi?</div>
+    <div class="opts"><button>Ovoz kuchining</button><button>Ketma-ket davr uzunligining</button><button>Gap tezligining</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Jitter — davr uzunligi, shimmer — davr kuchining tebranishi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">8-bosqich</span><span class="badge">Usul: tekshiruv jadvali (balandlik taqsimoti, DTW so'z tanish, spiker o'xshashligi)</span><span class="badge">2 va 7-mashg'ulotlar bilan bog'liq</span>
+  <h2>Tekshiruv jadvali — balandlik, tanish, o'xshashlik</h2>
+  <p>Doktor so'raydi: "Ovozni "tayyor" deb atash uchun nimani tekshirish kerak?" Biz uchta narsani raqamda tekshiramiz. ① Uch kishining balandligi bir-biriga kirmasdan loyihadagidek ekanmi. ② Boshqa qahramon ovozi namuna qilib berilganda so'zlarni tanish uchun talaffuz yetarlicha aniqmi. ③ Uch kishi bir-biridan ajralib turadimi. Va raqamda tekshirib bo'lmaydigan narsani, haqiqiy odamga o'xshashligini ham halol yozamiz.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu tekshiruvni qilamiz</h4>
+      <p>Muammo: ovozni yasagan odamning quloqi o'z natijasiga mehribon bo'ladi. "Yaxshi eshitiladi" degan tuyg'u bilan boshqalarga berib bo'lmaydi.</p>
+      <p>Yechim: bu seriyada o'rgangan vositalar bilan tekshiramiz. Balandlik — 1-mashg'ulotning avtokorrelyatsiyasi, tanish — 2-mashg'ulotning MFCC + DTW, ajralish — 7-mashg'ulotning spiker o'xshashligi. 4-mashg'ulotdagi Whisper baholash ham yaxshi usul, lekin sahifa ichida ishlatish uchun og'ir bo'lgani uchun noutbukka faqat usulni yozdik.</p>
+      <p><b>Oddiy qilib aytganda:</b> yangi mahsulotni chiqarishdan oldin chiqish tekshiruv varaqasining har bir bandiga muhr bosish.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Quti diagrammadagi quti nimani bildiradi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: kvartillar, persentillar</p>
+      <div class="eq">Quti = 1-kvartil (25%) ~ 3-kvartil (75%), o'rtadagi chiziq = mediana (50%)</div>
+      <table>
+        <tr><td>mediana</td><td>balandlik qiymatlari tartiblanganda o'rtasi.</td></tr>
+        <tr><td>quti kengligi</td><td>o'rtadagi yarmi qiymatlar joylashgan oraliq. Balandlik kengligi sozlagichi qanchalik katta bo'lsa, shuncha keng.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlar bilan bir marta sinab ko'ring</b> balandlik qiymatlari 200, 210, 220, 230, 240 bo'lsa, mediana <b>220</b>. 25% o'rni (1-va 2-chi o'rtasidagi o'rin 1) 210, 75% o'rni 230 → quti kengligi 20Hz.</p>
+        <p>Saqlash joyidagi tekshiruv varaqasi (har biri 5 gap): Haru 239~267Hz (kenglik 28), Sia 225~235Hz (kenglik 10), Moa 195~205Hz (kenglik 10). Uchala quti ustma-ust tushmaydi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Mening qutim eng keng ekan. Balandlik kengligi sozlagichi 0.25 xuddi shunday qoldi!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> navigator va e'lon ovozlari ham so'z tanish balliga, turli qurilmalarda tinglash baholashiga o'tib qabul qilinadi.</div>
+    <div><b>Ovoz ishida</b> raqamli tekshiruvdan tashqari odamlar tinglash baholashi (MOS) o'tkazish odatiy usul. Bu seriyada tinglash baholash o'tkazilmagan, shuning uchun tabiiylik balini da'vo qilmaymiz.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>"Tekshiruvni ishga tushirish" tugmasini bossangiz, shu sahifada 9 ta gap va 30 ta so'z v5 bilan sintez qilinib tekshiriladi.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>30 ta so'zning hammasini topsangiz, odamlar ham 100% tushunadi degani-da!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Namunani ko'r-chi. Bu bir xil sintezator aytgan bir xil so'z bilan solishtirilgan. Odam quloq — boshqa masala.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Yakuniy ovoz tekshiruv varaqasi</h4>
+    <canvas id="ckCv" width="900" height="300" aria-label="Yakuniy ovozning balandlik taqsimoti va so'zni tanib olish natijasi"></canvas>
+    <div class="ctl"><button id="ckRun">Tekshiruvni ishga tushirish (bir necha soniya)</button></div>
+    <div class="out" id="ckOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI hukm burchagi — "bu ovoz haqiqiy odamning hech biriga o'xshamaydi" degan gapni eshitganda</h4>
+    <p style="margin:0">So'rang: "Kim bilan solishtirildi?" O'xshamasligini isbotlash uchun solishtiriladigan yozuv kerak, lekin dunyodagi barcha odam bilan solishtirib bo'lmaydi. Bu seriya boshqa odamning yozuvini ishlatmaslik tamoyili tufayli haqiqiy shaxs bilan solishtirmagan. Buning o'rniga qilingan ishlar: ① ovozni yaratish jarayonining butun zanjiri (sozlagich qiymatlari va kod) saqlash joyiga yozilgan. ② Odam yozuvlari o'quv materiali sifatida ishlatilmagan. ③ Mos yozuvdagi video faqat kayfiyatni so'z bilan belgilash uchun ishlatilgan, ovozi tahlil qilinmagan. "O'xshamaydi" emas, "hech kimning ovozidan olinmagan" — to'g'ri ibora shu.</p>
+  </div>
+  <p><b>Izoh.</b> Uch kishining balandlik qutilari ustma-ust tushmaydi va loyihaviy qiymatlar (250·230·200Hz) yaqinida. So'z tanishda saqlash joyidagi tekshiruvda 30 tasi hammasi topildi. Spiker o'xshashligi bir xil personajlar o'rtasida o'rtacha 0.74, boshqa personajlar o'rtasida o'rtacha −0.37 — aniq ajraladi. Ammo qisqa gaplar aralashgan 15 talik nutqda eng past bir xil-personaj katagi (0.20) eng baland boshqa-personaj katagidan (0.36) past chiqib, chekkalari ustma-ust tushdi. 7-qism kabi gap uzun bo'lsa, yaxshiroq ajraladi. So'z tanishda to'liq ball "bir xil sintezator bilan talaffuz izchil" degani, odam 100% tushunadi degani emas.</p>
+  <p class="limit">Bu bosqichning cheklovi: odamlar tinglash baholashi (MOS) va Whisper kabi katta tanuvchi bilan baholash o'tkazilmagan. Daftarchaga usulni yozib qo'yilgan, kompyuterda o'zingiz ishga tushirib ko'rishingiz mumkin.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>f0 = f0_track(y)                                   # tools/voice_check.py
+word, d = recognize(mfcc_seq(test), templates)      # boshqa ikki personajning namunasi va DTW
+json.load(open("voices/final_check.json"))          # saqlash joyidagi tekshiruv varaqasi</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Savol. Haqiqiy shaxslarga o'xshashlik haqida bu seriya aytishi mumkin bo'lgan eng halol gap qaysi?</div>
+    <div class="opts"><button>Hech kimga o'xshamaydi</button><button>O'xshashlik 0.1, demak xavfsiz</button><button>Hech kimning ovoz yozuvi ishlatilmagan, yaratish jarayoni to'liq yozib olingan</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Solishtirilmaganini da'vo qilmaymiz, haqiqatda qilingan ishni yozuv bilan ko'rsatamiz.</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>Uch personajning yakuniy ovozi</h2>
+  <p>7- va 8-bosqichda tasdiqlangan v5 ovoz, Haru videosining o'lchovlari bilan bir marta (<b>v6</b>), yangi mos video ovozi bilan yana bir marta (<b>v7</b>) sozlandi (<a href="../../voices/v7_reference.json">v7_reference.json</a>). Videoning ovozi saqlash joyiga qo'yilmagan, faqat raqamlar ko'chirilgan. Qiymatlar <a href="../../voices/voice_design.json">voice_design.json</a> da; brauzerda <code>VK.speak("gap", VK.VOICES7.haru)</code> (koreyscha), <code>VK.speakEn("Hello", VK.VOICES7.haru)</code> (inglizcha), Pythonda <code>speak("gap", load_voices()["haru"])</code> · <code>speak_en("Hello", load_voices()["haru"])</code> bilan shu ovozni yaratish mumkin (<a href="../../voices/README.md">foydalanish</a>). Ovoz ham, qiymatlar ham CC0.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Xarakter</th><th>Ohang</th><th>balandlik · kenglik</th><th>gavda · yorqinlik</th><th>nafas miqdori</th><th>tezlik · tugash</th><th>Moa bilan munosabat</th></tr>
+    <tr><td style="color:#5f3dc4"><b>Moa</b></td><td>eng yoshi kichik (mos video)</td><td>329Hz · 0.78</td><td>1.49 · 0.00</td><td>0.055</td><td>0.88 · xira</td><td>video o'lchov mezoni (o'rtacha 372Hz)</td></tr>
+    <tr><td style="color:#0f8f84"><b>Haru</b></td><td>yoshi katta ohang</td><td>277Hz · 0.45</td><td>1.39 · 0.30</td><td>0.08</td><td>1.12 · aniq pasaytirish</td><td>balandlik −3 yarim ton, gavda ×0.93</td></tr>
+    <tr><td style="color:#d6336c"><b>Sia</b></td><td>uchtasi ichida eng kattasi</td><td>233Hz · 0.40</td><td>1.29 · 0.55</td><td>0.06</td><td>1.00 · aniq pasaytirish</td><td>balandlik −6 yarim ton, gavda ×0.87</td></tr>
+    <tr><td style="color:#495057"><b>Rassom ustoz</b></td><td>katta o'qituvchi</td><td>200Hz · 0.30</td><td>1.18 · 0.75</td><td>0.07</td><td>0.95 · aniq pasaytirish</td><td>balandlik −8.6 yarim ton, gavda ×0.79</td></tr>
+  </table></div>
+  <p class="note">v7 tekshiruvi (har biri 5 koreyscha gap): balandlik o'rtachasi Moa 348 · Haru 281 · Sia 235 · Rassom ustoz 203Hz, so'z tanish koreyscha 40/40 · inglizcha 40/40, faqat ovozni eshitib kim ekanini topish 20 tadan 18 ta. Quyidagi v5·v6 ovozlar o'sha paytdagi yozuvlardir.</p>
+<div class="clips">
+    <div class="clip" data-src="../../audio/v7/trio_hello_ko.wav" data-label="v7 네 사람의 인사(하루 → 시아 → 모아 → 작화선생 → 하루)"></div>
+    <div class="clip" data-src="../../audio/v7/moa_emotions_ko.wav" data-label="v7 모아의 감정 6가지(기본 → 기쁨 → 놀람 → 슬픔 → 화남 → 속삭임)"></div>
+    <div class="clip" data-src="../../audio/v7/haru_v6_vs_v7.wav" data-label="하루 v6 → v7(같은 문장)"></div>
+    <div class="clip" data-src="../../audio/v7/sia_v6_vs_v7.wav" data-label="시아 v6 → v7"></div>
+    <div class="clip" data-src="../../audio/v7/moa_v6_vs_v7.wav" data-label="모아 v6 → v7"></div>
+    <div class="clip" data-src="../../audio/v6/trio_hello.wav" data-label="v6 세 사람의 인사(하루 영상 기준 당시)"></div>
+    <div class="clip" data-src="../../audio/ep08/trio_hello.wav" data-label="v5 세 사람의 인사(단계 7·8 당시)"></div>
+    <div class="clip" data-src="../../audio/ep08/haru_final.wav" data-label="v5 하루: 안녕하세요! 저는 연구실 조수 하루예요."></div>
+    <div class="clip" data-src="../../audio/ep08/sia_final.wav" data-label="v5 시아: 안녕하세요. 저는 인턴 시아입니다."></div>
+    <div class="clip" data-src="../../audio/ep08/moa_final.wav" data-label="v5 모아: 안녕하세요… 저는 인턴 모아예요."></div>
+    <div class="clip" data-src="../../audio/ep08/haru_v4_vs_v5.wav" data-label="하루 v4 → v5(같은 문장, 사람다움 손잡이 전후)"></div>
+    <div class="clip" data-src="../../audio/ep08/sia_v4_vs_v5.wav" data-label="시아 v4 → v5"></div>
+    <div class="clip" data-src="../../audio/ep08/moa_v4_vs_v5.wav" data-label="모아 v4 → v5"></div>
+    <div class="clip" data-src="../../audio/ep08/sia_reverse.wav" data-label="잡음에서 시아의 '아'로: t = 50, 40, 30, 20, 10, 0"></div>
+    <div class="clip" data-src="../../audio/ep08/haru_diff_aa.wav" data-label="확산 모델이 잡음에서 되찾은 하루의 '아'"></div>
+    <div class="clip" data-src="../../audio/ep08/sia_diff_aa.wav" data-label="확산 모델이 잡음에서 되찾은 시아의 '아'"></div>
+    <div class="clip" data-src="../../audio/ep08/moa_diff_aa.wav" data-label="확산 모델이 잡음에서 되찾은 모아의 '아'"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>0-qismda bitta sinusoida bo'lgan ovozim shu yergacha yetdi!</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>bir necha raqam bilan belgilangan ovoz ekan, kim yaratsa ham aynan shunday chiqishi yoqdi.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b>hali odamga o'xshamayman… lekin bu mening ovozim ekanini his qilaman.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Doktor"><p><b>Doktor</b>Sozlamalar belgilangach, bir necha sozlagichni o'zgartirib qayta moslash mumkin. Bu ovoz bilan gaplarni ko'plab sintez qilsangiz, mualliflik huquqi xavfi yo'q o'quv materiali bo'ladi. Kattaroq neyron TTS sari boshlang'ich nuqta.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>ahnboat.xyz da yana o'qish</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Bugungi bosqichlar</th><th>Davom etib o'qish uchun sharhlar</th><th>Yana nimani ko'rish mumkin</th></tr>
+    <tr><td>1–5-bosqichlar</td><td><a href="https://adminmrobo.github.io/character_x_ai_generate/">Yaratish qismi · chizuvchi qo‘l</a></td><td>rasm chizadigan diffuziya modelining xuddi shu tamoyili</td></tr>
+    <tr><td>2-bosqich</td><td><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/">Neyron tarmoq xato qilib o'rganadi</a></td><td>Yoʻqotish va gradient tushishi</td></tr>
+    <tr><td>6- va 8-bosqichlar</td><td><a href="https://adminmrobo.github.io/ai_crime_lab/ch03.html">Haqiqiyga o'xshagan soxta dunyo — deepfake xavfi</a></td><td>Sintetik ovoz suiiste'mol qilinganda va uni to'xtatish yo'llari</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Xulosa — seriyani yakunlab</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Bugungi savol: <b>"shovqindan ovozni qaytarib olish mumkinmi va yakuniy ovozni nima bilan belgilaymiz?"</b> edi.</p>
+    <ol>
+      <li>Shovqinni aralashtirish va tozalash: jadval → shovqinni topish → bir qadamdan teskari (1–3-bosqichlar)</li>
+      <li>Kerakli narsani chiqarish va tezlashtirish: shartlar qo'yish → qadamni o'tkazib yuborish (4·5-bosqichlar)</li>
+      <li>Yangilik va nusxa chegarasi: yodlashni tekshirish (6-bosqich)</li>
+      <li>Yakuniy ovoz va tekshiruv varag'i: inson tabiiyligi sozlagichi, balandlik·tanish·ajratish (7·8-bosqichlar)</li>
+    </ol>
+    <p>Butun seriya bo'yicha: 0-qismda ovozni raqam sifatida o'qishni, 1–4-qismlarda mashina ovozni tushunishini (qoida → DTW·HMM → neyron tarmoq → Whisper), 5–8-qismlarda uni teskari aylantirib ovoz yaratishni (shovqin → qoidaga asoslangan TTS → neyron → diffuziya) ketma-ket o'rgandik. Eshituvchi mashina va yaratuvchi mashina bir xil matematikani oldinga va orqaga ishlatadi — bu seriyaning bir jumlali xulosasi.</p>
+    <p style="margin-bottom:0">Haru·Sia·Moa ovozlari odam yozuvisiz, bir necha raqam va kod bilan yaratildi. Personajning sozlamalari (yoshi, xarakteri) belgilangach, voice_design.json dagi sozlagichlarni o'zgartirib qayta moslash mumkin.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Shovqinni tozalasak ovoz chiqar ekan. 5-qismda faqat aralashtirgan edik, bugun hammasi bog'landi!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b>Mukammal model faqat nusxa ko'chirarmish… Mukammallik doim yaxshi emas ekan-da.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Tekshiruv varag'ida "qilinmagan ishlar"ni ham yozgani eng muhimi. Raqamdan ko'ra shu ishonch beradi.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Doktor"><p><b>Doktor</b> Bugun mazmun ko‘p bo‘ldi deb hisoblasangiz, faqat 3-bosqichni qayta ko‘rib chiqing. «Ortiqcha narsani olib tashlab, yana qarab chiqish» — diffuziya modelining butun mohiyati shu bir gapda. To‘qqiz darsda birga bo‘lganingiz uchun rahmat.</p></div>
+  </div>
+  <p><a href="../../index.html">← seriya mundarijasiga</a> · <a href="../07_neural_speech/index.html">← 7-qism</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/08_diffusion_voices.ipynb">8-qism amaliy daftari</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__08_diffusion_voices__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "uz": "shovqin"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "loss"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "uz": "O'rtacha"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/diffusion", "type": "Concept", "label": {"ko": "확산 모델", "en": "Diffusion model"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#sayMouth", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터"}}, {"id": "lab:concept/normal-distribution", "type": "Concept", "label": {"ko": "정규분포", "en": "normal distribution"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다."}}, {"id": "lab:concept/connected", "type": "Concept", "label": {"ko": "연결", "en": "connected space"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#cdOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:method/loss-curve", "type": "Method", "label": {"ko": "손실 곡선", "en": "Training/Validation loss curve"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "학습을 언제 멈춰야 하나? 가로는 반복 횟수(에폭)입니다."}}, {"id": "lab:method/gan", "type": "Method", "label": {"ko": "GAN", "en": "Generative adversarial network"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["crime", "genai", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "생성자와 판별자가 겨루며 학습하는 구조"}}, {"id": "lab:concept/spectrogram", "type": "Term", "label": {"ko": "스펙트로그램", "en": "Spectrogram"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "소리를 시간×높낮이로 펼친 그림"}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/diffusion", "type": "Topic", "label": {"ko": "확산 모델", "en": "Diffusion models"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/continuous-distributions", "type": "Topic", "label": {"ko": "연속분포", "en": "Continuous distributions"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/early-stopping", "type": "Topic", "label": {"ko": "조기 종료", "en": "Early stopping"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/deepfake-crime", "type": "Topic", "label": {"ko": "딥페이크 범죄", "en": "Deepfake crime"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["crime"], "match": []}, {"id": "lab:topic/audio-signal", "type": "Topic", "label": {"ko": "소리 신호의 수치화", "en": "Digitizing audio"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/diffusion", "p": "lab:broader", "o": "lab:topic/diffusion", "anchor": "#sayMouth", "confidence": "medium"}, {"s": "lab:concept/normal-distribution", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/connected", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#cdOut", "confidence": "medium"}, {"s": "lab:method/loss-curve", "p": "lab:broader", "o": "lab:topic/early-stopping", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:method/gan", "p": "lab:broader", "o": "lab:topic/deepfake-crime", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/spectrogram", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#s1", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/09","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"8회차 · 노이즈에서 목소리로 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/loss"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/diffusion"},{"@id":"lab:concept/normal-distribution"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"loss","@language":"en"}],"skos:definition":[{"@value":"그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/diffusion","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion model","@language":"en"}],"skos:definition":[{"@value":"섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#sayMouth","lab:broader":[{"@id":"lab:topic/diffusion"}],"skos:broader":[{"@id":"lab:topic/diffusion"}]},{"@id":"lab:concept/normal-distribution","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정규분포","@language":"ko"},{"@value":"normal distribution","@language":"en"}],"skos:definition":[{"@value":"종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:concept/connected","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연결","@language":"ko"},{"@value":"connected space","@language":"en"}],"skos:definition":[{"@value":"서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#cdOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:method/loss-curve","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"손실 곡선","@language":"ko"},{"@value":"Training/Validation loss curve","@language":"en"}],"skos:definition":[{"@value":"학습을 언제 멈춰야 하나? 가로는 반복 횟수(에폭)입니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/early-stopping"}],"skos:broader":[{"@id":"lab:topic/early-stopping"}]},{"@id":"lab:method/gan","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GAN","@language":"ko"},{"@value":"Generative adversarial network","@language":"en"}],"skos:definition":[{"@value":"생성자와 판별자가 겨루며 학습하는 구조","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/deepfake-crime"}],"skos:broader":[{"@id":"lab:topic/deepfake-crime"}]},{"@id":"lab:concept/spectrogram","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"스펙트로그램","@language":"ko"},{"@value":"Spectrogram","@language":"en"}],"skos:definition":[{"@value":"소리를 시간×높낮이로 펼친 그림","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion models","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/continuous-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"연속분포","@language":"ko"},{"@value":"Continuous distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/early-stopping","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"조기 종료","@language":"ko"},{"@value":"Early stopping","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/deepfake-crime","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"딥페이크 범죄","@language":"ko"},{"@value":"Deepfake crime","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/audio-signal","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"소리 신호의 수치화","@language":"ko"},{"@value":"Digitizing audio","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "8-qism · Shovqindan ovozgacha — tovushni eshitadigan mashina, tovush yasaydigan mashina", "number": "09", "series": "Ovozni eshituvchi mashina, ovoz yaratuvchi mashina — nutq × sun'iy intellekt", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/loss", "lab:concept/mean", "lab:concept/diffusion", "lab:concept/normal-distribution"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/08_diffusion_voices/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 8회차 · 노이즈에서 목소리로 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "8회차 · 노이즈에서 목소리로 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 8회차 · 노이즈에서 목소리로 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · M-Robo kompaniyasi rahbari</p>
+  <p>Bu sahifadagi barcha ovozlar kod bilan yaratilgan (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep08.py">tools/make_audio_ep08.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/diffusion_toy.py">tools/diffusion_toy.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_tts.py">tools/voice_tts.py</a>, CC0). Diffuziya modelining o'quv materiali ham faqat kod bilan yaratilgan ovozlar; odam yozuvlari ishlatilmagan.</p>
+  <p>Manba: Sohl-Dickstein, J. va b. (2015). Deep Unsupervised Learning using Nonequilibrium Thermodynamics. <i>ICML</i>. · Ho, J., Jain, A. &amp; Abbeel, P. (2020). Denoising Diffusion Probabilistic Models. <i>NeurIPS</i>. · Kong, Z., Ping, W., Huang, J., Zhao, K. &amp; Catanzaro, B. (2021). DiffWave: A Versatile Diffusion Model for Audio Synthesis. <i>ICLR</i>. · Song, J., Meng, C. &amp; Ermon, S. (2021). Denoising Diffusion Implicit Models. <i>ICLR</i>. · Carlini, N. va b. (2023). Extracting Training Data from Diffusion Models. <i>USENIX Security</i>. · Boersma, P. &amp; Weenink, D. Praat: doing phonetics by computer (Voice report jitter·shimmer mezonlari).</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="../../assets/js/voice-ml.js"></script>
+<script src="../../assets/js/voice-tts.js"></script>
+<script src="../../assets/js/voice-en.js"></script>
+<script src="../../assets/js/voice-mouth.js"></script>
+<script src="ep08.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

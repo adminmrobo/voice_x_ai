@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1回 · 音は数だ — 音を聴く機械、音を作る機械</title>
+<meta name="description" content="波形の読み方、標本化とナイキスト、整理、プリエンファシス、窓関数、STFT、メルフィルタとログ、MFCC・F0、拡張。音を認識器と合成器が共に使う数字に変える前処理を一段ずつ直接動かしてみます。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="1回 · 音は数だ">
+<meta property="og:description" content="波形から対数メルスペクトログラムまで。認識と生成が共に使う前処理を一段ずつ聴いて動かしてみます。">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep01.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<!-- lab-kg:head -->
+<meta name="citation_title" content="1回 · 音は数だ — 音を聴く機械、音を作る機械">
+<meta name="dc.title" content="1回 · 音は数だ — 音を聴く機械、音を作る機械">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="音を聞く機械、音を作る機械 — 音声 × 人工知能">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">音を聴く機械、音を作る機械</a> · 1回 · <a href="../00_math_stats/index.html">← 0回</a></div>
+  <h1>音は数だ</h1>
+  <p class="sub">波形から対数メルスペクトログラムまで、認識器と合成器が共に使う前処理を一段ずつ直接動かしてみます。</p>
+  <p class="by">執筆 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a>） · (株)M-Robo 代表 · v0.1(2026-12-18)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep01.webp" width="1600" height="900" alt="ハルの声が波形からスペクトログラムに変わり、X1・X2・X3が録音・観察・切り出しを助ける場面">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>初めての方へ — このページを3行で</h3>
+    <ol class="three">
+      <li><b>何を:</b> マイクに入ってきた振動を、コンピュータが使う数字の絵（対数メルスペクトログラム）に変える九つの段階を、一つずつ動かしてみます。</li>
+      <li><b>なぜ大事か：</b>Whisperのような認識器はこの絵を<b>読み</b>、Tacotronのような合成器はこの絵を<b>書きます</b>。認識と生成が出会う接点です。</li>
+      <li><b>実際には：</b>録音状態が悪いと、どんなによいモデルでも間違えます。モデルを変える前に前処理を確認する習慣が、結果を最も大きく変えます。</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">コードや数式を知らなくてかまいません。このページの声「サー」は人の録音ではなく、コードで作った音です（ソース・フィルタ合成。6回で詳しく扱います）。</p>
+    <details><summary>このページに出てくる英語の略語の説明</summary>
+      <p style="margin:0">kHz（キロヘルツ、1秒に1,000回）· DC（直流、0点から片側にずれた値）· VAD（音声区間の検出）· LUFS（人が感じる音量の単位）· FFT（高速フーリエ変換）· STFT（短い断片ごとのフーリエ変換）· MFCC（メル周波数ケプストラム係数）· F0（基本周波数、声の高さ）· ZCR（零交差率）· SNR（信号対雑音比）· ASR（音声認識）· TTS（音声合成）</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>聴く側と話す側に分けて見る <span class="badge">聴く側の回</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>聴き取り — 音を聞いて理解する</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> マイクの振動を波形 → 短い断片 → 対数メルスペクトログラム → MFCCに変えます。機械の耳が音を受け取るための前処理です。</p></div></div>
+    <div class="side speak"><h4>発話 — 音を作って話す</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> 同じスペクトログラムは、話す側では<b>目標の絵</b>になります。作りたい声の音色をこの絵で決めます。</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> スペクトログラム一枚が、聴くための入力であり、話すための目標でもあります。</p></div>
+</section>
+
+<section id="why">
+  <h2>なぜ前処理から始めるのか</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>0回で、音は正弦波の和であり、フーリエ変換で分けられると言いましたね。今日はそれを実際の声に順番に当てはめます。</p></div>
+    <div class="line"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p><b>ハル</b>ただの録音ファイルをそのままモデルに入れてはだめですか？</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>録音ごとに大きさも長さもノイズも違います。同じ規格に整えてこそ、モデルは「同じ言葉」を同じ絵として見ます。その整える順番が今日のはしごです。</p></div>
+  </div>
+</section>
+
+<section id="ladder">
+  <h2>大きな絵 — 前処理のはしご</h2>
+  <p>認識は上から下へ情報を減らしながら降り、生成は同じ段を逆にたどって上ります。段を押すとその段へ移動します。<b>⑦ 対数メル</b>が二つの方向が出会う接点です。</p>
+  <div class="panel">
+    <svg id="ladderSvg" class="chart" viewBox="0 0 900 520" role="img" aria-label="波形から特徴まで九段の前処理のはしごと、認識・生成の方向"></svg>
+  </div>
+  <nav class="toc box soft" aria-label="段階の目次">
+    <b>今日の段階</b>
+    <ol>
+      <li><a href="#s1">波形を眺める</a></li>
+      <li><a href="#s2">標本化とナイキスト</a></li>
+      <li><a href="#s3">整理：偏り・大きさ・無音・クリッピング</a></li>
+      <li><a href="#s4">プリエンファシス</a></li>
+      <li><a href="#s5">フレーミングと窓関数</a></li>
+      <li><a href="#s6">STFTとスペクトログラム</a></li>
+      <li><a href="#s7">メルフィルタバンクと対数</a></li>
+      <li><a href="#s8">古典的特徴：MFCC・F0・零交差率</a></li>
+      <li><a href="#s9">拡張：わざと揺らす</a></li>
+    </ol>
+    <a href="#voice">→ 今日の声</a> · <a href="#links">→ ahnboat.xyzでさらに読む</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">ステップ1</span><span class="badge">方法：波形を読む</span><span class="badge">0回目のステップ1とつながる</span>
+  <h2>波形をのぞいてみる ― 大きさ・高さ・無音</h2>
+  <p>博士が尋ねます。「録音ファイルを開いたら、くねくねした線が出てきました。ここから何が読み取れるでしょうか？」波形は<b>時間にともなう空気の圧力</b>です。縦の幅が大きさ、繰り返し模様の間隔が高さ、平らな部分が無音です。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの方法を使うのか</h4>
+      <p>問題：モデルに入れる前に、録音がきちんとできているかを知る必要があります。</p>
+      <p>解法：波形を大きく拡大して、2種類の模様を見分けます。母音は同じ形が繰り返され、「ㅅ」のような子音は模様のないノイズです。</p>
+      <p><b>簡単に言うと：</b>心電図を見て脈が規則正しいかを読むのと同じです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">波形の数字はいくつあるんですか？</p></div>
+      <p class="note" style="margin:0">学校の数学でいうと：比例式、逆数</p>
+      <div class="eq">数字の個数 = 標本化周波数 × 長さ、 周期（マス） = 標本化周波数 / F0</div>
+      <table>
+        <tr><td>16 kHz</td><td>1秒に16,000回測るという意味です（音声認識の標準）。</td></tr>
+        <tr><td>F0</td><td>声の高さ。1秒に声帯が何回ふるえるか。</td></tr>
+        <tr><td>周期</td><td>繰り返し模様1つが占める数字のマス数。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> 16kHzで0.25秒の無音を測ると、16,000 × 0.25 = <b>4,000個</b>の数字ができます。</p>
+        <p>「ア」の高さが220Hzなら、繰り返し模様1つは16,000 / 220 ≈ <b>72.7マス</b>（約4.5ms）です。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">1秒の「サア」も数字が1万個を超えますね。だから要約が必要なんですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>録音アプリの波形バーを見るだけで、どこで話し始めたかわかります。</div>
+    <div><b>音の作業では</b>学習データを数千個使う前に、いくつか開いて波形を目で確かめます。切れた録音、無音ファイル、ノイズファイルをこの段階でふるい落とします。</div>
+  </div>
+  <div class="clips"><div class="clip" data-src="../../audio/ep01/saa_22k.wav" data-label="코드로 만든 '사아' (22.05kHz)"></div></div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>「'ㅅ'の区間と'아'の区間を拡大すると、どこが違うでしょうか？」</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>どちらもぐにゃぐにゃしているから同じです！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>20msだけ切り出して並べてみて。同じ形の繰り返しがあるか。</p></div>
+  </div>
+  <div class="panel">
+    <h4>波形の拡大鏡</h4>
+    <canvas id="wvCv" width="900" height="330" aria-label="「サア」全体の波形と拡大した20ms区間"></canvas>
+    <div class="ctl">
+      <button data-zoom="s">'ㅅ'の区間 20ms</button>
+      <button data-zoom="a" class="on">「ア」区間 20ms</button>
+      <button data-zoom="sil">無音区間 20ms</button>
+      <button id="wvPlay">全部再生</button>
+    </div>
+    <div class="out" id="wvOut"></div>
+  </div>
+  <p><b>解説。</b>「'아'」は約4.5msごとに同じ形が繰り返されます。220Hzの声の、声帯の震え1回分です。「'ㅅ'」は繰り返しのないノイズで、上下により細かく（高い周波数で）揺れます。無音はほぼ0です。解釈の文にまとめると、<b>「繰り返す模様があれば高さのある音、なければ風の音」</b>です。</p>
+  <p class="limit">このステップの限界：目で読めるのはここまでです。数字が多すぎて、いくつの周波数が混ざっているかも見えません。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>y, sr = librosa.load("saa.wav", sr=None)   # 数字の行と標本化周波数
+plt.plot(y[8000:8320])                     # 20msを拡大</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">確認問題。16kHzで測った2秒の録音には数字がいくつありますか？</div>
+    <div class="opts"><button>2,000個</button><button>16,000個</button><button>32,000個</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>16,000 × 2 = 32,000個です。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">ステップ2</span><span class="badge">方法：標本化と量子化</span><span class="badge">設定：認識16kHz、合成22.05〜24kHz</span>
+  <h2>標本化とナイキスト ― どれくらいの頻度で測るべきか</h2>
+  <p>博士が尋ねます。「1秒に何回測れば音を見逃さないでしょうか？」あまりにまばらに測ると、高い音は<b>まったく別の低い音に化けます</b>。この現象をエイリアシング（折り返し）といいます。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの方法を使うのか</h4>
+      <p>問題：録音機材ごとに測るペース（標本化周波数）が44.1kHz、48kHz、8kHzなどと違います。</p>
+      <p>解決：ナイキストの定理に従い「標本化周波数の半分までしか入らない」を基準に、すべて同じペースに合わせます（リサンプリング）。下げるときは、入りきらない高い音を<b>先に取り除く</b>必要があり、そうしないと化けが生じます。ステレオはモノラルにまとめます。</p>
+      <p><b>簡単に言うと：</b>映画で車輪が逆回転して見える現象と同じです。カメラがまばらに撮ったからです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">化けた音は何Hzになるんですか？</p></div>
+      <p class="note" style="margin:0">学校の数学でいうと：絶対値、いちばん近い倍数を探す</p>
+      <div class="eq">入る最高の高さ = f<sub>s</sub> / 2、 化けた高さ = | f − k·f<sub>s</sub> |</div>
+      <table>
+        <tr><td>f<sub>s</sub></td><td>標本化周波数。1秒に測る回数。</td></tr>
+        <tr><td>f<sub>s</sub>/2</td><td>ナイキスト周波数。これより高い音は入りません。</td></tr>
+        <tr><td>k</td><td>fにいちばん近いf<sub>s</sub>の倍数を作る整数。</td></tr>
+        <tr><td>ビット</td><td>1回測るときに使う目盛りの数。16ビット = 65,536段階。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> 8kHzで測ると4,000Hzまでしか入りません。5,000Hzの音を取り除かずに測ると、|5,000 − 1 × 8,000| = <b>3,000Hz</b>に化けます。</p>
+        <p>目盛りの数は1ビットごとに2倍なので、ノイズの余裕は1ビットあたり約6dBです。16ビットなら約<b>96dB</b>です。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">高い音が折り返されて下に降りてくるんですね。だから先に取り除く必要があるんですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>昔の電話の声がこもって聞こえるのは、旧電話網が8kHzで測り、4kHz以上がないからです。</div>
+    <div><b>音声の作業では、</b>音声認識は16kHz（8kHzまで）、合成は22.05〜24kHz（11〜12kHzまで）に合わせます。「'ㅅ'・'ㅊ'」の鋭い音は高いところにあるので、合成はより細かく録ります。</div>
+  </div>
+  <h3>まず聞いてみる</h3>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep01/saa_22k.wav" data-label="'사아' 22.05kHz (원본)"></div>
+    <div class="clip" data-src="../../audio/ep01/saa_16k.wav" data-label="'사아' 16kHz (인식용)"></div>
+    <div class="clip" data-src="../../audio/ep01/saa_8k.wav" data-label="'사아' 8kHz (전화 음질)"></div>
+    <div class="clip" data-src="../../audio/ep01/sweep_22k.wav" data-label="스윕 100Hz→10kHz (원본)"></div>
+    <div class="clip" data-src="../../audio/ep01/sweep_7k_alias.wav" data-label="7.35kHz, 거르지 않고 줄임"></div>
+    <div class="clip" data-src="../../audio/ep01/sweep_7k_clean.wav" data-label="7.35kHz, 먼저 걸러서 줄임"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>「取り除かずに下げる」のスイープを聞いてみてください。音はずっと上がり続けますか？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>元の音が上がっているんだから、当然最後まで上がります！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>途中で下がる音が聞こえる。下のつまみで振動数をナイキストの上まで上げてみて。</p></div>
+  </div>
+  <div class="panel">
+    <h4>標本点と折り返し ― 上：元の正弦波と測った点、下：量子化の目盛り</h4>
+    <canvas id="smpCv" width="900" height="380" aria-label="正弦波と標本点、折り返された正弦波、量子化された階段の形"></canvas>
+    <div class="ctl">
+      <label>音の高さ f <input type="range" id="smpF" min="200" max="15000" step="100" value="5000"><output id="smpFo"></output></label>
+      <label>標本化 f<sub>s</sub> <input type="range" id="smpS" min="4000" max="24000" step="1000" value="8000"><output id="smpSo"></output></label>
+      <label>ビット <input type="range" id="smpB" min="2" max="16" step="1" value="4"><output id="smpBo"></output></label>
+      <button id="smpPlay">このビット数で「サア」を聞く</button>
+    </div>
+    <div class="out" id="smpOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AIの判断コーナー —「8kHzで十分です」</h4>
+    <p style="margin:0">音声認識モデルの説明書に「8kHzの録音も使えます」と書いてあっても、その録音を16kHzのモデルに入れると、4〜8kHzの枠が空っぽの絵として入ります。「'ㅅ'・'ㅆ'」を取り違える誤りが増えることがあります。結果を信じる前に、<b>「モデルが学んだサンプリング周波数と、私の録音は同じか？」</b>をまず確かめてください。</p>
+  </div>
+  <p><b>解説。</b>5,000Hzを8kHzで測ると、点は3,000Hzの正弦波の上に並びます。元の音が何だったかは、点だけでは区別できません。だから取り除かずに下げたスイープは途中で折れ曲がって下がります。ビットを4に下げると階段が粗くなり、「ジリジリ」というノイズが生じます。</p>
+  <p class="limit">このステップの限界：同じペースに合わせても、録音ごとに大きさ・偏り・前後の無音が異なります。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>y16 = librosa.resample(y, orig_sr=sr, target_sr=16000)   # 取り除いてから測り直す
+y = librosa.to_mono(y_stereo)                            # ステレオをモノラルに</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">確認問題。16kHzで測った録音に入りうる最も高い音は？</div>
+    <div class="opts"><button>16,000Hz</button><button>8,000Hz</button><button>32,000Hz</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>ナイキスト周波数は標本化周波数の半分、8,000Hzです。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">ステップ3</span><span class="badge">方法：偏り・大きさ・無音・クリッピングの整理</span>
+  <h2>整理 ― 同じ規格に整える</h2>
+  <p>博士が尋ねます。「録音が100個あるのですが、小さいものもあれば、前に3秒の無音があるものもあります。そのまま使っていいでしょうか？」整理の段階では4つをそろえます。①0点の偏り（DCオフセット）を取る ②大きさを合わせる（正規化） ③前後の無音を切る（VAD） ④切れた波形（クリッピング）を見つける。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの方法を使うのか</h4>
+      <p>問題：2ステップ目でペースは合いましたが、マイク・距離・録音のくせによって同じ言葉でも数字が大きく違います。</p>
+      <p>解決：平均を引いて0点を合わせ、いちばん大きい値（または体感の音量LUFS）を基準に大きさを合わせ、短いかたまりのエネルギーがしきい値より小さい前後を切ります。上下が平らに切れたファイルは元に戻せないので、ふるい落とします。</p>
+      <p><b>簡単に言うと：</b>写真を使う前に、傾きを直し、明るさを合わせ、余白を切るのと同じです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">なぜ平均を引くんですか？音が変わってしまいませんか？</p></div>
+      <p class="note" style="margin:0">学校の数学でいうと：平均、比例式</p>
+      <div class="eq">x′ = x − 平均(x)、 x″ = x′ × (0.9 / 最大|x′|)</div>
+      <table>
+        <tr><td>平均(x)</td><td>DCオフセット。0Hzの成分なので耳には聞こえませんが、絵を片側へ押しやってしまいます。</td></tr>
+        <tr><td>最大|x′|</td><td>いちばん大きい振幅。0.9に合わせると少し余裕を残します。</td></tr>
+        <tr><td>エネルギーのしきい値</td><td>20msのかたまりの大きさ(dB)がこれより小さいと無音とみなします。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> [0.3, 0.5, 0.1]の平均は0.3。引くと[0, 0.2, −0.2]になります。</p>
+        <p>最大は0.2なので、0.9 / 0.2 = 4.5倍すると[0, <b>0.9</b>, <b>−0.9</b>]になります。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">0Hzは聞こえないから引いても音は同じで、絵だけが真ん中に来るんですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>音楽アプリが曲ごとに音量をそろえてくれる機能が正規化です。</div>
+    <div><b>音の作業では</b>合成（TTS）のデータは文の前後の無音の長さまでそろえます。無音がばらばらだと、合成器が「言葉の前に間を置くくせ」まで覚えてしまいます。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>この汚い録音、大きさだけ合わせればいいんでしょうか？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>正規化を一回かければ完璧です！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>赤い印見える？上が切れてるところは、大きさを下げても平らなままだよ。一つずつ点けてみて。</p></div>
+  </div>
+  <div class="panel">
+    <h4>汚い録音を整理する</h4>
+    <canvas id="clnCv" width="900" height="300" aria-label="汚い録音の波形と整理の各段階の結果"></canvas>
+    <div class="ctl">
+      <button data-cln="dc">① 偏りを取る</button>
+      <button data-cln="norm">② 大きさを合わせる</button>
+      <button data-cln="vad">③ 前後の無音を切る</button>
+      <label>無音のしきい値 <input type="range" id="clnT" min="-60" max="-10" step="1" value="-35"><output id="clnTo"></output></label>
+      <button id="clnPlay">現在の状態を聞く</button>
+    </div>
+    <div class="out" id="clnOut"></div>
+  </div>
+  <p><b>解説。</b>偏りを取り除くと波形は中央に来て、大きさを揃えると他の録音と同じ高さになります。無音のしきい値を高くしすぎると（−10dB側）、'ㅅ'まで切れてしまいます。クリッピングは整理しても元に戻せないので、赤い印の多いファイルは<b>データから外す</b>のが答えです。</p>
+  <p class="limit">このステップの限界：規格はそろいましたが、人の声は低い音が強く高い音が弱いので、絵が片側に偏ります。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>y = y - y.mean()                          # 偏りを取る
+y = y / np.abs(y).max() * 0.9             # 大きさを合わせる
+y, _ = librosa.effects.trim(y, top_db=35) # 前後の無音を切る
+clipped = np.mean(np.abs(y) > 0.999)      # クリッピングの割合</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">確認問題。上下が平らに切れた（クリッピングした）録音は、どう扱うのがもっとも安全ですか？</div>
+    <div class="opts"><button>学習データから外す</button><button>大きさを下げれば解決する</button><button>無音を切れば解決する</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>切れた部分の元の形は残っていません。大きさを下げても平らな形のままです。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">ステップ4</span><span class="badge">方法：プリエンファシス</span>
+  <h2>プリエンファシス ― 高音を先に持ち上げる</h2>
+  <p>博士が尋ねます。「「ア」のスペクトルを見ると、左（低音）だけ高くて右はほぼ底です。高音側の情報は役に立たないのでしょうか？」人の声は周波数が高くなるほど力が弱くなります。そこで<b>高音をあらかじめ持ち上げて</b>バランスを取ります。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの方法を使うのか</h4>
+      <p>問題：3ステップで整えた音も低音が強すぎて、高い側のフォルマントや子音の情報が埋もれています。</p>
+      <p>解決：今の値から直前の値の0.97倍を引きます。ゆっくり変わる（低音の）部分はほぼ消え、速く変わる（高音の）部分は大きくなります。</p>
+      <p><b>簡単に言うと：</b>オーディオの「高音」のつまみをあらかじめ少し上げておくことです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">n−1って何ですか？ 0.97はなぜその数字なんですか？</p></div>
+      <p class="note" style="margin:0">学校の数学でいうと：数列の隣の項の差（階差）</p>
+      <div class="eq">y[n] = x[n] − 0.97 · x[n−1]</div>
+      <table>
+        <tr><td>x[n]</td><td>n番目の数字（今）。</td></tr>
+        <tr><td>x[n−1]</td><td>直前の数字。</td></tr>
+        <tr><td>0.97</td><td>どれだけ引くか。1に近いほど低音をより多く消します。慣習的に0.95〜0.97。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> 変わらない値[1, 1, 1, 1]（いちばん低い音）は[1, <b>0.03</b>, 0.03, 0.03]になります。ほぼ消えます。</p>
+        <p>毎回ひっくり返る値[1, −1, 1, −1]（いちばん高い音）は[1, <b>−1.97</b>, 1.97, −1.97]。およそ2倍になります。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">直前の値と似ていれば消え、違えば大きくなるんですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>昔のレコードは高音を持ち上げて刻み、再生するときに下げ直していました。同じ考え方です。</div>
+    <div><b>音の作業では</b>MFCCを使う古典的な認識器や一部の合成器はこのステップを通ります。最近の深層学習モデルは省くこともあるので、モデルが学んだ方式に合わせることが大切です。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>係数を0から0.97に上げると、スペクトルはどう傾くでしょうか？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>引いたんだから、全部小さくなります！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>低音側と高音側を別々に見て。つまみを動かしてみて。</p></div>
+  </div>
+  <div class="panel">
+    <h4>「ア」の平均スペクトル：灰色 = 元、青緑 = プリエンファシス後</h4>
+    <canvas id="preCv" width="900" height="300" aria-label="プリエンファシス前後の平均スペクトル"></canvas>
+    <div class="ctl">
+      <label>係数 α <input type="range" id="preA" min="0" max="0.99" step="0.01" value="0.97"><output id="preAo"></output></label>
+      <button id="prePlay">プリエンファシス後の音を聞く</button>
+    </div>
+    <div class="out" id="preOut"></div>
+  </div>
+  <p><b>解説。</b>低音（200Hz付近）は下がり、高音（3〜6kHz）は上がってスペクトルが平らになります。全部が小さくなるのではなく、<b>傾きが変わります</b>。聞くと少し「キンとした」音になります。</p>
+  <p class="limit">このステップの限界：まだ音全体を一かたまりとして見ています。言葉は時間とともに変わるので、短く切る必要があります。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>y = np.append(y[0], y[1:] - 0.97 * y[:-1])</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">確認問題。プリエンファシスがすることは？</div>
+    <div class="opts"><button>すべての音を小さくする</button><button>低音を下げ、高音を上げる</button><button>ノイズを消す</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>ゆっくり変わる低音は隣の値どうしが似ているので消え、速く変わる高音は大きくなります。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">ステップ5</span><span class="badge">設定：25msのかたまり、10msずつ移動</span>
+  <h2>フレーミングと窓関数 ― 短く切って端を整える</h2>
+  <p>博士「'사아'をまるごとフーリエ変換すると、'ㅅ'と'아'が一つの図に混ざります。どうしましょうか？」話し声は約20〜30msの間はほとんど変わりません。そこで<b>25msの断片に切って</b>、断片ごとに別々に見ます。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの方法を使うのか</h4>
+      <p>問題：ただ切ると、かたまりの両端がプツッと途切れます。フーリエ変換はこの途切れを「存在しない高い音」として読み取ります（漏れ）。</p>
+      <p>解決：中央は1、両端は0へなめらかに減っていく窓（ハミング・ハン）を掛けます。かたまりは10msずつ重ねてずらし、間に取りこぼしのないようにします。</p>
+      <p><b>簡単に言うと：</b>長い布から見本を切るとき、端を折り返してほつれないようにすることです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">かたまりは何個できますか？窓の式は何ですか？</p></div>
+      <p class="note" style="margin:0">学校の数学でいうと：等差数列の項の数、コサインのグラフ</p>
+      <div class="eq">かたまりの数 = 1 + ⌊(全体 − かたまりの長さ) / 移動⌋、 w[n] = 0.5 − 0.5·cos(2πn / (N−1))</div>
+      <table>
+        <tr><td>⌊ ⌋</td><td>小数点以下を切り捨てる。</td></tr>
+        <tr><td>N</td><td>かたまりの長さ（マス）。16kHzで25ms = 400マス。</td></tr>
+        <tr><td>w[n]</td><td>ハン窓。n = 0で0、中央で1。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> 16kHzの1秒＝16,000個、断片が400個、移動が160個なら 1 + ⌊(16,000 − 400) / 160⌋ = 1 + 97 = <b>98断片</b>です。</p>
+        <p>窓は n = 0で 0.5 − 0.5 × cos 0 = <b>0</b>、中央 n ≈ 200で 0.5 − 0.5 × cos π = <b>1</b>です。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">1秒が98枚の写真になって、写真ごとに縁をぼかしているんですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>動画が1秒に数十枚の静止画でできているのと同じです。</div>
+    <div><b>音の作業では</b>Whisperは25msのかたまりを10msずつ、合成器はたいてい46ms（1,024マス）のかたまりを約12msずつずらします。モデルごとに違うので、必ず合わせる必要があります。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>正弦波1つを四角い窓で切ると、スペクトルには棒が1本だけ立つでしょうか？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>正弦波1つだから棒も1本です！0回目で習いました！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>それは途切れなくぴったり切ったときだけだよ。窓を変えながら底を見て。</p></div>
+  </div>
+  <div class="panel">
+    <h4>上：かたまりが波形の上を滑る様子 · 下：1,030Hzの正弦波1かたまりのスペクトル(dB)</h4>
+    <canvas id="winCv" width="900" height="380" aria-label="波形の上を動く25msのかたまりと、窓関数ごとの漏れの比較"></canvas>
+    <div class="ctl">
+      <button data-win="rect">四角窓（そのまま切る）</button>
+      <button data-win="hamming">ハミング窓</button>
+      <button data-win="hann" class="on">ハン窓</button>
+      <button id="winRun">かたまりを動かす</button>
+    </div>
+    <div class="out" id="winOut"></div>
+  </div>
+  <p><b>解説。</b>四角窓は山の横に底が広く広がります。ありもしない周波数があるように見える漏れです。ハン窓やハミング窓は山が少し広がる代わりに底がずっと低くなります。幅ときれいさを交換しているのです。</p>
+  <p class="limit">このステップの限界：かたまり1つのスペクトルは一瞬のものです。時間による変化を見るには、かたまりをつなげる必要があります。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>frames = librosa.util.frame(y, frame_length=400, hop_length=160)
+frames = frames * np.hanning(400)[:, None]</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">確認問題。窓関数を掛ける最大の理由は？</div>
+    <div class="opts"><button>音を大きくするため</button><button>かたまりの数を減らすため</button><button>切れた端の途切れによって生じる偽の周波数（漏れ）を減らすため</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>両端を0へなめらかに下げると途切れがなくなり、漏れが減ります。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">ステップ6</span><span class="badge">方法：STFT</span><span class="badge">0回目のステップ4とつながる</span>
+  <h2>STFTとスペクトログラム ― 時間×周波数の図</h2>
+  <p>博士が尋ねます。「98枚のかたまりのスペクトルを横に並べると何になるでしょうか？」横軸が時間、縦軸が周波数、明るさが強さの図、<b>スペクトログラム</b>です。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの方法を使うのか</h4>
+      <p>問題：5ステップのかたまり1つでは、「いつ」何が鳴ったのかわかりません。</p>
+      <p>解決：かたまりごとにフーリエ変換（FFT）をして縦の線に並べ、つなげます。かたまりを長く切ると周波数は細かくなりますが時間がぼやけ、短く切るとその逆になります。</p>
+      <p><b>簡単に言うと：</b>楽譜と同じです。横に時間が流れ、縦の位置が音の高さです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">なぜ両方を細かくはできないんですか？</p></div>
+      <p class="note" style="margin:0">学校の数学でいうと：反比例</p>
+      <div class="eq">周波数マスの間隔 Δf = f<sub>s</sub> / N、 時間の幅 = N / f<sub>s</sub></div>
+      <table>
+        <tr><td>N</td><td>かたまりの長さ（マス）。</td></tr>
+        <tr><td>Δf</td><td>縦1マスの周波数の幅。小さいほど高さをよく見分けます。</td></tr>
+        <tr><td>時間の幅</td><td>かたまり1つがカバーする時間。短いほど瞬間を捉えられます。</td></tr>
+        <tr><td>積</td><td>Δf × 時間の幅 = 1。一方を小さくすると、もう一方が大きくなります。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> 16kHz、25ms（400マス）なら Δf = 16,000 / 400 = <b>40Hz</b>です。</p>
+        <p>100ms（1,600マス）に伸ばすと Δf = <b>10Hz</b>と細かくなりますが、1つのかたまりが0.1秒をカバーして短い音がにじみます。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">二つを掛けると常に1になるので、シーソーのように入れ替わるんですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>写真を長く露出すると暗い所はよく見えますが、動くものがぶれるのと同じです。</div>
+    <div><b>音の作業では</b>話し声は短い子音と長い母音が混ざっているので、20〜50msの間で妥協します。3幕のGriffin-Limはこの図から逆に音を復元します。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>440Hzと500Hzが一緒に鳴り、途中に「カチッ」という音が入っています。かたまりの長さはどう決めますか？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>長くすれば全部よく見えます！100msで！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>じゃあカチッはどこへ行ったの？つまみを5msまで下げてみて。</p></div>
+  </div>
+  <div class="panel">
+    <h4>窓の長さのつまみとスペクトログラム（2つの音は縦250〜650Hzに拡大）</h4>
+    <canvas id="stftCv" width="900" height="360" aria-label="窓の長さによって変わるスペクトログラムと、窓が波形の上を通って列が埋まっていくアニメーション"></canvas>
+    <div class="ctl">
+      <button data-sig="tones" class="on">2つの音 + カチッ</button>
+      <button data-sig="saa">「サア」（縦0〜8kHz）</button>
+      <label>窓の長さ <input type="range" id="stftN" min="5" max="120" step="1" value="25"><output id="stftNo"></output></label>
+      <button id="stftRun">窓が通過して埋める</button>
+      <button id="stftPlay">聞く</button>
+    </div>
+    <div class="out" id="stftOut"></div>
+  </div>
+  <p><b>解説。</b>5msではカチッが縦の線としてはっきり見えますが、2つの音は1つのかたまりにまとまります。100msでは2つの音が2本の線に分かれますが、カチッは広くにじみます。60Hz離れた2つの音を分けるには、1つの窓の山の幅（Δfの約2倍）が60Hzより狭い必要があり、約35ms以上が必要です。唯一の正解ではなく、<b>何を見たいかによって選ぶつまみ</b>です。</p>
+  <p class="limit">このステップの限界：縦軸は耳の感覚とずれています。耳は100Hzと200Hzの差を大きく、7,000Hzと7,100Hzの差はほとんど感じません。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>S = np.abs(librosa.stft(y, n_fft=512, win_length=400, hop_length=160))
+S_db = librosa.amplitude_to_db(S)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">確認問題。窓を長くすると？</div>
+    <div class="opts"><button>周波数は細かく、時間はぼやける</button><button>両方とも細かくなる</button><button>時間は細かく、周波数はぼやける</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Δf = fs / N なので、Nが大きくなると周波数マスは狭くなり、1つのかたまりがカバーする時間は長くなります。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">ステップ7</span><span class="badge">方法：メル・フィルターバンク＋対数</span><span class="badge">認識・生成の接点</span>
+  <h2>メル・フィルターバンクと対数 ― 耳のようにまとめて、耳のように測る</h2>
+  <p>博士が尋ねます。「スペクトログラムの縦257マスを全部同じように扱うべきでしょうか？」耳は低音の差には敏感で、高音の差には鈍感です。そこで低音は細かく、高音は広く、<b>三角形のフィルター80個</b>でまとめ、0回目の対数で dB の感覚を与えます。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの方法を使うのか</h4>
+      <p>問題：6ステップの図は高音側のマスが多すぎ、強さの差が何千倍もあるので明るい所しか見えません。</p>
+      <p>解決：①メル尺度で縦軸を曲げ、耳が感じる間隔で分け直します。②各マスで三角の重みをかけて力を集めます。③対数を取って、小さい音も見えるようにします。</p>
+      <p><b>簡単に言うと：</b>ピアノの鍵盤のように、低い音ほど同じHzの差が大きい音程差として聞こえます。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">2595はどこから出てきた数字なんですか？</p></div>
+      <p class="note" style="margin:0">学校の数学でいうと：対数関数</p>
+      <div class="eq">mel(f) = 2595 · log<sub>10</sub>(1 + f / 700)</div>
+      <table>
+        <tr><td>f</td><td>周波数（Hz）。</td></tr>
+        <tr><td>700</td><td>これより低いとほぼ直線、高いと対数のように曲がる折れ点。</td></tr>
+        <tr><td>2595</td><td>1,000Hzが1,000メルになるように合わせた数字。</td></tr>
+        <tr><td>対数メル</td><td>フィルター出力の力に 10·log<sub>10</sub> を掛けた値（dB）。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> mel(1,000) = 2595 × log<sub>10</sub>(2.43) ≈ <b>1,000メル</b>。mel(2,000) ≈ <b>1,521メル</b>。</p>
+        <p>Hzは2倍になったのにメルは521しか増えていません。高音ほど間隔が広くなる理由です。力0.0001は 10 × log<sub>10</sub>(0.0001) = <b>−40dB</b>となり、図に見えるようになります。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">耳が鈍い所は大きくまとめて、数字を節約しているんですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>地図を見るとき、自分の町は詳しく、遠い都市は点1つで描くのと同じです。</div>
+    <div><b>音の作業では</b>Whisperは80マスの対数メルを<b>読み</b>、Tacotronは80マスの対数メルを<b>書き出します</b>。HiFi-GANのようなボコーダーはこの図から波形を復元します。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>対数を使わずに描くと、どう見えるでしょうか？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>対数は数字を変えるだけだから、絵は同じです！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>「ログをオフにしてみて。'ㅅ'は残ってる？」</p></div>
+  </div>
+  <div class="panel">
+    <h4>上：メル三角フィルター · 下：波形 / スペクトログラム / 対数メルの3段比較</h4>
+    <canvas id="melCv" width="900" height="560" aria-label="メル三角フィルターと、波形・スペクトログラム・対数メルスペクトログラムの比較"></canvas>
+    <div class="ctl">
+      <label>フィルター数 <input type="range" id="melN" min="10" max="80" step="1" value="40"><output id="melNo"></output></label>
+      <button id="melLog" class="on">対数オン</button>
+    </div>
+    <div class="out" id="melOut"></div>
+  </div>
+  <p><b>解説。</b>フィルターは低音では狭くて細かく、高音に行くほど広くなります。ログをオフにすると、'아'の低音の山だけが明るく、'ㅅ'はほぼ消えます。ログは「小さな音も同じ図に見えるように」してくれるわけです。257マスが80マスに減っても、'사아'の形はそのまま見分けられます。</p>
+  <p class="limit">このステップの限界：80マスでも古典モデル（HMM）には多く、隣のマス同士が似ています。さらに要約した数字が必要です。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>M = librosa.feature.melspectrogram(y=y, sr=16000, n_fft=512, hop_length=160, n_mels=80)
+logM = librosa.power_to_db(M)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">確認問題。メル・フィルターが高音側で広いのはなぜ？</div>
+    <div class="opts"><button>高音は重要でないから</button><button>耳は高音の小さな差をよく感じ取れないから</button><button>計算ミス</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>耳の感覚に合わせて、鈍い所は広くまとめます。高音も捨てず、広い1マスに入れています。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">ステップ8</span><span class="badge">方法：MFCC・F0・ゼロ交差率・エネルギー</span><span class="badge">2回目のHMM・6回目の設計表へ</span>
+  <h2>古典的な特徴 ― 1かたまりを数字いくつかに</h2>
+  <p>博士が尋ねます。「かたまりごとの80マスも多いなら、声の『指紋』は何個の数字で足りるでしょうか？」古典的な認識器は、かたまりごとに ①MFCC 13個 ②高さF0 ③エネルギー ④ゼロ交差率のような、<b>人が選んだ要約の数字</b>を使います。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの方法を使うのか</h4>
+      <p>問題：7ステップの80マスは隣どうしが似ていて、情報が重なっています。</p>
+      <p>解決：対数メルに離散コサイン変換（DCT）をかけて、「全体の形」を先頭の数字13個にまとめます（MFCC）。さらに0回目の自己相関でF0を、符号が変わる回数でゼロ交差率を加えます。</p>
+      <p><b>簡単に言うと：</b>顔写真の代わりに「目の間の距離、鼻の長さ」のような寸法いくつかで人を覚えることです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">ゼロ交差率は何を数えるんですか？</p></div>
+      <p class="note" style="margin:0">学校の数学でいうと：場合の数を数える、比率</p>
+      <div class="eq">ZCR = (符号が変わった隣り合う組の数) / (隣り合う組の数)</div>
+      <table>
+        <tr><td>ZCR</td><td>ゼロ交差率。0をどれだけ頻繁に横切るか = どれだけ細かくふるえるか。</td></tr>
+        <tr><td>F0</td><td>自己相関の最初の山の逆数（0回目のステップ8）。</td></tr>
+        <tr><td>MFCC</td><td>ログメルにDCTをかけて先頭13個だけ残したもの。前の方ほど大きな形。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> [1, −1, −1, 1, 1]で隣り合う組は4つ、符号が変わる組は(1,−1)と(−1,1)の<b>2つ</b>。ZCR = 2/4 = <b>0.5</b>。</p>
+        <p>「ア」の繰り返し模様が72.7マスなら、F0 = 16,000 / 72.7 ≈ <b>220Hz</b>です。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">「ㅅ」はざらざら細かく震えるのでZCRが高く、「아」はF0があるはずですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>カラオケの音程バーは、F0をリアルタイムで測ったものです。</div>
+    <div><b>音声の仕事では</b>2回目のDTW・HMMがMFCCを使い、6回目の音色設計表がF0とフォルマントを使います。ディープラーニングはこの要約を自分で学びます(3回目)。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>F0グラフで「ㅅ」の区間は何Hzでしょうか？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>数字が出るなら高さがあるってことです！たぶん6,000Hzくらい！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>繰り返しがなければ高さもないって0回目で見たでしょ。自己相関のピーク基準を上げてみて。</p></div>
+  </div>
+  <div class="panel">
+    <h4>「사아」の区間ごとの特徴：エネルギー・ゼロ交差率・F0・MFCC 13個</h4>
+    <canvas id="featCv" width="900" height="460" aria-label="区間ごとのエネルギー、ゼロ交差率、F0、MFCCヒートマップ"></canvas>
+    <div class="ctl">
+      <label>有声音の基準（自己相関のピーク） <input type="range" id="featV" min="0.1" max="0.9" step="0.05" value="0.5"><output id="featVo"></output></label>
+    </div>
+    <div class="out" id="featOut"></div>
+  </div>
+  <p><b>解説。</b>「ㅅ」はエネルギーは中くらいですがゼロ交差率がとても高く、繰り返しがないのでF0がありません。「아」はゼロ交差率が低く、F0は約220Hzからゆっくり下がります。有声音の基準を低くしすぎると、「ㅅ」にも変なF0が付いてしまいます。<b>F0は「繰り返しがあるときだけ」信用できる数字</b>です。</p>
+  <p class="limit">この段階の限界：人が選んだ数字は、人が見落とした情報を含みません。雑音や抑揚が変わると簡単にぶれます。だから学習データをわざと揺らしておきます（9回目）。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>mfcc = librosa.feature.mfcc(y=y, sr=16000, n_mfcc=13)
+zcr  = librosa.feature.zero_crossing_rate(y)
+f0, voiced, _ = librosa.pyin(y, fmin=80, fmax=400, sr=16000)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">確認問題。ゼロ交差率が高くF0がない区間は、どんな音の可能性が高いですか？</div>
+    <div class="opts"><button>「ㅅ」のような風の音（無声音）</button><button>「ア」のような母音</button><button>完全な無音</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>細かく震えるが繰り返しがない音、無声摩擦音です。無音はエネルギーがほぼ0です。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 9 ===== -->
+<section class="step" id="s9">
+  <span class="badge tag">9回目</span><span class="badge">方法：雑音を混ぜる・速さを変える・隠す</span><span class="badge">第2幕 ノイズの初登場</span>
+  <h2>データ拡張 — わざと揺らして強くする</h2>
+  <p>博士が尋ねます。「静かな部屋だけで録音したデータで学んだ認識器は、地下鉄でもよく聞き取れるでしょうか？」学習のとき、わざと<b>雑音を混ぜ、速さを変え、画像の一部を隠して</b>揺れに慣れさせます。これがデータ拡張です。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの方法を使うのか</h4>
+      <p>問題：8回目の特徴は、雑音や話す速さが変わると簡単にぶれます。</p>
+      <p>解決：同じ録音から少しずつ違うバージョンを大量に作って学習に使います。ホワイトノイズを決まった比率（SNR）で混ぜ、速さを0.9〜1.1倍に変え、スペクトログラムの時間・周波数の帯を隠します（SpecAugment）。</p>
+      <p><b>簡単に言うと：</b>騒がしい教室でも書き取りの練習をしておくようなものです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">SNR 10dBなら、雑音はどれくらい混ぜるのですか？</p></div>
+      <p class="note" style="margin:0">学校の数学で見ると：対数関数、累乗</p>
+      <div class="eq">SNR = 10 · log<sub>10</sub>(P<sub>信号</sub> / P<sub>雑音</sub>)</div>
+      <table>
+        <tr><td>P</td><td>パワー。数の二乗の平均（0回目の分散）。</td></tr>
+        <tr><td>SNR</td><td>信号が雑音よりどれだけdB大きいか。大きいほどきれいです。</td></tr>
+        <tr><td>0dB</td><td>信号と雑音のパワーが同じです。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> 10dBなら P<sub>信号</sub> / P<sub>雑音</sub> = 10<sup>10/10</sup> = 10倍です。</p>
+        <p>信号のパワーが0.1なら、雑音のパワーは<b>0.01</b>、雑音の標準偏差は√0.01 = <b>0.1</b>で引けばよいです。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">0回目の正規乱数とデシベルがここでも一緒に使われていますね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>写真認識器を教えるとき、写真を少し回したり明るさを変えたりして枚数を増やすのと同じです。</div>
+    <div><b>音声の仕事では</b>ここでホワイトノイズは<b>邪魔もの</b>です。5回目でこの雑音を自分で作り、8回目では雑音が声の<b>材料</b>にひっくり返ります。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>SNRを0dBまで下げても「사아」は聞き分けられるでしょうか？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>雑音と信号が同じ大きさなら、何も見えませんよ！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>ホワイトノイズは広く散らばってて、「ア」は数本の線に集まってる。絵で直接見てみて。</p></div>
+  </div>
+  <div class="panel">
+    <h4>ノイズを加えた「사아」のログメルスペクトログラム</h4>
+    <canvas id="augCv" width="900" height="300" aria-label="雑音、速さ、隠しを適用した対数メルスペクトログラム"></canvas>
+    <div class="ctl">
+      <label>SNR <input type="range" id="augS" min="-5" max="40" step="1" value="40"><output id="augSo"></output></label>
+      <label>速さ <input type="range" id="augR" min="0.8" max="1.2" step="0.05" value="1"><output id="augRo"></output></label>
+      <button id="augMask">隠し（SpecAugment）オフ</button>
+      <button id="augPlay">拡張した音を聴く</button>
+    </div>
+    <div class="out" id="augOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI判定コーナー —「正解率99%」はどこで測った値か</h4>
+    <p style="margin:0">静かな録音だけでテストすると、拡張なしで学んだモデルでも正解率は高く出ます。実際に使う場所（地下鉄、会議室、電話）に近い雑音を混ぜたテスト用データで測り直すまでは、まず<b>「どんな条件で測った99%なのか？」</b>を問いましょう。</p>
+  </div>
+  <p><b>解説。</b>0dBでも「아」の倍音の線は雑音の上にはっきり残ります。エネルギーが少数の線に集まっているからです。一方「ㅅ」は広く散らばった音なので、雑音に先に埋もれます。速さを変えると（ここでは単純に測り直すだけ）、長さとともに高さも変わります。高さを保ったまま速さだけを変える方法は第6回で扱います。</p>
+  <p class="limit">この回の限界：数字に変える方法は身につきましたが、この数字で「何の言葉か」を判断することはまだしていません。2回目でMFCCとDTW・HMMによって最初の認識器を作ります。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>noise = rng.standard_normal(len(y)) * np.sqrt(np.mean(y**2) / 10**(snr/10))
+y_aug = y + noise                                       # SNRに合わせて雑音を混ぜる
+M[:, t0:t0+20] = M.min()                                 # 時間の帯を隠す</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">確認問題。SNR 20dBは、信号のパワーが雑音の何倍ですか？</div>
+    <div class="opts"><button>2倍</button><button>20倍</button><button>100倍</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>10^(20/10) = 10² = 100倍です。</template>
+  </div>
+</section>
+
+<!-- ===== 오늘의 목소리 ===== -->
+<section id="voice">
+  <h2>本当の声 — 3人のキャラクターの目標の音色を絵で</h2>
+  <p>第0回で決めた高さに<b>フォルマント倍率</b>を加えて、3人のキャラクターが「사아」と言うコード合成音を作りました。同じ前処理（16kHz、25ms・10ms、メル80本）で描くと、3つの声の違いが絵に表れます。横線（倍音）の間隔は高さを、明るい帯（フォルマント）の位置は音色を示しています。</p>
+  <div class="voice-cards" id="voiceCards"></div>
+  <p class="note">値はすべて<b>仮案</b>です（<a href="../../voices/voice_design.json">voices/voice_design.json</a>：ハル220Hz・倍率1.00、シア262Hz・1.08、モア196Hz・0.94）。フォルマント倍率は「ア」の基準フォルマント（800・1,200・2,500Hz）に掛ける値です。キャラクター設定が決まったら直します。</p>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="シア"><p><b>シア</b>私の絵は線の間隔が広くて、明るい帯が上の方にあります。声がもっと高くて明るいって意味ですよね？</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="モア"><p><b>モア</b>私は線が詰まっていて、帯が少し下です。低くて丸い音色が絵にも出ていますね。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>この絵がこのシリーズの目標の絵です。8回目で作る本物の声を、この絵と比べることになります。</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>ahnboat.xyzでさらに読む</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>今日の段階</th><th>続けて読む解説</th><th>ほかに何が見られるか</th></tr>
+    <tr><td>全体</td><td><a href="https://adminmrobo.github.io/data_to_numbers_lab/">すべてのデータは数になる</a></td><td>音声・文字・絵が数字になる全体像</td></tr>
+    <tr><td>1・5・6段階</td><td><a href="https://adminmrobo.github.io/numpy_basic_lab/">見ながら学ぶNumPy</a></td><td>数の列を切る・重ねて切る・掛ける</td></tr>
+    <tr><td>2・7段階</td><td><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/">数理図鑑 — 人工知能のための数理的基礎</a></td><td>対数関数、三角関数、フーリエの基礎</td></tr>
+    <tr><td>段階 9</td><td><a href="https://adminmrobo.github.io/probability_distribution_dictionary/">確率分布辞典と分布表の研究室</a></td><td>正規分布の雑音と分散</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>まとめ — 次の回への橋</h2>
+  <div class="box soft">
+    <p style="margin-top:0">今日の問いは<b>「録音ファイルを、モデルが読める絵にどう変えるか？」</b>でした。</p>
+    <ol>
+      <li>測る：波形を読み、同じ速さに揃え、高い音は先に濾す（1・2段階）</li>
+      <li>整える：偏り・大きさ・無音・クリッピングを整理し、高音を先に持ち上げる（3・4段階）</li>
+      <li>描く：短く切って窓をかけSTFT、メルでまとめて対数（5・6・7段階）</li>
+      <li>要約と対比：MFCC・F0・ゼロ交差率、そして拡張（8・9段階）</li>
+    </ol>
+    <p style="margin-bottom:0">2回目「人が作った規則で聞く」では、今日作ったMFCCでDTWとHMMの認識器を作り、F0とフォルマントで3人の声を区別する基準を立てます。</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p><b>ハル</b>録音ファイル1つが80段の絵になるまで、9つのマスを降りてきましたね。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="アバボット"><p><b>アバボット</b>モデルさえ良ければいいと思っていたのに、絵が壊れたらモデルも役に立たないんですね…。</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>結果がおかしいなら、モデルより先にサンプリング周波数と窓の長さを確認しろ。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="博士"><p><b>博士</b>今日のマス一つひとつが見慣れなくても大丈夫です。このはしごは残りの回でも何度も上り下りします。</p></div>
+  </div>
+  <p><a href="../../index.html">← シリーズ目次へ</a> · <a href="../00_math_stats/index.html">← 0回目</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/01_sound_is_numbers.ipynb">1回目の実習ノートブック</a> · <a href="../02_rule_based_listening/index.html">2回目 →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__01_sound_is_numbers__index", "nodes": [{"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s5", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "ja": "雑音"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/spectrogram", "type": "Term", "label": {"ko": "스펙트로그램", "en": "Spectrogram"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "소리를 시간×높낮이로 펼친 그림"}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "ja": "平均"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/energy-function", "type": "Concept", "label": {"ko": "에너지", "en": "Energy function"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "답안마다 매기는 높이. 낮을수록 좋은 답."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#smpOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:method/quantization", "type": "Method", "label": {"ko": "양자화", "en": "Quantization"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가중치를 2ᵇ개 눈금 중 가장 가까운 값으로"}}, {"id": "lab:metric/accuracy", "type": "Metric", "label": {"ko": "정확도", "en": "Accuracy"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#augOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "맞힌 비율. 불균형 데이터에서 속기 쉽다."}}, {"id": "lab:method/upscale", "type": "Method", "label": {"ko": "키우기(업스케일)", "en": "Upscaling"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "4x-AnimeSharp로 4배 키운 뒤 절반으로 줄여 2배. 832×1216 → 1664×2432."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#preOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/feature", "type": "Concept", "label": {"ko": "특징", "en": "feature"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#melOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "길이와 무게 같은 변수에서 분류에 쓸 단서로 뽑아낸 값이다."}}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/audio-signal", "type": "Topic", "label": {"ko": "소리 신호의 수치화", "en": "Digitizing audio"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/asset-pipeline", "type": "Topic", "label": {"ko": "에셋 파이프라인", "en": "Asset pipelines"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/feature-engineering", "type": "Topic", "label": {"ko": "특징 공학", "en": "Feature engineering"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s5", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:concept/spectrogram", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/energy-function", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#smpOut", "confidence": "medium"}, {"s": "lab:method/quantization", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:metric/accuracy", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#augOut", "confidence": "medium"}, {"s": "lab:method/upscale", "p": "lab:broader", "o": "lab:topic/asset-pipeline", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#preOut", "confidence": "medium"}, {"s": "lab:concept/feature", "p": "lab:broader", "o": "lab:topic/feature-engineering", "anchor": "#melOut", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"1회차 · 소리는 숫자다 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/token"},{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/spectrogram"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/energy-function"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s5","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/spectrogram","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"스펙트로그램","@language":"ko"},{"@value":"Spectrogram","@language":"en"}],"skos:definition":[{"@value":"소리를 시간×높낮이로 펼친 그림","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/energy-function","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"에너지","@language":"ko"},{"@value":"Energy function","@language":"en"}],"skos:definition":[{"@value":"답안마다 매기는 높이. 낮을수록 좋은 답.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#smpOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:method/quantization","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"양자화","@language":"ko"},{"@value":"Quantization","@language":"en"}],"skos:definition":[{"@value":"가중치를 2ᵇ개 눈금 중 가장 가까운 값으로","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:metric/accuracy","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"정확도","@language":"ko"},{"@value":"Accuracy","@language":"en"}],"skos:definition":[{"@value":"맞힌 비율. 불균형 데이터에서 속기 쉽다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#augOut","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:method/upscale","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"키우기(업스케일)","@language":"ko"},{"@value":"Upscaling","@language":"en"}],"skos:definition":[{"@value":"4x-AnimeSharp로 4배 키운 뒤 절반으로 줄여 2배. 832×1216 → 1664×2432.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/asset-pipeline"}],"skos:broader":[{"@id":"lab:topic/asset-pipeline"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#preOut","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/feature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"특징","@language":"ko"},{"@value":"feature","@language":"en"}],"skos:definition":[{"@value":"길이와 무게 같은 변수에서 분류에 쓸 단서로 뽑아낸 값이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#melOut","lab:broader":[{"@id":"lab:topic/feature-engineering"}],"skos:broader":[{"@id":"lab:topic/feature-engineering"}]},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/audio-signal","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"소리 신호의 수치화","@language":"ko"},{"@value":"Digitizing audio","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/asset-pipeline","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"에셋 파이프라인","@language":"ko"},{"@value":"Asset pipelines","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/feature-engineering","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"특징 공학","@language":"ko"},{"@value":"Feature engineering","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "1回 · 音は数だ — 音を聴く機械、音を作る機械", "number": "02", "series": "音を聞く機械、音を作る機械 — 音声 × 人工知能", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/token", "lab:concept/mc-noise", "lab:concept/spectrogram", "lab:concept/mean", "lab:concept/energy-function"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/01_sound_is_numbers/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 1회차 · 소리는 숫자다 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "1회차 · 소리는 숫자다 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 1회차 · 소리는 숫자다 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["ja"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>文 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a>） · 株式会社M-Robo 代表</p>
+  <p>このページの音はすべてコードで作りました（<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep01.py">tools/make_audio_ep01.py</a>、<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>、CC0）。実験パネルも同じ方法でページ内に16kHzの「사아」を再生成して分析します。人の録音は使っていません。</p>
+  <p>参考：Davis, S. &amp; Mermelstein, P. (1980). Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences. <i>IEEE Trans. ASSP</i>, 28(4), 357–366. · Park, D. S. ほか (2019). SpecAugment: A Simple Data Augmentation Method for Automatic Speech Recognition. <i>Interspeech 2019</i>. · Radford, A. ほか (2022). Robust Speech Recognition via Large-Scale Weak Supervision (Whisper).</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="ep01.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

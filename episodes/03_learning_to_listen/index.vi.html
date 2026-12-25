@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 3 · Nghe bằng dữ liệu — Cỗ máy nghe âm thanh, cỗ máy tạo âm thanh</title>
+<meta name="description" content="Bộ nhận dạng học từ ví dụ thay vì quy tắc. Hồi quy logistic và mạng nơ-ron nhỏ, bộ nhận dạng âm vị học không cần biết vị trí đáp án bằng CTC, bộ phân loại sự kiện âm thanh học từ nhãn lỏng kiểu PANNs. Bạn sẽ tự huấn luyện trực tiếp ngay trên trang này.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Bài 3 · Nghe bằng dữ liệu">
+<meta property="og:description" content="Huấn luyện bộ nhận dạng âm vị CTC và bộ phân loại sự kiện âm thanh ngay trong trình duyệt chỉ trong vài giây.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep03.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.paths{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.paths span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;padding:2px 8px;border-radius:6px;background:var(--soft)}
+.paths span.ok{background:#e6f4ea;color:#1e7b34}
+.paths span.no{color:#adb5bd;text-decoration:line-through}
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:520px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+input.mono{font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:220px}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Bài 3 · Nghe bằng dữ liệu — Cỗ máy nghe âm thanh, cỗ máy tạo âm thanh">
+<meta name="dc.title" content="Bài 3 · Nghe bằng dữ liệu — Cỗ máy nghe âm thanh, cỗ máy tạo âm thanh">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Máy nghe âm thanh, máy tạo âm thanh — Giọng nói × Trí tuệ nhân tạo">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Cỗ máy nghe âm thanh, cỗ máy tạo âm thanh</a> · Bài 3 · <a href="../02_rule_based_listening/index.html">← Bài 2</a></div>
+  <h1>Nghe bằng dữ liệu</h1>
+  <p class="sub">Thay vì để con người viết quy tắc, ta đưa ví dụ cho máy học. CTC học được dù không biết vị trí đáp án, bộ phân loại sự kiện âm thanh học được dù nhãn lỏng — tất cả huấn luyện trực tiếp trên trang này.</p>
+  <p class="by">Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu tác giả</a>) · Giám đốc điều hành M-Robo · v0.1 (2026-12-19) · Bài báo tham chiếu: Graves và cộng sự (2006) CTC, Kong và cộng sự (2020) PANNs</p>
+  <img class="hero-img" src="../../assets/img/cover_ep03.webp" width="1600" height="900" alt="Một mạng nơ-ron nhỏ làm bằng bóng đèn đang học nghe, với Sia, Moa, Haru và X1·X2·X3 cùng xuất hiện">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>Gửi người mới đọc — trang này trong 3 dòng</h3>
+    <ol class="three">
+      <li><b>Làm gì:</b> Thay cho quy tắc của Bài 2 (so khớp mẫu, bảng xác suất do con người đặt), ta tạo một bộ nhận dạng mạng nơ-ron nhỏ tự học từ vài trăm ví dụ.</li>
+      <li><b>Vì sao quan trọng:</b> Nhận dạng giọng nói và phân loại âm thanh hiện nay đều theo cách này. Đặc biệt CTC cho phép học mà không cần đánh dấu "âm nào thuộc chữ nào", nhờ đó giảm mạnh chi phí thu thập dữ liệu.</li>
+      <li><b>Trong thực tế:</b> Mô hình chỉ giỏi những gì đã học. Trước các chỗ nối hay tạp âm chưa từng gặp, nó đôi khi còn kém cả quy tắc. Điều này bạn cũng sẽ tự kiểm chứng.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">Không cần biết code hay công thức. Nhấn nút học, trang này sẽ tạo giọng nói bằng code và dùng chúng để huấn luyện mạng nơ-ron trong vài giây. Tùy máy, mất 5–15 giây.</p>
+    <details><summary>Giải thích các chữ viết tắt tiếng Anh trong trang này</summary>
+      <p style="margin:0">CTC (phân loại thời gian kết nối, học chuỗi chữ không cần đánh dấu vị trí) · PANNs (mạng nơ-ron âm thanh tiền huấn luyện) · MLP (mạng nơ-ron cơ bản nhiều lớp) · SED (tìm sự kiện âm thanh) · BCE (entropy chéo nhị phân, mất mát có/không) · MFCC (hệ số cepstrum tần số Mel) · SNR (tỉ số tín hiệu trên nhiễu)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Chia theo nghe và phát âm <span class="badge">Các hồi phía nghe</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Nghe — nghe âm thanh và hiểu</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Mạng nơ-ron và CTC học cách nghe ra âm vị từ dữ liệu.</p></div></div>
+    <div class="side speak"><h4>Phát âm — tạo âm thanh và nói ra</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> Căn chỉnh CTC đo độ dài từng âm trong "Haru", dùng làm căn cứ cho bảng độ dài lời nói ở bài sau.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> Cũng cho biết mô hình nhận dạng sẽ kéo dài mỗi âm bao nhiêu giây khi nói.</p></div>
+</section>
+
+<section id="why">
+  <h2>Vì sao phải học từ dữ liệu?</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Bộ nhận dạng tên ở Bài 2 chỉ biết ba mẫu. Muốn nghe được từ mới, phải thu thêm mẫu nữa.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b> Nếu nghe được "Haru" thì chẳng phải đã biết "Ha" và "Ru" riêng sao? Vậy "Ruha" cũng nghe được chứ?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Đúng vậy. Nếu học các <b>đơn vị âm thanh (âm vị)</b> thay vì cả từ, thì có thể ghi lại cả từ chưa từng nghe. Nhưng cần nhiều ví dụ, và cách dạy những ví dụ đó chính là chủ đề hôm nay.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>Bức tranh lớn — thứ tự hôm nay</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① Vẽ đường bằng ví dụ (hồi quy logistic) → ② Xếp lớp để uốn cong ranh giới (mạng nơ-ron) → ③ Mỗi khung cho xác suất âm vị nhưng không có vị trí đáp án → ④ Quy tắc ô trống của CTC → ⑤ Cộng xác suất của mọi đường đi có thể để tạo mất mát → ⑥ Tự học trực tiếp → ⑦ Trước những thứ chưa có trong dữ liệu → ⑧ Đoán tên âm thanh (kiểu PANNs)</p>
+    <p style="margin-bottom:0"><b>Giảm dần độ dốc</b> của Bài 0 (bước 10) đỡ cho việc học ①②⑥, còn <b>bảng tiến</b> (Forward) của Bài 2 (bước 6) đỡ cho phép tính ⑤. Nếu muốn xem từ đầu nguyên lý mạng nơ-ron, bạn có thể đọc trước bài giải ahnboat.xyz trong phần "Đọc thêm" bên dưới.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Mục lục các bước">
+    <b>Các bước hôm nay</b>
+    <ol>
+      <li><a href="#s1">Vẽ đường bằng ví dụ</a></li>
+      <li><a href="#s2">Xếp lớp thì ranh giới uốn cong</a></li>
+      <li><a href="#s3">Mỗi khung có xác suất, nhưng không có vị trí đáp án</a></li>
+      <li><a href="#s4">Quy tắc ô trống của CTC</a></li>
+      <li><a href="#s5">Mất mát từ tổng xác suất mọi đường đi</a></li>
+      <li><a href="#s6">Bộ nhận dạng âm vị tự học trực tiếp</a></li>
+      <li><a href="#s7">Trước những thứ chưa có trong dữ liệu</a></li>
+      <li><a href="#s8">Nghe ra điều gì — học bằng nhãn lỏng</a></li>
+    </ol>
+    <a href="#voice">→ Giọng nói hôm nay</a> · <a href="#links">→ Đọc thêm trên ahnboat.xyz</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Bước 1</span><span class="badge">Phương pháp: Hồi quy logistic</span><span class="badge">Liên hệ Bài 0 bước 10</span>
+  <h2>Vẽ đường bằng ví dụ — ranh giới phân biệt "a" và "i"</h2>
+  <p>Tiến sĩ hỏi: "Ở Bài 2, con người đã đặt ngưỡng như 228Hz, 262Hz. Nếu muốn <b>máy tự đặt ngưỡng từ ví dụ</b> thì làm thế nào?" Ta đánh dấu các khung âm nguyên âm "a" và "i" bằng hai con số (formant thứ nhất và thứ hai), rồi tìm đường phân chia hai nhóm bằng giảm dần độ dốc.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng mô hình này?</h4>
+      <p>Vấn đề: Nếu con người đặt ngưỡng, khi đặc trưng chỉ có hai ba chiều, rất khó đoán nên vẽ đường ở đâu.</p>
+      <p>Giới hạn của cách trước: Quy tắc ở Bài 2 chỉ có một đặc trưng (F0) với một ngưỡng.</p>
+      <p>Lời giải: Đặt một công thức tính "xác suất là a" cho từng điểm, rồi mỗi lần sai thì chỉnh nhẹ các số trong công thức (trọng số).</p>
+      <p><b>Nói đơn giản:</b> Giống như nhìn kết quả chấm bài để dịch dần điểm đỗ — máy lặp việc này hàng trăm lần.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Vẽ đường thì sao lại ra xác suất?</p></div>
+      <p class="note" style="margin:0">Theo toán phổ thông: hàm bậc nhất y = ax + b, hàm mũ</p>
+      <div class="eq">z = w₁x₁ + w₂x₂ + b, &nbsp; p = σ(z) = 1 / (1 + e<sup>−z</sup>)</div>
+      <table>
+        <tr><td>x₁, x₂</td><td>Hai đặc trưng của một khung (formant thứ nhất và thứ hai, đã đưa về trung bình 0).</td></tr>
+        <tr><td>w₁, w₂, b</td><td>Các số cần học. Quyết định độ nghiêng và vị trí đường.</td></tr>
+        <tr><td>z = 0</td><td>Ranh giới. z lớn thì về phía "a", nhỏ thì về phía "i".</td></tr>
+        <tr><td>σ (sigma)</td><td>Đường cong hình chữ S đưa z về xác suất trong khoảng 0~1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> x = (1.0, −0.5), w = (2, −1), b = −1 thì z = 2 × 1.0 + (−1) × (−0.5) − 1 = <b>1.5</b>.</p>
+        <p>σ(1.5) = 1 / (1 + e<sup>−1.5</sup>) = 1 / (1 + 0.223) ≈ <b>0.818</b>. Xác suất là "a" là 82%.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Càng xa đường thì càng chắc chắn. Đúng trên đường thì đúng 50%!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> Đó giống như việc dựa vào số liệu bán hàng cũ để vẽ đường phân chia size M và L theo hai số chiều cao và cân nặng.</div>
+    <div><b>Trong xử lý âm thanh</b> Người ta cũng dùng bộ phân loại nhỏ như thế để quyết định một đoạn ghi âm có phải lời nói hay không (VAD của Bài 1).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Đường ban đầu đang đặt bừa. Nếu sửa từng bước một thì sẽ đi về đâu?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Một bước là đủ! Biết độ nghiêng là ra đáp án ngay!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Đếm xem phải bấm "một bước" mấy lần thì điểm sai về 0 nhé.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Bản đồ nguyên âm — ngang: formant thứ nhất (độ mở miệng), dọc: formant thứ hai (lưỡi trước sau). Màu nền: xác suất là "a"</h4>
+    <canvas id="logCv" width="900" height="380" aria-label="Các điểm nguyên âm a và i cùng đường hồi quy logistic"></canvas>
+    <div class="ctl"><button id="logStep">Học một bước</button><button id="logAuto">Học đến cùng</button><button id="logReset">Đặt lại đường ban đầu</button></div>
+    <div class="out" id="logOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Khi các bước tích lũy, đường dịch về giữa hai nhóm và số điểm sai về 0. Học thêm thì đường gần như không đổi nhưng màu nền thay đổi ngày càng sắc nét, vì các điểm đúng cũng được chỉnh để "chắc chắn hơn". Điểm khác với Bài 2 là đường ranh giới không do con người đặt mà do <b>ví dụ và mất mát</b> quyết định.</p>
+  <p class="limit">Giới hạn của bước này: Đường chỉ là một đường thẳng. Với bốn nguyên âm, có nhiều nhóm xen lẫn nhau, đường thẳng sẽ không đủ.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>p = 1 / (1 + np.exp(-(X @ w + b)))   # xác suất là 'a' của từng điểm
+w -= lr * X.T @ (p - y) / len(y)      # chỉnh theo phần sai
+b -= lr * np.mean(p - y)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Câu hỏi kiểm tra. Xác suất là "a" của điểm có z = 0 là bao nhiêu?</div>
+    <div class="opts"><button>0</button><button>1</button><button>0.5</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>σ(0) = 1 / (1 + 1) = 0.5. Điểm nằm trên đường ranh giới thì một nửa một nửa.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Bước 2</span><span class="badge">Phương pháp: Mạng có lớp ẩn + softmax</span>
+  <h2>Xếp lớp thì ranh giới uốn cong — nhưng có phải lúc nào cũng tốt không</h2>
+  <p>Tiến sĩ hỏi: "Nếu có bốn nguyên âm (a, i, u, o) thì cần bao nhiêu đường? Còn 'u' và 'o' dính gần nhau thì sao?" Ta tăng số nút đầu ra lên bốn (softmax), đặt một <b>lớp ẩn</b> giữa đầu vào và đầu ra để uốn cong ranh giới. Lần này các điểm rải rộng, 'u' và 'o' chồng lên nhau, và mỗi nguyên âm chỉ có 12 điểm để học.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng mô hình này?</h4>
+      <p>Vấn đề: Thường có nhiều nhóm và ranh giới phải cong. Cùng một nguyên âm, mỗi người phát âm formant hơi khác nên nhóm bị kéo dài.</p>
+      <p>Giới hạn của cách trước: Hồi quy logistic chỉ vẽ được đường thẳng.</p>
+      <p>Lời giải: Trước tiên vẽ nhiều đường thẳng (các nút của lớp ẩn), rồi trộn kết quả lại. Càng nhiều nút, ranh giới càng uốn lượn tự do.</p>
+      <p><b>Nói đơn giản:</b> Giống như vẽ một đường cong mà một cây thước không vẽ nổi, bằng cách nối nhiều cây thước ngắn lại.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Làm sao đổi bốn điểm số thành bốn xác suất?</p></div>
+      <p class="note" style="margin:0">Theo toán phổ thông: hàm mũ, hàm hợp</p>
+      <div class="eq">h = tanh(W₁x + b₁), &nbsp; z = W₂h + b₂, &nbsp; p<sub>k</sub> = e<sup>z<sub>k</sub></sup> / Σ<sub>j</sub> e<sup>z<sub>j</sub></sup></div>
+      <table>
+        <tr><td>h</td><td>Lớp ẩn. Giá trị đã nén về −1~1 của kết quả nhiều đường thẳng.</td></tr>
+        <tr><td>z<sub>k</sub></td><td>Điểm số của nguyên âm k.</td></tr>
+        <tr><td>p<sub>k</sub></td><td>Softmax. Đưa điểm số lên lũy thừa mũ rồi chia sao cho tổng bằng 1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> Điểm z = (2, 1, 0) thì e² = 7.389, e¹ = 2.718, e⁰ = 1, tổng 11.107.</p>
+        <p>Xác suất là 7.389 / 11.107 = <b>0.665</b>, 2.718 / 11.107 = <b>0.245</b>, 1 / 11.107 = <b>0.090</b>. Cộng lại bằng 1.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Chênh lệch điểm 1 mà thành chênh lệch xác suất gần gấp ba!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> Đó là quy trình xét tuyển hai bước: chấm hồ sơ theo "giấy tờ, phỏng vấn, thực hành" (lớp ẩn), rồi trộn kết quả để xếp phòng ban (lớp đầu ra).</div>
+    <div><b>Trong xử lý âm thanh</b> Bộ nhận dạng giọng nói thực tế cũng xếp cấu trúc này hàng chục lớp. Hôm nay chỉ xem nguyên lý với một lớp ẩn.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Thử đổi số nút ẩn thành 0, 8, 64 và xem hình dạng ranh giới và hai tỉ lệ đúng khác nhau thế nào.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Nhiều nút thì càng tốt! 100 nút là 100 điểm!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Đừng chỉ nhìn các điểm đã học. Xem cả tỉ lệ đúng của <b>điểm mới</b> nữa.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Bản đồ bốn nguyên âm và ranh giới mạng nơ-ron vẽ ra (màu nền = nguyên âm có xác suất cao nhất)</h4>
+    <canvas id="mlpCv" width="900" height="380" aria-label="Các điểm nguyên âm và ranh giới mạng nơ-ron"></canvas>
+    <div class="ctl"><span>Số nút ẩn</span><button data-hid="0">0 (chỉ đường thẳng)</button><button data-hid="8" class="on">8</button><button data-hid="64">64</button><button id="mlpTrain">Học</button></div>
+    <div class="out" id="mlpOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Với 0 nút ẩn chỉ có ranh giới thẳng; tăng số nút thì ranh giới cong và len vào giữa "u" và "o". Tỉ lệ đúng của điểm đã học (●) tăng 88% → 94% → 98%. Nhưng tỉ lệ đúng của điểm mới (○) gần như giữ nguyên ở 86~89%. Các nút thêm vào chỉ dùng để <b>ghi nhớ</b> vài điểm chồng lấp. Khi tỉ lệ đúng của điểm mới gần bằng điểm đã học thì mới là học được quy tắc; khi chênh lệch tăng là đang học thuộc (quá khớp). Đây là số đo lúc viết bài, và vì mỗi lần nhấn đều học trên cùng các điểm nên luôn ra cùng một kết quả.</p>
+  <p class="limit">Giới hạn của bước này: Sức uốn cong của ranh giới chỉ hữu ích khi có đủ dữ liệu. Và ở đây mỗi khung đã được gắn sẵn đáp án "đây là 'a'". Ghi âm thật không có nhãn như vậy.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>h = np.tanh(X @ W1 + b1)
+z = h @ W2 + b2
+p = np.exp(z) / np.exp(z).sum(1, keepdims=True)   # softmax</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Câu hỏi kiểm tra. Cộng cả bốn xác suất softmax lại được bao nhiêu?</div>
+    <div class="opts"><button>Luôn bằng 1</button><button>Tổng các điểm số</button><button>Số nguyên âm (4)</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Vì mỗi lũy thừa được chia cho tổng nên cộng lại bằng 1.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Bước 3</span><span class="badge">Vấn đề: không có vị trí đáp án</span>
+  <h2>Có xác suất cho từng khung, nhưng không có vị trí đáp án</h2>
+  <p>Tiến sĩ hỏi: "File ghi âm thường chỉ ghi chữ 'Haru'. Không ai ghi âm 'H' kết thúc ở khung thứ mấy. Vậy làm sao cho đáp án theo từng khung?" Nếu đưa mạng ở Bước 2 qua từng khung MFCC của Bài 1, mỗi khung sẽ ra một bảng xác suất âm vị. Vấn đề là không có <b>đáp án theo từng khung</b> để chấm bảng đó.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao đây là vấn đề</h4>
+      <p>Vấn đề: Để dạy mạng, mỗi đầu ra phải có đáp án. Nhưng con người gắn đáp án cho từng 10ms thì quá tốn kém.</p>
+      <p>Cách cũ: Dùng HMM và Viterbi của Bài 2 để căn vị trí trước (căn ép) rồi lấy đó làm đáp án. Nếu căn sai thì học cũng sai.</p>
+      <p><b>Nói đơn giản:</b> Như có lời bài hát nhưng không có bản nhạc ghi chữ thứ mấy hát ở giây nào.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Đánh dấu tay mất bao lâu?</p></div>
+      <p class="note" style="margin:0">Theo toán phổ thông: đổi đơn vị</p>
+      <div class="eq">Số khung = độ dài đoạn ghi (giây) / 0,01 giây</div>
+      <table>
+        <tr><td>0,01 giây</td><td>Khoảng dịch khung là 10ms.</td></tr>
+        <tr><td>Bảng âm vị</td><td>Với mỗi lát, xác suất của 9 ô: ô trống và 8 âm vị (ㅎ·a·ㄹ·u·ㅅ·i·ㅁ·o).</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> Ghi âm 1 giờ = 3.600 giây → 3.600 / 0,01 = <b>360.000 mảnh</b>.</p>
+        <p>Gắn đáp án cho mỗi khung dù chỉ 1 giây cũng mất 100 giờ. Whisper ở Bài 4 đã học 680.000 giờ.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Bằng tay là bất khả thi. Phải chỉ cho chuỗi chữ rồi để máy tự khớp.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> Giống như file ghi âm cuộc họp: có biên bản văn bản nhưng không có thông tin ai nói vào phút nào.</div>
+    <div><b>Trong xử lý âm thanh</b> Để dạy bộ tổng hợp ở Bài 6, cần biết "mỗi chữ dài bao nhiêu khung âm". Cuối bài ta sẽ lấy độ dài đó ra bằng CTC.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Mạng chưa học sẽ cho bảng xác suất như thế nào khi nghe "Haru"?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Là mạng nơ-ron mà, chắc ngay từ đầu đã thấy "ㅎaㄹu" rồi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Trước khi học, bảng chắc chỉ là các vạch mờ. So sánh các ô phía trên và dưới xem.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Dạng sóng của "Haru" do Sia nói (trên) và bảng xác suất âm vị theo từng khung của mạng chưa học (dưới, càng sáng càng cao)</h4>
+    <canvas id="postCv" width="900" height="360" aria-label="Dạng sóng và bảng xác suất âm vị trước khi học"></canvas>
+    <div class="out" id="postOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Trước khi học, mạng nơ-ron chia đều xác suất ở gần như mọi lát. Cần có đáp án để đẩy bảng này về phía "ㅎ·a·ㄹ·u", nhưng ta chỉ có <b>thứ tự chữ</b> mà không có vị trí. Quy tắc ô trống ở bước sau sẽ lấp khoảng trống này.</p>
+  <p class="limit">Giới hạn của bước này: Mới xác định được vấn đề, chưa có lời giải.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>X = stack(mfcc(y), 3)      # 84 số ghép từ 3 mảnh trước và sau
+logp = net(X)              # bảng log-xác suất (số mảnh, 9)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Câu hỏi kiểm tra. Ghi âm 10 phút có bao nhiêu khung 10ms?</div>
+    <div class="opts"><button>6,000</button><button>60,000</button><button>600,000</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>600 giây / 0,01 giây = 60.000 mảnh.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Bước 4</span><span class="badge">Phương pháp: Ô trống và xóa lặp trong CTC</span><span class="badge">Graves và cộng sự (2006)</span>
+  <h2>Quy tắc ô trống của CTC — gấp chuỗi khung thành chuỗi chữ</h2>
+  <p>Tiến sĩ hỏi: "Có 50 khung nhưng chỉ có 4 chữ. Vậy nên đặt một quy tắc để thu 50 đáp án khung về 4 chữ thế nào?" CTC thêm một ký tự giả gọi là <b>ô trống (_)</b> rồi làm hai việc: ① Các chữ giống nhau liền nhau gộp thành một. ② Xóa ô trống.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng quy tắc này?</h4>
+      <p>Vấn đề: Chuỗi khung và chuỗi chữ dài khác nhau, và không biết chỗ nào chuyển.</p>
+      <p>Lời giải: Mỗi khung được phép phát ra chữ tùy ý hoặc ô trống. Chuỗi khung nào gấp lại thành chuỗi chữ đáp án thì được tính là "đường đúng". Không cần chỉ định vị trí, chỉ cần <b>chấp nhận mọi vị trí có thể</b>.</p>
+      <p>Vì sao cần ô trống: Với "aa" giống nhau liên tiếp, phải có ô trống ở giữa mới không bị gộp thành một. Và cũng cần một đáp án cho khung không có tiếng.</p>
+      <p><b>Nói đơn giản:</b> Đọc to "ㅎㅎ_aaa_ㄹuu", bỏ các âm kéo dài và dấu ngắt đi thì còn lại "Haru".</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Có bao nhiêu đường đúng?</p></div>
+      <p class="note" style="margin:0">Theo toán phổ thông: số cách</p>
+      <div class="eq">B(π) = y &nbsp; (B: gộp lặp → xóa ô trống)</div>
+      <table>
+        <tr><td>π (pi)</td><td>Chuỗi (đường) gồm một chữ được chọn cho mỗi khung.</td></tr>
+        <tr><td>B</td><td>Quy tắc gấp. B("aa_") = "a".</td></tr>
+        <tr><td>y</td><td>Chuỗi chữ đáp án.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> 3 khung, đáp án "a". Chữ có hai loại a và _ nên có 2³ = 8 đường.</p>
+        <p>Đường gấp thành "a": aaa, aa_, a__, _aa, _a_, __a → <b>6 đường</b>. "a_a" thành "aa" và "___" thành chuỗi rỗng nên bị loại.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Trong 8 đường có 6 đường đúng. Vì không cố định vị trí nên đáp án có nhiều cách thể hiện.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> Dù nói lắp "Hả-hả-ru ừừ" người nghe vẫn hiểu là "Haru". Đó là gấp các tiếng kéo dài khi nghe.</div>
+    <div><b>Trong xử lý âm thanh</b> Phần lớn phụ đề tự động và nhận dạng khi gõ trên điện thoại dùng CTC hoặc mô hình kết hợp với CTC.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Hãy viết trực tiếp chuỗi khung vào ô phía trên. Rồi bên dưới ta đếm xem mỗi đáp án có bao nhiêu đường đúng.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> "aa" thì chỉ cần để "a" hai khung là được! Đơn giản lắm!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Chọn đáp án "aa" rồi xem các đường đúng có chắc chắn chèn ô trống ở giữa không.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Máy gấp chuỗi và đếm đường đúng (gạch dưới _ = ô trống)</h4>
+    <p style="margin:0 0 6px">Nhập chuỗi khung: <input id="ctcIn" class="mono" value="hh_aaa_ruu" aria-label="Nhập chuỗi khung"> → Kết quả gấp: <b id="ctcCol" class="mono"></b></p>
+    <div class="ctl"><span>Đáp án · số khung</span><button data-lab="a,3" class="on">"a" · 3 mảnh</button><button data-lab="ha,4">"ha" · 4 mảnh</button><button data-lab="aa,4">"aa" · 4 mảnh</button><button data-lab="ha,5">"ha" · 5 mảnh</button></div>
+    <div class="paths" id="ctcPaths"></div>
+    <div class="out" id="ctcOut"></div>
+  </div>
+  <p><b>Giải thích.</b> "aa" chỉ còn lại hai chữ a sau khi gộp khi giữa có ít nhất một ô trống, nên số cách đặt "aa" vào 4 mảnh ít hơn "ha". Mỗi khi thêm một mảnh, số cách hợp lệ tăng rất nhanh, nên thay vì đếm từng đường đi, hãy điền bảng và tính như Forward ở vòng 2.</p>
+  <p class="limit">Giới hạn của bước này: Đã xác định đường đúng là gì, nhưng vẫn chưa có "sai bao nhiêu" (mất mát) để dạy mạng nơ-ron.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>import itertools
+def collapse(s):
+    out = [c for i, c in enumerate(s) if i == 0 or c != s[i-1]]
+    return ''.join(c for c in out if c != '_')
+ok = [p for p in itertools.product('_a', repeat=3) if collapse(p) == 'a']   # 6 cái</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Câu hỏi kiểm tra. Gấp "a_aa_" thì được gì?</div>
+    <div class="opts"><button>a</button><button>aaa</button><button>aa</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Gộp aa liền nhau thành một: a_a_ → xóa ô trống: aa.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">Bước 5</span><span class="badge">Phương pháp: Mất mát CTC (bảng tiến)</span><span class="badge">Liên hệ Bài 2 bước 6</span>
+  <h2>Mất mát từ tổng xác suất mọi đường đi</h2>
+  <p>Tiến sĩ hỏi: "Nếu có nhiều đường đúng thì xác suất để mạng ra đáp án đúng là bao nhiêu?" Đáp án là <b>tổng xác suất của từng đường đúng</b>. Mất mát là −log của tổng đó, và được tính nhanh bằng cùng phương pháp bảng tiến Forward của Bài 2.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: Không biết đường nào là thật nên không thể chấm bằng cách chọn một đường.</p>
+      <p>Lời giải: Cộng xác suất của mọi đường đúng. Khi tổng này tăng, mạng được chỉnh để tự đặt chữ vào vị trí hợp lý. Vị trí xuất hiện như <b>kết quả</b> của việc học.</p>
+      <p><b>Nói đơn giản:</b> Giống như ứng dụng chỉ đường cho điểm nếu đến đích bất kể đi đường nào. Nhưng đường có khả năng đến đích cao càng nhiều thì điểm càng lớn.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Tính xác suất đường như thế nào, và vì sao lấy log?</p></div>
+      <p class="note" style="margin:0">Theo toán phổ thông: tích các sự kiện độc lập, hàm logarit</p>
+      <div class="eq">P(y | x) = Σ<sub>B(π)=y</sub> Π<sub>t</sub> p<sub>t</sub>(π<sub>t</sub>), &nbsp; mất mát = −ln P(y | x)</div>
+      <table>
+        <tr><td>Π<sub>t</sub></td><td>Xác suất một đường = tích xác suất của chữ tương ứng ở mỗi khung.</td></tr>
+        <tr><td>Σ</td><td>Cộng tất cả các đường đúng.</td></tr>
+        <tr><td>−ln</td><td>Xác suất 1 thì mất mát 0, xác suất càng nhỏ thì mất mát càng lớn.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> 2 khung, đáp án "a", cả hai khung đều có p(a) = 0,6, p(_) = 0,4.</p>
+        <p>Các đường đúng: aa = 0,6 × 0,6 = 0,36, a_ = 0,6 × 0,4 = 0,24, _a = 0,4 × 0,6 = 0,24. Tổng <b>0,84</b>, mất mát = −ln 0,84 ≈ <b>0,174</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Đây đúng là phép tính giống như cộng mọi đường trạng thái HMM ở Bài 2!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> Dù kiện hàng đi qua kho nào, xác suất đến nơi là "tổng xác suất các lộ trình có thể".</div>
+    <div><b>Trong xử lý âm thanh</b> Độ dốc của mất mát này cho biết "nếu thay đổi xác suất chữ k ở khung t thì mất mát đổi bao nhiêu". Người ta tính nó bằng cách nhân bảng Forward với bảng Backward.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Có 3 khung, đáp án "a". Hãy thử thay đổi xác suất của a ở từng khung để làm mất mát nhỏ nhất.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Đặt mọi khung thành a 100% là được chứ! Mất mát 0!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Cũng là đáp án đấy. Vậy nếu chỉ khung đầu là a 100% còn lại là ô trống 100% thì sao?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Máy tính CTC 3 khung — đáp án "a"</h4>
+    <div class="slid">
+      <span>p(a) của khung 1</span><input type="range" id="pA1" min="0" max="1" step="0.05" value="0.6" aria-label="Xác suất a của khung 1"><b id="pA1o">0,60</b>
+      <span>p(a) của mảnh 2</span><input type="range" id="pA2" min="0" max="1" step="0.05" value="0.6" aria-label="Xác suất a của khung 2"><b id="pA2o">0,60</b>
+      <span>p(a) của mảnh 3</span><input type="range" id="pA3" min="0" max="1" step="0.05" value="0.2" aria-label="Xác suất a của khung 3"><b id="pA3o">0.20</b>
+    </div>
+    <canvas id="ctc3Cv" width="900" height="250" aria-label="Thanh xác suất của 6 đường đúng và tổng"></canvas>
+    <div class="out" id="ctc3Out"></div>
+  </div>
+  <p><b>Giải thích.</b> Tổng các thanh của sáu đường đúng chính là xác suất đáp án. Mất mát 0 không chỉ có một cách. Dù đặt tất cả khung là a, hay chỉ một khung là a còn các khung khác là ô trống, tổng đều bằng 1. Dạng nào được chọn là do quá trình học quyết định. Với mô hình lớn, thường gặp dạng chữ chỉ "nhọn" ở một khung còn lại toàn ô trống. Ở bước tiếp theo bạn sẽ thấy trực tiếp mạng nhỏ của chúng ta chọn dạng nào.</p>
+  <p class="limit">Giới hạn của bước này: Đã định nghĩa mất mát, bước tiếp theo là dạy mạng thật sự. Cần nhiều ví dụ.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>import torch.nn.functional as F
+loss = F.ctc_loss(log_probs, targets, input_lengths, target_lengths, blank=0)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Câu hỏi kiểm tra. Nếu xác suất đúng P = 1 thì mất mát CTC bằng bao nhiêu?</div>
+    <div class="opts"><button>1</button><button>0</button><button>Vô cực</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>−ln 1 = 0. Nghĩa là không còn gì cần sửa.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">Bước 6</span><span class="badge">Thực hành: Huấn luyện bộ nhận dạng âm vị CTC</span>
+  <h2>Bộ nhận dạng âm vị tự học trực tiếp</h2>
+  <p>Tiến sĩ hỏi: "Nếu không cho xem 'Haru', 'Sia', 'Moa' lần nào mà chỉ dạy bằng chuỗi âm ngẫu nhiên, máy có ghi được ba cái tên đó không?" Trang này tạo 240 chuỗi âm ngẫu nhiên như "mourui", "sahio" bằng giọng của ba nhân vật, rồi dùng mạng nơ-ron ở Bước 2 (48 nút ẩn) huấn luyện bằng mất mát CTC. Sau khi học xong, ta thử ba cái tên trên trong 27 trường hợp (3 người × 3 tên × 3 tốc độ).</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao phải dạy như vậy?</h4>
+      <p>Vấn đề: Bộ nhận dạng ở Bài 2 chỉ biết các tên đã có mẫu.</p>
+      <p>Lời giải: Dạy bằng ví dụ là các tổ hợp khác nhau của 8 âm vị thì mạng sẽ học <b>âm vị và cách chúng nối nhau</b>, không phải từng từ. Nhờ vậy nó có thể ghi cả những từ chưa từng được học.</p>
+      <p><b>Nói đơn giản:</b> Thay vì học thuộc thẻ từ, học bảng chữ cái thì có thể đọc được từ chưa từng gặp.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Mạng nơ-ron có bao nhiêu số phải chỉnh?</p></div>
+      <p class="note" style="margin:0">Theo toán phổ thông: nhân và cộng</p>
+      <div class="eq">Đầu vào 84 → ẩn 48 → đầu ra 9 (ô trống + 8 âm vị)</div>
+      <table>
+        <tr><td>84</td><td>12 hệ số MFCC × 7 mảnh (3 trước, hiện tại, 3 sau).</td></tr>
+        <tr><td>trọng số</td><td>84 × 48 + 48 (độ lệch) + 48 × 9 + 9 (độ lệch).</td></tr>
+        <tr><td>Một vòng</td><td>Là xem hết 240 ví dụ một lần.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> 84 × 48 = 4.032, 48 × 9 = 432. Độ lệch 48 + 9 = 57.</p>
+        <p>모두 4,032 + 432 + 57 = <b>4,521개</b>. 4회차의 Whisper(가장 큰 것)는 약 15억 개입니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Chỉ với 4 nghìn 5 trăm con số mà chép được tên thì thật thú vị.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> Giống như học phát âm tiếng nước ngoài bằng ký hiệu phiên âm thay vì sách từ vựng.</div>
+    <div><b>Trong xử lý âm thanh</b>, thực tế người ta dùng chữ hoặc mảnh từ làm ô đầu ra thay vì âm vị. Tiếng Hàn dùng âm vị chữ cái (jamo) hoặc âm tiết, tiếng Anh dùng chữ cái hoặc mảnh từ.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nhấn nút học rồi xem đường mất mát. Cuối mỗi vòng, điểm kiểm tra cũng được hiển thị cùng lúc.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Hễ mất mát tiến gần 0 là bài kiểm tra cũng chắc chắn đạt điểm tối đa!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Xem đường mất mát và điểm kiểm tra có luôn chạy cùng chiều không. Đôi khi chúng đi ngược nhau đấy.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Bản ghi học — đường: mất mát học (trục trái); cột: số câu đúng của ba tên trong bài kiểm tra (trên 27 câu)</h4>
+    <canvas id="trainCv" width="900" height="260" aria-label="Đường mất mát CTC khi học và số câu đúng trong bài kiểm tra"></canvas>
+    <div class="ctl"><button id="trainGo">Bắt đầu học (240 mẫu · 25 vòng)</button><button id="trainPlay">Nghe âm thanh kiểm tra</button></div>
+    <div class="out" id="trainOut">Chưa học đến phần này.</div>
+    <h4 style="margin-top:16px">Bảng xác suất âm vị của "하루" mà Sia nói, sau khi học (cùng âm thanh với bước 3)</h4>
+    <canvas id="postAfterCv" width="900" height="300" aria-label="Bảng xác suất âm vị sau khi học"></canvas>
+  </div>
+  <p><b>Giải thích.</b> Hàm mất mát giảm mạnh trong vài vòng đầu, còn điểm kiểm tra thì lên xuống rồi tăng dần. Hàm mất mát và điểm không nhất thiết đi cùng nhau vì hàm mất mát đo trên <b>ví dụ học</b>, còn điểm đo trên <b>ba cái tên chưa từng nghe</b>. Sau khi học, xem bảng xác suất sẽ thấy các sọc mờ biến thành bậc thang theo thứ tự ㅎ → a → ㄹ → u, và các lát sau khi âm kết thúc thuộc về ô trống (hàng dưới cùng). Mạng nơ-ron nhỏ này chọn kiểu mỗi âm vị chiếm trọn đoạn của mình thay vì dạng "nhọn" ở bước 5. Không ai chỉ vị trí mà vị trí các bậc vẫn khớp với âm thanh. Vì khởi đầu ngẫu nhiên nên mỗi lần bấm điểm sẽ hơi khác. Khi thử lúc viết bài, điểm cuối thường là 20~27.</p>
+  <p class="limit">Giới hạn của bước này: các âm thanh thử đều được tổng hợp bằng cùng một bộ tổng hợp, cùng ba giọng nói, cùng điều kiện sạch. Nếu điều kiện thay đổi thì sao?</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>for epoch in range(25):
+    for X, label in train:
+        logp = net(X)                       # (số khung, 9)
+        loss, grad = ctc(logp, label)       # bảng Forward·Backward
+        net.backward(grad); adam.step()</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Câu hỏi kiểm tra. Vì sao bộ nhận dạng này có thể ghi đúng "하루"?</div>
+    <div class="opts"><button>Vì học được các âm vị và chỗ nối giữa chúng</button><button>Vì đã học thuộc mẫu "하루"</button><button>Vì dùng đường cơ sở F0</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Trong ví dụ học không có "Haru". Đó là kết quả học các âm vị ㅎ·a·ㄹ·u và chỗ nối của chúng rồi ghép lại.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">Bước 7</span><span class="badge">Kiểm tra: điều kiện chưa học</span>
+  <h2>Trước những gì không có trong dữ liệu</h2>
+  <p>Tiến sĩ hỏi: "DTW dựa trên luật đúng 18/27 câu ở mức nhiễu 10dB. Mạng nơ-ron vừa học sẽ đúng bao nhiêu?" Và thêm một câu nữa: nếu bỏ hết các trường hợp <b>nguyên âm đứng ngay sau nguyên âm</b> ("이→아" của Sia, "오→아" của Moa) trong mẫu học rồi dạy lại thì sẽ ra sao?</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao phải kiểm tra việc này</h4>
+      <p>Vấn đề: một mạng đã học chỉ đáng tin trong phạm vi các mẫu học đã bao phủ. Khi gặp âm thanh ngoài phạm vi đó (tiếng ồn, chỗ nối mới), nó đưa ra đáp án sai nhưng rất tự tin.</p>
+      <p>Hướng giải quyết: cố ý thay đổi điều kiện kiểm tra, và đưa các trường hợp còn thiếu vào dữ liệu học (tăng cường dữ liệu như ở bước 1).</p>
+      <p><b>Nói dễ hiểu:</b> người lái xe chỉ tập trên đường khô sẽ yếu khi trời mưa. Phải đưa việc tập lái trong mưa vào.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Làm sao đếm số âm vị bị sai?</p></div>
+      <p class="note" style="margin:0">Theo toán học trường học: tỉ lệ</p>
+      <div class="eq">Tỉ lệ lỗi âm vị = (thay + xóa + thêm) / số âm vị đúng</div>
+      <table>
+        <tr><td>Thay</td><td>ㄹ được viết thành ㅁ.</td></tr>
+        <tr><td>Xóa</td><td>bỏ sót âm vị phải có.</td></tr>
+        <tr><td>Thêm</td><td>ghi thêm âm vị không có.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> Đáp án "sia" (3 âm) mà ghi thành "siua" thì thêm 1 → 1 / 3 ≈ <b>33%</b>.</p>
+        <p>Ghi thành "si" thì xóa 1 → cũng 33%. Ở mức từ thì cả hai đều "sai", nhưng ở mức âm vị thì đã đúng 2 trên 3 âm.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Tỉ lệ lỗi từ (WER) ở bài thứ 4 cũng tính theo cách tương tự.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> giống như một ứng dụng chép chính tả chỉ học tin tức chuẩn, khi nghe tiếng địa phương thì ghi ra câu vô nghĩa.</div>
+    <div><b>Trong công việc âm thanh</b> ở bài thứ 8, khi kiểm tra giọng của chính mình, trước hết phải hỏi "máy kiểm tra đã từng học loại âm thanh này chưa?".</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Trước hết hãy thử mạng đã học ở bước 6 với nhiễu.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Học sâu thì chắc chắn mạnh hơn luật trước tiếng ồn chứ!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Nhớ lại xem trong mẫu học có một chút tiếng ồn nào không đã.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Cùng 27 bài kiểm tra, số câu đúng theo điều kiện — xám: DTW bài 2, màu: mạng nơ-ron học hôm nay</h4>
+    <canvas id="gapCv" width="900" height="270" aria-label="Biểu đồ cột so sánh số câu đúng theo điều kiện"></canvas>
+    <div class="ctl"><button id="noiseGo">Kiểm tra nhiễu 10dB</button><button id="gapGo">Bỏ nguyên âm→nguyên âm rồi học lại</button></div>
+    <div class="out" id="gapOut">Hãy học trước ở bước 6. Nút này dùng mạng nơ-ron đã học.</div>
+  </div>
+  <div class="ai-judge">
+    <h4>Góc phán đoán AI — khi nghe "bộ nhận dạng học sâu tốt hơn luật"</h4>
+    <p style="margin:0">Với tiếng sạch, mạng hôm nay ngang bằng hoặc hơn DTW lần 2; nhưng nếu lúc học không có nhiễu, nó có thể kém DTW xa ở nhiễu 10dB. Hãy hỏi: "Học bằng dữ liệu gì?", "Tiếng thử có nằm trong phạm vi đó không?", "Bạn đã tự xem các ví dụ sai chưa?". Trong thí nghiệm bỏ nguyên âm→nguyên âm, điểm tổng có thể trông tương đương, nhưng xuất hiện lỗi mới như viết "시아" thành "si". Mạng bỏ hẳn âm "아" cuối mà vẫn cho đầu ra rất tự tin. Tự tin không có nghĩa là đúng.</p>
+  </div>
+  <p><b>Giải thích.</b> Trong bài thử nhiễu, mạng sai phần lớn vì chưa từng thấy mảnh nhiễu. DTW lần 2 thắng không phải vì nó thông minh hơn, mà vì cách so với mẫu ít bị nhiễu làm lệch hơn. Thí nghiệm bỏ nguyên âm→nguyên âm cho thấy một <b>lỗ hổng nhỏ</b> trong dữ liệu không hiện ra qua một con số, mà thành lỗi cụ thể ở những từ cụ thể. Đó là lý do phải xem từng câu sai. Whisper ở vòng 4 giải bài toán này bằng "680 nghìn giờ âm thanh đa dạng".</p>
+  <p class="limit">Giới hạn của bước này: học lại với mẫu có nhiễu sẽ cải thiện, nhưng mạng nhỏ này (4.521 tham số) khó đạt được mức như với âm thanh sạch. Phải tăng cả kích thước mô hình lẫn lượng dữ liệu.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>noisy = y + rng.normal(0, np.sqrt(power(y) / 10**(10/10)), len(y))   # 10dB
+pred = greedy_decode(net(stack(mfcc(noisy), 3)))</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Câu hỏi kiểm tra. Để nâng hiệu năng mạng trong điều kiện không có trong mẫu học, cách trực tiếp nhất là gì?</div>
+    <div class="opts"><button>Học lâu hơn</button><button>Giảm số ô ẩn</button><button>Đưa mẫu của điều kiện đó vào dữ liệu học</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Dù học lâu đến đâu cũng không thể học điều kiện chưa từng thấy. Phải đưa mẫu của điều kiện đó (kể cả tăng cường) vào.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">Bước 8</span><span class="badge">Phương pháp: nhãn yếu · nhiều nhãn</span><span class="badge">Kong và cộng sự (2020) PANNs</span>
+  <h2>Học bằng nhãn yếu là thế nào</h2>
+  <p>Tiến sĩ hỏi: "Còn một clip có nhiều âm trộn như 'tiếng vỗ tay trong tiếng mưa' thì sao? Mỗi clip chỉ có tên 'vỗ tay, mưa', không có thời điểm." PANNs là mạng nơ-ron âm thanh đã học <b>nhãn yếu</b> này từ 2 triệu clip YouTube (AudioSet, 527 tên). Hôm nay ta làm việc tương tự ở quy mô nhỏ với năm âm thanh tổng hợp bằng code (vỗ tay, huýt sáo, mưa, chuông, giọng nói).</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: một clip có thể có nhiều âm trộn (nhiều nhãn), và nhãn không có thời gian (nhãn yếu).</p>
+      <p>Cách giải quyết ①: thay softmax bằng <b>sigmoid</b> riêng cho từng đầu ra để quyết định "có vỗ tay / không", "có chuông / không" riêng biệt. ② Chấm điểm từng khung, rồi <b>gộp</b> lại thành điểm cho cả clip (pooling). Gộp bằng trung bình hay bằng giá trị lớn nhất sẽ quyết định việc âm thanh ngắn có bị bỏ sót hay không.</p>
+      <p><b>Nói dễ hiểu:</b> chỉ cần bảo "video này có mèo", xem đủ nhiều thì cũng sẽ xác định được mèo xuất hiện vào giây nào.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Gộp bằng trung bình hay bằng max khác nhau thế nào?</p></div>
+      <p class="note" style="margin:0">Theo toán học trường học: trung bình, giá trị lớn nhất, hàm logarit</p>
+      <div class="eq">Điểm clip = trung bình<sub>t</sub> p<sub>t</sub> hoặc max<sub>t</sub> p<sub>t</sub>, &nbsp; mất mát = −[y ln q + (1 − y) ln(1 − q)]</div>
+      <table>
+        <tr><td>p<sub>t</sub></td><td>xác suất có âm đó ở khung t. q là điểm clip. y là nhãn (có thì 1, không thì 0).</td></tr>
+        <tr><td>q</td><td>Điểm clip. y là nhãn (có thì 1, không thì 0).</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> Tiếng vỗ tay chỉ có ở một trong bốn khung nên p = (0.1, 0.9, 0.1, 0.1).</p>
+        <p>Trung bình = 1.2 / 4 = <b>0.3</b> → mất mát −ln 0.3 ≈ 1.20. Max = <b>0.9</b> → mất mát −ln 0.9 ≈ 0.105. Trung bình làm loãng âm ngắn.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Tiếng vỗ tay ngắn thì phải gộp bằng max mới sống sót.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> camera an ninh muốn bắt được tiếng kính vỡ thì không được bỏ sót cả âm chỉ dài 1 giây.</div>
+    <div><b>Trong công việc âm thanh</b> ở bài thứ 8, khi kiểm tra xem giọng nói tổng hợp có lẫn tiếng ồn hoặc âm lạ không, ta dùng bộ phân loại âm thanh kiểu này.</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep03/clap.wav" data-label="박수"></div>
+    <div class="clip" data-src="../../audio/ep03/whistle.wav" data-label="휘파람"></div>
+    <div class="clip" data-src="../../audio/ep03/rain.wav" data-label="빗소리"></div>
+    <div class="clip" data-src="../../audio/ep03/bell.wav" data-label="종"></div>
+    <div class="clip" data-src="../../audio/ep03/mix_rain_clap_speech.wav" data-label="섞인 소리: 빗소리 + 박수 + 말소리"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Hãy học riêng gộp bằng trung bình và gộp bằng max. Bên nào khớp clip tốt hơn, và bên nào xác định thời điểm âm vang lên tốt hơn?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Trung bình công bằng hơn, nên chắc chắn trung bình thắng!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Sau khi học, xem dải vân phía dưới: vạch vỗ tay có sáng đúng lúc vỗ tay thật không.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Bộ phân loại sự kiện âm thanh — trên: dạng sóng clip kiểm tra và đoạn âm thanh thực; dưới: xác suất âm theo khung (càng sáng càng cao)</h4>
+    <canvas id="sedCv" width="900" height="380" aria-label="Clip kiểm tra và xác suất âm theo khung"></canvas>
+    <div class="ctl"><span>Gộp</span><button data-pool="mean">Trung bình</button><button data-pool="max" class="on">Giá trị lớn nhất</button><button id="sedTrain">Học (200 clip · 30 vòng)</button></div>
+    <div class="ctl"><span>Clip kiểm tra</span><button data-mix="clap,bell" class="on">Vỗ tay + chuông</button><button data-mix="rain,speech">Mưa + giọng nói</button><button data-mix="whistle,clap">Huýt sáo + vỗ tay</button><button data-mix="speech">Chỉ giọng nói</button><button id="sedPlay">Nghe</button></div>
+    <div class="out" id="sedOut">Chưa học đến phần này.</div>
+  </div>
+  <p><b>Giải thích.</b> Gộp bằng trung bình làm điểm của tiếng vỗ tay và chuông ngắn bị loãng, không vượt được 0.5, và tỉ lệ đúng cả clip thấp. Gộp bằng max thì tỉ lệ đúng cả clip tăng mạnh, và vân theo khung cũng sáng gần đoạn âm thanh thực. Dù không được cho thông tin thời gian mà nó vẫn xác định được vị trí, đó chính là sức mạnh của học nhãn yếu. CNN14 của PANNs dùng cả trung bình lẫn max để giữ cân bằng này.</p>
+  <p class="limit">이 단계의 한계: 다섯 소리는 코드로 만든 단순한 소리이고 클립도 200개뿐입니다. 실제 PANNs는 2백만 개 클립과 8천만 개 숫자를 씁니다. 대신 그렇게 배운 모델을 가져와 우리 일에 맞춰 조금만 더 가르치는 <b>전이 학습</b>이 다음 회차들의 기본 방법이 됩니다.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>frame_p = torch.sigmoid(net(logmel))      # (khung, 5)
+clip_p = frame_p.max(dim=0).values         # hoặc .mean(dim=0)
+loss = F.binary_cross_entropy(clip_p, labels)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Câu hỏi kiểm tra. Để đoán đúng clip "có cả vỗ tay và mưa", đầu ra phải áp dụng hàm nào?</div>
+    <div class="opts"><button>Một softmax</button><button>Sigmoid cho từng âm</button><button>Không áp dụng gì</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Softmax có tổng bằng 1 nên chỉ chọn một. Khi nhiều âm có thể xuất hiện cùng lúc, ta áp dụng sigmoid riêng cho từng âm.</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>Giọng nói hôm nay — căn chỉnh "하루" bằng CTC</h2>
+  <p>Ở bước 6, mạng vừa học sẽ được dùng để <b>căn chỉnh cưỡng bức</b> các câu "하루", "시아", "모아" của ba nhân vật. Cho nó biết chuỗi chữ đúng, rồi chọn đường có khả năng nhất trong bảng bước 5 (Viterbi của vòng 2), ta sẽ biết mỗi âm vị chiếm bao nhiêu khung. Đường này là điểm xuất phát để bộ tổng hợp vòng 6 quyết định mỗi âm vị kéo dài bao lâu.</p>
+  <div class="panel">
+    <h4>Căn chỉnh cưỡng bức — dải màu trên sóng: đoạn âm vị (khung trống gắn vào âm vị trước)</h4>
+    <div class="ctl"><span>Người nói</span><button data-aw="haru" class="on">Haru</button><button data-aw="sia">Sia</button><button data-aw="moa">Moa</button><button id="alignGo">Căn chỉnh ba cái tên</button></div>
+    <canvas id="alignCv" width="900" height="330" aria-label="Kết quả căn chỉnh cưỡng bức ba cái tên"></canvas>
+    <div class="out" id="alignOut">Hãy học trước ở bước 6.</div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Hạ</b>"ㄹ" trong tên tôi rất ngắn. Vì đó là âm bật lưỡi một lần.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>"ㅅ" thì dài. Vì tiếng gió kéo dài một lúc.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b>Nếu dùng độ dài này ngược lại, ở bài 6 có thể định nhịp giọng của tôi.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Đúng vậy. Nhưng hiện tại độ dài đúng là giá trị chúng ta đưa vào bộ tổng hợp, nên đây cũng là bài kiểm tra xem căn chỉnh tái tạo được bao nhiêu giá trị đó. Hãy so với "độ dài đã đưa vào" trong bảng.</p></div>
+  </div>
+  <p class="note">Căn chỉnh CTC không được học để khớp ranh giới chính xác mà chỉ để khớp thứ tự chữ, nên ranh giới có thể lệch hàng chục ms (đặc biệt ở "이→아" khi các nguyên âm liền nhau). Vì vậy khi chuẩn bị dữ liệu tổng hợp thực tế, người ta thường kết hợp căn chỉnh CTC và HMM, hoặc dùng mô hình học riêng việc căn chỉnh.</p>
+</section>
+
+<section id="links">
+  <h2>Đọc thêm trên ahnboat.xyz</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Bước hôm nay</th><th>Bài giải thích để đọc tiếp</th><th>Có thể xem thêm gì</th></tr>
+    <tr><td>Bước 1·2</td><td><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/">Mạng nơ-ron học bằng cách sai</a></td><td>Quá trình học bằng mất mát và gradient descent</td></tr>
+    <tr><td>Bước 2</td><td><a href="https://adminmrobo.github.io/neural_net_from_scratch_lab/">Mạng nơ-ron từ đầu, phần 1 (XOR)</a></td><td>Vì sao lớp ẩn làm uốn đường thẳng</td></tr>
+    <tr><td>Bước 6</td><td><a href="https://adminmrobo.github.io/backprop_lab/">Phòng thí nghiệm lan truyền ngược</a></td><td>Cách sửa hàng nghìn con số cùng lúc</td></tr>
+    <tr><td>Bước 7</td><td><a href="https://adminmrobo.github.io/Over_fitting_lab/">Phòng thí nghiệm quá khớp</a></td><td>Khi điểm học và điểm kiểm tra tách ra</td></tr>
+    <tr><td>Bước 8</td><td><a href="https://adminmrobo.github.io/CNN-neural-network-tutorial/">Mạng trượt bộ lọc (CNN)</a></td><td>Cách PANNs đọc phổ</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Tổng kết — cầu nối sang hồi tiếp theo</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Câu hỏi hôm nay là <b>"học bằng ví dụ thay vì luật thì khác gì?"</b>.</p>
+    <ol>
+      <li>Học ranh giới bằng ví dụ và mất mát (bước 1·2)</li>
+      <li>Học chỉ bằng dãy chữ, không có vị trí đúng: CTC (bước 3~6)</li>
+      <li>Yếu ngoài phạm vi đã học (bước 7)</li>
+      <li>Học cả loại và vị trí âm bằng nhãn yếu: cách PANNs (bước 8)</li>
+    </ol>
+    <p style="margin-bottom:0">Trong bài 4 "Máy nghe được mọi âm thanh", ta xem Whisper, cách giải quyết điểm yếu của bước 7 bằng "dữ liệu rất lớn và đa dạng". Thay vì xuất chữ theo từng khung như CTC, nó đọc toàn bộ âm thanh rồi viết từng chữ ra.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Hạ</b>Tôi chưa từng được dạy tên mình mà nó vẫn ghi được!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b>Trước tiếng ồn tôi thua DTW bài 2 rồi….</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Vậy là "học bằng gì" quan trọng hơn "thông minh đến đâu".</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nếu thấy mất mát CTC khó thì chỉ cần nhớ ý tưởng cộng xác suất các đường ở bước 4. Phần còn lại chỉ là mẹo cộng nhanh các xác suất đó trong bảng.</p></div>
+  </div>
+  <p><a href="../../index.html">← Mục lục loạt bài</a> · <a href="../02_rule_based_listening/index.html">← Bài 2</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/03_learning_to_listen.ipynb">Sổ tay thực hành bài 3</a> · <a href="../04_whisper/index.html">Bài 4 →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__03_learning_to_listen__index", "nodes": [{"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "loss"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#logOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "vi": "Tiếng ồn"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "vi": "Trung bình"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/classification", "type": "Concept", "label": {"ko": "분류", "en": "Classification"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "biz", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범주를 맞히는 문제."}}, {"id": "lab:term/hidden-layer", "type": "Term", "label": {"ko": "은닉층", "en": "hidden layer"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "입력과 출력 사이의 층. 입력을 새 좌표(특성)로 바꾼다."}}, {"id": "lab:concept/softmax", "type": "Concept", "label": {"ko": "소프트맥스", "en": "Softmax", "vi": "softmax"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "점수 여러 개를 합이 1인 확률로"}}, {"id": "lab:term/baseline", "type": "Term", "label": {"ko": "기준선", "en": "Baseline"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "biz", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "실험 결과가 나아졌는지 판단할 때 비교하는 기준 점수이다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#gapOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:method/gradient-descent", "type": "Method", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "fin", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "예측 → 오차 → 책임 나누기 → 반대 방향으로 조금 옮기기를 반복한다."}}, {"id": "lab:concept/sigmoid", "type": "Concept", "label": {"ko": "시그모이드", "en": "Sigmoid"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "점수를 0~1 사이 확률로 바꾸는 함수."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/mlp", "type": "Topic", "label": {"ko": "다층 퍼셉트론", "en": "Multilayer perceptron"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/activation-function", "type": "Topic", "label": {"ko": "활성화 함수", "en": "Activation function"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/gradient-descent", "type": "Topic", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#logOut", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/classification", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:term/hidden-layer", "p": "lab:broader", "o": "lab:topic/mlp", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/softmax", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:term/baseline", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#gapOut", "confidence": "medium"}, {"s": "lab:method/gradient-descent", "p": "lab:broader", "o": "lab:topic/gradient-descent", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/sigmoid", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:prerequisiteOf", "o": "lab:concept/gradient", "anchor": "#logOut", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/gradient", "p": "lab:partOf", "o": "lab:method/gradient-descent", "anchor": "#s1", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/gradient-descent", "p": "lab:relatedTo", "o": "lab:concept/gradient", "anchor": "#map", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/classification", "p": "lab:measuredBy", "o": "lab:term/baseline", "anchor": "#s8", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"3회차 · 데이터로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/token"},{"@id":"lab:concept/loss"},{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/classification"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"loss","@language":"en"}],"skos:definition":[{"@value":"그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#logOut","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}],"lab:prerequisiteOf":[{"@id":"lab:concept/gradient"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/classification","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분류","@language":"ko"},{"@value":"Classification","@language":"en"}],"skos:definition":[{"@value":"범주를 맞히는 문제.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}],"lab:measuredBy":[{"@id":"lab:term/baseline"}]},{"@id":"lab:term/hidden-layer","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"은닉층","@language":"ko"},{"@value":"hidden layer","@language":"en"}],"skos:definition":[{"@value":"입력과 출력 사이의 층. 입력을 새 좌표(특성)로 바꾼다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/mlp"}],"skos:broader":[{"@id":"lab:topic/mlp"}]},{"@id":"lab:concept/softmax","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"소프트맥스","@language":"ko"},{"@value":"Softmax","@language":"en"}],"skos:definition":[{"@value":"점수 여러 개를 합이 1인 확률로","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}]},{"@id":"lab:term/baseline","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"기준선","@language":"ko"},{"@value":"Baseline","@language":"en"}],"skos:definition":[{"@value":"실험 결과가 나아졌는지 판단할 때 비교하는 기준 점수이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#gapOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:method/gradient-descent","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"skos:definition":[{"@value":"예측 → 오차 → 책임 나누기 → 반대 방향으로 조금 옮기기를 반복한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/gradient-descent"}],"skos:broader":[{"@id":"lab:topic/gradient-descent"}],"lab:relatedTo":[{"@id":"lab:concept/gradient"}],"skos:related":[{"@id":"lab:concept/gradient"}]},{"@id":"lab:concept/sigmoid","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"시그모이드","@language":"ko"},{"@value":"Sigmoid","@language":"en"}],"skos:definition":[{"@value":"점수를 0~1 사이 확률로 바꾸는 함수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"lab:partOf":[{"@id":"lab:method/gradient-descent"}]},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/mlp","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"다층 퍼셉트론","@language":"ko"},{"@value":"Multilayer perceptron","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/activation-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"활성화 함수","@language":"ko"},{"@value":"Activation function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/gradient-descent","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Bài 3 · Nghe bằng dữ liệu — Cỗ máy nghe âm thanh, cỗ máy tạo âm thanh", "number": "04", "series": "Máy nghe âm thanh, máy tạo âm thanh — Giọng nói × Trí tuệ nhân tạo", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/token", "lab:concept/loss", "lab:concept/mc-noise", "lab:concept/mean", "lab:concept/classification"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/03_learning_to_listen/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 3회차 · 데이터로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "3회차 · 데이터로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 3회차 · 데이터로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["vi"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu tác giả</a>) · Giám đốc điều hành M-Robo</p>
+  <p>Mọi âm thanh và dữ liệu học trên trang này đều được tạo bằng code (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep03.py">tools/make_audio_ep03.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/sfx.py">tools/sfx.py</a>, CC0). Mạng nơ-ron được học từ đầu ngay trong trình duyệt của bạn, không dùng mô hình bên ngoài hay bản ghi giọng người.</p>
+  <p>Tham khảo: Graves, A., Fernández, S., Gomez, F. &amp; Schmidhuber, J. (2006). Connectionist Temporal Classification. <i>ICML</i>. · Kong, Q. và cộng sự (2020). PANNs: Large-Scale Pretrained Audio Neural Networks for Audio Pattern Recognition. <i>IEEE/ACM TASLP</i>, 28, 2880–2894.</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="../../assets/js/voice-ml.js"></script>
+<script src="../../assets/js/voice-sounds.js"></script>
+<script src="ep03.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第3回 · 用数据来听——会听声音的机器，会发出声音的机器</title>
+<meta name="description" content="不靠人写规则，而是给例子让它学。逻辑回归、小型神经网络、无需对齐位置也能学习的CTC音素识别器，以及像PANNs那样用弱标签学习的声音事件分类器，都可以在本页直接训练。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第3回 · 用数据来听">
+<meta property="og:description" content="在浏览器里几秒钟训练CTC音素识别器和声音事件分类器。">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep03.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.paths{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.paths span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;padding:2px 8px;border-radius:6px;background:var(--soft)}
+.paths span.ok{background:#e6f4ea;color:#1e7b34}
+.paths span.no{color:#adb5bd;text-decoration:line-through}
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:520px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+input.mono{font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:220px}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第3回 · 用数据来听——会听声音的机器，会发出声音的机器">
+<meta name="dc.title" content="第3回 · 用数据来听——会听声音的机器，会发出声音的机器">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="听声音的机器，做声音的机器 —— 语音 × 人工智能">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">会听声音的机器，会发出声音的机器</a> · 第3回 · <a href="../02_rule_based_listening/index.html">← 第2回</a></div>
+  <h1>用数据来听</h1>
+  <p class="sub">不用人写规则，而是给出例子让它学习。即使不知道正确位置也能学的CTC，以及标签宽松也能学的声音事件分类器，都可以在本页直接训练。</p>
+  <p class="by">撰文 · 安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a>） · M-Robo 公司 CEO · v0.1（2026-12-19） · 参考论文：Graves 等 (2006) CTC，Kong 等 (2020) PANNs</p>
+  <img class="hero-img" src="../../assets/img/cover_ep03.webp" width="1600" height="900" alt="由灯泡组成的小型神经网络学习听声音的场景，西娅、茉雅、Haru 与 X1、X2、X3 一同出现">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>写给初次来访的你——三行看懂本页</h3>
+    <ol class="three">
+      <li><b>做什么：</b>不用第2回的规则（范例比对、人定的概率表），而是用几百个例子让小型神经网络自己学会识别。</li>
+      <li><b>为什么重要：</b>现在的语音识别、声音分类都采用这种方式。尤其CTC让模型无需标注“哪个片段对应哪个字”也能学习，大大降低了收集数据的成本。</li>
+      <li><b>实际上：</b>模型只擅长学过的内容。遇到训练中没有的连音或噪声时，有时还不如规则。这一点也要亲自确认。</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">不需要懂代码和公式。点击训练按钮后，本页会用代码合成语音，并用这些声音训练神经网络几秒钟。根据电脑不同需要5~15秒。</p>
+    <details><summary>本页出现的英文缩写注释</summary>
+      <p style="margin:0">CTC（连接主义时序分类，不标位置地学习字符序列）· PANNs（预训练声音神经网络）· MLP（多层基础神经网络）· SED（声音事件检测）· BCE（二元交叉熵，是/否损失）· MFCC（梅尔频率倒谱系数）· SNR（信噪比）</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>按听辨与发声分开看 <span class="badge">听辨相关的回</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>听懂——听声音并理解</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> 神经网络与CTC从数据中学习如何识别音素。</p></div></div>
+    <div class="side speak"><h4>发声——制作声音并说出来</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> 用CTC对齐测量“Haru”每个声音的长度，作为发音时长表的依据。</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> 识别模型还会告诉你说话时每个音要拖几秒。</p></div>
+</section>
+
+<section id="why">
+  <h2>为什么要用数据来学习</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>第2回的名字识别器只认识三个范例。要识别新的词，就得再录一遍样本。</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="莉亚"><p><b>西娅</b>如果听懂了“Haru”，难道不是已经分别认识“Ha”和“ru”了吗？那“ruHa”也应该能听懂吧。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>没错！不是整个词，而是学习<b>声音单位（音素）</b>，就能把没听过的词转写出来。不过需要很多例子，如何教这些例子，就是今天的主题。</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>大图 — 今天要搭建的顺序</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① 用例子画线（逻辑回归）→ ② 叠加多层使边界弯曲（神经网络）→ ③ 每个片段输出音素概率，但没有正确位置 → ④ CTC的空白规则 → ⑤ 把所有可能路径的概率相加得到损失 → ⑥ 直接学习 → ⑦ 面对训练数据之外的情况 → ⑧ 猜声音的名字（PANNs方式）</p>
+    <p style="margin-bottom:0">第0回的<b>梯度下降</b>（第10步）支撑①②⑥的学习，第2回的<b>前向表</b>（第6步）支撑⑤的计算。如果想从头了解神经网络的原理，也可以先看下方“延伸阅读”中的 ahnboat.xyz 解说。</p>
+  </div>
+  <nav class="toc box soft" aria-label="步骤目录">
+    <b>今天的步骤</b>
+    <ol>
+      <li><a href="#s1">用例子画线</a></li>
+      <li><a href="#s2">叠加多层，边界弯曲</a></li>
+      <li><a href="#s3">每个片段有概率，但没有正确位置</a></li>
+      <li><a href="#s4">CTC的空白规则</a></li>
+      <li><a href="#s5">把所有路径的概率相加得到损失</a></li>
+      <li><a href="#s6">直接学习的音素识别器</a></li>
+      <li><a href="#s7">面对训练数据之外的情况</a></li>
+      <li><a href="#s8">猜声音是什么——用弱标签学习</a></li>
+    </ol>
+    <a href="#voice">→ 今天的声音</a> · <a href="#links">→ 在 ahnboat.xyz 继续阅读</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">第1步</span><span class="badge">方法：逻辑回归</span><span class="badge">与第0回第10步相连</span>
+  <h2>用例子画线——划分“啊”和“咿”的边界</h2>
+  <p>博士问：“第2回里，人定了228Hz、262Hz这样的基准线。要让机器<b>通过例子自己决定</b>基准线，该怎么办？”把元音“啊”和“咿”的片段用两个数字（第一、第二共振峰）标在图上，然后用梯度下降找出分开二者的直线。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个模型</h4>
+      <p>问题：如果基准线由人来定，即使只有两三个特征，也很难凭感觉决定该画在哪里。</p>
+      <p>前一种方法的局限：第2回的规则只有一个特征（F0）和一个基准值。</p>
+      <p>解决办法：为每个点设一个计算“是啊音的概率”的公式，每次错了就微调公式中的数字（权重）。</p>
+      <p><b>简单来说：</b>根据试卷的批改结果，机器反复数百次地稍微调整及格线。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">画的是线，为什么会得到概率？</p></div>
+      <p class="note" style="margin:0">学校数学的角度看：一次函数 y = ax + b，指数函数</p>
+      <div class="eq">z = w₁x₁ + w₂x₂ + b, &nbsp; p = σ(z) = 1 / (1 + e<sup>−z</sup>)</div>
+      <table>
+        <tr><td>x₁, x₂</td><td>一个片段的两个特征（第一、第二共振峰，已调整为平均为0）。</td></tr>
+        <tr><td>w₁, w₂, b</td><td>要学习的数字。决定直线的斜率和位置。</td></tr>
+        <tr><td>z = 0</td><td>边界线。z大则偏向“啊”，z小则偏向“咿”。</td></tr>
+        <tr><td>σ（西格玛）</td><td>把z变成0到1之间概率的S形曲线。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试算一次：</b>x = (1.0, −0.5)，w = (2, −1)，b = −1，则 z = 2 × 1.0 + (−1) × (−0.5) − 1 = <b>1.5</b>。</p>
+        <p>σ(1.5) = 1 / (1 + e<sup>−1.5</sup>) = 1 / (1 + 0.223) ≈ <b>0.818</b>。是“啊”的概率为82%。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">原来离线越远，确信度就越大！线上正好是50%！</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻：</b>就像根据身高和体重两个数字，参考过去的销售记录来决定衣服该是M码还是L码的分界线。</div>
+    <div><b>在声音工作中：</b>有时也用这样的小型分类器判断录音片段是否为人声（第1回的VAD）。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>一开始的线是随便放的。一步步修改的话，会走向哪里？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>一步就够了！知道斜率就直接是正确答案了！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇</b>请数一数要按几下“一步”按钮，错误的点才会变成0。</p></div>
+  </div>
+  <div class="panel">
+    <h4>元音地图——横轴：第一共振峰（张口程度），纵轴：第二共振峰（舌的前后）。背景颜色：是“啊”的概率</h4>
+    <canvas id="logCv" width="900" height="380" aria-label="啊和咿的片段点与逻辑回归的边界线"></canvas>
+    <div class="ctl"><button id="logStep">走一步</button><button id="logAuto">学到最后</button><button id="logReset">回到初始线</button></div>
+    <div class="out" id="logOut"></div>
+  </div>
+  <p><b>解说。</b>步数累积后，线会移到两群之间，错误的点变为0。继续学习时，线几乎不动，但背景颜色的变化会越来越锐利，因为即使是答对的点，模型也会被要求“更加确信”。与第2回不同，划分基准线的不是人，而是<b>例子和损失</b>。</p>
+  <p class="limit">这一步的局限：线只能是一条直线。像四个元音那样有多个群、彼此纠缠的时候，直线就不够用了。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>p = 1 / (1 + np.exp(-(X @ w + b)))   # 每个点是“啊”的概率
+w -= lr * X.T @ (p - y) / len(y)      # 错多少就改多少
+b -= lr * np.mean(p - y)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">确认问题。z = 0的点是“啊”的概率是多少？</div>
+    <div class="opts"><button>0</button><button>1</button><button>0.5</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>σ(0) = 1 / (1 + 1) = 0.5。位于边界线上的点各占一半。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">第2步</span><span class="badge">方法：隐藏层神经网络 + softmax</span>
+  <h2>叠加多层，边界就会弯曲——但总是好的吗？</h2>
+  <p>博士问：“如果元音有四个（啊、咿、乌、哦），需要几条线？还有‘乌’和‘哦’这种紧挨着的群呢？”把输出格子增加到四个（softmax），并在输入与输出之间加入<b>隐藏层</b>使边界弯曲。这次的点分布得更宽，“乌”和“哦”会相互重叠，每个元音只有12个点用于学习。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个模型</h4>
+      <p>问题：群有很多，边界常常是曲线。说话人不同，共振峰也会略有偏移，导致群变得细长。</p>
+      <p>前一种方法的局限：逻辑回归只能画直线。</p>
+      <p>解决办法：先画多条直线（隐藏层的格子），再把结果混合起来。格子越多，边界就能越自由地弯曲。</p>
+      <p><b>简单来说：</b>就像用多根短尺连接起来画出一根画不出的曲线。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">怎样把四个分数变成四个概率？</p></div>
+      <p class="note" style="margin:0">学校数学的角度看：指数函数，复合函数</p>
+      <div class="eq">h = tanh(W₁x + b₁), &nbsp; z = W₂h + b₂, &nbsp; p<sub>k</sub> = e<sup>z<sub>k</sub></sup> / Σ<sub>j</sub> e<sup>z<sub>j</sub></sup></div>
+      <table>
+        <tr><td>h</td><td>隐藏层。多条直线的结果，压缩到 −1 到 1。</td></tr>
+        <tr><td>z<sub>k</sub></td><td>元音k的分数。</td></tr>
+        <tr><td>p<sub>k</sub></td><td>softmax。先用指数放大分数，然后除以总和使其合为1。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试算一次：</b>分数 z = (2, 1, 0)，则 e² = 7.389，e¹ = 2.718，e⁰ = 1，总和 11.107。</p>
+        <p>概率为 7.389 / 11.107 = <b>0.665</b>，2.718 / 11.107 = <b>0.245</b>，1 / 11.107 = <b>0.090</b>。相加等于1。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">分数差1，换成概率几乎就是三倍的差距。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻：</b>就像求职申请分别按“笔试·面试·实操”打分（隐藏层），再综合这些结果决定分到哪个部门（输出层）——两阶段的审核。</div>
+    <div><b>在声音工作中：</b>实际的语音识别器也把这种结构叠加几十层。今天只用一层隐藏层来理解原理。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>把隐藏格子数改成0、8、64试试。边界形状和两个正确率各有什么变化？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>格子越多越好！100 个格子就是 100 分！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇</b>别只看学过的点，也看看<b>新的点</b>的正确率。</p></div>
+  </div>
+  <div class="panel">
+    <h4>四个元音地图与神经网络画出的边界（背景颜色 = 概率最高的元音）</h4>
+    <canvas id="mlpCv" width="900" height="380" aria-label="四个元音的片段点与神经网络的边界"></canvas>
+    <div class="ctl"><span>隐藏格子数</span><button data-hid="0">0（只有直线）</button><button data-hid="8" class="on">8</button><button data-hid="64">64</button><button id="mlpTrain">学习</button></div>
+    <div class="out" id="mlpOut"></div>
+  </div>
+  <p><b>解说。</b>隐藏格子为0时只有直线形边界，格子增多，边界就会弯曲，挤进“乌”和“哦”之间。已学点（●）的正确率从88%→94%→98%上升。但新点（○）的正确率一直停留在86~89%左右。增加的格子大多用于<b>记住</b>重叠的点。新点的正确率接近已学点的正确率，才说明学会了规律；如果拉开差距，就是死记硬背（过拟合）。此数值是写这篇文章时测得的，每次按下按钮都用相同的点学习，所以会得到相同的结果。</p>
+  <p class="limit">这一步的局限：让边界弯曲的力量只有在数据充足时才有帮助。而且这里每个片段都附有“这是‘啊’”的正确答案。真实录音中并没有这样的标注。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>h = np.tanh(X @ W1 + b1)
+z = h @ W2 + b2
+p = np.exp(z) / np.exp(z).sum(1, keepdims=True)   # softmax</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">确认问题。把softmax的四个概率全部加起来是多少？</div>
+    <div class="opts"><button>总是1</button><button>分数之和</button><button>元音数（4）</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>因为每个指数都除以了总和，所以相加等于1。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">第3步</span><span class="badge">问题：没有正确位置</span>
+  <h2>每个片段有概率，但没有正确位置</h2>
+  <p>博士问道："录音文件通常只标注了“哈鲁”这几个字。至于“ㅎ”在哪一帧结束，没有人会标注。那么，该如何为每一帧给出正确答案呢？"第2步的神经网络对第1轮的每个MFCC帧运行后，会得到每帧的音素概率表。问题在于，没有用来评分的<b>逐帧正确答案</b>。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么这是问题</h4>
+      <p>问题：要训练神经网络，每个输出都需要正确答案。但让人每10ms标一次答案成本太高。</p>
+      <p>过去的解决办法：先用第2回的HMM和Viterbi对齐位置（强制对齐），再把这些位置当作正确答案。如果对齐错了，学习也会错。</p>
+      <p><b>简单来说：</b>就像有歌词，却没有标明歌词第几个字在第几秒出现的乐谱。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">如果用手标注，要花多长时间？</p></div>
+      <p class="note" style="margin:0">学校数学的角度看：单位换算</p>
+      <div class="eq">片段数 = 录音长度（秒）/ 0.01秒</div>
+      <table>
+        <tr><td>0.01秒</td><td>片段移动间隔为10ms。</td></tr>
+        <tr><td>音素表</td><td>조각마다 빈칸과 음소 8개(ㅎ·아·ㄹ·우·ㅅ·이·ㅁ·오), 모두 9칸의 확률.</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试算一次</b> 1小时录音 = 3,600秒 → 3,600 / 0.01 = <b>360,000帧</b>。</p>
+        <p>即使每个片段只花1秒标注，也需要100小时。第4回的Whisper学习了68万小时的数据。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">手动是不可能完成的。应该只给出字符序列，让机器自己去对齐。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻：</b>就像有会议记录文字，却没有记录谁在第几分钟说了什么的录音文件。</div>
+    <div><b>在声音工作中：</b>要训练第6回的合成器，需要反过来知道“每个字对应多少声音片段”。今天的结尾会用CTC推算出这个长度。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>还没学习的神经网络听到“Haru”，概率表会是什么样子？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>주판봇</b>신경망이니까 처음부터 "ㅎ아ㄹ우"가 보일 겁니다!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇</b>学习前的表大概只是模糊的条纹。比较一下上下的格子看看。</p></div>
+  </div>
+  <div class="panel">
+    <h4>西娅说的“Haru”的波形（上）与尚未学习的神经网络按片段输出的音素概率表（下，越亮概率越高）</h4>
+    <canvas id="postCv" width="900" height="360" aria-label="波形与学习前的音素概率表"></canvas>
+    <div class="out" id="postOut"></div>
+  </div>
+  <p><b>풀이.</b> 배우기 전 신경망은 거의 모든 조각에서 확률을 고르게 나눠 가집니다. 이 표를 "ㅎ·아·ㄹ·우" 쪽으로 밀어 줄 정답이 필요한데, 우리에게는 <b>글자 순서</b>만 있고 위치는 없습니다. 다음 단계의 빈칸 규칙이 이 틈을 메웁니다.</p>
+  <p class="limit">这一步的局限：只是确认了问题，还没有解决方法。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>X = stack(mfcc(y), 3)      # 前后3帧拼接成的84个数字
+logp = net(X)              # (帧数, 9) 对数概率表</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">确认问题。10分钟的录音有多少个10ms片段？</div>
+    <div class="opts"><button>6,000</button><button>60,000</button><button>600,000</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>600秒 / 0.01秒 = 60,000帧。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">第4步</span><span class="badge">方法：CTC空白与合并重复</span><span class="badge">Graves 等 (2006)</span>
+  <h2>CTC的空白规则——把片段序列折叠成字符序列</h2>
+  <p>博士问：“有50个片段，却只有4个字符。能否定一个规则，把50个片段的答案压缩成4个字符？”CTC增加一个叫<b>空白（_）</b>的假字符，然后只做两件事：① 连续的相同字符合并为一个；② 删除空白。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么要用这个规则</h4>
+      <p>问题：片段序列和字符序列长度不同，也不知道哪里发生了变化。</p>
+      <p>解决办法：每个片段都允许输出任意字符或空白，凡是折叠后能得到正确字符序列的片段序列都视为“正确路径”。不用确定位置，而是<b>承认所有可能的位置</b>。</p>
+      <p>需要空白的原因：像“啊啊”这样相同字符连续出现时，中间若没有空白就无法分开合并。另外，没有声音的片段也需要一个输出答案。</p>
+      <p><b>쉽게 말하면:</b> "ㅎㅎ_아아아_ㄹ우우"를 소리 내어 읽고 늘어진 소리와 쉼표를 걷어 내면 "하루"가 남습니다.</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">有多少条正确的路径？</p></div>
+      <p class="note" style="margin:0">学校数学的角度看：路径数量</p>
+      <div class="eq">B(π) = y &nbsp;（B：合并重复 → 删除空白）</div>
+      <table>
+        <tr><td>π（派）</td><td>每个片段各选一个字符所形成的字符序列（路径）。</td></tr>
+        <tr><td>B</td><td>折叠规则。B("aa_") = "a"。</td></tr>
+        <tr><td>y</td><td>正确字符序列。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试算一次：</b>3个片段，正确答案为“a”。字符为a和_两种，所以路径共 2³ = 8 条。</p>
+        <p>折叠后得到“a”的路径：aaa、aa_、a__、_aa、_a_、__a → <b>6条</b>。“a_a”折叠后为“aa”，“___”折叠后为空，都被排除。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">8条里有6条是正确路径，因为不确定位置，所以正确答案有很多种。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻：</b>说话结巴，说成“哈-哈-露露露”，听的人仍然能听成“Haru”。这就是把拖长的声音折叠起来去听。</div>
+    <div><b>在声音工作中：</b>手机听写、自动字幕生成，大多数都是CTC或结合了CTC的模型。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>请在上方的框中直接写下片段序列。然后在下方按正确答案数一数对应的正确路径。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>“aa”只要让“a”占两个片段就行了！很简单吧！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇</b>选择“aa”这个正确答案，确认正确路径中是否一定夹着空白。</p></div>
+  </div>
+  <div class="panel">
+    <h4>折叠计算器与正确路径计数（下划线 _ = 空白）</h4>
+    <p style="margin:0 0 6px">输入片段序列： <input id="ctcIn" class="mono" value="hh_aaa_ruu" aria-label="输入片段序列"> → 折叠结果：<b id="ctcCol" class="mono"></b></p>
+    <div class="ctl"><span>正确答案 · 片段数</span><button data-lab="a,3" class="on">"a" · 3帧</button><button data-lab="ha,4">"ha" · 4帧</button><button data-lab="aa,4">"aa" · 4帧</button><button data-lab="ha,5">"ha" · 5帧</button></div>
+    <div class="paths" id="ctcPaths"></div>
+    <div class="out" id="ctcOut"></div>
+  </div>
+  <p><b>解答。</b>"aa"只有在中间至少有一个空白时，折叠后才会保留两个a。因此把"aa"放进4帧的路径比"ha"少。每多一帧，可行路径就快速增加，所以不应逐条数路径，而应像第2轮的Forward那样填表计算。</p>
+  <p class="limit">这一步的局限：已经确定了什么是正确路径，但还没有用来衡量“错了多少”的损失，无法训练神经网络。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>import itertools
+def collapse(s):
+    out = [c for i, c in enumerate(s) if i == 0 or c != s[i-1]]
+    return ''.join(c for c in out if c != '_')
+ok = [p for p in itertools.product('_a', repeat=3) if collapse(p) == 'a']   # 6条</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">确认问题。把“a_aa_”折叠后是什么？</div>
+    <div class="opts"><button>a</button><button>aaa</button><button>aa</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>合并相连的aa：a_a_ → 删除空白：aa。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">第5步</span><span class="badge">方法：CTC损失（前向表）</span><span class="badge">与第2回第6步相连</span>
+  <h2>把所有路径的概率相加得到损失</h2>
+  <p>博士问：“如果正确路径有很多条，神经网络输出正确答案的概率是多少？”答案是<b>把每条正确路径的概率全部相加</b>。损失就是对这个总和取负对数，并用第2回的前向表相同的方法快速计算。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：不知道哪条路径才是真的，因此无法只挑一条路径来打分。</p>
+      <p>解决办法：把所有正确路径的概率相加。让这个和变大，神经网络就会自己把字符放到合理的位置。位置是学习的<b>结果</b>。</p>
+      <p><b>简单来说：</b>就像导航应用无论走哪条路线，只要到达就给分。而可能到达的路线越多，分数就越高。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">路径概率怎么计算？为什么要取对数？</p></div>
+      <p class="note" style="margin:0">学校数学的角度看：独立事件的乘积，对数函数</p>
+      <div class="eq">P(y | x) = Σ<sub>B(π)=y</sub> Π<sub>t</sub> p<sub>t</sub>(π<sub>t</sub>)，&nbsp; 损失 = −ln P(y | x)</div>
+      <table>
+        <tr><td>Π<sub>t</sub></td><td>一条路径的概率 = 每个片段上该字符概率的乘积。</td></tr>
+        <tr><td>Σ</td><td>把所有正确路径加起来。</td></tr>
+        <tr><td>−ln</td><td>概率为1时损失为0，概率越小，损失越大。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试算一次：</b>2个片段，正确答案“a”，两个片段都是 p(a) = 0.6，p(_) = 0.4。</p>
+        <p>正确路径：aa = 0.6 × 0.6 = 0.36，a_ = 0.6 × 0.4 = 0.24，_a = 0.4 × 0.6 = 0.24。总和 <b>0.84</b>，损失 = −ln 0.84 ≈ <b>0.174</b>。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">这和第2回把HMM的状态路径全部相加是同样的计算！</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻：</b>无论包裹经过哪个物流中心，送达的概率就是“每条可能路径概率的总和”。</div>
+    <div><b>在声音工作中：</b>这个损失的梯度告诉我们“片段t输出字符k的概率应该改变多少”。它由前向表和后向表相乘求得。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>有2个片段，正确答案是“a”。请逐个片段调整a的概率，让损失尽可能小。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>把所有片段都设成a的概率为100%不就行了！损失为0！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇</b>那也算一个答案。那如果第一个片段a为100%，其余都是空白100%呢？</p></div>
+  </div>
+  <div class="panel">
+    <h4>3个片段的CTC计算器——正确答案“a”</h4>
+    <div class="slid">
+      <span>片段1的p(a)</span><input type="range" id="pA1" min="0" max="1" step="0.05" value="0.6" aria-label="片段1的a概率"><b id="pA1o">0.60</b>
+      <span>帧2的p(a)</span><input type="range" id="pA2" min="0" max="1" step="0.05" value="0.6" aria-label="片段2的a概率"><b id="pA2o">0.60</b>
+      <span>帧3的p(a)</span><input type="range" id="pA3" min="0" max="1" step="0.05" value="0.2" aria-label="片段3的a概率"><b id="pA3o">0.20</b>
+    </div>
+    <canvas id="ctc3Cv" width="900" height="250" aria-label="6条正确路径的概率柱状图与总和"></canvas>
+    <div class="out" id="ctc3Out"></div>
+  </div>
+  <p><b>解说。</b>正确路径六个柱子的总和就是正确答案的概率。让损失变为0的方法不止一种：所有片段都设为a，或只有一个片段为a而其余为空白，总和都会变为1。最终形态由学习决定。在较大的识别器中，常见的情况是某一个片段“尖锐地”输出字符，其余都是空白。下一步我们将直接看到，我们的小型神经网络会选择哪种形态。</p>
+  <p class="limit">这一步的局限：损失已经确定，接下来必须真正训练神经网络。需要数百个例子。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>import torch.nn.functional as F
+loss = F.ctc_loss(log_probs, targets, input_lengths, target_lengths, blank=0)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">确认问题。若正确答案的概率 P = 1，则CTC损失是多少？</div>
+    <div class="opts"><button>1</button><button>0</button><button>无穷大</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>−ln 1 = 0，说明已经没有需要再改进的地方。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">第6步</span><span class="badge">实践：训练CTC音素识别器</span>
+  <h2>直接学习的音素识别器</h2>
+  <p>博士问：“如果不给他看‘Haru’、‘西娅’、‘茉雅’这些名字，只用随便编的声音序列来教，能否把这三个名字转写出来？”本页会用三个角色的声音生成“莫鲁伊”、“萨希奥”等随机声音序列共240条，并用第2步的神经网络（48个隐藏格子）以CTC损失训练。学习结束后，会用27种组合（人物3 × 名字3 × 速度3）进行测试。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么要这样教</h4>
+      <p>问题：第2回的识别器只认识有样本的名字。</p>
+      <p>解决办法：用8个音素以多种顺序混合的例子来教，神经网络学习的是<b>音素及其衔接</b>，而不是单词。因此，即使是训练中没有出现过的单词，也能转写出来。</p>
+      <p><b>简单来说：</b>不背单词卡，而是学习韩文字母，这样就能读出没见过的单词。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">神经网络要修改多少个数字？</p></div>
+      <p class="note" style="margin:0">学校数学的角度看：乘法与加法</p>
+      <div class="eq">输入84 → 隐藏48 → 输出9（空白 + 音素8）</div>
+      <table>
+        <tr><td>84</td><td>MFCC 12个 × 前后最多3帧，共7帧。</td></tr>
+        <tr><td>权重</td><td>84 × 48 + 48（偏置）+ 48 × 9 + 9（偏置）。</td></tr>
+        <tr><td>一轮</td><td>把240个例子全部看一遍。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试算一次：</b>84 × 48 = 4,032，48 × 9 = 432。偏置 48 + 9 = 57。</p>
+        <p>总计 4,032 + 432 + 57 = <b>4,521个</b>。第4回的Whisper（最大的版本）约有15亿个。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">只用四千五百个数字就能转写名字，真是神奇。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻：</b>就像学外语发音时，不背单词本，而是学发音符号。</div>
+    <div><b>在语音工作中</b>，实际上输出格子通常放的是字符或词片。韩语用字母或音节，英语用字母或词片。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>点击学习按钮，观察损失曲线。每一轮结束时都会同时显示测试分数。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>损失接近0的时候，测试肯定也是满分！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇</b>留意损失曲线和测试分数是不是总是同向变化。有时候可能会反着走哦。</p></div>
+  </div>
+  <div class="panel">
+    <h4>学习记录——线：学习损失（左侧刻度），柱：三个名字的测试正确数（共27个）</h4>
+    <canvas id="trainCv" width="900" height="260" aria-label="CTC学习损失曲线和测试正确数"></canvas>
+    <div class="ctl"><button id="trainGo">开始学习（240个 · 25轮）</button><button id="trainPlay">听测试声音</button></div>
+    <div class="out" id="trainOut">还没学过。</div>
+    <h4 style="margin-top:16px">学习后，西娅说的“哈鲁”的音素概率表（与第3步相同的声音）</h4>
+    <canvas id="postAfterCv" width="900" height="300" aria-label="学习后的音素概率表"></canvas>
+  </div>
+  <p><b>풀이.</b> 손실은 처음 몇 바퀴에 크게 줄고, 시험 점수는 그 뒤로 오르내리며 올라갑니다. 손실과 점수가 꼭 함께 움직이지 않는 것은 손실이 <b>학습 예시</b>에서, 점수는 <b>처음 듣는 세 이름</b>에서 재기 때문입니다. 학습 뒤 확률표를 보면 흐릿하던 줄무늬가 ㅎ → 아 → ㄹ → 우 순서의 계단으로 바뀌고, 소리가 끝난 뒤 조각은 빈칸(맨 아래 줄)이 차지합니다. 이 작은 신경망은 단계 5의 "뾰족한" 모양 대신 음소가 자기 구간을 통째로 차지하는 모양을 골랐습니다. 아무도 위치를 알려 주지 않았는데 계단의 위치가 소리와 맞습니다. 무작위로 시작하므로 누를 때마다 점수가 조금씩 다릅니다. 이 글을 쓸 때 시험해 보면 마지막 점수는 대개 20~27개였습니다.</p>
+  <p class="limit">本步骤的局限：测试声音与学习样本使用同样的合成器、同样的三种声音、同样的干净条件。条件一变，会怎样呢？</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>for epoch in range(25):
+    for X, label in train:
+        logp = net(X)                       # (片段数, 9)
+        loss, grad = ctc(logp, label)       # 前向·后向 表
+        net.backward(grad); adam.step()</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">确认问题。这个识别器之所以能把“哈鲁”记下来，是因为什么？</div>
+    <div class="opts"><button>学会了音素和衔接</button><button>死记了“哈鲁”的样本</button><button>使用了F0基准线</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>학습 예시에는 "하루"가 없었습니다. 음소 ㅎ·아·ㄹ·우와 그 이음새를 배워 조합한 것입니다.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">第7步</span><span class="badge">测试：学习中没有出现过的条件</span>
+  <h2>面对数据中没有的情况时</h2>
+  <p>博士问道：“基于规则的 DTW 在 10dB 噪声下 27 个中答对了 18 个。刚学的神经网络能答对几个呢？”还有一个问题：如果训练样本中去掉<b>元音后紧接元音</b>的情况（西娅的“이→아”，茉雅的“오→아”）再重新教学，会怎样？</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么要做这个测试</h4>
+      <p>问题：学习好的神经网络只在学习样本覆盖的范围内才可靠。一旦遇到超出范围的声音（噪声、新的衔接），它会自信地给出错误答案。</p>
+      <p>解决办法：有意改变测试条件，并把缺少的情况加入学习数据（第1回的数据增强）是唯一的途径。</p>
+      <p><b>简单来说：</b>只在晴天道路上练习的司机，在雨天就会手足无措。必须加入雨天的练习。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">怎样数清楚错了多少个音素呢？</p></div>
+      <p class="note" style="margin:0">学校数学的视角：比率</p>
+      <div class="eq">音素错误率 = (替换 + 删除 + 插入) / 正确音素数</div>
+      <table>
+        <tr><td>替换</td><td>把 ㄹ 写成了 ㅁ。</td></tr>
+        <tr><td>删除</td><td>漏掉了应该有的音素。</td></tr>
+        <tr><td>插入</td><td>多写了不该有的音素。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一试</b>正确答案是“sia”（3个），写成“siua”就是插入1次 → 1 / 3 ≈ <b>33%</b>。</p>
+        <p>写成“si”则是删除1次 → 同样是33%。按词看两者都“错了”，但按音素看，3个中对了2个。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">第4回中要学的词错误率（WER）也是同样的算法。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>就像只听过标准语新闻的听写APP，遇到方言时就乱写一通。</div>
+    <div><b>在语音工作中</b>第8回检查自己的声音时，也要先问“检测器学过这种声音吗？”</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>先用第6步学好的神经网络做噪声测试吧。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>都是深度学习了，肯定比基于规则的方法更抗噪声吧！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇</b>先回想一下学习样本里是不是哪怕有一个噪声样本。</p></div>
+  </div>
+  <div class="panel">
+    <h4>同样的27种测试，各条件下的正确数——灰色：第2回DTW，彩色：今天学的神经网络</h4>
+    <canvas id="gapCv" width="900" height="270" aria-label="各条件正确数对比柱状图"></canvas>
+    <div class="ctl"><button id="noiseGo">10dB噪声测试</button><button id="gapGo">去掉元音→元音后重新学习</button></div>
+    <div class="out" id="gapOut">请先在第6步完成学习。本步骤的按钮使用的是学习好的神经网络。</div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI判断角——听到“深度学习识别器比规则强”这种说法时</h4>
+    <p style="margin:0">在干净的声音中，今天学的神经网络与第 2 次的 DTW 相近或更好；但如果训练时没有噪声，在 10dB 噪声下可能远不如 DTW。可以问：“用什么数据学的？”“测试声音在那个范围内吗？”“你亲自找过错误的例子吗？”去掉元音→元音的实验中，总分看起来相近，但会出现把“시아”写成“si”之类的新错误。结尾的“아”整个被漏掉，而神经网络在这种情况下仍会输出自信满满的结果。自信并不等于正确。</p>
+  </div>
+  <p><b>解读。</b>在噪声测试中，神经网络大部分都答错了。因为它是第一次看到噪声片段。第2回的DTW之所以赢，并不是因为它更聪明，而是它与模板比较的方式对噪声不那么敏感。去掉元音→元音的实验表明，数据中缺失的<b>小缝隙</b>不太能靠一个总分体现，而是表现为特定词的特定错误。这就是为什么必须逐个检查错误答案。第4回的Whisper用“68万小时的各种声音”解决了这个问题。</p>
+  <p class="limit">本步骤的局限：加入带噪声的样本重新教学会有改善，但这个小神经网络（4,521个参数）很难恢复到干净声音时的水平。模型规模和数据量需要一起增长。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>noisy = y + rng.normal(0, np.sqrt(power(y) / 10**(10/10)), len(y))   # 10dB
+pred = greedy_decode(net(stack(mfcc(noisy), 3)))</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">确认问题。在学习样本中没有出现的条件下，要提高神经网络性能，最直接的方法是什么？</div>
+    <div class="opts"><button>多学习一会儿</button><button>减少隐藏单元</button><button>把该条件的样本加入学习</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>即使学得再久，没见过的条件也学不会。必须加入该条件的样本（包括数据增强）。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">第8步</span><span class="badge">方法：弱标签 · 多标签</span><span class="badge">Kong 等 (2020) PANNs</span>
+  <h2>什么是声音——用弱标签学习</h2>
+  <p>博士提问：“那像‘雨声中的拍手’这样多种声音混在一起的片段呢？每个片段只有‘拍手、雨声’这样的名字，没有说明何时发出。”PANNs是用200万个YouTube片段（AudioSet，527种标签）学习这种<b>弱标签</b>的声音神经网络。今天我们用代码生成的五种声音（拍手、口哨、雨声、钟声、语音）做一个小型版本。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：一个片段里可能混有多种声音（多标签），而标签中没有时间信息（弱标签）。</p>
+      <p>解决办法①：每个输出不用softmax，而是分别使用<b>sigmoid</b>，单独判断“有没有拍手”“有没有钟声”。②对每个片段打分后，再对整段进行汇总<b>（池化）</b>。汇总方式是取平均还是取最大值，会导致短促的声音被遗漏。</p>
+      <p><b>简单来说：</b>只告诉它“这段视频里有猫”，多看几次之后，它甚至能指出是在第几秒出现的。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">取平均和取最大值汇总有什么区别？</p></div>
+      <p class="note" style="margin:0">学校数学的视角：平均值与最大值，对数函数</p>
+      <div class="eq">片段得分 = 平均<sub>t</sub> p<sub>t</sub> 或 max<sub>t</sub> p<sub>t</sub>，&nbsp; 损失 = −[y ln q + (1 − y) ln(1 − q)]</div>
+      <table>
+        <tr><td>p<sub>t</sub></td><td>片段t中出现该声音的概率。</td></tr>
+        <tr><td>q</td><td>片段得分。y为标签（有则为1，无则为0）。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一试</b>拍手只出现在4个片段中的一个，因此 p = (0.1, 0.9, 0.1, 0.1)。</p>
+        <p>平均 = 1.2 / 4 = <b>0.3</b> → 损失 −ln 0.3 ≈ 1.20。最大值 = <b>0.9</b> → 损失 −ln 0.9 ≈ 0.105。平均会把短促的声音稀释掉。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">看来短促的拍手要用最大值汇总才能保留下来啊。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>安防摄像头要识别“玻璃破碎声”，连1秒的声音都不能漏掉。</div>
+    <div><b>在语音工作中</b>第8回检查生成的声音是否混入了奇怪的声音时，就要用这种声音分类器。</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep03/clap.wav" data-label="박수"></div>
+    <div class="clip" data-src="../../audio/ep03/whistle.wav" data-label="휘파람"></div>
+    <div class="clip" data-src="../../audio/ep03/rain.wav" data-label="빗소리"></div>
+    <div class="clip" data-src="../../audio/ep03/bell.wav" data-label="종"></div>
+    <div class="clip" data-src="../../audio/ep03/mix_rain_clap_speech.wav" data-label="섞인 소리: 빗소리 + 박수 + 말소리"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>请分别用平均汇总和最大值汇总学习一下。哪一种能更好地答对片段，并且更准确地指出声音出现的时刻？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>平均更公平，所以肯定是平均赢！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇</b>学习后看看下面的条纹中，拍手那一行是不是只在真正拍手的时刻亮起来。</p></div>
+  </div>
+  <div class="panel">
+    <h4>声音事件分类器——上：测试片段的波形与实际声音区间，下：各片段的声音概率（越亮概率越高）</h4>
+    <canvas id="sedCv" width="900" height="380" aria-label="测试片段与各片段的声音概率"></canvas>
+    <div class="ctl"><span>汇总方式</span><button data-pool="mean">平均</button><button data-pool="max" class="on">最大值</button><button id="sedTrain">学习（200个片段 · 30轮）</button></div>
+    <div class="ctl"><span>测试片段</span><button data-mix="clap,bell" class="on">拍手 + 钟声</button><button data-mix="rain,speech">雨声 + 语音</button><button data-mix="whistle,clap">口哨 + 拍手</button><button data-mix="speech">仅语音</button><button id="sedPlay">听</button></div>
+    <div class="out" id="sedOut">还没学过。</div>
+  </div>
+  <p><b>解读。</b>用平均汇总时，短促的拍手和钟声得分被稀释，无法超过0.5，片段正确率很低。用最大值汇总时，片段正确率大幅提升，各片段的条纹也在实际声音区间附近亮起。从未给过它时间信息，却能指出位置，这就是弱标签学习的力量。PANNs的CNN14把将频谱图当作图像来读的卷积神经网络与平均、最大值汇总结合在一起，取得了这种平衡。</p>
+  <p class="limit">이 단계의 한계: 다섯 소리는 코드로 만든 단순한 소리이고 클립도 200개뿐입니다. 실제 PANNs는 2백만 개 클립과 8천만 개 숫자를 씁니다. 대신 그렇게 배운 모델을 가져와 우리 일에 맞춰 조금만 더 가르치는 <b>전이 학습</b>이 다음 회차들의 기본 방법이 됩니다.</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>frame_p = torch.sigmoid(net(logmel))      # (片段, 5)
+clip_p = frame_p.max(dim=0).values         # 或 .mean(dim=0)
+loss = F.binary_cross_entropy(clip_p, labels)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">确认问题。要正确判断“拍手和雨声同时存在”的片段，输出应该加什么？</div>
+    <div class="opts"><button>一个softmax</button><button>每个声音单独加sigmoid</button><button>什么都不加</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>softmax的总和为1，会迫使只选一个。当多个声音可以同时存在时，要对每个声音分别加sigmoid。</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>今日的声音——用CTC对齐“哈鲁”</h2>
+  <p>用第 6 步学到的神经网络，对三个角色说的“하루”“시아”“모아”进行<b>强制对齐</b>。告知正确的文字序列，然后从第 5 步的表中选出最可能的一条路径（第 2 次的 Viterbi），就能得到每个音素占据了几帧。这条路径将成为第 6 次合成器决定“每个音素发声多长”时的起点。</p>
+  <div class="panel">
+    <h4>强制对齐——波形上的彩色条：音素区间（空白片段归入前一音素）</h4>
+    <div class="ctl"><span>说话人</span><button data-aw="haru" class="on">小夏</button><button data-aw="sia">莉亚</button><button data-aw="moa">茉雅</button><button id="alignGo">对齐三个名字</button></div>
+    <canvas id="alignCv" width="900" height="330" aria-label="三个名字的强制对齐结果"></canvas>
+    <div class="out" id="alignOut">请先在第6步完成学习。</div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p><b>哈鲁</b>我的名字里的“ㄹ”非常短呢。因为是舌头弹一下的声音。</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="莉亚"><p><b>西娅</b>“ㅅ”很长，因为风声会持续一阵子。</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="茉雅"><p><b>茉雅</b>把这个时长反过来用，第6回我就能确定自己声音的节奏了。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>没错。不过现在正确的时长是我们直接输入给合成器的，所以这也是一个检验：对齐能恢复多少这个时长。可以和表中的“输入时长”比较一下。</p></div>
+  </div>
+  <p class="note">CTC 对齐只学习了保持字符顺序，而不是学习精确的边界，因此边界可能会偏差数十毫秒，甚至提前或延后（在元音连续的“이→아”中尤其明显）。因此，在实际准备合成数据时，会同时使用 CTC 与 HMM 对齐，或者使用专门只学习对齐的模型。</p>
+</section>
+
+<section id="links">
+  <h2>在 ahnboat.xyz 继续阅读</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>今天的步骤</th><th>接着读的解说</th><th>还能看什么</th></tr>
+    <tr><td>第1·2步</td><td><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/">神经网络边犯错边学习</a></td><td>通过损失与梯度下降学习的过程</td></tr>
+    <tr><td>第2步</td><td><a href="https://adminmrobo.github.io/neural_net_from_scratch_lab/">从零开始的神经网络 第1篇（XOR）</a></td><td>隐藏层为何能弯曲直线</td></tr>
+    <tr><td>第6步</td><td><a href="https://adminmrobo.github.io/backprop_lab/">反向传播实验室</a></td><td>一次修正数千个数字的方法</td></tr>
+    <tr><td>第 7 步</td><td><a href="https://adminmrobo.github.io/Over_fitting_lab/">过拟合实验室</a></td><td>学习分数与测试分数分道扬镳时</td></tr>
+    <tr><td>第 8 步</td><td><a href="https://adminmrobo.github.io/CNN-neural-network-tutorial/">滑动滤波器的网络（CNN）</a></td><td>PANNs读取频谱图的方式</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>总结——通往下一回的桥梁</h2>
+  <div class="box soft">
+    <p style="margin-top:0">今天的问题是 <b>“不用规则，而用例子学习会有什么不同？”</b></p>
+    <ol>
+      <li>通过例子和损失学习边界（第1·2步）</li>
+      <li>不给出正确位置，只用字符序列学习：CTC（第3~6步）</li>
+      <li>在学习范围之外会变弱（第7步）</li>
+      <li>用弱标签学习声音种类乃至位置：PANNs 方式（第8步）</li>
+    </ol>
+    <p style="margin-bottom:0">在第4回《能听懂任何声音的机器》中，我们将看到用“海量且多样的数据”解决第7步弱点的Whisper。它不像CTC那样逐个片段输出字符，而是读取整段声音，然后逐字写下来。</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p><b>哈鲁</b>我的名字从来没教过它，它竟然能听写出来！</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="算盘宝"><p><b>算盘宝</b>在噪声面前，输给了第2回的DTW……</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="果蝇"><p><b>果蝇</b>所以“用什么学的”比“有多聪明”更重要。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="博士"><p><b>博士</b>如果觉得CTC损失难懂，只要记住第4步中路径的权重就足够了。其余的只是快速求这些路径概率之和的技巧。</p></div>
+  </div>
+  <p><a href="../../index.html">← 返回系列目录</a> · <a href="../02_rule_based_listening/index.html">← 第2回</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/03_learning_to_listen.ipynb">第3回实习笔记本</a> · <a href="../04_whisper/index.html">第4回 →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__03_learning_to_listen__index", "nodes": [{"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "loss"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#logOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "zh": "噪声"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "zh": "平均"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/classification", "type": "Concept", "label": {"ko": "분류", "en": "Classification"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "biz", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범주를 맞히는 문제."}}, {"id": "lab:term/hidden-layer", "type": "Term", "label": {"ko": "은닉층", "en": "hidden layer"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "입력과 출력 사이의 층. 입력을 새 좌표(특성)로 바꾼다."}}, {"id": "lab:concept/softmax", "type": "Concept", "label": {"ko": "소프트맥스", "en": "Softmax", "zh": "softmax"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "점수 여러 개를 합이 1인 확률로"}}, {"id": "lab:term/baseline", "type": "Term", "label": {"ko": "기준선", "en": "Baseline"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "biz", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "실험 결과가 나아졌는지 판단할 때 비교하는 기준 점수이다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#gapOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:method/gradient-descent", "type": "Method", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "fin", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "예측 → 오차 → 책임 나누기 → 반대 방향으로 조금 옮기기를 반복한다."}}, {"id": "lab:concept/sigmoid", "type": "Concept", "label": {"ko": "시그모이드", "en": "Sigmoid"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "점수를 0~1 사이 확률로 바꾸는 함수."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/mlp", "type": "Topic", "label": {"ko": "다층 퍼셉트론", "en": "Multilayer perceptron"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/activation-function", "type": "Topic", "label": {"ko": "활성화 함수", "en": "Activation function"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/gradient-descent", "type": "Topic", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#logOut", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/classification", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:term/hidden-layer", "p": "lab:broader", "o": "lab:topic/mlp", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/softmax", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:term/baseline", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#gapOut", "confidence": "medium"}, {"s": "lab:method/gradient-descent", "p": "lab:broader", "o": "lab:topic/gradient-descent", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/sigmoid", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:prerequisiteOf", "o": "lab:concept/gradient", "anchor": "#logOut", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/gradient", "p": "lab:partOf", "o": "lab:method/gradient-descent", "anchor": "#s1", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/gradient-descent", "p": "lab:relatedTo", "o": "lab:concept/gradient", "anchor": "#map", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/classification", "p": "lab:measuredBy", "o": "lab:term/baseline", "anchor": "#s8", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"3회차 · 데이터로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/token"},{"@id":"lab:concept/loss"},{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/classification"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"loss","@language":"en"}],"skos:definition":[{"@value":"그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#logOut","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}],"lab:prerequisiteOf":[{"@id":"lab:concept/gradient"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/classification","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분류","@language":"ko"},{"@value":"Classification","@language":"en"}],"skos:definition":[{"@value":"범주를 맞히는 문제.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}],"lab:measuredBy":[{"@id":"lab:term/baseline"}]},{"@id":"lab:term/hidden-layer","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"은닉층","@language":"ko"},{"@value":"hidden layer","@language":"en"}],"skos:definition":[{"@value":"입력과 출력 사이의 층. 입력을 새 좌표(특성)로 바꾼다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/mlp"}],"skos:broader":[{"@id":"lab:topic/mlp"}]},{"@id":"lab:concept/softmax","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"소프트맥스","@language":"ko"},{"@value":"Softmax","@language":"en"}],"skos:definition":[{"@value":"점수 여러 개를 합이 1인 확률로","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}]},{"@id":"lab:term/baseline","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"기준선","@language":"ko"},{"@value":"Baseline","@language":"en"}],"skos:definition":[{"@value":"실험 결과가 나아졌는지 판단할 때 비교하는 기준 점수이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#gapOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:method/gradient-descent","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"skos:definition":[{"@value":"예측 → 오차 → 책임 나누기 → 반대 방향으로 조금 옮기기를 반복한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/gradient-descent"}],"skos:broader":[{"@id":"lab:topic/gradient-descent"}],"lab:relatedTo":[{"@id":"lab:concept/gradient"}],"skos:related":[{"@id":"lab:concept/gradient"}]},{"@id":"lab:concept/sigmoid","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"시그모이드","@language":"ko"},{"@value":"Sigmoid","@language":"en"}],"skos:definition":[{"@value":"점수를 0~1 사이 확률로 바꾸는 함수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"lab:partOf":[{"@id":"lab:method/gradient-descent"}]},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/mlp","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"다층 퍼셉트론","@language":"ko"},{"@value":"Multilayer perceptron","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/activation-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"활성화 함수","@language":"ko"},{"@value":"Activation function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/gradient-descent","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第3回 · 用数据来听——会听声音的机器，会发出声音的机器", "number": "04", "series": "听声音的机器，做声音的机器 —— 语音 × 人工智能", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/token", "lab:concept/loss", "lab:concept/mc-noise", "lab:concept/mean", "lab:concept/classification"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/03_learning_to_listen/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 3회차 · 데이터로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "3회차 · 데이터로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 3회차 · 데이터로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["zh"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>文 · 安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a>） · M-Robo 公司 CEO</p>
+  <p>本页的声音和学习数据全部由代码生成（<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep03.py">tools/make_audio_ep03.py</a>，<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/sfx.py">tools/sfx.py</a>，CC0）。神经网络在您的浏览器中从零开始学习，不使用外部模型或真人录音。</p>
+  <p>参考文献：Graves, A., Fernández, S., Gomez, F. &amp; Schmidhuber, J. (2006). Connectionist Temporal Classification. <i>ICML</i>. · Kong, Q. 等 (2020). PANNs: Large-Scale Pretrained Audio Neural Networks for Audio Pattern Recognition. <i>IEEE/ACM TASLP</i>, 28, 2880–2894.</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="../../assets/js/voice-ml.js"></script>
+<script src="../../assets/js/voice-sounds.js"></script>
+<script src="ep03.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

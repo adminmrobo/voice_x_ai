@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 4 · Máy nghe mọi âm thanh — máy nghe âm thanh, máy tạo âm thanh</title>
+<meta name="description" content="Phương pháp Whisper (2022) học từ 680.000 giờ phụ đề lỏng lẻo: log-mel 30 giây, bộ mã hóa-giải mã và chú ý, token BPE byte, tìm chùm, tỉ lệ lỗi từ và chữ, và các luật lọc ảo giác. Bạn sẽ tự tay vận hành các phần này ngay trên trang.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Bài 4 · Máy nghe mọi âm thanh">
+<meta property="og:description" content="Kiểm tra trực tiếp cấu trúc Whisper và cách chấm điểm bằng các thí nghiệm nhỏ, rồi chuẩn bị bộ chấm để dùng ở bài 8 kiểm tra giọng nói.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep04.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.tok{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.tok span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:3px 8px;border-radius:6px;background:var(--soft);border:1px solid var(--line)}
+.tok span.sp{background:#e7f5ff;border-color:#a5d8ff;color:#1864ab}
+.tok span.ts{background:#fff4e6;border-color:#ffd8a8;color:#d9480f}
+.tok span.tx{background:#e6fcf5;border-color:#96f2d7;color:#087f5b}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+input.txt,textarea.txt{font-size:15px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:100%;max-width:520px;font-family:inherit}
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:560px}
+.ops span{display:inline-block;padding:2px 6px;margin:2px;border-radius:5px;font-size:15px}
+.ops .eq{background:#e6fcf5}.ops .S{background:#fff3bf}.ops .D{background:#ffe3e3;text-decoration:line-through}.ops .I{background:#e7f5ff}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Bài 4 · Máy nghe mọi âm thanh — máy nghe âm thanh, máy tạo âm thanh">
+<meta name="dc.title" content="Bài 4 · Máy nghe mọi âm thanh — máy nghe âm thanh, máy tạo âm thanh">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Máy nghe âm thanh, máy tạo âm thanh — Giọng nói × Trí tuệ nhân tạo">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Máy nghe âm thanh, máy tạo âm thanh</a> · Bài 4 · <a href="../03_learning_to_listen/index.html">← Bài 3</a></div>
+  <h1>Máy nghe mọi âm thanh</h1>
+  <p class="sub">Mạng nơ-ron của bài 3 đã sụp đổ trước tiếng ồn chưa từng học. Whisper giải quyết điểm yếu này bằng "rất nhiều âm thanh đa dạng". Ta sẽ kiểm tra từng phần về cấu trúc và cách chấm điểm qua những thí nghiệm nhỏ.</p>
+  <p class="by">Tác giả: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu tác giả</a>) · Giám đốc điều hành M-Robo · v0.1 (2026-12-19) · Bài báo tham chiếu: Radford và cộng sự (2022) Whisper</p>
+  <img class="hero-img" src="../../assets/img/cover_ep04.webp" width="1600" height="900" alt="Cỗ máy tai to và kệ băng âm thanh, X1·X2·X3 mang băng">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>Gửi người mới đọc — trang này trong 3 dòng</h3>
+    <ol class="three">
+      <li><b>Cái gì:</b> xem Whisper, nhận dạng giọng nói được OpenAI công bố, đã học thế nào (680 nghìn giờ), đọc âm thanh ra sao (log-mel 30 giây, chú ý) và viết chữ ra sao (token, tìm kiếm chùm).</li>
+      <li><b>Vì sao quan trọng:</b> Whisper là mô hình công khai đầu tiên dùng được khá tốt với nhiều ngôn ngữ, tiếng ồn và giọng nói mà không cần tinh chỉnh riêng. Ở bài 8 của loạt này, nó được dùng làm bộ chấm kiểm tra giọng nói của bạn có "đủ dễ nghe" không.</li>
+      <li><b>Thực tế:</b> rất mạnh, nhưng có <b>ảo giác</b>: ở đoạn im lặng hoặc đoạn nhạc, nó có thể viết ra câu không hề có. Ta sẽ học cả luật lọc kết quả.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">Không cần biết code hay công thức. Bản thân Whisper không chạy trên trang này (mô hình nặng vài trăm MB đến 3GB). Thay vào đó, ta làm nhỏ từng bộ phận mà Whisper dùng để vận hành thử, còn mã chạy Whisper thật được đặt trong sổ tay thực hành.</p>
+    <details><summary>Giải thích các chữ viết tắt tiếng Anh trong trang này</summary>
+      <p style="margin:0">ASR (nhận dạng giọng nói tự động) · BPE (ghép cặp byte, gộp các mảnh hay đi liền thành một token) · WER (tỉ lệ lỗi từ) · CER (tỉ lệ lỗi chữ) · VAD (tìm đoạn có tiếng nói) · Transformer (mạng nơ-ron cấu tạo từ chú ý) · log-mel (phổ log-mel)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Chia theo nghe và phát âm <span class="badge">Các hồi phía nghe</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Nghe — nghe âm thanh và hiểu</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Mô hình lớn (Whisper) đọc log-mel 30 giây và chép lại. Chấm bằng tỉ lệ lỗi từ (WER).</p></div></div>
+    <div class="side speak"><h4>Phát âm — tạo âm thanh và nói ra</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> chấm giọng nói tổng hợp bằng chép chính tả. Máy phải nghe được thì người nghe cũng dễ hiểu.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> Điểm chép chính tả chính là điểm nói.</p></div>
+</section>
+
+<section id="why">
+  <h2>Vì sao xem Whisper</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Ở bước 7 bài 3, bộ nhận dạng của chúng ta đúng 0/27 ở nhiễu 10dB. Lý do là "chưa từng học tiếng ồn".</p></div>
+    <div class="line"><img src="../../assets/chars/moa_smile.webp" alt="Moa"><p><b>Moa</b>Vậy thì cho nghe mọi âm thanh trên đời là được chứ gì?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Đúng là Whisper đã làm vậy. Vấn đề là "mọi âm thanh" thì ai ghi phụ đề chính xác đây? Whisper đã dùng phụ đề có sẵn trên Internet. Nhiều phụ đề hơi sai, nhưng số lượng khổng lồ đã che lấp những lỗi đó.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>Bức tranh lớn — thứ tự hôm nay</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① Lượng và độ đa dạng của dữ liệu → ② Đọc bằng một khung log-mel 30 giây → ③ Bộ mã hóa-giải mã và token đặc biệt (báo việc cần làm bằng chữ) → ④ Chú ý: chữ nào nhìn vào đâu của âm thanh → ⑤ Token: một chữ tiếng Hàn gồm mấy mảnh? → ⑥ Tìm chùm: lỗi phát sinh khi chọn từng chữ → ⑦ Chấm điểm: tỉ lệ lỗi từ và chữ → ⑧ Luật lọc ảo giác</p>
+    <p style="margin-bottom:0"><b>log-mel</b> ở bài 1, <b>Viterbi (đường hợp lý nhất trong nhiều đường)</b> ở bài 2, và <b>softmax·khoảng cách chỉnh sửa</b> ở bài 3 đều xuất hiện lại nguyên vẹn. Chỉ có chú ý và token là phần mới.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Mục lục các bước">
+    <b>Các bước hôm nay</b>
+    <ol>
+      <li><a href="#s1">680 nghìn giờ — số lượng che lấp khuyết điểm của phụ đề chuẩn</a></li>
+      <li><a href="#s2">Một khung log-mel 30 giây</a></li>
+      <li><a href="#s3">Báo việc cần làm bằng token</a></li>
+      <li><a href="#s4">Chú ý — chữ nào nhìn vào đâu của âm thanh</a></li>
+      <li><a href="#s5">Token — một chữ tiếng Hàn gồm mấy mảnh?</a></li>
+      <li><a href="#s6">Tham lam và tìm chùm</a></li>
+      <li><a href="#s7">Chấm điểm — tỉ lệ lỗi từ và lỗi chữ</a></li>
+      <li><a href="#s8">Luật lọc ảo giác</a></li>
+    </ol>
+    <a href="#voice">→ Giọng nói hôm nay</a> · <a href="#links">→ Đọc thêm trên ahnboat.xyz</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Bước 1</span><span class="badge">Phương pháp: học giám sát yếu (weak supervision)</span>
+  <h2>680 nghìn giờ — số lượng che lấp khuyết điểm của phụ đề chuẩn</h2>
+  <p>Tiến sĩ hỏi: "1.000 giờ được chép tỉ mỉ, hay 680.000 giờ lấy từ phụ đề Internet. Bộ nhận dạng học từ cái nào sẽ mạnh hơn với âm thanh chưa từng nghe?" Bài báo Whisper chọn cái sau, và chỉ ra rằng mô hình học từ dữ liệu đó hoạt động tốt trên các bộ dữ liệu khác mà không cần tinh chỉnh riêng.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: dữ liệu giọng nói được người chép cẩn thận thì đắt, khó vượt vài nghìn giờ, và thiên về âm thanh sạch như đọc sách.</p>
+      <p>Giới hạn của cách trước: như bài 3 đã thấy, mô hình học từ dữ liệu hẹp sẽ sụp khi ra ngoài phạm vi đó.</p>
+      <p>Giải pháp: thu thập thật nhiều dữ liệu dù hơi sai hoặc phụ đề lỏng (nhãn yếu). Những thứ có hại như phụ đề do máy tạo thì lọc bằng luật.</p>
+      <p><b>Nói dễ hiểu:</b> người thuộc lòng một cuốn sách giáo khoa không nghe được giọng lạ bằng người đã xem hàng vạn giờ đài phát thanh có phụ đề.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">680 nghìn giờ là dài cỡ nào vậy ạ?</p></div>
+      <p class="note" style="margin:0">Theo toán học trường học: đổi đơn vị, thang logarit</p>
+      <div class="eq">năm = giờ / (24 × 365)</div>
+      <table>
+        <tr><td>680.000 giờ</td><td>toàn bộ dữ liệu học của Whisper.</td></tr>
+        <tr><td>117.000 giờ</td><td>trong đó là chép chính tả 96 ngôn ngữ không phải tiếng Anh.</td></tr>
+        <tr><td>125.000 giờ</td><td>dịch âm thanh tiếng khác sang chữ tiếng Anh.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> 24 × 365 = 8.760 giờ là một năm. 680.000 / 8.760 ≈ <b>77,6 năm</b>.</p>
+        <p>Dù nghe không nghỉ thì cũng hơn 77 năm. Gấp khoảng <b>708 lần</b> bộ dữ liệu đọc tiếng Anh thường dùng (LibriSpeech, 960 giờ) (680.000 / 960 ≈ 708).</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Đến cả cả đời cũng không nghe hết. Nếu vẽ cột thì các bộ dữ liệu khác sẽ không thấy gì nữa.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Trong đời thường</b> giống như dạy công cụ kiểm tra chính tả bằng hàng tỉ dòng văn bản trên Internet thay vì một cuốn từ điển. Trong đó cũng có chữ sai, nhưng khi lượng lớn thì phía đúng sẽ thắng.</div>
+    <div><b>Trong công việc âm thanh</b> cùng ý tưởng ấy cũng được dùng cho các mô hình sinh ở bài 7·8. Nhưng vì bản quyền, ta không dùng ghi âm của người khác, nên "lượng" phải được lấp bằng âm thanh tổng hợp bằng code và tài liệu công khai (CC0).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Hãy vẽ kích thước của ba bộ dữ liệu bằng cột. Thử đổi giữa thang thường và thang logarit.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Thang thường mới trung thực! Thang logarit là đánh lừa mắt!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Với thang thường thì cột của dữ liệu nhỏ có hiện ra không? Nhìn cả hai rồi xem khi so sánh thì thang nào đúng.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Kích thước dữ liệu học nhận dạng giọng nói (giờ)</h4>
+    <canvas id="scaleCv" width="900" height="300" aria-label="Biểu đồ cột kích thước bộ dữ liệu"></canvas>
+    <div class="ctl"><button data-scale="lin" class="on">Thang thường</button><button data-scale="log">Thang logarit</button></div>
+    <div class="out" id="scaleOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Trên thang thường, chỉ thấy cột của Whisper còn các cột khác dính xuống đáy. Khi so "lớn hơn bao nhiêu lần" (bội số) thì thang log trung thực hơn. Mỗi vạch là gấp 10 lần, nên từ TIMIT (khoảng 5 giờ) đến Whisper chênh hơn năm vạch, tức hơn 100.000 lần, nhìn một cái là thấy. Chỉ cần nhớ một con số: trong 680 nghìn giờ này, tiếng Hàn chỉ là một phần. Mỗi ngôn ngữ có lượng dữ liệu khác nhau nên độ chính xác cũng khác nhau.</p>
+  <p class="limit">Giới hạn của bước này: có nhiều dữ liệu cũng vô ích nếu cách đọc âm thanh vẫn như cũ. 680 nghìn giờ được đưa vào theo hình dạng nào mới là vấn đề tiếp theo.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>hours = {"TIMIT": 5.4, "LibriSpeech": 960, "Whisper": 680_000}
+plt.bar(hours.keys(), hours.values()); plt.yscale("log")</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Câu hỏi kiểm tra. Trên thang logarit, cứ lên một bậc thì giá trị thế nào?</div>
+    <div class="opts"><button>Tăng thêm 1</button><button>Gấp 10 lần</button><button>Gấp đôi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Thang logarit cơ số 10, mỗi bậc là 10 lần. Đây là cùng ý tưởng với decibel ở bài 0.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Bước 2</span><span class="badge">Đầu vào: 30 giây · log-mel 80 ô</span><span class="badge">Liên hệ bước 7 bài 1</span>
+  <h2>Một khung log-mel 30 giây</h2>
+  <p>Tiến sĩ hỏi: "Có lúc ghi âm dài 3 giây, có lúc dài 3 tiếng. Đưa vào mạng nơ-ron theo hình dạng nào?" Whisper đổi âm thanh về 16kHz rồi <b>cắt từng 30 giây</b>. Nếu ngắn hơn thì điền số 0 vào phần sau. Sau đó tạo log-mel giống như ở bài 1 (cửa sổ 25ms, bước 10ms, 80 ô mel).</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Tại sao lại làm như vậy?</h4>
+      <p>Vấn đề: nếu độ dài mỗi đoạn khác nhau thì khó gộp lại để tính một lượt (xử lý theo lô).</p>
+      <p>Cách giải: đưa mọi đầu vào về cùng một kích thước (80 × 3.000) thành một ảnh. Bản ghi dài thì trượt cửa sổ 30 giây và đọc nhiều lần.</p>
+      <p><b>Nói dễ hiểu:</b> giống như đặt mọi bức ảnh có kích thước khác nhau vào các khung hình cùng cỡ. Phần trống quanh ảnh nhỏ để là khoảng trắng (0).</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Một ảnh có bao nhiêu ô?</p></div>
+      <p class="note" style="margin:0">Theo toán học ở trường: phép chia, phép nhân</p>
+      <div class="eq">Số khung = 30 giây / 10 ms, &nbsp; số ô = số ô mel × số khung</div>
+      <table>
+        <tr><td>3,000</td><td>30 / 0,01 = 3.000 khung.</td></tr>
+        <tr><td>80</td><td>Số ô mel (từ large-v3 là 128 ô).</td></tr>
+        <tr><td>1,500</td><td>Lớp tích chập trước bộ mã hóa bỏ qua một ô mỗi lần (bước nhảy 2), làm số khung giảm một nửa.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> 80 × 3.000 = <b>240.000 ô</b>. Nếu đoạn ghi âm dài 3 giây thì chỉ 300 mảnh đầu là âm thanh, còn 2.700 mảnh (90%) là phần đệm lấp đầy.</p>
+        <p>Bộ mã hóa đọc 3.000 mảnh nhưng thu gọn còn 1.500. Một mảnh tương đương 20 ms, nên token thị giác cũng theo đơn vị 20 ms.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Bản ghi ngắn thì phần lớn là khung trống. Tính toán tốn công nhưng hình dạng luôn giống nhau.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Đời thường</b> giống như cắt bản ghi cuộc họp thành những thẻ 30 giây, chép từng thẻ một, và lời nói nằm ở ranh giới thẻ thì chép tiếp sang thẻ sau.</div>
+    <div><b>Trong công việc âm thanh</b> ở bài 8, khi kiểm tra giọng nói của chúng ta, mỗi câu được cắt không quá 30 giây và không để phần im lặng đầu cuối quá dài. Im lặng dài là nguyên nhân gây ảo giác (bước 8).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Hãy tạo hình dạng Whisper cho đoạn âm thanh hơn 2 giây nơi Haru, Sia, Moa lần lượt nói tên mình.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Đây là ảnh 30 giây nên âm thanh sẽ lấp đầy ảnh!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Bấm nút "Khung 30 giây" rồi đo xem âm thanh chiếm bao nhiêu chiều rộng nhé.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Log-mel (80 ô) của đoạn âm thanh ba cái tên nói liền nhau</h4>
+    <canvas id="melCv" width="900" height="260" aria-label="Log-mel spectrogram và đệm đến 30 giây"></canvas>
+    <div class="ctl"><button data-pad="0" class="on">Chỉ độ dài âm thanh</button><button data-pad="1">Đặt vào khung 30 giây</button><button id="melPlay">Nghe</button></div>
+    <div class="out" id="melOut"></div>
+  </div>
+  <p><b>Lời giải.</b> Khi đặt vào khung 30 giây, âm thanh chỉ là một dải hẹp ở mép trái, còn lại là phần đệm. Whisper cũng "đọc" phần đệm này. Whisper thực tế còn chuẩn hóa giá trị log-mel về khoảng −1 đến 1, nhưng trong hình này chỉ thấy bằng màu.</p>
+  <p class="limit">Giới hạn của bước này: ta đã có một ảnh, nhưng mạng nơ-ron vẫn cần biết nó phải làm gì (chép lời? dịch? đoán ngôn ngữ? đến giây nào?).</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>import whisper
+audio = whisper.pad_or_trim(whisper.load_audio("haru.wav"))   # 16kHz, 30 giây
+mel = whisper.log_mel_spectrogram(audio)                        # (80, 3000)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Câu hỏi kiểm tra. Đưa bản ghi 6 giây vào khung 30 giây thì phần đệm (khung đã lấp) chiếm bao nhiêu %?</div>
+    <div class="opts"><button>20%</button><button>50%</button><button>80%</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>(30 − 6) / 30 = 0,8, tức là 80% là phần đệm.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Bước 3</span><span class="badge">Cấu trúc: bộ mã hóa-giải mã · token đặc biệt</span>
+  <h2>Báo việc cần làm bằng token</h2>
+  <p>Tiến sĩ hỏi: "Chép lời, dịch, đoán ngôn ngữ, gắn mốc thời gian. Mỗi việc có phải làm một mô hình riêng không?" Whisper làm tất cả việc này bằng một mô hình. <b>Bộ mã hóa</b> đọc một ảnh log-mel, còn <b>bộ giải mã</b> viết từng mảnh chữ (token) một. Việc cần làm được báo bằng vài <b>token đặc biệt</b> ở đầu.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Tại sao dùng cấu trúc này</h4>
+      <p>Vấn đề: CTC ở bài 3 cho ra chữ theo từng khung nên chữ chỉ có thể xuất hiện đúng thứ tự âm thanh. Không làm được những việc đổi thứ tự như dịch.</p>
+      <p>Cách giải: bộ giải mã nhìn "các token đã viết" và "toàn bộ âm thanh bộ mã hóa đã đọc" để chọn token tiếp theo. Loại việc cũng được đưa vào dưới dạng token, nên cùng một mô hình làm việc khác nhau theo chỉ dẫn.</p>
+      <p><b>Nói dễ hiểu:</b> như đưa cho người ghi chép đã nghe hết bản ghi một mẩu giấy ghi "tiếng Hàn, chép lời, bỏ mốc thời gian", rồi người đó viết theo đúng mẩu giấy ấy.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Viết từng cái một thì biểu thức thế nào?</p></div>
+      <p class="note" style="margin:0">Theo toán học ở trường: quy tắc nhân xác suất có điều kiện</p>
+      <div class="eq">P(y₁, y₂, …, y<sub>n</sub> | âm thanh) = Π<sub>i</sub> P(y<sub>i</sub> | y₁…y<sub>i−1</sub>, âm thanh)</div>
+      <table>
+        <tr><td>y<sub>i</sub></td><td>Token thứ i (mảnh chữ, kể cả token đặc biệt).</td></tr>
+        <tr><td>y₁…y<sub>i−1</sub></td><td>Các token đã viết. Dùng để chọn token tiếp theo.</td></tr>
+        <tr><td>Token thời gian</td><td>Token biểu thị thời gian theo bước 20 ms: 0,00 giây, 0,02 giây, …</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> Giả sử "Haru" được viết thành hai token "Ha", "ru", và P(Ha | âm thanh) = 0,9, P(ru | Ha, âm thanh) = 0,8 thì</p>
+        <p>P(Haru | âm thanh) = 0,9 × 0,8 = <b>0,72</b>. Nhân thêm P(kết thúc | Haru, âm thanh) = 0,95 thì được 0,684.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Phép nhân xác suất có điều kiện ở bài 0 đã trở thành việc viết câu.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Đời thường</b> giống như đưa cho cùng một thông dịch viên các mẩu giấy khác nhau: "chỉ chép lời", "dịch sang tiếng Anh", "ghi rõ phút giây lời nói xuất hiện".</div>
+    <div><b>Trong công việc âm thanh</b> ở bài 8, khi chấm điểm ta cố định ngôn ngữ là tiếng Hàn (token ngôn ngữ) và bật token thời gian để xem vị trí lời nói có khớp với vị trí thật trong âm thanh không.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Đổi việc cần làm rồi xem dãy token mà bộ giải mã viết. Token xanh dương phía trước là chỉ dẫn, xanh lá là nội dung, cam là thời gian.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Dịch hay chép lời thì cũng là cùng một âm thanh, nên dãy token cũng giống nhau thôi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Bấm "Chỉ đoán ngôn ngữ" và xem bộ giải mã viết bao nhiêu token rồi dừng.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Dãy token mà bộ giải mã viết — Âm thanh: Haru, Sia, Moa lần lượt nói tên mình (dãy token là ví dụ theo định dạng Whisper)</h4>
+    <div class="scroll"><svg id="encSvg" viewBox="0 0 900 165" width="100%" style="min-width:640px" role="img" aria-label="Sơ đồ cấu trúc bộ mã hóa-giải mã"></svg></div>
+    <div class="ctl"><button data-task="tr" class="on">Chép lời</button><button data-task="ts">Chép lời + thời gian</button><button data-task="en">Dịch sang tiếng Anh</button><button data-task="lid">Chỉ đoán ngôn ngữ</button></div>
+    <div class="tok" id="tokRow"></div>
+    <div class="out" id="tokOut"></div>
+  </div>
+  <p><b>Lời giải.</b> Cùng một âm thanh nhưng nếu token chỉ dẫn đầu thay đổi thì dãy token phía sau cũng khác. "Chỉ đoán ngôn ngữ" chỉ chọn một token ngôn ngữ sau chỉ dẫn đầu rồi dừng. Xác suất của token ngôn ngữ mà bộ giải mã chọn đầu tiên chính là kết quả nhận diện ngôn ngữ. Dãy token trong hình này là ví dụ viết tay theo định dạng Whisper, không phải đầu ra thực tế của mô hình.</p>
+  <p class="limit">Giới hạn của bước này: ta chưa biết bộ giải mã nhìn "chỗ nào" trong âm thanh để chọn token tiếp theo. Mắt xích đó là cơ chế chú ý.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>model = whisper.load_model("small")
+result = model.transcribe("haru.wav", language="ko", task="transcribe", word_timestamps=True)
+print(result["text"])</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Câu hỏi kiểm tra. Làm sao để báo cho Whisper "dịch sang tiếng Anh"?</div>
+    <div class="opts"><button>Đặt token đặc biệt trước bộ giải mã</button><button>Dùng mô hình riêng chỉ cho tiếng Anh</button><button>Chuyển âm thanh sang phát âm tiếng Anh</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Báo việc cần làm bằng token đặc biệt như &lt;|translate|&gt;. Mô hình vẫn chỉ có một.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Bước 4</span><span class="badge">Phương pháp: cơ chế chú ý (chú ý chéo)</span>
+  <h2>Cơ chế chú ý — mỗi chữ nhìn vào đâu trong âm thanh</h2>
+  <p>Tiến sĩ hỏi: "Nếu đến lượt bộ giải mã viết 'ㄹ', có nên xem cả 1.500 mảnh âm thanh như nhau không?" Cơ chế chú ý so sánh trạng thái hiện tại của bộ giải mã (câu hỏi) với bản tóm tắt của từng mảnh âm thanh (chìa khóa) và <b>dồn trọng số nhiều hơn cho các mảnh giống nhất</b>. Trọng số được tạo bằng softmax nên tổng bằng 1.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: bộ giải mã viết mỗi lần một token, nhưng chỉ một phần của âm thanh liên quan đến token đó.</p>
+      <p>Hạn chế của phương pháp trước: DTW và HMM ở bài 2 chỉ chọn cứng một đường căn chỉnh. Sai thì không thể quay lại.</p>
+      <p>Cách giải: biểu diễn căn chỉnh một cách mềm dẻo bằng trọng số "nên nhìn đoạn nào và nhìn bao nhiêu". Trọng số được học và sai thì được sửa dần.</p>
+      <p><b>Nói dễ hiểu:</b> giống như người ghi chép, khi đến lúc viết chữ hiện tại, lại chú ý nghe đúng đoạn bản ghi tương ứng. Các đoạn khác thì nghe mờ đi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">"Giống nhau" được đổi thành số thế nào?</p></div>
+      <p class="note" style="margin:0">Theo toán học ở trường: tích vô hướng của vectơ, hàm mũ</p>
+      <div class="eq">Trọng số<sub>t</sub> = e<sup>s<sub>t</sub></sup> / Σ<sub>u</sub> e<sup>s<sub>u</sub></sup>, &nbsp; s<sub>t</sub> = (truy vấn · khóa<sub>t</sub>) / √d</div>
+      <table>
+        <tr><td>truy vấn · khóa</td><td>Tích vô hướng của hai vectơ. Hướng càng giống thì càng lớn.</td></tr>
+        <tr><td>√d</td><td>Số chia để ngăn tích vô hướng lớn lên khi độ dài vectơ d lớn. Trang này cho thay đổi bằng núm "độ sắc nét".</td></tr>
+        <tr><td>Trọng số</td><td>Mỗi khung là từ 0 đến 1, cộng lại bằng 1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> Điểm của ba khung là s = (2, 0, −1) thì e² = 7,389, e⁰ = 1, e⁻¹ = 0,368, tổng 8,757.</p>
+        <p>Trọng số = (<b>0,844</b>, <b>0,114</b>, <b>0,042</b>). Nếu giảm mọi điểm còn một nửa (độ sắc nét↓) thì phân bố thành (0,629, 0,231, 0,140).</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Vậy softmax ở bài 3 giờ được dùng để quyết định "nên nhìn đâu".</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Đời thường</b> giống như khi viết biên bản họp đến lượt phần "ngân sách", bạn tua lại đúng đoạn có nhắc đến ngân sách trong bản ghi.</div>
+    <div><b>Trong công việc âm thanh</b> ở bài 7, Tacotron cũng ngược lại: dùng cơ chế chú ý để quyết định "mỗi chữ sẽ tạo mảnh âm thanh nào". Khi chú ý ấy thẳng và chéo đều, việc học đã tốt.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Ở đây không dùng Whisper đã học, mà lấy MFCC trung bình của mỗi âm vị làm truy vấn và so với các mảnh âm thanh của "Haru". Hãy thử di chuyển núm độ sắc nét.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Độ sắc nét càng lớn càng tốt! Chỉ cần nhìn một khung thôi mà!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Hãy tăng độ nét lên tối đa rồi kiểm tra xem vạch "ㄹ" có thật sự chỉ nhìn vào một mảnh ở vị trí ㄹ hay không, hay nó đang nhìn chỗ khác.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Bản đồ trọng số chú ý — ngang: khung âm thanh "Haru", dọc: âm vị sắp viết, càng sáng thì trọng số càng lớn (nếu nhìn đều mọi khung thì màu xanh đen tối)</h4>
+    <canvas id="attCv" width="900" height="330" aria-label="Bản đồ nhiệt trọng số chú ý theo âm vị"></canvas>
+    <div class="slid"><span>Độ sắc nét (thay cho 1/√d)</span><input type="range" id="attT" min="0.1" max="3" step="0.1" value="1" aria-label="Độ sắc nét chú ý"><b id="attTo">1.0</b></div>
+    <div class="out" id="attOut"></div>
+  </div>
+  <p><b>Giải thích.</b> Khi độ sắc nét thấp, trọng số lan ra toàn bộ âm thanh nên "nhìn ở đâu" bị mờ. Khi tăng lên, mỗi dòng tập trung vào một đoạn và thường hiện ra đường chéo theo thứ tự ㅎ → a → ㄹ → u. Trong ví dụ này cả bốn âm vị đều nhìn đúng chỗ mạnh nhất, nhưng "a" và "u" kéo dài có nhiều lát giống nhau nên trọng số chia cho nhiều lát và giá trị lớn nhất nhỏ hơn. Điều quan trọng là dù giọng của câu hỏi (giọng Moa) và khóa (giọng Haru) khác nhau, nó vẫn tìm được đúng vị trí. Whisper tự học câu hỏi·khóa dùng cho phép so sánh này, và nhiều đầu (head) nhìn theo các góc khác nhau. Hình này chỉ mô phỏng bằng MFCC trung bình, không có học.</p>
+  <p class="limit">Giới hạn của bước này: ta chưa biết "token" bộ giải mã viết là gì, và tiếng Hàn được tách như thế nào.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>scores = Q @ K.T / np.sqrt(d)        # (số token, số khung)
+weights = softmax(scores, axis=1)    # mỗi hàng cộng lại bằng 1
+context = weights @ V                # "nội dung đã nghe" của mỗi token</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Câu hỏi kiểm tra. Cộng toàn bộ một hàng trọng số chú ý (một token) thì được bao nhiêu?</div>
+    <div class="opts"><button>Số khung</button><button>1</button><button>Tổng các điểm số</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Vì trọng số được tạo bằng softmax nên tổng một hàng bằng 1.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">Bước 5</span><span class="badge">Phương pháp: token BPE theo byte</span>
+  <h2>Token — một chữ tiếng Hàn chiếm mấy mảnh?</h2>
+  <p>Tiến sĩ hỏi: "Bộ giải mã chọn token là chữ hay là từ?" Whisper dùng <b>BPE theo byte</b> giống GPT-2. Mọi ký tự được chuyển thành byte máy tính (UTF-8), rồi lặp lại hàng chục nghìn lần việc gộp các cặp byte hay đi liền nhau thành một, để tạo từ điển token.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: từ điển theo từ không dùng được từ chưa từng thấy (tên riêng, từ mới). Theo chữ thì chuỗi quá dài.</p>
+      <p>Cách giải: bắt đầu từ byte nên có thể viết bất kỳ ký tự nào, và các tổ hợp hay gặp được gộp thành một token nên chuỗi ngắn lại.</p>
+      <p>Cái giá: một chữ Hàn trong UTF-8 chiếm <b>3 byte</b>. Khi dữ liệu huấn luyện ít tiếng Hàn, việc gộp diễn ra ít hơn nên cùng một nội dung tốn nhiều token hơn tiếng Anh.</p>
+      <p><b>Nói dễ hiểu:</b> giống như từ hay dùng thì đăng ký phím tắt, còn từ hiếm thì gõ từng chữ trên bàn phím.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Một lần gộp thì số token giảm bao nhiêu?</p></div>
+      <p class="note" style="margin:0">Theo toán học ở trường: đếm trường hợp (đếm cặp)</p>
+      <div class="eq">Số token sau khi gộp = trước khi gộp − (số lần cặp đó xuất hiện)</div>
+      <table>
+        <tr><td>cặp</td><td>Hai token đứng liền nhau.</td></tr>
+        <tr><td>Quy tắc gộp</td><td>Đăng ký cặp xuất hiện nhiều nhất thành token mới.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> "하루하루"는 4글자 × 3바이트 = <b>12토큰</b>에서 시작합니다.</p>
+        <p>Ba byte của "하" xuất hiện 2 lần và ba byte của "루" xuất hiện 2 lần. Nếu gộp các cặp byte để "하" và "루" mỗi cái thành một token thì còn 4 token, còn nếu gộp "하루" thành một token thì còn <b>2 token</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Nếu tên mình hay xuất hiện thì sẽ có token riêng cho tên mình nhỉ!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Đời thường</b> giống như tin nhắn tính phí theo số ký tự, nhưng một chữ Hàn có giá trị bằng ba chữ tiếng Anh. Vì vậy chi phí dùng mô hình cũng cảm thấy khác nhau giữa các ngôn ngữ.</div>
+    <div><b>Trong công việc âm thanh</b> ở bài 6 và 7, bộ tổng hợp lại nhận chữ làm đầu vào. Khi tổng hợp tiếng Hàn, người ta thường tách âm tiết thành nguyên âm-phụ âm (đầu, giữa, cuối) hoặc ký hiệu phát âm.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Hãy tự học BPE theo byte qua câu dưới đây. Mỗi lần gộp thì số token giảm thế nào?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Lúc đầu một chữ là một token mà! Byte chỉ là chuyện trong máy tính thôi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Với 0 lần gộp, so số token với số ký tự nhé. Và thử dịch sang câu tiếng Anh nữa.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Học BPE theo byte nhỏ</h4>
+    <textarea id="bpeIn" class="txt" rows="3" aria-label="Câu học BPE">하루 시아 모아 하루는 시아와 모아를 만났다 하루하루 소리를 만든다 시아는 소리를 듣고 모아는 소리를 만든다</textarea>
+    <div class="ctl"><button id="bpeStep">Gộp 1 lần</button><button id="bpe10">10 lần</button><button id="bpeReset">Ban đầu</button><button id="bpeEn">Sang câu tiếng Anh</button></div>
+    <canvas id="bpeCv" width="900" height="200" aria-label="Số token theo số lần gộp"></canvas>
+    <div class="tok" id="bpeTok"></div>
+    <div class="out" id="bpeOut"></div>
+  </div>
+  <p><b>풀이.</b> 합치기 0번에서 한글 문장의 토큰 수는 글자 수의 2.5배 안팎입니다(한글은 3바이트, 공백은 1바이트). 처음 몇 번의 합치기는 한글 한 글자를 이루는 바이트 세 개를 하나로 묶는 데 쓰이고, 그 뒤에야 "하루", "소리를" 같은 자주 나오는 덩어리가 생깁니다. 영어 문장은 처음부터 한 글자가 1바이트라 토큰이 빨리 줄어듭니다. Whisper의 다국어 사전은 약 5만 개 토큰을 갖고 있지만, 한국어 덩어리는 그중 일부입니다.</p>
+  <p class="limit">Giới hạn của bước này: dù từ điển token đã cố định, nếu mỗi lần bộ giải mã chỉ chọn token có xác suất cao nhất thì toàn bộ câu vẫn có thể sai.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>tok = whisper.tokenizer.get_tokenizer(multilingual=True)
+ids = tok.encode("하루 시아 모아"); print(len(ids), [tok.decode([i]) for i in ids])</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Câu hỏi kiểm tra. Với BPE byte chưa thực hiện bước gộp nào, "모아" gồm bao nhiêu token?</div>
+    <div class="opts"><button>1</button><button>2</button><button>6</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Hai chữ Hàn × 3 byte = 6 token.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">Bước 6</span><span class="badge">Phương pháp: beam search</span><span class="badge">So với Viterbi ở bài 2</span>
+  <h2>Tham lam và beam search — lỗi khi chọn từng chữ</h2>
+  <p>Tiến sĩ hỏi: "Nếu token đầu tiên là '아' 0,5 và '하' 0,4 thì có nên chọn '아' không?" <b>Giải mã tham lam</b> luôn chọn token cao nhất ở mỗi bước nên bị trói vào lựa chọn đầu tiên. <b>Beam search</b> giữ đồng thời một số câu ứng viên (độ rộng beam) và cuối cùng chọn câu có xác suất toàn cục cao nhất. Whisper dùng beam width 5.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng cách này</h4>
+      <p>Vấn đề: xác suất của câu là tích các xác suất token (bài 3). Một token ở đầu cao hơn chút có thể kéo theo một token ở cuối rất thấp.</p>
+      <p>Hạn chế của phương pháp trước: Viterbi ở bài 2 có ít trạng thái nên có thể tính bảng cho mọi đường đi, nhưng token có 50.000 loại nên không thể xét mọi câu.</p>
+      <p>Cách giải: thỏa hiệp bằng cách giữ lại vài phương án tốt nhất ở mỗi bước. Beam càng rộng thì càng ít nguy cơ bỏ sót câu tốt, nhưng tính toán tăng lên.</p>
+      <p><b>Nói dễ hiểu:</b> như khi tìm đường, thay vì chỉ đi theo một con đường có vẻ gần ở ngã rẽ đầu tiên, ta đi song song theo vài con đường hứa hẹn.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Cho thấy bằng số trường hợp tham lam sai.</p></div>
+      <p class="note" style="margin:0">Theo toán học ở trường: nhân xác suất, sơ đồ cây</p>
+      <div class="eq">Điểm câu = Π xác suất token &nbsp; (thực tế cộng logarit)</div>
+      <table>
+        <tr><td>Tham lam</td><td>Chỉ đi theo giá trị lớn nhất ở mỗi bước.</td></tr>
+        <tr><td>Beam width B</td><td>Mỗi bước giữ B phương án có điểm câu cao nhất.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 첫 토큰: 아 0.5, 하 0.4, 가 0.1. "아" 다음: 르 0.4, 루 0.35, 로 0.25. "하" 다음: 루 0.9, 로 0.1.</p>
+        <p>탐욕: 아 → 르 = 0.5 × 0.4 = <b>0.20</b> ("아르"). 빔 폭 2: 아(0.5)·하(0.4)를 남김 → 하루 = 0.4 × 0.9 = <b>0.36</b>이 가장 높아 "하루"를 고릅니다.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Chỉ vì chênh lệch 0,1 ở chữ đầu mà tên tôi suýt thành "아르" rồi!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Đời thường</b> giống như bàn phím tự động hoàn thành chỉ nhìn chữ đầu rồi đẩy đi một từ vô nghĩa — đó là giải mã tham lam.</div>
+    <div><b>Trong công việc âm thanh</b> khi kết quả chép lời có vẻ lạ, việc đầu tiên là thử đổi beam width hoặc nhiệt độ rồi chạy lại. Whisper cũng tăng nhiệt độ và thử lại khi thất bại (bước 8).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Đổi beam width thành 1 (tham lam), 2, 3 và xem trên sơ đồ cây nhánh nào được giữ lại.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Beam width 1 là đủ rồi! Mỗi lần chọn cái tốt nhất thì tổng thể cũng tốt nhất thôi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Ghi điểm câu cuối của beam width 1 và 2 cạnh nhau xem.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Sơ đồ cây token — nét đậm: nhánh còn trong beam, khung đỏ: lựa chọn cuối cùng</h4>
+    <div class="scroll"><svg id="beamSvg" viewBox="0 0 900 300" width="100%" style="min-width:640px" role="img" aria-label="Sơ đồ cây beam search"></svg></div>
+    <div class="ctl"><span>Beam width</span><button data-beam="1" class="on">1 (tham lam)</button><button data-beam="2">2</button><button data-beam="3">3</button></div>
+    <div class="out" id="beamOut"></div>
+  </div>
+  <p><b>Lời giải.</b> Beam width 1 dừng ở "아르" (0,20). Từ beam width 2 trở lên, "하" không bị loại ở bước đầu nên ở bước sau "하루" (0,36) thắng mọi ứng viên khác. Mở rộng beam không phải lúc nào cũng tốt hơn: với câu dài, beam rộng có xu hướng chọn câu ngắn và nhạt, nên người ta chuẩn hóa điểm câu theo độ dài.</p>
+  <p class="limit">Giới hạn của bước này: câu được chọn có tốt hay không chỉ biết được khi so với đáp án đúng. Cần một cách tính để so sánh.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>result = model.transcribe("haru.wav", language="ko", beam_size=5, best_of=5,
+                          temperature=(0.0, 0.2, 0.4, 0.6, 0.8, 1.0))</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Câu hỏi kiểm tra. Nếu đặt beam width là 1 thì kết quả giống với cái gì?</div>
+    <div class="opts"><button>Giải mã tham lam</button><button>Viterbi</button><button>Chọn ngẫu nhiên</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Vì chỉ giữ một ứng viên nên giống như giải mã tham lam, luôn đi theo giá trị lớn nhất ở mỗi bước.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">Bước 7</span><span class="badge">Chấm điểm: WER · CER</span><span class="badge">Liên hệ bước 7 của bài 3</span>
+  <h2>Chấm điểm — tỉ lệ lỗi từ và tỉ lệ lỗi ký tự</h2>
+  <p>Tiến sĩ hỏi: "Đáp án là 'Haru Sia Moa' nhưng viết thành 'Haru Siamoa'. Sai bao nhiêu %?" Cách tính giống tỉ lệ lỗi âm vị ở bài 3 (thay, xóa, thêm), tính theo từ thì là <b>WER</b>, theo ký tự thì là <b>CER</b>. Với tiếng Hàn, cách viết cách (khoảng trắng) hay thay đổi nên cần xem cả CER.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Tại sao phải xem cả hai</h4>
+      <p>Vấn đề: tiếng Anh có ranh giới từ rõ ràng, còn tiếng Hàn thì cách viết cách khác nhau tùy người và trợ từ dính liền. Chỉ một lỗi khoảng trắng cũng khiến hai từ bị tính là sai.</p>
+      <p>Cách giải: xem nội dung qua tỉ lệ lỗi theo ký tự đã bỏ khoảng trắng (CER), và xem cả khoảng trắng qua WER.</p>
+      <p><b>Nói dễ hiểu:</b> như chấm bài chính tả riêng lỗi cách viết và riêng lỗi chữ.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Một lỗi khoảng trắng làm thay đổi bao nhiêu %?</p></div>
+      <p class="note" style="margin:0">Theo toán học trường học: tỉ lệ</p>
+      <div class="eq">Tỉ lệ lỗi = (S + D + I) / N</div>
+      <table>
+        <tr><td>S, D, I</td><td>Số lần thay, xóa, thêm (đếm theo cách ít thao tác nhất).</td></tr>
+        <tr><td>N</td><td>Số từ (hoặc ký tự) của đáp án.</td></tr>
+      </table>
+      <div class="calc"><p><b>숫자로 한 번 해 보기</b> 정답 "하루 시아 모아"(3낱말), 받아쓰기 "하루 시아모아"(2낱말).</p>
+        <p>WER: "시아"→"시아모아" 바꾸기 1, "모아" 지우기 1 → 2 / 3 ≈ <b>66.7%</b>. CER(공백 빼고): "하루시아모아" = "하루시아모아" → <b>0%</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Nội dung đều đúng nhưng WER lại báo sai hai phần ba. Với tiếng Hàn thì nên xem CER trước.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Đời thường</b> giống như dịch vụ ghi biên bản tự động có "độ chính xác 95%": tùy theo tính theo từ hay theo ký tự mà chất lượng thực tế khác nhau nhiều.</div>
+    <div><b>Trong công việc âm thanh</b> ở bài 8, "CER của Whisper khi chép giọng nói của chúng ta" được dùng như một điểm chất lượng giọng. Giọng càng dễ nghe với người khác thì CER càng thấp.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Hãy tự sửa đáp án và chép lời rồi so sánh hai tỉ lệ lỗi.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Tỉ lệ lỗi không thể vượt 100%! Vì nó là phần trăm mà!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Thêm thật nhiều từ không có trong bản chép đi. Thêm cũng bị tính là lỗi đấy.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Máy tính WER · CER</h4>
+    <p style="margin:0 0 6px">Đáp án: <input id="werRef" class="txt" value="하루 시아 모아" aria-label="Câu đáp án"></p>
+    <p style="margin:0 0 6px">Chép lời: <input id="werHyp" class="txt" value="하루 시아모아" aria-label="Kết quả chép lời"></p>
+    <div class="ctl"><button data-wex="하루 시아모아">Chỉ khác khoảng trắng</button><button data-wex="하로 시아 모아">Sai một chữ</button><button data-wex="하루 시아 모아 시청해 주셔서 감사합니다 감사합니다">Thêm từ không có</button></div>
+    <div class="out" id="werOut"></div>
+  </div>
+  <p><b>풀이.</b> 띄어쓰기만 다르면 CER은 0%인데 WER은 크게 오릅니다. 없는 말을 덧붙이면 넣기 횟수가 정답 낱말 수보다 커질 수 있어 WER이 100%를 넘습니다. 오류율은 "정답 대비 고칠 횟수"라서 위로 막혀 있지 않습니다. 마지막 예시의 "시청해 주셔서 감사합니다"는 실제로 Whisper가 무음 구간에 써 넣는 일이 보고된 문장 유형입니다. 영상 자막 끝 인사를 많이 배웠기 때문으로 짐작됩니다.</p>
+  <p class="limit">Giới hạn của bước này: tỉ lệ lỗi chỉ đo được khi có đáp án. Trong tình huống thực tế không có đáp án, phải tự đánh giá riêng xem "có tin được kết quả này không".</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>import jiwer
+print(jiwer.wer("하루 시아 모아", "하루 시아모아"))            # 0.667
+print(jiwer.cer("하루시아모아", "하루시아모아"))              # 0.0</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Câu hỏi kiểm tra. Đáp án có 2 từ, bản chép có 5 từ (2 từ đúng + 3 từ thừa) thì WER là bao nhiêu?</div>
+    <div class="opts"><button>60%</button><button>150%</button><button>Không thể vượt 100%</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Thêm 3 lần / 2 từ đáp án = 150%. Tỉ lệ lỗi có thể vượt 100%.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">Bước 8</span><span class="badge">Kiểm tra: tỉ lệ nén · log-xác suất trung bình · xác suất im lặng</span>
+  <h2>Quy tắc lọc ảo giác</h2>
+  <p>Tiến sĩ hỏi: "Khi không có đáp án, làm sao biết kết quả chép lời có vẻ lạ?" Mã chép lời của Whisper kiểm tra kết quả bằng ba con số: ① văn bản có lặp lại cùng một ý không (<b>tỉ lệ nén gzip</b> có lớn hơn 2,4 không), ② <b>log-xác suất trung bình</b> của các token có thấp hơn −1 không, ③ xác suất là im lặng có lớn hơn 0,6 không. Nếu có vấn đề thì tăng nhiệt độ để viết lại, hoặc xử lý đoạn đó như im lặng.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Vì sao dùng quy tắc này?</h4>
+      <p>Vấn đề: bộ giải mã luôn viết ra thứ gì đó. Khi không có âm thanh hoặc không nghe được, nó có thể bịa ra câu nghe có vẻ hợp lý hoặc rơi vào vòng lặp lại cùng một lời.</p>
+      <p>Cách giải: tận dụng việc lặp lại thì nén rất tốt. Văn bản lặp đi lặp lại cùng một ý sẽ được nén rất nhỏ. Các đầu ra thiếu tự tin có log-xác suất trung bình thấp.</p>
+      <p><b>Nói dễ hiểu:</b> nếu văn bản chép được là "Cảm ơn các bạn Cảm ơn các bạn Cảm ơn các bạn…" thì dù không nghe cũng biết là có gì đó lạ.</p>
+    </div>
+    <div class="mathq">
+      <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Tỉ lệ nén tính thế nào?</p></div>
+      <p class="note" style="margin:0">Theo toán học ở trường: tỉ lệ, trung bình của logarit</p>
+      <div class="eq">Tỉ lệ nén = số byte văn bản / số byte sau khi nén, &nbsp; log-xác suất trung bình = (Σ ln p<sub>i</sub>) / n</div>
+      <table>
+        <tr><td>2.4</td><td>Tiêu chí tỉ lệ nén mà Whisper dùng. Nếu vượt quá thì nghi ngờ bị lặp.</td></tr>
+        <tr><td>−1</td><td>Tiêu chí log-xác suất trung bình. Nghĩa là trung bình nhân của xác suất token thấp hơn e<sup>−1</sup> ≈ 0,37.</td></tr>
+        <tr><td>0.6</td><td>Tiêu chí xác suất im lặng. Chỉ xử lý thành im lặng khi log-xác suất trung bình cũng thấp hơn −1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Thử tính bằng số</b> Văn bản 120 byte nén còn 30 byte thì 120 / 30 = <b>4,0</b> &gt; 2,4 → thử lại.</p>
+        <p>Với xác suất token 0,5, 0,4, 0,2 thì (ln 0,5 + ln 0,4 + ln 0,2) / 3 = (−0,693 − 0,916 − 1,609) / 3 ≈ <b>−1,07</b> &lt; −1 → thiếu tự tin.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Bắt sự lặp lại bằng nén, vậy là bài 1 về nén không mất dữ liệu được dùng ở đây.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Đời thường</b> giống như báo cáo của nhân viên mới lặp đi lặp lại cùng một câu hoặc toàn "có lẽ", thì bạn bảo viết lại trước khi đọc nội dung.</div>
+    <div><b>Trong công việc âm thanh</b> ở bài 8, khi chấm điểm, ta ghi ba con số này cùng với CER. Nếu giọng của chúng ta "không rõ" nên log-xác suất trung bình thấp thì đó cũng là tín hiệu về chất lượng.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Thay đổi văn bản chép lời và di chuyển núm log-xác suất trung bình và xác suất im lặng để xem phán quyết của Whisper thay đổi thế nào.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Chỉ cần tỉ lệ nén thấp là cứ tin tưởng được!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Một câu hợp lý không lặp lại mà lại được viết vào đoạn im lặng thì sao? Tỉ lệ nén có bắt được không?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Bộ kiểm tra kết quả kiểu Whisper</h4>
+    <p style="margin:0 0 6px">Bản chép lời: <textarea id="halTxt" class="txt" rows="2" aria-label="Bản chép lời">Haru, Sia và Moa đã tạo ra âm thanh trong phòng thí nghiệm.</textarea></p>
+    <div class="ctl"><button data-hal="하루와 시아와 모아가 연구실에서 소리를 만들었습니다.">Câu thông thường</button><button data-hal="감사합니다 감사합니다 감사합니다 감사합니다 감사합니다 감사합니다 감사합니다 감사합니다">Lặp lại</button><button data-hal="시청해 주셔서 감사합니다.">Một câu có vẻ hợp lý</button></div>
+    <div class="slid">
+      <span>Xác suất log trung bình</span><input type="range" id="halLp" min="-3" max="0" step="0.05" value="-0.3" aria-label="Xác suất log trung bình"><b id="halLpo">−0.30</b>
+      <span>Xác suất im lặng</span><input type="range" id="halNs" min="0" max="1" step="0.05" value="0.1" aria-label="Xác suất im lặng"><b id="halNso">0.10</b>
+    </div>
+    <canvas id="halCv" width="900" height="150" aria-label="Ba giá trị kiểm tra và đường ngưỡng"></canvas>
+    <div class="out" id="halOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>Góc phán đoán AI — khi nghe câu "Kết quả chép lời gọn gàng nên có thể tin được"</h4>
+    <p style="margin:0">Câu "Cảm ơn quý vị đã theo dõi." có tỷ lệ nén thấp, và nếu mô hình viết với độ tự tin cao thì xác suất log trung bình cũng cao. Nó vượt qua cả ba quy tắc. Vì vậy vượt qua quy tắc chỉ có nghĩa là "không lặp lại và không thiếu tự tin", chứ không có nghĩa là "đúng". Câu hỏi cần đặt ra: "Lúc đó thực sự có tiếng nói không?" (kiểm tra bằng VAD ở bài 1), "Token thời gian có khớp vị trí âm thanh không?", "Chạy lại đoạn đó với cài đặt khác có ra cùng văn bản không?"</p>
+  </div>
+  <p><b>Giải thích.</b> Văn bản lặp lại vượt tỷ lệ nén 2.4 nên bị loại ngay. Khi xác suất log trung bình xuống dưới −1 thì chuyển thành "tăng nhiệt độ và thử lại". Nếu xác suất im lặng trên 0.6 và xác suất log trung bình dưới −1 thì đoạn đó bị bỏ trống. Nếu chỉ xác suất im lặng cao nhưng mô hình tự tin (xác suất log trung bình trên −1) thì vẫn giữ lại văn bản. Vì vậy ảo giác một câu có vẻ hợp lý không thể bắt được chỉ bằng quy tắc này. Ở bài 8 ta sẽ dùng thêm kiểm tra VAD.</p>
+  <p class="limit">Giới hạn của bước này: kiểm tra chỉ nhìn vào hình dạng đầu ra của Whisper. Việc "giọng có nghe như người thật không", "có giống giọng ai đó không" sẽ được xét bằng phương pháp khác ở bài 8.</p>
+  <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
+    <pre><code>import zlib
+text = "감사합니다 " * 8
+ratio = len(text.encode()) / len(zlib.compress(text.encode()))
+needs_retry = ratio > 2.4 or avg_logprob < -1.0
+is_silence = no_speech_prob > 0.6 and avg_logprob < -1.0</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Câu hỏi kiểm tra: kết quả có tỷ lệ nén 1.3, xác suất log trung bình −0.2 và xác suất im lặng 0.9 thì sao?</div>
+    <div class="opts"><button>Xử lý là im lặng</button><button>Thử lại</button><button>Giữ lại văn bản</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Xử lý im lặng chỉ khi xác suất im lặng &gt; 0.6 và xác suất log trung bình &lt; −1. Ở đây mô hình viết với độ tự tin cao nên giữ lại văn bản. Vì vậy phải kiểm tra riêng bằng VAD.</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>Giọng nói hôm nay — chuẩn bị giám khảo Whisper</h2>
+  <p>Ở bài 8, Whisper sẽ chép lời giọng hoàn chỉnh của Haru, Sia và Moa, và chấm bằng các con số đã học hôm nay. Hôm nay ta định ra bảng chấm, và chạy thử <b>kiểm tra sơ bộ</b> (đoạn có tiếng nói, độ dài im lặng đầu cuối, biên độ lớn nhất, cắt cụt) — không cần Whisper — trên ba âm thanh tên của bài 2.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Mục chấm</th><th>Công cụ</th><th>Ngưỡng đạt (dự thảo)</th><th>Lý do</th></tr>
+    <tr><td>Dễ nghe</td><td>Whisper CER</td><td>Dưới 10% mỗi câu</td><td>Chỉ số đại diện cho việc có phải giọng người nghe được không</td></tr>
+    <tr><td>Lặp lại · thiếu tự tin</td><td>Tỷ lệ nén · xác suất log trung bình</td><td>Dưới 2.4 · trên −1</td><td>Đúng như tiêu chuẩn Whisper ở bài 8</td></tr>
+    <tr><td>Ảo giác im lặng</td><td>VAD + token thời gian</td><td>Không có chữ nào ở đoạn không có tiếng nói</td><td>Góc phán đoán AI ở bài 8</td></tr>
+    <tr><td>Hình dạng đầu vào</td><td>Kiểm tra sơ bộ</td><td>Im lặng đầu cuối dưới 0.5 giây, cắt cụt 0</td><td>Im lặng dài là nguyên nhân ảo giác (bài 2)</td></tr>
+  </table></div>
+  <div class="panel">
+    <h4>Kiểm tra sơ bộ — 9 âm thanh tên ở bài 2</h4>
+    <div class="ctl"><button id="preRun">Chạy kiểm tra sơ bộ</button></div>
+    <div class="out" id="preOut">Bấm nút để tải 9 âm thanh trong audio/ep02 và kiểm tra.</div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Nếu Whisper nghe giọng của tôi là "Haru" thì đạt nhé!</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>Giám khảo mạnh nghĩa là giọng hơi mờ vẫn được nghe hiểu. Có thể nó hơi dễ dãi quá đấy.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b>Vậy ngoài CER ra cũng phải kiểm tra thêm cái khác nữa nhỉ.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Đúng vậy. Ở bài 8 ta cũng dùng bộ phân loại âm thanh bài 3 và biểu đồ hộp F0 bài 2. Whisper có mã và trọng số công bố theo giấy phép MIT nên dùng làm giám khảo không có vấn đề gì.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>Đọc thêm trên ahnboat.xyz</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Bước hôm nay</th><th>Bài giải thích để đọc tiếp</th><th>Có thể xem thêm gì</th></tr>
+    <tr><td>Bước 3·4</td><td><a href="https://adminmrobo.github.io/inference_engineering_study/week_02_article_01/">Bài báo chương 2 · Transformer</a></td><td>Bài báo gốc về attention và encoder-decoder</td></tr>
+    <tr><td>Bước 3·4</td><td><a href="https://adminmrobo.github.io/neural_network_atlas/">Sổ tay kiến trúc mạng nơ-ron</a></td><td>Transformer khác các mạng nơ-ron khác như thế nào</td></tr>
+    <tr><td>Bước 5</td><td><a href="https://adminmrobo.github.io/LLM_summary_note/">Ghi chú tóm tắt phân tích ngôn ngữ tự nhiên trong một ngày</a></td><td>Token và mô hình ngôn ngữ</td></tr>
+    <tr><td>Bước 7·8</td><td><a href="https://adminmrobo.github.io/LLM_evaluation/">Điểm AI đo cái gì?</a></td><td>Điều cần hỏi trước khi tin một điểm số</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Tổng kết — cầu nối sang hồi tiếp theo</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Câu hỏi hôm nay là <b>"Làm sao để tạo ra một máy hiểu mọi loại âm thanh?"</b>.</p>
+    <ol>
+      <li>Quy mô và đa dạng: 680.000 giờ phụ đề lỏng (bước 1)</li>
+      <li>Cách đọc: một hình log-mel 30 giây, encoder-decoder, token chỉ dẫn, attention (bước 2~4)</li>
+      <li>Cách viết: token BPE byte, beam search (bước 5·6)</li>
+      <li>Cách tin: WER·CER, tỷ lệ nén·xác suất log·xác suất im lặng, và ảo giác còn sót (bước 7·8)</li>
+    </ol>
+    <p style="margin-bottom:0">Phần 1 (nghe hiểu) kết thúc ở đây. Từ lần thứ 5, bạn lật ngược mũi tên và <b>tạo ra âm thanh</b>. Nguyên liệu đầu tiên lại là tiếng ồn. Tiếng ồn từng là thứ cần loại bỏ ở lần 1-3, nay trở thành hơi thở của giọng nói, tiếng gió của âm "ㅅ", và điểm xuất phát của mô hình khuếch tán ở lần 8.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Whisper cũng nhận ra tên tôi, dịch tiếng Anh và đọc giờ luôn bằng một mô hình!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b>Một câu gọn gàng cũng có thể là bịa ra… Tôi đã quá tin vào sự gọn gàng.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Bên cạnh bản chép lời lúc nào cũng phải ghi "lúc đó có tiếng nói không" nhé.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nếu attention còn xa lạ, hãy nhớ một dòng: "lấy trung bình có trọng số từ softmax". Bộ tổng hợp bài 7 cũng dùng các linh kiện này.</p></div>
+  </div>
+  <p><a href="../../index.html">← Mục lục loạt bài</a> · <a href="../03_learning_to_listen/index.html">← Bài 3</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/04_whisper.ipynb">Sổ thực hành bài 4</a> · <a href="../05_noise/index.html">Bài 5 →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__04_whisper__index", "nodes": [{"id": "lab:term/token", "type": "Term", "label": {"ko": "토큰", "en": "token"}, "page": "episodes__04_whisper__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "분석의 최소 단위로 나눈 조각. 단어·형태소·글자·부분 단어 등."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__04_whisper__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "vi": "Trung bình"}, "page": "episodes__04_whisper__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/attention", "type": "Concept", "label": {"ko": "어텐션", "en": "attention", "vi": "cơ chế chú ý"}, "page": "episodes__04_whisper__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "llm", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "질의와 키의 맞음 정도로 가중치를 정해 값들을 가중 평균하는 계산.", "vi": "Phép tính định trọng số theo mức khớp giữa truy vấn và khóa, rồi lấy trung bình có trọng số của các giá trị."}}, {"id": "lab:concept/genai-strategy-01-how-genai-works/9", "type": "Concept", "label": {"ko": "환각", "en": "Hallucination"}, "page": "episodes__04_whisper__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["llm", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그럴듯하지만 사실이 아닌 생성"}}, {"id": "lab:method/encoder", "type": "Method", "label": {"ko": "인코더", "en": "Encoder"}, "page": "episodes__04_whisper__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "art", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "입력 64칸을 병목 값으로 줄이는 쪽. 이 편은 64-128-32-k 구조다."}}, {"id": "lab:concept/log-scale", "type": "Concept", "label": {"ko": "로그 눈금", "en": "Logarithmic scale", "vi": "Thang logarit"}, "page": "episodes__04_whisper__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "10배마다 같은 간격인 축. 같은 비율의 변화가 직선으로 보인다."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "vi": "Tiếng ồn"}, "page": "episodes__04_whisper__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__04_whisper__index", "anchor": "#halOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/softmax", "type": "Concept", "label": {"ko": "소프트맥스", "en": "Softmax", "vi": "softmax"}, "page": "episodes__04_whisper__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "점수 여러 개를 합이 1인 확률로"}}, {"id": "lab:term/temperature", "type": "Term", "label": {"ko": "온도", "en": "Temperature"}, "page": "episodes__04_whisper__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "biz", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "점수를 나누어 고르기를 날카롭게 또는 고르게 하는 챗봇 설정값."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "episodes__04_whisper__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:concept/connected", "type": "Concept", "label": {"ko": "연결", "en": "connected space"}, "page": "episodes__04_whisper__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간."}}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/attention-mechanism", "type": "Topic", "label": {"ko": "어텐션 메커니즘", "en": "Attention mechanism"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/hallucination", "type": "Topic", "label": {"ko": "환각", "en": "Hallucination"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["llm"], "match": []}, {"id": "lab:topic/autoencoder", "type": "Topic", "label": {"ko": "오토인코더", "en": "Autoencoder"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/chart-selection", "type": "Topic", "label": {"ko": "차트 고르기", "en": "Choosing charts"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/activation-function", "type": "Topic", "label": {"ko": "활성화 함수", "en": "Activation function"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/autoregressive-generation", "type": "Topic", "label": {"ko": "자기회귀 생성", "en": "Autoregressive generation", "vi": "Sinh tự hồi quy"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:term/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/attention", "p": "lab:broader", "o": "lab:topic/attention-mechanism", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/genai-strategy-01-how-genai-works/9", "p": "lab:broader", "o": "lab:topic/hallucination", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:method/encoder", "p": "lab:broader", "o": "lab:topic/autoencoder", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/log-scale", "p": "lab:broader", "o": "lab:topic/chart-selection", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#halOut", "confidence": "medium"}, {"s": "lab:concept/softmax", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#map", "confidence": "medium"}, {"s": "lab:term/temperature", "p": "lab:broader", "o": "lab:topic/autoregressive-generation", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/connected", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/softmax", "p": "lab:partOf", "o": "lab:topic/attention-mechanism", "anchor": "#map", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"4회차 · 어떤 소리도 알아듣는 기계 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:term/token"},{"@id":"lab:concept/token"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/attention"},{"@id":"lab:concept/genai-strategy-01-how-genai-works/9"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:term/token","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"토큰","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"분석의 최소 단위로 나눈 조각. 단어·형태소·글자·부분 단어 등.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/attention","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"어텐션","@language":"ko"},{"@value":"attention","@language":"en"}],"skos:definition":[{"@value":"질의와 키의 맞음 정도로 가중치를 정해 값들을 가중 평균하는 계산.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/attention-mechanism"}],"skos:broader":[{"@id":"lab:topic/attention-mechanism"}]},{"@id":"lab:concept/genai-strategy-01-how-genai-works/9","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"환각","@language":"ko"},{"@value":"Hallucination","@language":"en"}],"skos:definition":[{"@value":"그럴듯하지만 사실이 아닌 생성","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/hallucination"}],"skos:broader":[{"@id":"lab:topic/hallucination"}]},{"@id":"lab:method/encoder","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"인코더","@language":"ko"},{"@value":"Encoder","@language":"en"}],"skos:definition":[{"@value":"입력 64칸을 병목 값으로 줄이는 쪽. 이 편은 64-128-32-k 구조다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/autoencoder"}],"skos:broader":[{"@id":"lab:topic/autoencoder"}]},{"@id":"lab:concept/log-scale","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"로그 눈금","@language":"ko"},{"@value":"Logarithmic scale","@language":"en"}],"skos:definition":[{"@value":"10배마다 같은 간격인 축. 같은 비율의 변화가 직선으로 보인다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/chart-selection"}],"skos:broader":[{"@id":"lab:topic/chart-selection"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#halOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/softmax","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"소프트맥스","@language":"ko"},{"@value":"Softmax","@language":"en"}],"skos:definition":[{"@value":"점수 여러 개를 합이 1인 확률로","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}],"lab:partOf":[{"@id":"lab:topic/attention-mechanism"}]},{"@id":"lab:term/temperature","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"온도","@language":"ko"},{"@value":"Temperature","@language":"en"}],"skos:definition":[{"@value":"점수를 나누어 고르기를 날카롭게 또는 고르게 하는 챗봇 설정값.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/autoregressive-generation"}],"skos:broader":[{"@id":"lab:topic/autoregressive-generation"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}]},{"@id":"lab:concept/connected","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연결","@language":"ko"},{"@value":"connected space","@language":"en"}],"skos:definition":[{"@value":"서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/attention-mechanism","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"어텐션 메커니즘","@language":"ko"},{"@value":"Attention mechanism","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/hallucination","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"환각","@language":"ko"},{"@value":"Hallucination","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/autoencoder","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"오토인코더","@language":"ko"},{"@value":"Autoencoder","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/chart-selection","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"차트 고르기","@language":"ko"},{"@value":"Choosing charts","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/activation-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"활성화 함수","@language":"ko"},{"@value":"Activation function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/autoregressive-generation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"자기회귀 생성","@language":"ko"},{"@value":"Autoregressive generation","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Bài 4 · Máy nghe mọi âm thanh — máy nghe âm thanh, máy tạo âm thanh", "number": "05", "series": "Máy nghe âm thanh, máy tạo âm thanh — Giọng nói × Trí tuệ nhân tạo", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:term/token", "lab:concept/token", "lab:concept/mean", "lab:concept/attention", "lab:concept/genai-strategy-01-how-genai-works/9"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/04_whisper/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 4회차 · 어떤 소리도 알아듣는 기계 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "4회차 · 어떤 소리도 알아듣는 기계 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 4회차 · 어떤 소리도 알아듣는 기계 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["vi"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu tác giả</a>) · Giám đốc điều hành M-Robo</p>
+  <p>Mọi âm thanh trên trang này đều được tạo bằng mã (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>, CC0). Mô hình Whisper không chạy trên trang này; dòng token ở bước 3 và xác suất ở bước 6 là ví dụ minh họa. Mã chạy Whisper thật (giấy phép MIT) nằm trong sổ thực hành.</p>
+  <p>Tham khảo: Radford, A., Kim, J. W., Xu, T., Brockman, G., McLeavey, C. &amp; Sutskever, I. (2022). Robust Speech Recognition via Large-Scale Weak Supervision. arXiv:2212.04356. · Sennrich, R., Haddow, B. &amp; Birch, A. (2016). Neural Machine Translation of Rare Words with Subword Units. <i>ACL</i>. · Panayotov, V. và cộng sự (2015). LibriSpeech. <i>ICASSP</i>.</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="../../assets/js/voice-ml.js"></script>
+<script src="ep04.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

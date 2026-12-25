@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Серия 5 · Шум — первоматериал звука: машина, слушающая звук, и машина, создающая звук</title>
+<meta name="description" content="Шум, который нужно убирать, становится материалом голоса. Здесь можно самим услышать и увидеть: псевдослучайные числа компьютера, нормальные числа по Box-Muller и Ziggurat, цветной шум фильтра Касдина, звуки дыхания и «с», а также первый шаг диффузионной модели.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Серия 5 · Шум — первоматериал звука">
+<meta property="og:description" content="Создаём шум через Box-Muller, Ziggurat и Касдина и задаём цвет дыхания Хару, Сии и Моа.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep05.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Серия 5 · Шум — первоматериал звука: машина, слушающая звук, и машина, создающая звук">
+<meta name="dc.title" content="Серия 5 · Шум — первоматериал звука: машина, слушающая звук, и машина, создающая звук">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Машина, которая слушает звук, и машина, которая создаёт звук — голос × ИИ">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Машина, слушающая звук, и машина, создающая звук</a> · Серия 5 · <a href="../04_whisper/index.html">← Серия 4</a></div>
+  <h1>Шум — первоматериал звука</h1>
+  <p class="sub">В первом акте шум был врагом распознавания. Со второго акта стрелка переворачивается, и мы создаём звук. Первый материал — шум. Дыхание, шипение «с», а также отправная точка диффузионной модели из 8-й серии — всё начинается с шума.</p>
+  <p class="by">Автор: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">о авторе</a>) · генеральный директор M-Robo · v0.1 (2026-12-19) · Базовые статьи: Box &amp; Muller (1958), Marsaglia &amp; Tsang (2000), Kasdin (1995)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep05.webp" width="1600" height="900" alt="X1, X2, X3 с банками белого, розового и коричневого шума и Моа, издающая дыхание">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>Для тех, кто здесь впервые — эта страница в трёх строках</h3>
+    <ol class="three">
+      <li><b>Что:</b> как компьютер создаёт случайные числа, два способа превратить равномерные числа в колоколообразные (нормальное распределение), и как придать шуму «цвет» — всё можно услышать и увидеть.</li>
+      <li><b>Зачем:</b> дыхание голоса и звуки «с» и «ш» создаются обработкой шума. Диффузионная модель из 8-й серии вообще начинает с чистого шума и из него создаёт голос.</li>
+      <li><b>На практике:</b> если выбрать неверно «форму» шума (распределение) или его «цвет» (мощность по частотам), голос будет грубым или глухим. Сегодня мы задаём цвет дыхания Хару, Сии и Моа.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">Знать код и формулы не обязательно. Весь шум создаётся и проигрывается прямо на странице. Сначала сделайте звук тише.</p>
+    <details><summary>Расшифровка английских сокращений на этой странице</summary>
+      <p style="margin:0">PRNG (генератор псевдослучайных чисел) · LCG (линейный конгруэнтный генератор) · HNR (отношение гармоник к шуму) · SNR (отношение сигнал/шум) · 1/f (мощность, обратная частоте) · dB/oct (децибел на октаву)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Слушание и речь <span class="badge">Мост к сериям о речи (связь со слушанием)</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Слушание — слышим звук и распознаём его</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Проверим, насколько труднее слышать речь в шуме (отношение сигнал/шум).</p></div></div>
+    <div class="side speak"><h4>Речь — создаём звук и говорим</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> Шум используется как <b>материал</b>. Это основа дыхания, «с» и «х», а также отправная точка диффузионной модели из 8-й серии.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> При слушании шум хочется убрать, а при речи он нужен как материал.</p></div>
+</section>
+
+<section id="why">
+  <h2>Почему начинаем с шума</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>В голосе Моа есть немного дыхания. Мы добавили его ещё во 2-й серии. Из чего же создано это дыхание?</p></div>
+    <div class="line"><img src="../../assets/chars/moa_smile.webp" alt="Моа"><p><b>Моа</b>Ммм… Мы же не записывали настоящее дыхание? Мы ведь не используем записи.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Верно. Это случайные числа, созданные компьютером. Но компьютер выполняет только заданные вычисления. Как же он создаёт «что попало»? С этого и начнём.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>Большая картина — порядок сегодняшних шагов</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① Равномерные случайные числа компьютера → ② Box-Muller: из равномерных в колоколообразные → ③ Ziggurat: быстрее → ④ Цвета шума (белый, розовый, коричневый) → ⑤ Цвет через фильтр Касдина → ⑥ Дыхание = обработанный шум → ⑦ «с» и «х» = обработанный шум → ⑧ Добавляя немного шума к звуку, получаем первый шаг диффузии</p>
+    <p style="margin-bottom:0">Всё это держится на <b>Box-Muller и нормальном распределении</b> (этап 7 серии 0) и <b>децибелах и Фурье</b> (этапы 2–3). Белый шум, который в 1-й серии был аугментацией (этап 9), здесь становится материалом.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Оглавление шагов">
+    <b>Шаги сегодня</b>
+    <ol>
+      <li><a href="#s1">«Что попало» компьютера</a></li>
+      <li><a href="#s2">Box-Muller — из равномерных в колоколообразные</a></li>
+      <li><a href="#s3">Ziggurat — ступени, чтобы быстрее</a></li>
+      <li><a href="#s4">Цвета шума</a></li>
+      <li><a href="#s5">Фильтр Касдина — придаём цвет</a></li>
+      <li><a href="#s6">Дыхание — обработанный шум</a></li>
+      <li><a href="#s7">«С» и «Х» тоже из обработанного шума</a></li>
+      <li><a href="#s8">Немного шума к звуку — первый шаг диффузии</a></li>
+    </ol>
+    <a href="#voice">→ Голоса сегодня</a> · <a href="#links">→ Читать дальше на ahnboat.xyz</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Этап 1</span><span class="badge">Метод: псевдослучайный генератор</span>
+  <h2>«Что попало» компьютера</h2>
+  <p>Доктор спрашивает: «Можно ли получить случайные числа только вычислениями, без бросания кубика?» Случайные числа компьютера — это <b>псевдослучайные</b>, созданные повторением заданной формулы. При одинаковом начальном значении (seed) выходит та же последовательность. Поэтому звуки этой серии одинаковы, кто и когда бы их ни создавал.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: настоящая случайность (электрический шум, радиоактивный распад) медленна и её нельзя повторить.</p>
+      <p>Решение: следующее число вычисляется из предыдущего по формуле, которая даёт равномерное распределение и не видна глазом. Если сохранить seed, эксперимент можно повторить.</p>
+      <p><b>Попросту:</b> это как большая таблица случайных чисел, а seed — это «со страницы какой начать».</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Какая самая простая формула случайных чисел?</p></div>
+      <p class="note" style="margin:0">Школьная математика: остаток от деления, рекуррентная формула</p>
+      <div class="eq">x<sub>n+1</sub> = (a · x<sub>n</sub> + c) mod m, &nbsp; u<sub>n</sub> = x<sub>n</sub> / m</div>
+      <table>
+        <tr><td>mod m</td><td>Остаток от деления на m. Результат всегда от 0 до m−1.</td></tr>
+        <tr><td>a, c</td><td>Множитель и слагаемое. Их нужно подбирать, чтобы распределение было равномерным.</td></tr>
+        <tr><td>u</td><td>Равномерное случайное число от 0 до 1 (не включая 1).</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем на числах:</b> a = 5, c = 3, m = 16, seed x₀ = 7.</p>
+        <p>5×7+3 = 38 → 38 mod 16 = <b>6</b>, 5×6+3 = 33 → <b>1</b>, 5×1+3 = <b>8</b>, 5×8+3 = 43 → <b>11</b>, 5×11+3 = 58 → <b>10</b>. u = 6/16, 1/16, 8/16 … = 0.375, 0.0625, 0.5, 0.6875, 0.625. При m = 16 последовательность повторяется каждые 16 значений.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Если сделать m очень большим, повторения почти не будут видны.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту:</b> это как если сообщить другу номер карты в игре — и он получит ту же самую карту.</div>
+    <div><b>В работе со звуком:</b> генеративная модель при другом seed прочитает ту же фразу немного иным голосом. Понравившийся результат нужно записать вместе с seed, чтобы повторить.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Сравним маленькую формулу с m = 16 и 32-битный генератор, который используется в этой серии. Смотрите на гистограмму и слушайте звук одновременно.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Оба генерируют числа вычислениями, так что на слух они должны быть одинаковы!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Послушай вариант с m = 16. Если слышен не «шшш», а писк — это из-за повторений.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Гистограмма 10 000 равномерных чисел (сверху) и первые 200 значений последовательности (снизу)</h4>
+    <canvas id="rngCv" width="900" height="300" aria-label="Гистограмма равномерных чисел и последовательность"></canvas>
+    <div class="ctl"><button data-rng="lcg" class="on">Маленькая формула (m = 16)</button><button data-rng="mul">32-битный генератор</button><button data-seed="1">Seed 1</button><button data-seed="2">Seed 2</button><button id="rngPlay">Послушать 1 с</button></div>
+    <div class="out" id="rngOut"></div>
+  </div>
+  <p><b>Разбор.</b> У маленькой формулы (m = 16) столбцы стоят только в 16 ячейках, и последовательность повторяется каждые 16 значений. На слух это примешивается как писк: в секунде повторяется примерно 1000 раз (16 000 / 16). У 32-битного генератора столбцы ровные и в последовательности не видно закономерности. При смене seed меняется весь ряд, но при том же seed начальный ряд повторяется снова.</p>
+  <p class="limit">Ограничение этапа: у равномерных чисел все значения равновероятны. Естественный шум в основном колоколообразный (нормальное распределение), с большинством значений в центре.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>rng = np.random.default_rng(seed=1)   # seed записываем, чтобы можно было повторить
+u = rng.random(16000)                  # равномерные числа от 0 до 1 на 1 секунду</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Контрольный вопрос. Если дважды запустить генератор с одним и тем же seed, что получим?</div>
+    <div class="opts"><button>Каждый раз разную последовательность</button><button>Наполовину одинаковую</button><button>Одинаковую последовательность</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Формула повторяется заданным образом, поэтому при одинаковом seed последовательность тоже одинакова.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Этап 2</span><span class="badge">Метод: преобразование Box-Muller</span><span class="badge">Связь с этапом 7 серии 0</span>
+  <h2>Box-Muller — из равномерных в колоколообразные</h2>
+  <p>Доктор спрашивает: «Можно ли из двух равномерных чисел от 0 до 1 получить два нормальных?» Box и Muller (1958) показали, что если рассматривать два равномерных числа как <b>радиус и угол</b>, то после перевода в координаты получаются два нормальных числа.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: формулу, обратную функции распределения нормального закона, простой формулой выразить нельзя.</p>
+      <p>Решение: если нанести две нормальные величины на плоскость, все направления равновероятны (угол равномерный). Квадрат расстояния от начала координат распределён экспоненциально. Значит, угол можно взять из равномерного, а радиус — через логарифм.</p>
+      <p><b>Попросту:</b> это как бросать дротик в мишень, но отдельно решать «в каком направлении» (угол) и «насколько далеко» (радиус).</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Покажите формулу — я посчитаю на числах.</p></div>
+      <p class="note" style="margin:0">Школьная математика: логарифм, тригонометрия</p>
+      <div class="eq">R = √(−2 ln u₁), &nbsp; θ = 2π u₂, &nbsp; z₀ = R cos θ, &nbsp; z₁ = R sin θ</div>
+      <table>
+        <tr><td>u₁, u₂</td><td>Два равномерных числа (больше 0 и не больше 1).</td></tr>
+        <tr><td>R</td><td>Радиус. Чем меньше u₁, тем дальше точка.</td></tr>
+        <tr><td>z₀, z₁</td><td>Два нормальных числа со средним 0 и стандартным отклонением 1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем на числах:</b> u₁ = 0.5, u₂ = 0.25.</p>
+        <p>R = √(−2 × ln 0.5) = √1.386 ≈ <b>1.177</b>, θ = 2π × 0.25 = π/2(90°). z₀ = 1.177 × cos 90° = <b>0</b>, z₁ = 1.177 × sin 90° = <b>1.177</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Из двух равномерных чисел получаются два нормальных, и ни одно не пропадает.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту:</b> величины, складывающиеся из многих мелких факторов (рост человека, баллы на экзамене), образуют колокол. Электрический шум микрофона тоже такой.</div>
+    <div><b>В работе со звуком:</b> диффузионная модель (8-я серия) на каждом шаге добавляет и вычитает именно такой нормальный шум. Для одной секунды голоса Хару может понадобиться миллионы таких чисел.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Посмотрите, как равномерно разбросанные точки в левом квадрате распределяются справа, в анимации.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Точки разбросаны ровно, значит, и справа они будут равномерно в квадрате!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Сравни правую гистограмму с кривой колокола. И послушай поочерёдно равномерный и нормальный шум.</p></div>
+  </div>
+  <div class="panel">
+    <h4>(u₁, u₂) — равномерные точки → (z₀, z₁) — нормальные точки. Внизу: гистограмма z и кривая нормального распределения</h4>
+    <canvas id="bmCv" width="900" height="420" aria-label="Анимация преобразования Box-Muller и гистограмма"></canvas>
+    <div class="ctl"><button id="bmGo">Перенести 2000 точек</button><button id="bmPlayU">Послушать равномерный шум</button><button id="bmPlayN">Послушать нормальный шум</button></div>
+    <div class="out" id="bmOut"></div>
+  </div>
+  <p><b>Разбор.</b> Равномерные точки внутри квадрата превращаются в облако вокруг начала координат. В центре они густые, к краям редеют. Гистограмма совпадает с кривой колокола. По звуку, если выровнять стандартные отклонения двух шумов, на слух их трудно различить. Но в нормальном шуме иногда встречаются очень большие значения. Эта разница важна для расчёта вероятностей (8-я серия).</p>
+  <p class="limit">Ограничение этапа: на каждое число нужны логарифм, квадратный корень и тригонометрия. Для миллионов чисел это медленно.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>u1, u2 = 1 - rng.random(n), rng.random(n)
+R = np.sqrt(-2 * np.log(u1)); z0, z1 = R * np.cos(2*np.pi*u2), R * np.sin(2*np.pi*u2)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Контрольный вопрос. Если u₁ = 1, чему равно R?</div>
+    <div class="opts"><button>0</button><button>1</button><button>Бесконечности</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>ln 1 = 0, значит R = 0. Точка оказывается в начале координат. Наоборот, при u₁, близком к 0, R становится очень большим, поэтому u₁ = 0 избегают.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Этап 3</span><span class="badge">Метод: отбор отклонением Ziggurat</span>
+  <h2>Ziggurat — ступени, чтобы быстрее</h2>
+  <p>Доктор спрашивает: «Если равномерно бросать точки под колоколообразной кривой, то её горизонтальная координата даст нормальное число. Как быстро попадать под кривую?» Marsaglia и Tsang (2000) покрыли кривую <b>ступенями (слоями) одинаковой площади</b>. Большинство точек попадает во внутренний прямоугольник, где хватает одного умножения и одного сравнения.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: Box-Muller каждый раз требует логарифм, корень и тригонометрию.</p>
+      <p>Решение: выбираем слой (целое случайное число), затем горизонтальное положение внутри него. Если точка левее ширины верхнего слоя, она точно под кривой и принимается. В редких случаях, попав на край, вычисляем значение кривой и решаем, принять ли (отклонение).</p>
+      <p><b>Попросту:</b> это как ступенчатая пирамида (зиггурат), которая покрывает горку: большинство точек попадает в «точно внутри» и проверяется только по внутренней ступени.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Как считается доля точек, принимаемых сразу?</p></div>
+      <p class="note" style="margin:0">Школьная математика: отношение площадей, вероятность</p>
+      <div class="eq">Доля быстрого пути = (1/N) Σ<sub>i</sub> x<sub>i+1</sub> / x<sub>i</sub></div>
+      <table>
+        <tr><td>N</td><td>Число слоёв. На практике 128 или 256.</td></tr>
+        <tr><td>x<sub>i</sub></td><td>Правая граница слоя i (ширина). Подбирается так, чтобы площади слоёв были равны.</td></tr>
+        <tr><td>x<sub>i+1</sub> / x<sub>i</sub></td><td>Доля в слое i, которая «точно под кривой».</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем на числах:</b> если ширина одного слоя x<sub>i</sub> = 1.0, а следующего x<sub>i+1</sub> = 0.9, то 90% точек в этом слое принимаются без вычислений.</p>
+        <p>По таблице этой страницы при 4 слоях быстрый путь примерно <b>56%</b>, при 128 — около <b>97%</b>. Чем больше слоёв, тем плотнее ступени прилегают к кривой.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Значит, из 100 раз в 97 хватает одного сравнения!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту:</b> на контроле в аэропорту большинство проходит через обычный рамочный детектор, а сработавших проверяют тщательнее.</div>
+    <div><b>В работе со звуком:</b> стандартный генератор нормальных чисел в NumPy (<span class="mono">default_rng().standard_normal</span>) использует алгоритм из семейства Ziggurat. Поэтому числа, которыми мы пользуемся со 2-й серии, получаются быстро.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Меняйте число слоёв и смотрите на соотношение зелёных точек (быстрый путь) и оранжевых (точная проверка). Также устроим гонку двух методов.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Ziggurat точно быстрее в несколько раз! Так написано в статье!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Скорость в статье измерена на C. Проверь сам в этом браузере.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Слои Ziggurat и точки выборки (нарисована правая половина, левая получена сменой знака)</h4>
+    <canvas id="zigCv" width="900" height="360" aria-label="Слои Ziggurat и точки выборки"></canvas>
+    <div class="ctl"><span>Число слоёв</span><button data-zn="4" class="on">4</button><button data-zn="8">8</button><button data-zn="16">16</button><button data-zn="128">128</button><button id="zigRace">Гонка скорости (по 2 млн чисел)</button></div>
+    <div class="out" id="zigOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>Реплика ИИ-судьи — когда слышишь «этот метод быстрее в несколько раз»</h4>
+    <p style="margin:0">АбаБот перенёс цифры из статьи как есть. Скорость зависит от языка, компьютера, количества генерируемых чисел и от того, заготовлена ли таблица заранее. Что стоит спросить: «В каком окружении замерили?», «Сравнивали при одинаковом количестве чисел?», «Проверили ли, что распределение совпадает (среднее 0, стандартное отклонение 1)?» Быстрые, но неверные числа бесполезны. Эта страница показывает и скорость, и стандартное отклонение.</p>
+  </div>
+  <p><b>Разбор.</b> При 4 слоях много оранжевых точек (точная проверка), а при 128 почти все зелёные. Результаты гонки зависят от браузера и компьютера. В JavaScript логарифм и тригонометрия уже быстрые, а работа с таблицей относительно дорога, поэтому разница может быть небольшой или даже поменяться. Про «быстрее» всегда нужно добавлять, «где измеряли».</p>
+  <p class="limit">Ограничение этапа: теперь нормальный шум можно создавать быстро, но он «белый» — все высоты (частоты) одинаково сильны. Естественные звуки имеют разную силу на разных высотах.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>i = rng.integers(N); x = rng.random() * X[i]
+if x &lt; X[i+1]: return x                 # быстрый путь (большинство)
+y = f(X[i]) + rng.random() * (f(X[i+1]) - f(X[i]))
+if y &lt; np.exp(-x*x/2): return x          # прошла точная проверка</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Контрольный вопрос. Если увеличить число слоёв, как изменится доля быстрого пути?</div>
+    <div class="opts"><button>Уменьшится</button><button>Увеличится</button><button>Столько же</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Чем плотнее слои, тем лучше ступени прилегают к кривой и тем меньше краёв, где нужна точная проверка.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Этап 4</span><span class="badge">Понятие: цвет шума (наклон спектра)</span><span class="badge">Связь с этапом 3 серии 0</span>
+  <h2>Цвета шума — белый, розовый, коричневый</h2>
+  <p>Доктор спрашивает: «Звуки дождя, водопада и помех телевизора — все это шум, но почему звучат по-разному?» Если применить к шуму Фурье, видно, насколько сильна каждая высота (частота). Если все высоты одинаковы — это <b>белый шум</b>. Если каждый раз, когда высота удваивается, сила падает вдвое — <b>розовый шум</b> (1/f). Если падает вчетверо — <b>коричневый шум</b> (1/f²). Названия даны по аналогии с цветом света.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Зачем нужно различать</h4>
+      <p>Проблема: белый шум силён на высоких звуках и звучит резко, «шшш». Дыхание и далёкий ветер, напротив, сильны на низких.</p>
+      <p>Решение: силу шума можно наклонить по частоте. Наклон α (альфа): при 0 — белый, при 1 — розовый, при 2 — коричневый.</p>
+      <p><b>Попросту:</b> одинаковый шум песка звучит по-разному в зависимости от того, мелкий песок (высокий звук) или крупная галька (низкий).</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">А если «вдвое выше — вдвое меньше», как это записать в децибелах?</p></div>
+      <p class="note" style="margin:0">Школьная математика: степени, логарифм</p>
+      <div class="eq">Мощность P(f) ∝ 1 / f<sup>α</sup>, &nbsp; изменение на одну октаву = −10 log₁₀(2<sup>α</sup>) dB</div>
+      <table>
+        <tr><td>α = 0</td><td>Белый шум: наклон 0 дБ/октаву.</td></tr>
+        <tr><td>α = 1</td><td>Розовый шум: −3 дБ/октаву.</td></tr>
+        <tr><td>α = 2</td><td>Коричневый шум: −6 дБ/октаву (как случайное блуждание).</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем на числах:</b> при α = 1 удвоение высоты даёт силу 2<sup>−1</sup> = 1/2 → 10 log₁₀ 0.5 = <b>−3.01 дБ</b>.</p>
+        <p>При α = 2 получаем 1/4 → <b>−6,02 дБ</b>. От 1000 Гц до 4000 Гц (две октавы) розовый шум падает на −6 дБ, коричневый — на −12 дБ.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Децибелы в «нулевом» ряду стали линейкой, которой мы измеряем «цвет» шума.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> многие приложения «белого шума» для сна на самом деле играют розовый или коричневый шум. Белый шум режет слух.</div>
+    <div><b>В звуковой работе</b> розовый шум используют для измерения АЧХ аудиоаппаратуры: в каждой октаве одинаковая мощность, что близко к ощущению человеческого уха.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Послушайте три шума и сравните наклон спектра.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Белый шум — самый «ровный», он должен звучать спокойнее всех! Ставлю на него.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Три шума я уравнял по громкости. Послушай сам, какой из них режет уши сильнее.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Средний спектр трёх шумов (горизонталь: логарифмическая частота, вертикаль: дБ) и наклон</h4>
+    <canvas id="colCv" width="900" height="300" aria-label="Спектры белого, розового и коричневого шума"></canvas>
+    <div class="ctl"><button data-col="0">Слушать белый шум</button><button data-col="1">Слушать розовый шум</button><button data-col="2">Слушать коричневый шум</button></div>
+    <div class="out" id="colOut"></div>
+  </div>
+  <p><b>Разбор.</b> На логарифмической оси частот спектры трёх шумов — почти прямые линии с наклонами примерно 0, −3 и −6 дБ/октаву. Белый шум звучит как «шшш», розовый — как «шуух», коричневый — как «уууу». Хотя общая громкость (RMS) трёх шумов выровнена, белый кажется самым резким: ухо особенно чувствительно к диапазону 2–5 кГц.</p>
+  <p class="limit">Ограничение этого шага: помимо 0, 1, 2 нам нужны промежуточные цвета (например, α = 1,3), и для точного их получения нужен метод.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>f, P = scipy.signal.welch(noise, fs=16000, nperseg=1024)
+slope = np.polyfit(np.log2(f[1:]), 10*np.log10(P[1:]), 1)[0]   # дБ/октаву</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Контрольный вопрос. Насколько различаются мощности розового шума на 500 Гц и 2000 Гц?</div>
+    <div class="opts"><button>0dB</button><button>−3dB</button><button>−6dB</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>От 500 до 2000 Гц — две октавы, значит −3 дБ × 2 = −6 дБ.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">Шаг 5</span><span class="badge">Метод: дробно-разностный фильтр Касдина</span><span class="badge">Kasdin (1995)</span>
+  <h2>Фильтр Касдина — придаём нужный цвет</h2>
+  <p>Доктор спрашивает: «Можно ли из белого шума сделать промежуточный цвет, например α = 1,3, пропустив его через фильтр?» Касдин (1995) вывел коэффициенты фильтра, создающего шум 1/f<sup>α</sup>, простой рекуррентной формулой. Если <b>взвесить</b> белый шум (свёртка) этими коэффициентами, получится нужный цвет.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: коричневый шум (α = 2) получается накоплением белого шума (случайным блужданием), но α = 1 или 1,3 так просто не делается.</p>
+      <p>Решение: «сложить белый шум α/2 раз» превращает дробное число повторений в последовательность коэффициентов. Прошлым значениям придают всё меньший вес — чем медленнее он падает, тем сильнее низкие частоты.</p>
+      <p><b>Проще говоря:</b> если сегодняшнее настроение наследует от вчерашнего, позавчерашнего и прошлонедельного понемногу, то именно то, как долго тянется наследование, и задаёт цвет шума.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Как вычислить коэффициенты?</p></div>
+      <p class="note" style="margin:0">По школьной математике: рекуррентная формула, произведение последовательности</p>
+      <div class="eq">h₀ = 1, &nbsp; h<sub>k</sub> = h<sub>k−1</sub> × (k − 1 + α/2) / k, &nbsp; y<sub>n</sub> = Σ<sub>k</sub> h<sub>k</sub> w<sub>n−k</sub></div>
+      <table>
+        <tr><td>w</td><td>белый гауссов шум (шаг 2·3).</td></tr>
+        <tr><td>h<sub>k</sub></td><td>вес, который приходится на шум k шагов назад.</td></tr>
+        <tr><td>y</td><td>окрашенный шум.</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем вручную</b> при α = 1 (розовый): h₁ = 1 × (0 + 0,5) / 1 = <b>0,5</b>, h₂ = 0,5 × 1,5 / 2 = <b>0,375</b>, h₃ = 0,375 × 2,5 / 3 = <b>0,3125</b>.</p>
+        <p>При α = 2 (коричневый): h<sub>k</sub> = h<sub>k−1</sub> × k / k = 1 → все веса равны 1, то есть это случайное блуждание, складывающее все прошлые шумы. При α = 0 начиная с h₁ всё нули — остаётся чистый белый шум.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Один параметр α связывает белый и коричневый шум!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> такие данные, как уровень реки, курсы акций, интервалы сердцебиения, «долго помнят прошлое» и обнаруживают свойства, близкие к 1/f.</div>
+    <div><b>В звуковой работе</b> этим фильтром можно задать цвет дыхания голоса и цвет мельчайшего дрожания высоты (джиттера). Именно это мы используем для сегодняшнего голоса.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Двигайте ручку α и смотрите, меняются ли вместе столбики весов и наклон спектра.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>При α = 1,5 наклон должен быть ровно −4,5 дБ/октаву! Проверьте!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Веса обрезаны на 512, поэтому на самых низких частотах будет расхождение. Смотри и на измерение, и на цель.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Веса фильтра Касдина h<sub>k</sub> (сверху, первые 40) и спектр полученного шума (снизу)</h4>
+    <canvas id="kasCv" width="900" height="380" aria-label="Коэффициенты фильтра Касдина и спектр"></canvas>
+    <div class="slid"><span>Цвет α</span><input type="range" id="kasA" min="0" max="2" step="0.1" value="1" aria-label="Параметр цвета шума"><b id="kasAo">1.0</b></div>
+    <div class="ctl"><button id="kasPlay">Слушать этот цвет</button></div>
+    <div class="out" id="kasOut"></div>
+  </div>
+  <p><b>Разбор.</b> Чем больше α, тем медленнее падают веса (дольше помним прошлое), тем сильнее низкие звуки и круче спектр. Измеренный наклон близок к цели (−3α дБ/октаву), но не совпадает точно: веса обрезаны на 512, из-за этого недостаточно усиливаются очень низкие частоты (ниже примерно 30 Гц), а конечное число усреднённых отрезков даёт колебания.</p>
+  <p class="limit">Ограничение этого шага: цвет задан, но шум всё ещё «просто шум». Чтобы он звучал как голос, нужно наложить форманты (очертания голоса) и временную динамику.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>h = np.ones(512)
+for k in range(1, 512): h[k] = h[k-1] * (k - 1 + alpha/2) / k
+colored = np.convolve(rng.standard_normal(n), h)[:n]</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Контрольный вопрос. Чему равны веса фильтра Касдина при α = 0?</div>
+    <div class="opts"><button>h₀ = 1, остальные 0</button><button>Все 1</button><button>Все 0,5</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>h₁ = 1 × (0 + 0) / 1 = 0, и все последующие тоже 0. Шум проходит без изменений — это белый шум.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">Шаг 6</span><span class="badge">Метод: подмешивание дыхания · HNR</span>
+  <h2>Дыхание — тот же отшлифованный шум</h2>
+  <p>Доктор спрашивает: «У шёпота нет колебаний голосовых связок. Почему же он звучит как «а»?» При шёпоте вместо связок <b>дыхание (шум)</b> проходит через форму рта (форманты) и звучит. В обычном голосе тоже есть немного дыхания, и его количество определяет мягкость или хрипоту голоса. Измеряют это отношением гармоник к шуму (HNR).</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: голос, синтезированный с шага 1, создан только импульсами голосовых связок, поэтому слишком чистый и механический.</p>
+      <p>Решение: смешиваем импульсы (гармоники) с окрашенным шумом (дыханием) и пропускаем через тот же формантный фильтр. Больше дыхания — мягкий, шепчущий звук; меньше — чёткий.</p>
+      <p><b>Проще говоря:</b> характер флейты меняется в зависимости от того, сколько примешано звука ветра.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Какой HNR означает чистый голос?</p></div>
+      <p class="note" style="margin:0">По школьной математике: логарифм, отношение</p>
+      <div class="eq">HNR = 10 log₁₀(мощность гармоник / мощность шума) дБ</div>
+      <table>
+        <tr><td>гармоники</td><td>регулярная часть, идущая от импульсов голосовых связок.</td></tr>
+        <tr><td>шум</td><td>нерегулярная часть, идущая от дыхания.</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем вручную</b> если мощность гармоник в 100 раз больше шума, то 10 log₁₀ 100 = <b>20 дБ</b>, в 10 раз — <b>10 дБ</b>, при равенстве — 0 дБ.</p>
+        <p>По имеющимся данным, у здорового взрослого устойчивый гласный даёт примерно 20 дБ, а у дышащего голоса — ниже.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Это то же вычисление, что и SNR, только здесь шум — часть голоса.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> при простуде, когда голос садится, примешивается дыхание и HNR падает. У ведущих на радио, у которых голос звучит чётко, HNR высокий.</div>
+    <div><b>В звуковой работе</b> количество дыхания напрямую передаёт характер персонажа. «Моа: мягкость и застенчивость → немного дыхания» из черновика атмосферы — это как раз этот регулятор.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Смешайте с гласным «а» разное количество и цвет дыхания. Как меняется HNR?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Дыхание — это шум, значит, 0 — лучший вариант! Чем чище, тем лучше голос!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Послушай попеременно с дыханием 0 и 0,1. Какой из них звучит как человек?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Спектрограмма гласного «а» — количество и цвет дыхания</h4>
+    <canvas id="brCv" width="900" height="280" aria-label="Спектрограмма гласного а с подмешанным дыханием"></canvas>
+    <div class="slid">
+      <span>Количество дыхания</span><input type="range" id="brAmt" min="0" max="1" step="0.05" value="0.1" aria-label="Количество дыхания"><b id="brAmto">0,10</b>
+      <span>Цвет дыхания α</span><input type="range" id="brAl" min="0" max="2" step="0.1" value="1" aria-label="Цвет дыхания"><b id="brAlo">1.0</b>
+    </div>
+    <div class="ctl"><button id="brPlay">Слушать</button><button id="brWhisper">Шёпот (только дыхание без импульсов)</button></div>
+    <div class="out" id="brOut"></div>
+  </div>
+  <p><b>Разбор.</b> При увеличении дыхания горизонтальные полосы (гармоники) заполняются шумом, и HNR падает. При дыхании 0 звук чистый, но механический; при значении от 0,05 до 0,3 (HNR примерно 10–25 дБ) звучит близко к человеческому голосу. Близко к 1 HNR опускается почти до 0 дБ — получается хриплый голос. Увеличение цвета α смягчает звук, уменьшая высокое «ш». Кнопка шёпота отключает импульсы и пропускает только дыхание через форманты. Высота тона (F0) исчезает, но звук всё равно воспринимается как «а». Это доказывает, что гласный определяют именно форманты.</p>
+  <p class="limit">Ограничение этого шага: мы разобрались с дыханием в гласных, но есть согласные, главный звук которых — шум («с», «х»).</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>exc = pulses + breath * kasdin_noise(len(pulses), alpha)   # импульсы + окрашенное дыхание
+y = formant_filter(exc, F=(800, 1200, 2500, 3500))</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Контрольный вопрос. Если мощность гармоник в 1000 раз больше шума, чему равен HNR?</div>
+    <div class="opts"><button>3dB</button><button>30dB</button><button>1,000dB</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>10 log₁₀ 1000 = 30 дБ.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">Шаг 7</span><span class="badge">Метод: полосовой шум</span>
+  <h2>«с» и «х» — тоже отшлифованный шум</h2>
+  <p>Доктор спрашивает: ««с» в «сад» и «х» в «хата» — оба звука ветра, почему они звучат по-разному?» «С» — это ветер через узкую щель между кончиком языка и дёснами, поэтому энергия сосредоточена в <b>очень высокой полосе</b> (примерно 4–8 кГц). «Х» — выдох из горла, который проходит через <b>форму рта следующего гласного</b>, поэтому получается шум с формантами того же гласного.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Зачем так делать</h4>
+      <p>Проблема: из одного и того же белого шума, в зависимости от того, какую полосу оставить, получаются звуки «с», «ш», «х», «ф».</p>
+      <p>Решение: на белый шум накладываем полосовой фильтр с заданной центральной частотой и шириной. Для «х» вместо полосы используем формантный фильтр следующего гласного (так мы уже сделали в синтезаторе шага 2).</p>
+      <p><b>Проще говоря:</b> один и тот же ветер через узкую щель даёт «ш», а если выдохнуть, широко открыв рот, — «х».</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Как записывается ширина полосы?</p></div>
+      <p class="note" style="margin:0">Школьная математика: доля</p>
+      <div class="eq">Q = центральная частота / ширина полосы</div>
+      <table>
+        <tr><td>Центральная частота</td><td>высота, на которой шум максимален.</td></tr>
+        <tr><td>Ширина полосы</td><td>расстояние между двумя точками, где мощность составляет половину (−3 дБ).</td></tr>
+        <tr><td>Q</td><td>чем больше, тем уже и острее полоса (ближе к свисту).</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем вручную</b> центральная 5500 Гц, ширина 2500 Гц → Q = 5500 / 2500 = <b>2,2</b>. Это настройка «с» в этой серии.</p>
+        <p>При ширине 250 Гц Q = 22. Шум почти сосредоточен на одной высоте и звучит как свист «уиии».</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Получается, при большом Q шум тоже приобретает высоту тона.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> по телефону «с» и «ф» путают, потому что телефон обрезает частоты выше 3,4 кГц и высокая полоса «с» исчезает.</div>
+    <div><b>В звуковой работе</b> одна из причин, по которой в шаге 1 используется 16 кГц (Найквист 8 кГц) — сохранить эту полосу «с».</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Двигайте центральную частоту и ширину и найдите точку, где «с» переходит в «х» или свист.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Нужно задать только центральную частоту! Ширина не важна!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Поставь центральную частоту 5500 Гц и уменьши ширину. Всё ещё слышится «с»?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Спектр полосового шума и «с+а»</h4>
+    <canvas id="frCv" width="900" height="260" aria-label="Спектр полосового шума"></canvas>
+    <div class="slid">
+      <span>Центральная частота</span><input type="range" id="frF" min="500" max="7500" step="100" value="5500" aria-label="Центральная частота"><b id="frFo">5500 Гц</b>
+      <span>Ширина полосы</span><input type="range" id="frB" min="100" max="4000" step="100" value="2500" aria-label="Ширина полосы"><b id="frBo">2500Hz</b>
+    </div>
+    <div class="ctl"><button id="frPlay">Слушать только шум</button><button id="frSa">Слушать шум + «а»</button><button id="frHa">Сравнение: «ха» (дыхание проходит через форманты «а»)</button></div>
+    <div class="out" id="frOut"></div>
+  </div>
+  <p><b>Разбор.</b> Если центральная частота выше 4 кГц и полоса широкая, звучит как «с». Опустив её ниже 2 кГц, звук размывается в сторону «х» или «ф»; при очень узкой полосе (большое Q) появляется высота тона и звучит как свист. Кнопка «ха» пропускает тот же шум через формантный фильтр «а», поэтому в звуке ветра уже слышен оттенок «а».</p>
+  <p class="limit">Ограничение этого шага: до сих пор мы использовали шум как часть звука. В восьмом шаге сделаем наоборот — начнём с одного шума и вернём звук целиком.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>s = resonator(rng.standard_normal(n), freq=5500, bw=2500, sr=16000)   # «с»
+h = formant_filter(rng.standard_normal(n), F=(800, 1200, 2500, 3500))  # «х» (следующий гласный «а»)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Контрольный вопрос. Какой звук хуже всего будет слышен по телефону (обрезание выше 3,4 кГц)?</div>
+    <div class="opts"><button>"а"</button><button>"м"</button><button>"с"</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>У «с» энергия сосредоточена выше 4 кГц, поэтому её срезает.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">Шаг 8</span><span class="badge">Превью: прямой процесс диффузии</span><span class="badge">Продолжение в 8-м выпуске</span>
+  <h2>Понемногу добавляем шум к звуку — первый шаг диффузии</h2>
+  <p>Доктор спрашивает: «Если к голосу «Хару» много раз понемногу добавлять шум, что останется в конце?» В конце останется чистый шум. Модель диффузии (DiffWave, выпуск 8) учится этому процессу <b>в обратном порядке</b>. Сегодня смотрим только прямой (добавляющий) процесс: немного ослабляем сигнал и немного добавляем шум.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему добавляем именно так</h4>
+      <p>Проблема: если просто продолжать добавлять шум, вся громкость звука будет расти.</p>
+      <p>Решение: на каждом шаге сигнал умножаем на √ᾱ, а шум на √(1−ᾱ), так что общая громкость (дисперсия) остаётся равной 1. При ᾱ = 1 — исходный звук, при 0 — чистый шум.</p>
+      <p><b>Проще говоря:</b> из стакана с краской понемногу отливают и доливают чистую воду. Объём стакана остаётся тем же, а цвет становится всё бледнее.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Сколько звука останется при ᾱ = 0,64?</p></div>
+      <p class="note" style="margin:0">По школьной математике: квадратный корень, сумма дисперсий</p>
+      <div class="eq">x<sub>t</sub> = √ᾱ<sub>t</sub> · x₀ + √(1 − ᾱ<sub>t</sub>) · ε</div>
+      <table>
+        <tr><td>x₀</td><td>исходный звук (с выровненной громкостью).</td></tr>
+        <tr><td>ε (эпсилон)</td><td>гауссов шум (шаг 2·3).</td></tr>
+        <tr><td>ᾱ<sub>t</sub></td><td>доля сигнала, оставшаяся к шагу t. С ростом шага уменьшается.</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем вручную</b> ᾱ = 0,64 → x = √0,64 · x₀ + √0,36 · ε = <b>0,8 x₀ + 0,6 ε</b>.</p>
+        <p>Отношение мощности сигнала к шуму = 0,64 / 0,36 ≈ 1,78 → 10 log₁₀ 1,78 ≈ <b>2,5 дБ</b>. 0,8² + 0,6² = 1, поэтому общая громкость не меняется.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Похоже на SNR-усиление из шага 1, но здесь важно сохранить громкость.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту</b> если фотографию много раз пересъёмывать копиром, в итоге останется серое пятно. Модель диффузии учится восстанавливать фотографию из пятна.</div>
+    <div><b>В звуковой работе</b> DiffWave проходит такие шаги 50 раз (при обучении), а при восстановлении используется и быстрый вариант в 6 шагов. Увидим это в восьмом выпуске.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Передвигайте ручку шага от 0 до 50 и послушайте и посмотрите, как «Хару» тонет в шуме.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>К 50-му шагу звук должен полностью исчезнуть! А на 25-м уже наполовину?</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>ᾱ не уменьшается равномерно. Сравни √ᾱ на 25 и 50 шагах сам.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Прямой процесс: постепенно подмешиваем шум к «Хару» (стандартное расписание DiffWave, 50 шагов)</h4>
+    <canvas id="difCv" width="900" height="300" aria-label="Волна и кривая доли сигнала прямого процесса"></canvas>
+    <div class="slid"><span>Шаг t</span><input type="range" id="difT" min="0" max="50" step="1" value="10" aria-label="Шаг диффузии"><b id="difTo">10</b></div>
+    <div class="ctl"><button id="difPlay">Слушать этот шаг</button><button id="difAnim">Анимация 0 → 50</button></div>
+    <div class="out" id="difOut"></div>
+  </div>
+  <p><b>Разбор.</b> В стандартном расписании DiffWave (β растёт равномерно от 0,0001 до 0,05) первые 10 шагов звук почти не меняется (доля сигнала √ᾱ ≈ 0,98). На половине пути, 25 шаге, √ᾱ ≈ 0,86, SNR ≈ +4 дБ, и «Хару» слышно отчётливо. Звук становится слабее шума примерно на 40 шаге (SNR ≈ −1 дБ), а на 50 шаге √ᾱ ≈ 0,53 (SNR ≈ −4 дБ), то есть это ещё не полностью чистый шум. Тем не менее DiffWave при генерации стартует с полного шума: разница между последним шагом и чистым шумом мала, и нейросеть может её восполнить. Здесь мы рассмотрели упрощённо; в диффузионных моделях для изображений используют 1000 шагов, при этом ᾱ опускается ниже 0,0001.</p>
+  <p class="limit">Ограничение этого шага: прямой процесс делается одной формулой, но для обратного нужна нейросеть, которая угадывает, каким был звук внутри шума (шаги 7–8).</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>beta = np.linspace(1e-4, 0.05, 50); alpha_bar = np.cumprod(1 - beta)
+x_t = np.sqrt(alpha_bar[t]) * x0 + np.sqrt(1 - alpha_bar[t]) * rng.standard_normal(len(x0))</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Контрольный вопрос. При ᾱ = 0,36 на что умножаются сигнал и шум?</div>
+    <div class="opts"><button>0,6 и 0,8</button><button>0,36 и 0,64</button><button>0,5 и 0,5</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>√0,36 = 0,6, √(1 − 0,36) = √0,64 = 0,8.</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>Голос сегодняшнего дня — цвет дыхания персонажей</h2>
+  <p>По черновику атмосферы (Хару: яркость, энергичность; Сия: спокойствие, чёткость; Моа: мягкость, стеснительность) задаём для трёх персонажей <b>количество дыхания</b> и <b>цвет дыхания α</b>. Значения сегодня сохранены в <a href="../../voices/voice_design.json">voice_design.json</a> как v3, и синтезатор с шага 6 будет их использовать.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Персонаж</th><th>Количество дыхания</th><th>Цвет дыхания α</th><th>Причина</th></tr>
+    <tr><td style="color:#0f8f84"><b>Хару</b></td><td>0.08</td><td>0,6 (между белым и розовым)</td><td>яркое, энергичное звучание: дыхания мало, верхние частоты оставлены для живости</td></tr>
+    <tr><td style="color:#d6336c"><b>Сия</b></td><td>0.05</td><td>1,0 (розовый)</td><td>спокойно и чётко: дыхания меньше всего</td></tr>
+    <tr><td style="color:#5f3dc4"><b>Моа</b></td><td>0.28</td><td>1,5 (между розовым и коричневым)</td><td>мягко и застенчиво: дыхания больше, верхние частоты приглушены — тепло</td></tr>
+  </table></div>
+  <div class="panel">
+    <h4>«а» трёх персонажей — без дыхания (значения шага 2) и сегодняшнее дыхание для сравнения</h4>
+    <div class="ctl"><button data-vw="haru" class="on">Хару</button><button data-vw="sia">Сия</button><button data-vw="moa">Моа</button><button id="vwOld">Слушать значения шага 2</button><button id="vwNew">Слушать сегодняшние значения</button></div>
+    <canvas id="vwCv" width="900" height="240" aria-label="Сравнительная спектрограмма дыхания персонажей"></canvas>
+    <div class="out" id="vwOut"></div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep05/haru_aa_breath.wav" data-label="하루 '아' (오늘의 숨)"></div>
+    <div class="clip" data-src="../../audio/ep05/sia_aa_breath.wav" data-label="시아 '아' (오늘의 숨)"></div>
+    <div class="clip" data-src="../../audio/ep05/moa_aa_breath.wav" data-label="모아 '아' (오늘의 숨)"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p><b>Хару</b>У меня мало дыхания, но в верхних частотах есть лёгкое «шш», поэтому звучу искристо!</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Сия"><p><b>Сия</b>У меня самый высокий HNR. Мой голос должен звучать чётко.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Моа"><p><b>Моа</b>Мой шум — коричневый, поэтому «фу» выходит тёплым. Гораздо больше похоже на человека, чем в шаге 2!</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>Это тоже черновик. В шестом выпуске заставим их произнести фразы и отточим дальше.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>Читать дальше на ahnboat.xyz</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Шаги сегодня</th><th>Статьи, которые стоит прочесть дальше</th><th>Что ещё можно посмотреть</th></tr>
+    <tr><td>Этапы 1·2</td><td><a href="https://adminmrobo.github.io/probability_distribution_dictionary/">Словарь распределений вероятностей</a></td><td>Формы равномерного, нормального и экспоненциального распределений</td></tr>
+    <tr><td>Шаги 2·3</td><td><a href="https://adminmrobo.github.io/statistics_note/">Наука случайности: статистика</a></td><td>Почему нормальное распределение так часто встречается в природе</td></tr>
+    <tr><td>Шаги 4·5</td><td><a href="https://adminmrobo.github.io/timeseries/">Лаборатория временных рядов</a></td><td>Данные, долго помнящие прошлое, автокорреляция</td></tr>
+    <tr><td>Шаг 8</td><td><a href="https://adminmrobo.github.io/character_x_ai_generate/">Генерация · рисующая рука</a></td><td>Модели диффузии, создающие картинки (тот же принцип, что и звук)</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Итог — мост к следующему выпуску</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Сегодняшний вопрос: <b>«Как создать шум и как использовать его как материал для голоса?»</b></p>
+    <ol>
+      <li>Создание: псевдослучайные числа → гауссов шум через Box-Muller и Ziggurat (шаги 1–3)</li>
+      <li>Окрашивание: 1/f<sup>α</sup>, фильтр Касдина (шаги 4·5)</li>
+      <li>Применение: дыхание, «с» и «х» (шаги 6–7)</li>
+      <li>Превью: прямой процесс диффузии, растворяющий звук в шум (шаг 8)</li>
+    </ol>
+    <p style="margin-bottom:0">В шестом выпуске «Говорение по правилам» соберём импульсы, шум и формантные фильтры, и Хару, Сия и Моа будут произносить <b>фразы</b>. А также рассмотрим идею Griffin-Lim, восстанавливающего звук только по спектрограмме, и Tacotron, строящий спектрограмму по тексту.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p><b>Хару</b>Оказывается, шум — не враг, а материал!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="АбаБот"><p><b>АбаБот</b>Говорили, что 0 дыхания — лучший вариант… а человеку оказывается нужно дыхание.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Дрозофила"><p><b>Дрозофила</b>В слове «быстро» спрошу, где измерял, а в слове «чисто» — хорошо ли это.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Доктор"><p><b>Доктор</b>Если рекуррентная формула Касдина кажется сложной, посчитайте вручную три случая: α = 0, 1, 2. Остальное — это плавный переход между ними.</p></div>
+  </div>
+  <p><a href="../../index.html">← К оглавлению серии</a> · <a href="../04_whisper/index.html">← 4-й выпуск</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/05_noise.ipynb">Блокнот практики 5-го выпуска</a> · <a href="../06_rule_based_speech/index.html">6-й выпуск →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__05_noise__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "ru": "шум"}, "page": "episodes__05_noise__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "episodes__05_noise__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/normal-distribution", "type": "Concept", "label": {"ko": "정규분포", "en": "normal distribution"}, "page": "episodes__05_noise__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다."}}, {"id": "lab:concept/diffusion", "type": "Concept", "label": {"ko": "확산 모델", "en": "Diffusion model"}, "page": "episodes__05_noise__index", "anchor": "#lp", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터"}}, {"id": "lab:concept/spectrogram", "type": "Term", "label": {"ko": "스펙트로그램", "en": "Spectrogram"}, "page": "episodes__05_noise__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "소리를 시간×높낮이로 펼친 그림"}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "ru": "среднее"}, "page": "episodes__05_noise__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/shuffling", "type": "Concept", "label": {"ko": "섞기", "en": "Shuffling"}, "page": "episodes__05_noise__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "에포크마다 순서를 섞어 묶음. 경로는 달라도 같은 답 근처에 도착한다."}}, {"id": "lab:concept/recurrence", "type": "Concept", "label": {"ko": "점화식", "en": "Recurrence relations"}, "page": "episodes__05_noise__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__05_noise__index", "anchor": "#zigOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/weighted-mean", "type": "Concept", "label": {"ko": "가중평균", "en": "weighted mean"}, "page": "episodes__05_noise__index", "anchor": "#s5", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "항목마다 중요도(가중치)를 곱해 더한 뒤 가중치 합으로 나눈 평균."}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/continuous-distributions", "type": "Topic", "label": {"ko": "연속분포", "en": "Continuous distributions"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/diffusion", "type": "Topic", "label": {"ko": "확산 모델", "en": "Diffusion models"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/audio-signal", "type": "Topic", "label": {"ko": "소리 신호의 수치화", "en": "Digitizing audio"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/sgd-minibatch", "type": "Topic", "label": {"ko": "확률적 경사하강·미니배치", "en": "SGD and mini-batches"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/recurrence", "type": "Topic", "label": {"ko": "점화식", "en": "Recurrence relations"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/normal-distribution", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/diffusion", "p": "lab:broader", "o": "lab:topic/diffusion", "anchor": "#lp", "confidence": "medium"}, {"s": "lab:concept/spectrogram", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/shuffling", "p": "lab:broader", "o": "lab:topic/sgd-minibatch", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/recurrence", "p": "lab:broader", "o": "lab:topic/recurrence", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#zigOut", "confidence": "medium"}, {"s": "lab:concept/weighted-mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s5", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/gradient"},{"@id":"lab:concept/normal-distribution"},{"@id":"lab:concept/diffusion"},{"@id":"lab:concept/spectrogram"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/normal-distribution","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정규분포","@language":"ko"},{"@value":"normal distribution","@language":"en"}],"skos:definition":[{"@value":"종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:concept/diffusion","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion model","@language":"en"}],"skos:definition":[{"@value":"섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#lp","lab:broader":[{"@id":"lab:topic/diffusion"}],"skos:broader":[{"@id":"lab:topic/diffusion"}]},{"@id":"lab:concept/spectrogram","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"스펙트로그램","@language":"ko"},{"@value":"Spectrogram","@language":"en"}],"skos:definition":[{"@value":"소리를 시간×높낮이로 펼친 그림","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/shuffling","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"섞기","@language":"ko"},{"@value":"Shuffling","@language":"en"}],"skos:definition":[{"@value":"에포크마다 순서를 섞어 묶음. 경로는 달라도 같은 답 근처에 도착한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/sgd-minibatch"}],"skos:broader":[{"@id":"lab:topic/sgd-minibatch"}]},{"@id":"lab:concept/recurrence","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"점화식","@language":"ko"},{"@value":"Recurrence relations","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/recurrence"}],"skos:broader":[{"@id":"lab:topic/recurrence"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#zigOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/weighted-mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중평균","@language":"ko"},{"@value":"weighted mean","@language":"en"}],"skos:definition":[{"@value":"항목마다 중요도(가중치)를 곱해 더한 뒤 가중치 합으로 나눈 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s5","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/continuous-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"연속분포","@language":"ko"},{"@value":"Continuous distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion models","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/audio-signal","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"소리 신호의 수치화","@language":"ko"},{"@value":"Digitizing audio","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/sgd-minibatch","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확률적 경사하강·미니배치","@language":"ko"},{"@value":"SGD and mini-batches","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/recurrence","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"점화식","@language":"ko"},{"@value":"Recurrence relations","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Серия 5 · Шум — первоматериал звука: машина, слушающая звук, и машина, создающая звук", "number": "06", "series": "Машина, которая слушает звук, и машина, которая создаёт звук — голос × ИИ", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/gradient", "lab:concept/normal-distribution", "lab:concept/diffusion", "lab:concept/spectrogram"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/05_noise/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["ru"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Автор · Ан Сангсун (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">об авторе</a>) · генеральный директор M-Robo</p>
+  <p>Все звуки этой страницы созданы кодом (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep05.py">tools/make_audio_ep05.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>, CC0). Записи людей не использовались.</p>
+  <p>Источники: Box, G. E. P. &amp; Muller, M. E. (1958). A Note on the Generation of Random Normal Deviates. <i>Ann. Math. Statist.</i>, 29(2), 610–611. · Marsaglia, G. &amp; Tsang, W. W. (2000). The Ziggurat Method for Generating Random Variables. <i>J. Statistical Software</i>, 5(8). · Kasdin, N. J. (1995). Discrete Simulation of Colored Noise and Stochastic Processes and 1/f<sup>α</sup> Power Law Noise Generation. <i>Proc. IEEE</i>, 83(5), 802–827. · Kong, Z. и др. (2021). DiffWave. <i>ICLR</i>.</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="ep05.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

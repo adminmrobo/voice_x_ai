@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1-dars · Tovush — bu raqamlar: tovushni eshitadigan mashina, tovush yasaydigan mashina</title>
+<meta name="description" content="To'lqinni o'qish, namuna olish va Nyquist, normallashtirish, preemfazis, oyna funksiyasi, STFT, mel filtrlari va logarifm, MFCC·F0·nol kesishish, kuchaytirish. Tovushni tanuvchi va sintezlovchi birga ishlatadigan raqamlarga aylantirish oldingi ishlovini bir bosqichdan o'zingiz ishga tushirasiz.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="1-dars · Tovush — bu raqamlar">
+<meta property="og:description" content="To'lqindan log mel spektrogrammagacha. Tanish va yaratish birga ishlatadigan oldingi ishlovni bir bosqichdan eshitib, harakatlantirib ko'rasiz.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep01.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<!-- lab-kg:head -->
+<meta name="citation_title" content="1-dars · Tovush — bu raqamlar: tovushni eshitadigan mashina, tovush yasaydigan mashina">
+<meta name="dc.title" content="1-dars · Tovush — bu raqamlar: tovushni eshitadigan mashina, tovush yasaydigan mashina">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Ovozni eshituvchi mashina, ovoz yaratuvchi mashina — nutq × sun'iy intellekt">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Tovushni eshitadigan mashina, tovush yasaydigan mashina</a> · 1-dars · <a href="../00_math_stats/index.html">← 0-dars</a></div>
+  <h1>Tovush — bu raqamlar</h1>
+  <p class="sub">To'lqindan log mel spektrogrammagacha, tanuvchi va sintezlovchi birga ishlatadigan oldingi ishlovni bir bosqichdan o'zingiz ishga tushirasiz.</p>
+  <p class="by">Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · M-Robo kompaniyasi rahbari · v0.1 (2026-12-18)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep01.webp" width="1600" height="900" alt="Yordamchining ovozi to'lqindan spektrogrammaga aylanadi, X1·X2·X3 yozib olish, kuzatish va kesishga yordam beradi">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>Birinchi marta kirganlar uchun — bu sahifa 3 qatorda</h3>
+    <ol class="three">
+      <li><b>Nima:</b> mikrofonga kelgan tebranishni kompyuter ishlatadigan raqamlar rasmiga (log mel spektrogramma) aylantiradigan to'qqiz bosqichni birma-bir ishga tushirasiz.</li>
+      <li><b>Nega muhim:</b> Whisper kabi tanuvchi bu rasmni <b>o'qiydi</b>, Tacotron kabi sintezlovchi bu rasmni <b>yozadi</b>. Tanish va yaratish uchrashadigan nuqta.</li>
+      <li><b>Amalda:</b> yozuv sifati yomon bo'lsa, eng yaxshi model ham xato qiladi. Modelni almashtirishdan oldin oldingi ishlovni tekshirish natijani eng ko'p o'zgartiradi.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">Kod va formulalarni bilish shart emas. Bu sahifadagi "aaa" tovushi odam yozuvi emas, kod bilan yasalgan (manba-filtr sintezi, 6-darsda batafsil).</p>
+    <details><summary>Bu sahifadagi ingliz qisqartmalari izohi</summary>
+      <p style="margin:0">kHz (kiloherts, soniyada 1000 marta) · DC (doimiy tok, 0 nuqtasidan bir tomonga siljigan qiymat) · VAD (nutq bo'lagini topish) · LUFS (odam sezadigan balandlik birligi) · FFT (tez Furye almashtirishi) · STFT (har qisqa bo'lakka Furye almashtirishi) · MFCC (mel chastota kepstrum koeffitsientlari) · F0 (asosiy chastota, ovoz balandligi) · ZCR (nol kesishish darajasi) · SNR (signal-shovqin nisbati) · ASR (nutqni tanish) · TTS (nutq sintezi)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Tinglash va nutq bo'yicha bo'lish <span class="badge">tinglash darslari</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Eshitish — tovushni tinglab tushunish</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> mikrofon tebranishini to'lqin → qisqa bo'laklar → log mel spektrogramma → MFCC ga aylantiradi. Mashina quloqi tovushni qabul qilishi uchun oldingi ishlov.</p></div></div>
+    <div class="side speak"><h4>Nutq — tovushni yaratib gapirish</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> xuddi shu spektrogramma gapirish tomonida <b>maqsad rasm</b> bo'ladi. Yasaladigan ovozning tembri shu rasm bilan belgilanadi.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> bitta spektrogramma rasmi tinglashning kirishi va gapirishning maqsadi.</p></div>
+</section>
+
+<section id="why">
+  <h2>Nega oldingi ishlovdan boshlaymiz</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b>0-darsda tovush sinusoidalar yig'indisi ekanini va uni Furye almashtirishi bilan ajratish mumkinligini aytgan edik. Bugun shuni haqiqiy ovozga ketma-ket qo'llaymiz.</p></div>
+    <div class="line"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p><b>Drosofila</b>oddiy yozuv faylini modelga tashlasa bo'lmaydimi?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>har bir yozuv balandligi, uzunligi va shovqini bilan farq qiladi. Bir xil o'lchamga keltirilsa, model "bir xil so'zni" bir xil rasm sifatida ko'radi. Bu tartibga keltirish bosqichlari bugungi zina.</p></div>
+  </div>
+</section>
+
+<section id="ladder">
+  <h2>Katta rasm — oldingi ishlov zinasi</h2>
+  <p>Tanish pastga qarab ma'lumotni kamaytirib tushadi, yaratish esa xuddi shu zinani teskari ko'tarilib chiqadi. Bosqichni bossangiz o'sha bosqichga o'tasiz. <b>⑦ log mel</b> ikki yo'nalish uchrashadigan nuqta.</p>
+  <div class="panel">
+    <svg id="ladderSvg" class="chart" viewBox="0 0 900 520" role="img" aria-label="To'lqindan xususiyatgacha to'qqiz bosqichli oldingi ishlov zinasi va tanish/yaratish yo'nalishlari"></svg>
+  </div>
+  <nav class="toc box soft" aria-label="Bosqichlar mundarijasi">
+    <b>Bugungi bosqichlar</b>
+    <ol>
+      <li><a href="#s1">To'lqinga qarash</a></li>
+      <li><a href="#s2">Namuna olish va Nyquist</a></li>
+      <li><a href="#s3">Normallashtirish: siljish, kattalik, jimlik, kesilish</a></li>
+      <li><a href="#s4">Preemfazis</a></li>
+      <li><a href="#s5">Kadrlash va oyna funksiyasi</a></li>
+      <li><a href="#s6">STFT va spektrogramma</a></li>
+      <li><a href="#s7">Mel filtrlari va logarifm</a></li>
+      <li><a href="#s8">Klassik xususiyatlar: MFCC·F0·nol kesishish</a></li>
+      <li><a href="#s9">Kuchaytirish: ataylab silkitish</a></li>
+    </ol>
+    <a href="#voice">→ Bugungi ovoz</a> · <a href="#links">→ ahnboat.xyz da ko‘proq o‘qish</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">1-bosqich</span><span class="badge">Usul: toʻlqinni oʻqish</span><span class="badge">0-davr 1-bosqich bilan bogʻlanish</span>
+  <h2>Toʻlqinga qarash — amplituda, balandlik, sukunat</h2>
+  <p>Doktor so'raydi: "Yozuv faylini ochdim, egri-bugri chiziq chiqdi. Bu yerdan nimani oʻqish mumkin?" Toʻlqin <b>vaqt boʻyicha havo bosimi</b>. Vertikal kenglik — amplituda, takrorlanuvchi naqsh oralig'i — balandlik, tekis joy — sukunat.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: modelga berishdan oldin yozuv toʻgʻri boʻlganini bilish kerak.</p>
+      <p>Yechim: toʻlqinni katta qilib koʻring, ikki xil naqshni ajrating. Unlilar bir xil shakl takrorlanadi, "s" kabi undoshlar naqshsiz shovqin.</p>
+      <p><b>Oddiy qilib aytganda:</b> EKG ga qarab yurak urishi muntazam ekanini oʻqish kabi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Toʻlqinda nechta raqam bor?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: proporsiya, teskari sonlar</p>
+      <div class="eq">Raqamlar soni = namuna chastotasi × davomiylik, &nbsp; davr (katakcha) = namuna chastotasi / F0</div>
+      <table>
+        <tr><td>16 kHz</td><td>Bir soniyada 16 000 marta oʻlchanadi (nutqni taniş standarti).</td></tr>
+        <tr><td>F0</td><td>Ovoz balandligi. Bir soniyada ovoz pardasi necha marta tebranadi.</td></tr>
+        <tr><td>Davr</td><td>Bitta takrorlanuvchi naqshning egallagan raqam katakchalari soni.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlarda bir marta hisoblab koʻring</b> 16 kHz da 0,25 soniyalik sukunat 16 000 × 0,25 = <b>4 000 ta</b> raqam beradi.</p>
+        <p>"Aa" ovozi 220 Hz boʻlsa, bitta takrorlanuvchi naqsh 16 000 / 220 ≈ <b>72,7 katakcha</b> (taxminan 4,5 ms).</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">1 soniyalik "sa-a" ham oʻn mingdan ortiq raqam — demak xulosa kerak ekan.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> yozib olish ilovasidagi toʻlqin ustunlarini koʻrib, gapni qayerdan boshlaganingizni bilish mumkin.</div>
+    <div><b>Ovoz ishlarida</b> minglab oʻquv yozuvlarini ishlatishdan oldin bir nechtasini ochib, toʻlqinni koʻz bilan koʻrasiz. Kesilgan, sukunat yoki shovqin fayllarini shu bosqichda ajratasiz.</div>
+  </div>
+  <div class="clips"><div class="clip" data-src="../../audio/ep01/saa_22k.wav" data-label="코드로 만든 '사아' (22.05kHz)"></div></div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> "s" va "a" qismlarini kattalashtirsak, nima farq qiladi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Ikkalasi ham egri-bugri, demak bir xil!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> Faqat 20 ms ni kesib, yonma-yon qoʻying. Takrorlanuvchi shakl bormi, shuni koʻring.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Toʻlqin kattalashtirgichi</h4>
+    <canvas id="wvCv" width="900" height="330" aria-label="&quot;sa-a&quot; toʻliq toʻlqin va 20 ms ga kattalashtirilgan qism"></canvas>
+    <div class="ctl">
+      <button data-zoom="s">"s" qismi 20 ms</button>
+      <button data-zoom="a" class="on">"a" qismi 20 ms</button>
+      <button data-zoom="sil">Sukunat qismi 20 ms</button>
+      <button id="wvPlay">Toʻliq tinglash</button>
+    </div>
+    <div class="out" id="wvOut"></div>
+  </div>
+  <p><b>Izoh.</b> "a" taxminan har 4,5 ms da bir xil shaklni takrorlaydi — 220 Hz ovozning pardasi bir tebranishi. "s" takrorlanmaydigan shovqin, va ancha tezroq (yuqori chastota) tebranadi. Sukunat deyarli nol. Xulosa gap: <b>"Takrorlanuvchi naqsh bor — balandlikli ovoz, yoʻq — shamol tovushi"</b>.</p>
+  <p class="limit">Bu bosqichning chegarasi: koʻz bilan oʻqish shu yerigacha. Raqamlar juda koʻp, bir nechta chastota aralashganini ham koʻrib boʻlmaydi.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>y, sr = librosa.load("saa.wav", sr=None)   # raqamlar qatori va namuna chastotasi
+plt.plot(y[8000:8320])                     # 20 ms kattalashtirish</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Tekshiruv savoli. 16 kHz da yozilgan 2 soniyalik yozuvda nechta raqam bor?</div>
+    <div class="opts"><button>2 000 ta</button><button>16 000 ta</button><button>32 000 ta</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>16 000 × 2 = 32 000 ta.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">2-bosqich</span><span class="badge">Usul: namunalash va kvantlash</span><span class="badge">Sozlama: tanish 16 kHz, sintez 22,05–24 kHz</span>
+  <h2>Namunalash va Nyquist — qanchalik tez oʻlchash kerak</h2>
+  <p>Doktor so'raydi: "Ovozni yoʻqotmaslik uchun bir soniyada necha marta oʻlchash kerak?" Juda kam oʻlchasangiz, baland ovoz <b>notoʻgʻri past ovozga aylanadi</b>. Bu hodisa aliasing (ustma-ust tushish) deyiladi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: yozuv qurilmalari turli tezlikda oʻlchaydi — 44,1 kHz, 48 kHz, 8 kHz va boshqalar.</p>
+      <p>Yechim: Nyquist teoremasiga koʻra "namuna chastotasining yarmigacha boʻlgan qismi saqlanadi" qoidasi bilan hammasini bir tezlikka keltiramiz (qayta namunalash). Kamaytirganda ushlab boʻlmaydigan yuqori tovushlarni <b>avval filtrlash kerak</b>, aks holda aylanish paydo boʻladi. Stereo esa monoga birlashtiriladi.</p>
+      <p><b>Oddiy qilib aytganda:</b> filmda gʻildirak teskari aylanayotgandek koʻrinishi kabi. Kamera juda kam suratga olgani uchun.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Aylangan ovoz necha Hz boʻlib chiqadi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: modul, eng yaqin karrali sonni topish</p>
+      <div class="eq">Saqlanadigan eng yuqori balandlik = f<sub>s</sub> / 2,&nbsp; aylangan balandlik = | f − k·f<sub>s</sub> |</div>
+      <table>
+        <tr><td>f<sub>s</sub></td><td>Namuna chastotasi. Bir soniyada oʻlchashlar soni.</td></tr>
+        <tr><td>f<sub>s</sub>/2</td><td>Nyquist chastotasi. Bundan baland ovozlar saqlanmaydi.</td></tr>
+        <tr><td>k</td><td>f ga eng yaqin f<sub>s</sub> karralisini hosil qiladigan butun son.</td></tr>
+        <tr><td>bit</td><td>Bir oʻlchashda ishlatiladigan shkala soni. 16 bit = 65 536 katakcha.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlarda bir marta hisoblab koʻring</b> 8 kHz da oʻlchasangiz, faqat 4 000 Hz gacha saqlanadi. 5 000 Hz ovozni filtrsiz oʻlchasangiz |5 000 − 1 × 8 000| = <b>3 000 Hz</b> boʻlib aylanadi.</p>
+        <p>Shkala soni har bit uchun ikki barobar, shovqin zaxirasi bitiga taxminan 6 dB. 16 bit uchun taxminan <b>96 dB</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Demak baland ovoz burishib pastga tushar ekan. Shuning uchun avval filtrlash kerak ekan.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> eski telefon ovozi xira boʻlishining sababi — eski telefon tarmogʻi 8 kHz da oʻlchagan, 4 kHz dan yuqori yoʻq.</div>
+    <div><b>Ovoz ishlarida</b> nutqni tanish 16 kHz (8 kHz gacha), sintez 22,05–24 kHz (11–12 kHz gacha) qilinadi. "s" va "ch" ning oʻtkir ovozi yuqorida boʻlgani uchun sintez zichroq oʻlchaydi.</div>
+  </div>
+  <h3>Avval eshitib ko‘ring</h3>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep01/saa_22k.wav" data-label="'사아' 22.05kHz (원본)"></div>
+    <div class="clip" data-src="../../audio/ep01/saa_16k.wav" data-label="'사아' 16kHz (인식용)"></div>
+    <div class="clip" data-src="../../audio/ep01/saa_8k.wav" data-label="'사아' 8kHz (전화 음질)"></div>
+    <div class="clip" data-src="../../audio/ep01/sweep_22k.wav" data-label="스윕 100Hz→10kHz (원본)"></div>
+    <div class="clip" data-src="../../audio/ep01/sweep_7k_alias.wav" data-label="7.35kHz, 거르지 않고 줄임"></div>
+    <div class="clip" data-src="../../audio/ep01/sweep_7k_clean.wav" data-label="7.35kHz, 먼저 걸러서 줄임"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> "filtrsiz kamaytirish" sweep ni tinglang. Ovoz doim yuqoriga koʻtariladimi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Asl ovoz koʻtarilyapti, tabiiyki oxirigacha koʻtariladi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> Oʻrtada pastga tushayotgan ovoz eshitiladi. Pastdagi dastak bilan chastotani Nyquist ustiga koʻtaring.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Namuna olish va aylanish — yuqorida: asl sinusoid va olingan nuqtalar, pastda: kvantlash shkalasi</h4>
+    <canvas id="smpCv" width="900" height="380" aria-label="Sinusoid va namuna nuqtalari, aylangan sinusoid, kvantlangan pogʻonali shakl"></canvas>
+    <div class="ctl">
+      <label>Ovoz balandligi f <input type="range" id="smpF" min="200" max="15000" step="100" value="5000"><output id="smpFo"></output></label>
+      <label>Namuna chastotasi f<sub>s</sub> <input type="range" id="smpS" min="4000" max="24000" step="1000" value="8000"><output id="smpSo"></output></label>
+      <label>bit <input type="range" id="smpB" min="2" max="16" step="1" value="4"><output id="smpBo"></output></label>
+      <button id="smpPlay">Bu bitda "sa-a" ni tinglash</button>
+    </div>
+    <div class="out" id="smpOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI qaror burchagi — "8 kHz yetarli"</h4>
+    <p style="margin:0">Nutqni tanish modelining qoʻllanmasida "8 kHz yozuv ham boʻladi" deb yozilgan boʻlsa ham, shu yozuvni 16 kHz modelga bersangiz, 4–8 kHz katakchalari boʻsh rasm kiradi. "s" va "sh" ni chalkashtirish koʻpayishi mumkin. Natijaga ishonishdan oldin <b>"Model oʻrgangan namuna chastotasi bilan mening yozuvim bir xilmi?"</b> ni tekshiring.</p>
+  </div>
+  <p><b>Izoh.</b> 5 000 Hz ni 8 kHz da oʻlchasangiz, nuqtalar 3 000 Hz sinusoid ustiga tushadi. Nuqtalarning oʻzidan asl ovoz nima ekanini ajratib boʻlmaydi. Shu sababli filtrsiz kamaytirilgan sweep oʻrtada sinib pastga tushadi. Bitni 4 ga tushirsangiz pogʻonalar qoʻpol boʻlib, "shirillash" shovqini paydo boʻladi.</p>
+  <p class="limit">Bu bosqichning chegarasi: bir xil tezlikka keltirilgan boʻlsa ham, har bir yozuvning balandligi, siljishi va old-orqa sukunati turlicha.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>y16 = librosa.resample(y, orig_sr=sr, target_sr=16000)   # filtrlab qayta oʻlchash
+y = librosa.to_mono(y_stereo)                            # stereodan monoga</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Tekshiruv savoli. 16 kHz da yozilgan yozuvda eng baland qanday ovoz saqlanishi mumkin?</div>
+    <div class="opts"><button>16,000Hz</button><button>8,000Hz</button><button>32,000Hz</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Nyquist chastotasi namuna chastotasining yarmi — 8 000 Hz.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">3-bosqich</span><span class="badge">Usul: siljish, balandlik, sukunat, kesilish tozalash</span>
+  <h2>Tozalash — bir xil standartga keltirish</h2>
+  <p>Doktor so'raydi: "100 ta yozuv bor, biri past, biriniki oldida 3 soniya sukunat. Shularni shundayligicha ishlatsa boʻladimi?" Tozalash bosqichi toʻrtta narsani tenglashtiradi: ① nol siljishini olib tashlash (DC offset) ② balandlikni tenglashtirish (normallashtirish) ③ old-orqa sukunatni kesish (VAD) ④ kesilgan toʻlqinni (klipping) topish.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: 2-bosqichda tezlik tenglashdi, lekin mikrofon, masofa va yozish odati bilan bir xil soʻz ham turli raqam beradi.</p>
+      <p>Yechim: oʻrtacha qiymatni ayirib nolni tenglashtiramiz, eng katta qiymat (yoki LUFS) boʻyicha balandlikni tenglashtiramiz, qisqa boʻlaklar energiyasi chegaradan past boʻlgan old-orqasini kesamiz. Tepa-past tekislangan fayllarni tiklab boʻlmaydi, ularni filtrlaymiz.</p>
+      <p><b>Oddiy qilib aytganda:</b> rasmni ishlatishdan oldin qiyshaygan joyini tuzatish, yorqinligini tenglashtirish va chetlarini kesish kabi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Nega oʻrtacha qiymatni ayiramiz? Ovoz oʻzgarmaydimi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: oʻrtacha qiymat, proporsiya</p>
+      <div class="eq">x′ = x − oʻrtacha(x),&nbsp;&nbsp; x″ = x′ × (0,9 / maks|x′|)</div>
+      <table>
+        <tr><td>oʻrtacha(x)</td><td>DC offset. 0 Hz tashkil etuvchisi, quloqqa eshitilmaydi, lekin tolqinni bir tomonga suradi.</td></tr>
+        <tr><td>maks|x′|</td><td>Eng katta amplituda. 0,9 ga keltirsak, bir oz zaxira qoladi.</td></tr>
+        <tr><td>Energiya chegarasi</td><td>20 ms boʻlakning balandligi (dB) bundan past boʻlsa, sukunat deb hisoblanadi.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlarda bir marta hisoblab koʻring</b> [0,3, 0,5, 0,1] ning oʻrtachasi 0,3. Ayirsak [0, 0,2, −0,2] boʻladi.</p>
+        <p>Maksimum 0,2, shuning uchun 0,9 / 0,2 = 4,5 marta koʻpaytirsak [0, <b>0,9</b>, <b>−0,9</b>] boʻladi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">0 Hz eshitilmaydi, shuning uchun ayirsak ham ovoz oʻzgarmaydi, faqat rasm markazga keladi.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> musiqa ilovasi har bir qoʻshiqning ovozini bir xil qilib qoʻyishi — bu normallashtirish.</div>
+    <div><b>Ovoz ishlarida</b> sintez (TTS) maʼlumotlarida gap oldi-orqasidagi sukunat uzunligi ham tenglashtiriladi. Sukunat notekis boʻlsa, sintezator "gap oldidan toʻxtash odatini" ham oʻrganadi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> Bu bulgʻangan yozuvni faqat balandligini tenglashtirsak yetadimi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Bitta normallashtirish bilan mukammal boʻladi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> Qizil belgini koʻrdingmi? Tepasi kesilgan joy balandligini kamaytirsangiz ham tekis qoladi. Bir-bir yoqib koʻring.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Bulgʻangan yozuvni tozalash</h4>
+    <canvas id="clnCv" width="900" height="300" aria-label="Bulgʻangan yozuv toʻlqini va tozalash bosqichlarining natijasi"></canvas>
+    <div class="ctl">
+      <button data-cln="dc">① Siljishni olib tashlash</button>
+      <button data-cln="norm">② Balandlikni tenglashtirish</button>
+      <button data-cln="vad">③ Old-orqa sukunatni kesish</button>
+      <label>Sukunat chegarasi <input type="range" id="clnT" min="-60" max="-10" step="1" value="-35"><output id="clnTo"></output></label>
+      <button id="clnPlay">Hozirgi holatni tinglash</button>
+    </div>
+    <div class="out" id="clnOut"></div>
+  </div>
+  <p><b>Izoh.</b> Siljishni olib tashlasak, toʻlqin markazga keladi; balandlikni tenglashtirsak, boshqa yozuv bilan bir xil boʻladi. Sukunat chegarasini juda baland (−10 dB yaqinida) qilsangiz, "s" ham kesilib ketadi. Kesilishni tozalab boʻlmaydi, shuning uchun qizil belgisi koʻp fayllarni <b>maʼlumotdan chiqarib tashlash</b> kerak.</p>
+  <p class="limit">Bu bosqichning chegarasi: standart tenglashdi, lekin inson ovozida past ovoz kuchli, baland ovoz kuchsiz boʻlgani uchun rasm bir tomonga ogʻadi.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>y = y - y.mean()                          # siljishni olib tashlash
+y = y / np.abs(y).max() * 0.9             # balandlikni tenglashtirish
+y, _ = librosa.effects.trim(y, top_db=35) # old-orqa sukunatni kesish
+clipped = np.mean(np.abs(y) > 0.999)      # kesilish ulushi</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Tekshiruv savoli. Tepa-past tekislangan (klipping) yozuvni qanday qilish eng xavfsiz?</div>
+    <div class="opts"><button>Oʻquv maʼlumotlaridan chiqarib tashlash</button><button>Balandlikni kamaytirish orqali hal qilinadi</button><button>Sukunatni kesish orqali hal qilinadi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Kesilgan qismning asl shakli qolmagan. Balandlikni kamaytirsangiz ham tekis shakl oʻz holicha qoladi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">4-bosqich</span><span class="badge">Usul: preemfazis</span>
+  <h2>Preemfazis — yuqori tovushni oldindan kuchaytirish</h2>
+  <p>Doktor so'raydi: ""a" spektrida chap tomon (past ovoz) baland, oʻng tomon tubida. Yuqori chastota axboroti foydasizmi?" Inson ovozining kuchi yuqori chastotaga qarab pasayadi. Shuning uchun <b>yuqori tovushni oldindan kuchaytirib</b> muvozanatlaymiz.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: 3-bosqichda tozalangan ovoz ham past qismi juda kuchli, shuning uchun yuqori formant va undosh axboroti koʻmilib qoladi.</p>
+      <p>Yechim: hozirgi qiymatdan oldingi qiymatning 0,97 barobarini ayiramiz. Sekin oʻzgaradigan (past) qism deyarli oʻchadi, tez oʻzgaradigan (yuqori) qism kuchayadi.</p>
+      <p><b>Oddiy qilib aytganda:</b> audio "yuqori" tugmasini oldindan biroz koʻtarib qoʻyish.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">n−1 nima? 0,97 nega aynan shu son?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: ketma-ketlikning qoʻshni hadlari ayirmasi</p>
+      <div class="eq">y[n] = x[n] − 0.97 · x[n−1]</div>
+      <table>
+        <tr><td>x[n]</td><td>n-chi raqam (hozir).</td></tr>
+        <tr><td>x[n−1]</td><td>Oldingi raqam.</td></tr>
+        <tr><td>0.97</td><td>Qancha ayirish. 1 ga qanchalik yaqin boʻlsa, past tovush shuncha koʻp oʻchadi. Odatda 0,95–0,97.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlarda bir marta hisoblab koʻring</b> Oʻzgarmas qiymatlar [1, 1, 1, 1] (eng past ovoz) [1, <b>0,03</b>, 0,03, 0,03] boʻladi. Deyarli oʻchadi.</p>
+        <p>Har safar oʻzgaradigan [1, −1, 1, −1] (eng baland ovoz) [1, <b>−1,97</b>, 1,97, −1,97] — taxminan ikki barobar.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Oldingi qiymatga oʻxshasa oʻchadi, farq qilsa kuchayadi ekan.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> eski plastinkalar yozishda yuqori tovushni kuchaytirib yozilgan va ijro etishda pasaytirilgan. Oʻsha gʻoya.</div>
+    <div><b>Ovoz ishlarida</b> MFCC ishlatadigan klassik tanish tizimlari va baʼzi sintezatorlar bu bosqichni bajaradi. Zamonaviy chuqur oʻrganish modellari uni tashlab yuboradi, shuning uchun model oʻrgangan usulga mos boʻlish muhim.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> Koeffitsiyentni 0 dan 0,97 gacha koʻtarsak, spektr qanday ogʻadi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Ayirdik, demak hammasi kichrayadi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> Past tomonni va yuqori tomonni alohida koʻring. Dastakni siljiting.</p></div>
+  </div>
+  <div class="panel">
+    <h4>"a" ning oʻrtacha spektri: kulrang = asl, koʻk-yashil = preemfazisdan keyin</h4>
+    <canvas id="preCv" width="900" height="300" aria-label="Preemfazisdan oldin va keyin oʻrtacha spektr"></canvas>
+    <div class="ctl">
+      <label>Koeffitsiyent α <input type="range" id="preA" min="0" max="0.99" step="0.01" value="0.97"><output id="preAo"></output></label>
+      <button id="prePlay">Preemfazisdan keyingi ovozni tinglash</button>
+    </div>
+    <div class="out" id="preOut"></div>
+  </div>
+  <p><b>Izoh.</b> Past qism (200 Hz atrofi) pasayadi, yuqori (3–6 kHz) koʻtariladi, spektr tekislanadi. Hammasi kichrimaydi, <b>ogʻishi oʻzgaradi</b>. Eshitsangiz biroz "oʻtkir" boʻlib qoladi.</p>
+  <p class="limit">Bu bosqichning chegarasi: hali butun ovozni bir boʻlak deb koʻryapmiz. Nutq vaqt boʻyicha oʻzgaradi, shuning uchun qisqa boʻlaklarga kesish kerak.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>y = np.append(y[0], y[1:] - 0.97 * y[:-1])</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Tekshiruv savoli. Preemfazis nima qiladi?</div>
+    <div class="opts"><button>Hamma tovushni kamaytiradi</button><button>Pastni kamaytirib, yuqorini kuchaytiradi</button><button>Shovqinni yoʻqotadi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Sekin oʻzgaradigan past qism qoʻshni qiymatlari oʻxshash boʻlgani uchun oʻchadi, tez oʻzgaradigan yuqori qism kuchayadi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">5-bosqich</span><span class="badge">Sozlama: 25 ms boʻlak, har 10 ms siljish</span>
+  <h2>Kadrlash va oyna funksiyasi — qisqa kesish va chetlarini silliqlash</h2>
+  <p>Doktor so'raydi: ""sa-a" ni butunicha Furye almashtirsak, "s" va "a" bitta rasmda aralashib ketadi. Nima qilamiz?" Nutq taxminan 20–30 ms davomida deyarli oʻzgarmaydi. Shuning uchun <b>25 ms boʻlakka kesib</b>, har birini alohida koʻramiz.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: oddiy kesilsa, boʻlak chetlari uziladi. Furye almashtirish bu uzilishni "yoʻq baland tovush" deb oʻqiydi (oqish).</p>
+      <p>Yechim: markazi 1, chetlari 0 ga silliq kamayadigan oyna (Hamming yoki Hann) koʻpaytiriladi. Boʻlaklar har 10 ms da surilib, bir-biriga qoplanadi, hech narsa qolmaydi.</p>
+      <p><b>Oddiy qilib aytganda:</b> uzun matodan namuna kesishda chetlari ochilib ketmasligi uchun qirrasini burtirish kabi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Nechta boʻlak chiqadi? Oyna shakli nima?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: arifmetik progressiya hadlari, kosinus grafigi</p>
+      <div class="eq">Boʻlaklar soni = 1 + ⌊(jami − boʻlak uzunligi) / siljish⌋,&nbsp; w[n] = 0,5 − 0,5·cos(2πn / (N−1))</div>
+      <table>
+        <tr><td>⌊ ⌋</td><td>Kasr qismini tashlash.</td></tr>
+        <tr><td>N</td><td>Boʻlak uzunligi (katakcha). 16 kHz da 25 ms = 400 katakcha.</td></tr>
+        <tr><td>w[n]</td><td>Hann oynasi. n = 0 da 0, markazda 1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlar bilan bir marta sinab koʻring</b> 16kHz 1 soniya = 16,000 namuna, oyna 400 namuna, siljish 160 namuna boʻlsa, 1 + ⌊(16,000 − 400) / 160⌋ = 1 + 97 = <b>98 oyna</b> chiqadi.</p>
+        <p>Oyna n = 0 da 0,5 − 0,5 × cos 0 = <b>0</b>, markaziy n ≈ 200 da 0,5 − 0,5 × cos π = <b>1</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">1 soniya 98 ta suratga aylanadi, har bir suratning chetini xiraytiradi ekan.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> video soniyasiga oʻnlab turgan statik suratdan tashkil topgani kabi.</div>
+    <div><b>Ovoz ishlarida</b> Whisper 25 ms boʻlakni 10 ms da suradi, sintezatorlar odatda 46 ms (1 024 katakcha) boʻlakni taxminan 12 ms da suradi. Har model turlicha, shuning uchun aniq moslash kerak.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> Bitta sinusoidni toʻgʻri toʻrtburchak oyna bilan kessak, spektrda faqat bitta ustun boʻladimi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Bitta sinusoid, demak bitta ustun! 0-davrda oʻrgandik!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> Bu uzilmasdan aniq kesilgan holat. Oynani almashtirib, past qismini koʻring.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Yuqorida: boʻlak toʻlqin ustida siljiydi · pastda: 1 030 Hz sinusoid boʻlagi spektri (dB)</h4>
+    <canvas id="winCv" width="900" height="380" aria-label="Toʻlqin ustida harakatlanuvchi 25 ms boʻlak va oyna funksiyalari boʻyicha oqish taqqoslash"></canvas>
+    <div class="ctl">
+      <button data-win="rect">Toʻrtburchak oyna (oddiy kesish)</button>
+      <button data-win="hamming">Hamming oynasi</button>
+      <button data-win="hann" class="on">Hann oynasi</button>
+      <button id="winRun">Boʻlakni siljitish</button>
+    </div>
+    <div class="out" id="winOut"></div>
+  </div>
+  <p><b>Izoh.</b> Toʻrtburchak oyna choʻqqi yonida tubi keng yoyiladi. Bu mavjud boʻlmagan chastota paydo boʻlgandek koʻrinishi — oqish. Hann va Hamming oynalari choʻqqini biroz kengaytiradi, lekin tubi ancha past boʻladi. Kenglik va tozalikni almashtiryapmiz.</p>
+  <p class="limit">Bu bosqichning chegarasi: bitta boʻlakning spektri bir lahzaga tegishli. Vaqt boʻyicha oʻzgarishni koʻrish uchun boʻlaklarni ulab qoʻyish kerak.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>frames = librosa.util.frame(y, frame_length=400, hop_length=160)
+frames = frames * np.hanning(400)[:, None]</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Tekshiruv savoli. Oyna funksiyasini koʻpaytirishning asosiy sababi nima?</div>
+    <div class="opts"><button>Ovozni baland qilish uchun</button><button>Boʻlaklar sonini kamaytirish uchun</button><button>Kesilgan uchlaridagi uzilish tufayli paydo boʻladigan soxta chastota (oqish)ni kamaytirish uchun</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Chetlarini 0 ga silliq kamaytirsak, uzilish yoʻqoladi va oqish kamayadi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">6-bosqich</span><span class="badge">Usul: STFT</span><span class="badge">0-davr 4-bosqich bilan bogʻlanish</span>
+  <h2>STFT va spektrogramma — vaqt × chastota rasmi</h2>
+  <p>Doktor so'raydi: "98 ta boʻlak spektrini yonma-yon qoʻysak, nima hosil boʻladi?" Gorizontal — vaqt, vertikal — chastota, yorugʻlik — kuch boʻlgan rasm: <b>spektrogramma</b>.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: 5-bosqichdagi bitta boʻlak bilan "qachon" nima chiqqanini bilib boʻlmaydi.</p>
+      <p>Yechim: har bir boʻlakka Furye almashtirish (FFT) qilib, vertikal ustunlar qilib ulaymiz. Boʻlak uzun boʻlsa chastota aniq, vaqt xira; qisqa boʻlsa aksincha.</p>
+      <p><b>Oddiy qilib aytganda:</b> nota yozuvi kabi. Gorizontal boʻylab vaqt oqadi, vertikal oʻrni — ohang balandligi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Nega ikkalasi ham zich boʻla olmaydi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: teskari proporsiya</p>
+      <div class="eq">Chastota katakchalari oraligʻi Δf = f<sub>s</sub> / N,&nbsp;&nbsp; vaqt kengligi = N / f<sub>s</sub></div>
+      <table>
+        <tr><td>N</td><td>Boʻlak uzunligi (katakcha).</td></tr>
+        <tr><td>Δf</td><td>Vertikal katakcha chastota kengligi. Kichik boʻlsa balandlikni yaxshi ajratadi.</td></tr>
+        <tr><td>Vaqt kengligi</td><td>Bitta boʻlak qamrab oladigan vaqt. Qisqa boʻlsa lahzani yaxshi ushlaydi.</td></tr>
+        <tr><td>Koʻpaytma</td><td>Δf × vaqt kengligi = 1. Birini kamaytirsangiz, ikkinchisi oshadi.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlarda bir marta hisoblab koʻring</b> 16 kHz, 25 ms (400 katakcha) boʻlsa Δf = 16 000 / 400 = <b>40 Hz</b>.</p>
+        <p>100 ms (1 600 katakcha) ga uzaytirsak Δf = <b>10 Hz</b> boʻlib zichlashadi, lekin bitta boʻlak 0,1 soniyani qamrab oladi, qisqa tovush yoyilib ketadi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Ikkisining koʻpaytmasi doim 1 — demak bu ikkisi chayqalgich kabi bir-biriga teskari ekan.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> fotoapparatning ekspozitsiyasini uzaytirsangiz, qorongʻi joylar yaxshi koʻrinadi, lekin harakatlanuvchi narsa xiraydi.</div>
+    <div><b>Ovoz ishlarida</b> nutqda qisqa undoshlar va uzun unlilar aralashgan, shuning uchun 20–50 ms oraligʻida kelishiladi. 3-pardadagi Griffin-Lim aynan shu rasmdan ovozni teskari tiklaydi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> 440 Hz va 500 Hz birga yangraydi, orada "chertish" tovushi bor. Boʻlak uzunligini qanday tanlaymiz?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Uzun qilsak hammasi koʻrinadi! 100 ms!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> Unda chertish qayerda? Dastakni 5 ms gacha tushiring.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Oyna uzunligi dastagi va spektrogramma (ikki ohang vertikal 250–650 Hz da kattalashtirilgan)</h4>
+    <canvas id="stftCv" width="900" height="360" aria-label="Oyna uzunligiga qarab oʻzgaradigan spektrogramma va oynaning toʻlqin ustidan oʻtib issiqlik toʻldirilishi animatsiyasi"></canvas>
+    <div class="ctl">
+      <button data-sig="tones" class="on">Ikki ohang + chertish</button>
+      <button data-sig="saa">"sa-a" (vertikal 0–8 kHz)</button>
+      <label>Oyna uzunligi <input type="range" id="stftN" min="5" max="120" step="1" value="25"><output id="stftNo"></output></label>
+      <button id="stftRun">Oyna oʻtib toʻldirish</button>
+      <button id="stftPlay">Tinglash</button>
+    </div>
+    <div class="out" id="stftOut"></div>
+  </div>
+  <p><b>Izoh.</b> 5 ms da chertish vertikal chiziq boʻlib aniq koʻrinadi, lekin ikki ohang birga boʻlib ketadi. 100 ms da ikki ohang ikki chiziqqa ajraladi, lekin chertish yoyilib ketadi. 60 Hz uzoqlikdagi ikki ohangni ajratish uchun bitta oynaning choʻqqi kengligi (Δf ning taxminan ikki barobari) 60 Hz dan tor boʻlishi kerak, bu taxminan 35 ms dan uzun boʻlishini talab qiladi. Bitta toʻgʻri javob yoʻq, <b>nimani koʻrmoqchi ekaningizga qarab tanlanadigan dastak</b>.</p>
+  <p class="limit">Bu bosqichning chegarasi: vertikal oʻq quloqning hissiyotiga mos emas. Quloq 100 Hz va 200 Hz orasidagi farqni katta, 7 000 Hz va 7 100 Hz orasidagi farqni deyarli sezmaydi.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>S = np.abs(librosa.stft(y, n_fft=512, win_length=400, hop_length=160))
+S_db = librosa.amplitude_to_db(S)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Tekshiruv savoli. Oynani uzun qilsak nima boʻladi?</div>
+    <div class="opts"><button>Chastota zichlashadi, vaqt xiraydi</button><button>Ikkalasi ham zichlashadi</button><button>Vaqt zichlashadi, chastota xiraydi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Δf = fs / N boʻlgani uchun N oshsa chastota katakchalari torayadi, bitta boʻlak qamraydigan vaqt uzayadi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">7-bosqich</span><span class="badge">Usul: mel filtr banki + logarifm</span><span class="badge">Tanish va generatsiya tutashgan joy</span>
+  <h2>Mel filtr banki va logarifm — quloqqa oʻxshab guruhlash va oʻlchash</h2>
+  <p>Doktor so'raydi: "Spektrogrammaning vertikal 257 katakchasini hammasini teng koʻrishimiz kerakmi?" Quloq past tovush farqiga sezgir, yuqori tovush farqiga beparvo. Shuning uchun past qismni zich, yuqorisini keng qilib, <b>80 ta uchburchak filtr</b> bilan guruhlaymiz va 0-davrdagi logarifm bilan desibel hissini beramiz.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: 6-bosqich rasmida yuqori qismdagi katakchalar juda koʻp va kuch farqi minglab marta boʻlgani uchun faqat yorqin joylar koʻrinadi.</p>
+      <p>Yechim: ① mel shkalasi bilan vertikal oʻqni quloq sezadigan oraliqlarga qayta boʻlamiz. ② Har katakchada uchburchak ogʻirlik bilan kuchni yigʻamiz. ③ Logarifm qoʻyib kichik tovushlarni ham koʻrinadigan qilamiz.</p>
+      <p><b>Oddiy qilib aytganda:</b> pianino klavishlari kabi: past notalarda bir xil Hz farq kattaroq ohang farqi boʻlib eshitiladi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">2595 raqami qayerdan kelgan?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: logarifm funksiyasi</p>
+      <div class="eq">mel(f) = 2595 · log<sub>10</sub>(1 + f / 700)</div>
+      <table>
+        <tr><td>f</td><td>Chastota (Hz).</td></tr>
+        <tr><td>700</td><td>Bundan past boʻlsa deyarli toʻgʻri chiziq, baland boʻlsa logarifmga oʻxshab egiladigan burilish nuqtasi.</td></tr>
+        <tr><td>2595</td><td>1 000 Hz 1 000 mel boʻladigan qilib tanlangan son.</td></tr>
+        <tr><td>Log mel</td><td>Filtr chiqishi kuchiga 10·log<sub>10</sub> qoʻllangan qiymat (dB).</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlarda bir marta hisoblab koʻring</b> mel(1 000) = 2595 × log<sub>10</sub>(2,43) ≈ <b>1 000 mel</b>. mel(2 000) ≈ <b>1 521 mel</b>.</p>
+        <p>Hz ikki barobar boʻldi, mel esa 521 taga oshdi. Yuqori tovushda katakchalar kengroq boʻlgani shu sababli. 0,0001 kuch 10 × log<sub>10</sub>(0,0001) = <b>−40 dB</b> boʻlib rasmda koʻrinadi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Quloq beparvo boʻlgan joyni katta guruhlab, raqamlarni tejayotgan ekanmiz.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> xaritada oʻz mahallangiz batafsil, uzoq shaharlar esa bir nuqta boʻlib chizilgani kabi.</div>
+    <div><b>Ovoz ishlarida</b> Whisper 80 katakli log mel ni <b>oʻqiydi</b>, Tacotron esa 80 katakli log mel ni <b>yozadi</b>. HiFi-GAN kabi vokoderlar shu rasmdan toʻlqinni tiklaydi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> Logarifmsiz chizsak, qanday koʻrinadi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Logarifm faqat sonlarni oʻzgartiradi, rasm bir xil!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> "Logarifmni oʻchirish"ni bosib koʻring. "s" qolyaptimi?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Yuqorida: mel uchburchak filtrlar · pastda: toʻlqin / spektrogramma / log mel 3 bosqichli taqqoslash</h4>
+    <canvas id="melCv" width="900" height="560" aria-label="Mel uchburchak filtrlar va toʻlqin, spektrogramma, log mel spektrogramma taqqoslash"></canvas>
+    <div class="ctl">
+      <label>Filtrlar soni <input type="range" id="melN" min="10" max="80" step="1" value="40"><output id="melNo"></output></label>
+      <button id="melLog" class="on">Logarifm yoqilgan</button>
+    </div>
+    <div class="out" id="melOut"></div>
+  </div>
+  <p><b>Izoh.</b> Filtrlar past tomonda tor va zich, yuqoriga qarab kengroq. Logarifmni oʻchirsak, "a" ning past choʻqqisi yorqin, "s" deyarli yoʻqoladi. Logarifm "kichik tovushni ham bir rasmda koʻrinadigan" qiladi. 257 katakcha 80 taga kamaysa ham "sa-a" shaklini tanish mumkin.</p>
+  <p class="limit">Bu bosqichning chegarasi: 80 katakcha ham klassik model (HMM) uchun koʻp, qoʻshni katakchalar bir-biriga oʻxshash. Yana kamaytirilgan xulosa raqamlar kerak.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>M = librosa.feature.melspectrogram(y=y, sr=16000, n_fft=512, hop_length=160, n_mels=80)
+logM = librosa.power_to_db(M)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Tekshiruv savoli. Mel filtrlar yuqori tomonda nega kengroq?</div>
+    <div class="opts"><button>Yuqori tovush muhim emas</button><button>Quloq yuqori tovushdagi kichik farqni yaxshi sezmaydi</button><button>Hisoblash xatosi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Quloq hissiyotiga mos ravishda sezgirligi past joylarni keng guruhlaymiz. Yuqori tovushni ham tashlamaymiz, keng katakchada saqlaymiz.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">8-bosqich</span><span class="badge">Usul: MFCC·F0·nol kesishish darajasi·energiya</span><span class="badge">2-davr HMM · 6-davr loyiha jadvali bilan</span>
+  <h2>Klassik xususiyatlar — bitta boʻlakni bir nechta raqamga</h2>
+  <p>Doktor so'raydi: "Har bir boʻlakda 80 katakcha ham koʻp boʻlsa, ovozning "barmoq izi"ga necha raqam yetadi?" Klassik tanish tizimlari har bir boʻlak uchun ① 13 ta MFCC ② balandlik F0 ③ energiya ④ nol kesishish darajasi kabi <b>odam tanlagan xulosa raqamlarini</b> ishlatadi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: 7-bosqichdagi 80 katakcha bir-biriga oʻxshash, shuning uchun axborot takrorlanadi.</p>
+      <p>Yechim: log mel ga kosinus almashtirish (DCT) qilib "umumiy shakl"ni oldingi 13 ta raqamga yigʻamiz (MFCC). Unga 0-davrdagi avtokorrelyatsiya bilan F0 ni, ishora almashinish soni bilan nol kesishish darajasini qoʻshamiz.</p>
+      <p><b>Oddiy qilib aytganda:</b> yuz suratini saqlash oʻrniga "koʻz orasi, burun uzunligi" kabi bir necha oʻlchov bilan odamni eslab qolish kabi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Nol kesishish darajasi nimani sanaydi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: variantlarni sanash, nisbat</p>
+      <div class="eq">ZCR = (ishorasi oʻzgargan qoʻshni juftlar soni) / (qoʻshni juftlar soni)</div>
+      <table>
+        <tr><td>ZCR</td><td>Nol kesishish darajasi. Nolni qanchalik tez kesib oʻtadi = qanchalik zich tebranadi.</td></tr>
+        <tr><td>F0</td><td>Avtokorrelyatsiyaning birinchi choʻqqisi teskarisi (0-davr 8-bosqich).</td></tr>
+        <tr><td>MFCC</td><td>Logarifmik mel ustiga DCT qoʻllanib, faqat oldingi 13 tasi qoldirildi. Oldingi qismlari kattaroq shakl beradi.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta sinab koʻring</b> [1, −1, −1, 1, 1] da qoʻshni juftliklar 4 ta, belgisi almashgan juftliklar (1,−1) va (−1,1) — <b>2 ta</b>. ZCR = 2/4 = <b>0.5</b>.</p>
+        <p>'Aʼ ning takrorlanish namunasi 72.7 katak boʻlsa, F0 = 16,000 / 72.7 ≈ <b>220Hz</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">'ㅅ' ovozi zich tebranadi, shuning uchun ZCR yuqori, '아' esa F0 ga ega bo‘ladi.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> karaokedagi ohang chizigʻi F0 ni real vaqtda oʻlchaydi.</div>
+    <div><b>Ovoz ishida</b> 2-bobdagi DTW·HMM MFCC dan foydalanadi, 6-bobdagi tembr loyihasi F0 va formantlardan. Chuqur oʻrganish bu xulosani oʻzi oʻrganadi (3-bob).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>, F0 grafigida 'ㅅ' qismi necha Hz da bo‘ladi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Raqam chiqsa, balandlik bor degani! Ehtimol 6,000Hz atrofida!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Takrorlanish boʻlmasa, balandlik ham yoʻq deb 0-bobda koʻrgansan. Avtokorrelyatsiya choʻqqisi chegarasini oshirib koʻr.</p></div>
+  </div>
+  <div class="panel">
+    <h4>'사아' bo‘laklarining xususiyatlari: energiya · nol kesishish darajasi · F0 · 13 ta MFCC</h4>
+    <canvas id="featCv" width="900" height="460" aria-label="Kadr energiyasi, ZCR, F0 va MFCC issiqlik xaritasi"></canvas>
+    <div class="ctl">
+      <label>Ovozli undosh mezoni (avtokorrelyatsiya choʻqqisi) <input type="range" id="featV" min="0.1" max="0.9" step="0.05" value="0.5"><output id="featVo"></output></label>
+    </div>
+    <div class="out" id="featOut"></div>
+  </div>
+  <p><b>Yechim.</b> 'ㅅ' ning energiyasi o‘rtacha, lekin nol kesishish darajasi juda yuqori va takrorlanish yo‘q, shuning uchun F0 yo‘q. '아' ning nol kesishish darajasi past, F0 esa taxminan 220Hz dan asta pasayadi. Ovozlilik mezonini juda past qo‘ysangiz, 'ㅅ' ga ham noto‘g‘ri F0 yoziladi. <b>F0 faqat "takrorlanish bo‘lganda" ishonchli raqam bo‘ladi</b>.</p>
+  <p class="limit">Bu bosqichning chegarasi: odam tanlagan raqamlar odam eʼtibor bermagan maʼlumotni saqlamaydi. Shovqin va ohang oʻzgarsa, osongina tebranadi. Shuning uchun oʻquv maʼlumotini ataylab silkitamiz (9-bob).</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>mfcc = librosa.feature.mfcc(y=y, sr=16000, n_mfcc=13)
+zcr  = librosa.feature.zero_crossing_rate(y)
+f0, voiced, _ = librosa.pyin(y, fmin=80, fmax=400, sr=16000)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Tekshiruv savoli. ZCR yuqori va F0 yoʻq kadr qanday tovushga oʻxshash?</div>
+    <div class="opts"><button>'ㅅ' kabi shovqin tovushi (jarangsiz)</button><button>'Aʼ kabi unli</button><button>Toʻliq sukunat</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Tez tebranadi, lekin takrorlanish yoʻq: jarangsiz sirgʻaluvchi undosh. Sukunatda energiya deyarli nol.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 9 ===== -->
+<section class="step" id="s9">
+  <span class="badge tag">9-bob</span><span class="badge">Usul: shovqin qoʻshish · tezlikni oʻzgartirish · yashirish</span><span class="badge">2-qism shovqinning birinchi koʻrinishi</span>
+  <h2>Kuchaytirish — ataylab silkitib kuchli qilish</h2>
+  <p>Doktor soradi: "Faqat jim xonada yozilgan maʼlumot bilan oʻrgatilgan tanituvchi metroda ham yaxshi tushunadimi?" Oʻqitishda ataylab <b>shovqin qoʻshamiz, tezlikni oʻzgartiramiz, rasmning bir qismini yashiramiz</b>, shunda silkinishga oʻrganadi. Bu kuchaytirish.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usulni ishlatamiz</h4>
+      <p>Muammo: 8-bobdagi xususiyatlar shovqin va nutq tezligi oʻzgarsa osongina tebranadi.</p>
+      <p>Yechim: bir yozuvdan bir oz farq qiluvchi koʻp versiya yasab oʻqitishda ishlatamiz. Oq shovqinni belgilangan nisbatda (SNR) aralashtiramiz, tezlikni 0.9–1.1 marta oʻzgartiramiz, spektrogrammaning vaqt va chastota chiziqlarini yashiramiz (SpecAugment).</p>
+      <p><b>Oddiy qilib aytsak:</b> shovqinli sinfda ham diktant mashq qilib qoʻyishga oʻxshaydi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">SNR 10dB boʻlsa, qancha shovqin aralashtiriladi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasida: logarifm, darajalar</p>
+      <div class="eq">SNR = 10 · log<sub>10</sub>(P<sub>signal</sub> / P<sub>shovqin</sub>)</div>
+      <table>
+        <tr><td>P</td><td>quvvat. Raqam kvadratlarining oʻrtacha qiymati (0-bobdagi dispersiya).</td></tr>
+        <tr><td>SNR</td><td>Signal shovqindan necha dB katta. Qancha katta boʻlsa, shunchalik toza.</td></tr>
+        <tr><td>0dB</td><td>Signal va shovqin quvvati teng.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta sinab koʻring</b> 10dB boʻlsa P<sub>signal</sub> / P<sub>shovqin</sub> = 10<sup>10/10</sup> = 10 marta.</p>
+        <p>Signal quvvati 0.1 boʻlsa, shovqin quvvati <b>0.01</b>, shovqin standart ogʻishi √0.01 = <b>0.1</b> qilib olinadi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">0-bobdagi normal tasodifiy sonlar va desibel bu yerda birga ishlatiladi.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> rasm tanituvchini oʻrgatishda rasmni biroz buruvchi va yorugʻligini oʻzgartirib koʻp nusxa qilishga oʻxshaydi.</div>
+    <div><b>Ovoz ishida</b> bu yerda oq shovqin <b>toʻsiq</b>. 5-bobda shu shovqinni oʻzimiz yasaymiz, 8-bobda esa shovqin ovozning <b>asosiy materiali</b> boʻladi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>, SNR ni 0dB gacha tushirsak ham '사아' ni tanish mumkinmi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Shovqin va signal bir xil kattalikda boʻlsa, hech narsa koʻrinmaydi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Oq shovqin bir tekis tarqaladi, 'Aʼ esa bir necha chiziqqa toʻplangan. Rasmda oʻzing koʻr.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Kuchaytirilgan '사아' ning log mel spektrogrammasi</h4>
+    <canvas id="augCv" width="900" height="300" aria-label="Shovqin, tezlik va yashirish qoʻllangan log-mel spektrogramma"></canvas>
+    <div class="ctl">
+      <label>SNR <input type="range" id="augS" min="-5" max="40" step="1" value="40"><output id="augSo"></output></label>
+      <label>Tezlik <input type="range" id="augR" min="0.8" max="1.2" step="0.05" value="1"><output id="augRo"></output></label>
+      <button id="augMask">Yashirish (SpecAugment) oʻchiq</button>
+      <button id="augPlay">Kuchaytirilgan ovozni eshitish</button>
+    </div>
+    <div class="out" id="augOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI hukm burchagi — "aniqlik 99%" qayerda oʻlchangan?</h4>
+    <p style="margin:0">Faqat toza yozuvda sinasangiz, kuchaytirishsiz oʻrgatilgan model ham aniqlik yuqori chiqadi. Haqiqatda ishlatiladigan joyga (metro, yigʻilish xonasi, telefon) oʻxshash shovqin qoʻshilgan sinov maʼlumotida qayta oʻlchamaguncha, avval <b>"qaysi sharoitda oʻlchangan 99%?"</b> deb soʻrang.</p>
+  </div>
+  <p><b>Yechim.</b> 0dB da ham '아' ning garmonik chiziqlari shovqin ustida ko‘rinadi, chunki kuchi bir necha chiziqqa to‘plangan. Aksincha, 'ㅅ' keng tarqalgan tovush bo‘lgani uchun shovqinga tez botadi. Tezlikni o‘zgartirsak (bu yerda oddiygina qayta o‘lchaymiz), davomiylik bilan birga balandlik ham o‘zgaradi. Balandlikni saqlab, faqat tezlikni o‘zgartirish usuli 6-darsda ko‘riladi.</p>
+  <p class="limit">Bu bobning chegarasi: raqamga aylantirishni oʻrgandik, ammo bu raqamlardan "qanday soʻz" ekanini hali aniqlamaymiz. 2-bobda MFCC va DTW·HMM bilan birinchi tanituvchini yasaymiz.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>noise = rng.standard_normal(len(y)) * np.sqrt(np.mean(y**2) / 10**(snr/10))
+y_aug = y + noise                                       # SNR bo'yicha shovqin qo'shish
+M[:, t0:t0+20] = M.min()                                 # vaqt chizig'ini yashirish</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Tekshiruv savoli. SNR 20dB boʻlsa, signal quvvati shovqin quvvatidan necha marta katta?</div>
+    <div class="opts"><button>2 marta</button><button>20 marta</button><button>100 marta</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>10^(20/10) = 10² = 100 marta.</template>
+  </div>
+</section>
+
+<!-- ===== 오늘의 목소리 ===== -->
+<section id="voice">
+  <h2>Bugungi ovoz — uch qahramonning maqsad tembri rasmda</h2>
+  <p>0-darsda belgilangan balandlikka <b>formant koeffitsiyenti</b>ni qo‘shib, uch qahramonning '사아' deb aytishini sintez qildik. Bir xil oldindan ishlov (16kHz, 25ms·10ms, 80 mel kanal) bilan chizilganda uch ovoz farqi rasmda ko‘rinadi. Gorizontal chiziqlar (garmonikalar) orasidagi masofa balandlikni, yorqin tasmalarning (formantlar) joyi esa tembrni ko‘rsatadi.</p>
+  <div class="voice-cards" id="voiceCards"></div>
+  <p class="note">Barcha qiymatlar <b>vaqtinchalik</b>(<a href="../../voices/voice_design.json">voices/voice_design.json</a>: Haru 220Hz·koeffitsiyent 1.00, Sia 262Hz·1.08, Moa 196Hz·0.94). Formant koeffitsiyenti '아' ning asosiy formantlari (800·1,200·2,500Hz) ga ko‘paytiriladi. Qahramon sozlamalarini olgach, ularni tuzatamiz.</p>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>Mening rasmimda chiziqlar oraligʻi keng, yorugʻ chiziq yuqorida. Ovozim balandroq va yorugʻroq degani-da?</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b>Mening chiziqlarim zich, chiziq biroz pastda. Past va yumaloq tembr rasmda ham koʻrinadi.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b>Bu rasm seriyaning maqsad rasmi. 8-bobda yasagan haqiqiy ovozimizni shu rasm bilan solishtiramiz.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>ahnboat.xyz da yana o'qish</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Bugungi bosqichlar</th><th>Davom etib o'qish uchun sharhlar</th><th>Yana nimani ko'rish mumkin</th></tr>
+    <tr><td>Hammasi</td><td><a href="https://adminmrobo.github.io/data_to_numbers_lab/">Barcha ma'lumotlar raqamga aylanadi</a></td><td>Tovush, matn va rasm raqamga aylanadigan katta rasm</td></tr>
+    <tr><td>1-, 5-, 6-bob</td><td><a href="https://adminmrobo.github.io/numpy_basic_lab/">Ko'rib-o'rganib NumPy</a></td><td>Raqamlar qatorini kesish · ustma-ust kesish · koʻpaytirish</td></tr>
+    <tr><td>2-, 7-bob</td><td><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/">Matematika lug'ati — sun'iy intellekt uchun matematik asos</a></td><td>Logarifm, trigonometriya, Fure asoslari</td></tr>
+    <tr><td>9-bosqich</td><td><a href="https://adminmrobo.github.io/probability_distribution_dictionary/">Ehtimollik taqsimoti lug'ati va taqsimot jadvali laboratoriyasi</a></td><td>Normal taqsimot shovqini va dispersiya</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Xulosa — keyingi darsga ko'prik</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Bugungi savol <b>"yozuv faylini model oʻqiydigan rasmga qanday aylantiramiz?"</b> edi.</p>
+    <ol>
+      <li>Oʻlchash: toʻlqinni oʻqish, bir xil tezlikka keltirish, yuqori tovushni filtrlash (1-, 2-bob)</li>
+      <li>Tozalash: egilish, kattalik, sukunat va klipping, baland tovushni oldindan kuchaytirish (3-, 4-bob)</li>
+      <li>Chizish: qisqa kesish, derazani qoʻllab STFT, melga birlashtirish va logarifm (5-, 6-, 7-bob)</li>
+      <li>Xulosa va taqqoslash: MFCC·F0·ZCR, hamda kuchaytirish (8-, 9-bob)</li>
+    </ol>
+    <p style="margin-bottom:0">2-bob "odam yasagan qoidalar bilan tinglash"da bugun yasagan MFCC bilan DTW va HMM tanituvchisini yasaymiz, F0 va formantlar bilan uch ovozni ajratish mezonini qoʻyamiz.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Bitta yozuv fayli 80 qatorli rasmga aylanguncha toʻqqiz qadam tushdik.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b>Model yaxshi boʻlsa bas deb oʻylagandim, rasm buzilsa model ham foydasiz ekan….</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Natija gʻalati boʻlsa, modeldan avval namunalash chastotasi va deraza uzunligini tekshir.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Doktor"><p><b>Doktor</b>Bugungi qadamlarning har biri notanish boʻlgan boʻlsa ham tashvishlanmang. Bu narvonga qolgan boblarda qayta-qayta chiqamiz.</p></div>
+  </div>
+  <p><a href="../../index.html">← Seriya mundarijasiga</a> · <a href="../00_math_stats/index.html">← 0-bob</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/01_sound_is_numbers.ipynb">1-bob amaliy daftar</a> · <a href="../02_rule_based_listening/index.html">2-bob →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__01_sound_is_numbers__index", "nodes": [{"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s5", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "uz": "shovqin"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/spectrogram", "type": "Term", "label": {"ko": "스펙트로그램", "en": "Spectrogram"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "소리를 시간×높낮이로 펼친 그림"}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "uz": "O'rtacha"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/energy-function", "type": "Concept", "label": {"ko": "에너지", "en": "Energy function"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "답안마다 매기는 높이. 낮을수록 좋은 답."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#smpOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:method/quantization", "type": "Method", "label": {"ko": "양자화", "en": "Quantization"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가중치를 2ᵇ개 눈금 중 가장 가까운 값으로"}}, {"id": "lab:metric/accuracy", "type": "Metric", "label": {"ko": "정확도", "en": "Accuracy"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#augOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "맞힌 비율. 불균형 데이터에서 속기 쉽다."}}, {"id": "lab:method/upscale", "type": "Method", "label": {"ko": "키우기(업스케일)", "en": "Upscaling"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "4x-AnimeSharp로 4배 키운 뒤 절반으로 줄여 2배. 832×1216 → 1664×2432."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#preOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/feature", "type": "Concept", "label": {"ko": "특징", "en": "feature"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#melOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "길이와 무게 같은 변수에서 분류에 쓸 단서로 뽑아낸 값이다."}}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/audio-signal", "type": "Topic", "label": {"ko": "소리 신호의 수치화", "en": "Digitizing audio"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/asset-pipeline", "type": "Topic", "label": {"ko": "에셋 파이프라인", "en": "Asset pipelines"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/feature-engineering", "type": "Topic", "label": {"ko": "특징 공학", "en": "Feature engineering"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s5", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:concept/spectrogram", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/energy-function", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#smpOut", "confidence": "medium"}, {"s": "lab:method/quantization", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:metric/accuracy", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#augOut", "confidence": "medium"}, {"s": "lab:method/upscale", "p": "lab:broader", "o": "lab:topic/asset-pipeline", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#preOut", "confidence": "medium"}, {"s": "lab:concept/feature", "p": "lab:broader", "o": "lab:topic/feature-engineering", "anchor": "#melOut", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"1회차 · 소리는 숫자다 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/token"},{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/spectrogram"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/energy-function"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s5","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/spectrogram","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"스펙트로그램","@language":"ko"},{"@value":"Spectrogram","@language":"en"}],"skos:definition":[{"@value":"소리를 시간×높낮이로 펼친 그림","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/energy-function","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"에너지","@language":"ko"},{"@value":"Energy function","@language":"en"}],"skos:definition":[{"@value":"답안마다 매기는 높이. 낮을수록 좋은 답.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#smpOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:method/quantization","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"양자화","@language":"ko"},{"@value":"Quantization","@language":"en"}],"skos:definition":[{"@value":"가중치를 2ᵇ개 눈금 중 가장 가까운 값으로","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:metric/accuracy","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"정확도","@language":"ko"},{"@value":"Accuracy","@language":"en"}],"skos:definition":[{"@value":"맞힌 비율. 불균형 데이터에서 속기 쉽다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#augOut","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:method/upscale","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"키우기(업스케일)","@language":"ko"},{"@value":"Upscaling","@language":"en"}],"skos:definition":[{"@value":"4x-AnimeSharp로 4배 키운 뒤 절반으로 줄여 2배. 832×1216 → 1664×2432.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/asset-pipeline"}],"skos:broader":[{"@id":"lab:topic/asset-pipeline"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#preOut","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/feature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"특징","@language":"ko"},{"@value":"feature","@language":"en"}],"skos:definition":[{"@value":"길이와 무게 같은 변수에서 분류에 쓸 단서로 뽑아낸 값이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#melOut","lab:broader":[{"@id":"lab:topic/feature-engineering"}],"skos:broader":[{"@id":"lab:topic/feature-engineering"}]},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/audio-signal","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"소리 신호의 수치화","@language":"ko"},{"@value":"Digitizing audio","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/asset-pipeline","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"에셋 파이프라인","@language":"ko"},{"@value":"Asset pipelines","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/feature-engineering","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"특징 공학","@language":"ko"},{"@value":"Feature engineering","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "1-dars · Tovush — bu raqamlar: tovushni eshitadigan mashina, tovush yasaydigan mashina", "number": "02", "series": "Ovozni eshituvchi mashina, ovoz yaratuvchi mashina — nutq × sun'iy intellekt", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/token", "lab:concept/mc-noise", "lab:concept/spectrogram", "lab:concept/mean", "lab:concept/energy-function"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/01_sound_is_numbers/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 1회차 · 소리는 숫자다 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "1회차 · 소리는 숫자다 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 1회차 · 소리는 숫자다 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · M-Robo kompaniyasi rahbari</p>
+  <p>Bu sahifadagi barcha ovozlar kod bilan yaratilgan (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep01.py">tools/make_audio_ep01.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>, CC0). Tajriba paneli xuddi shu usulda sahifa ichida 16kHz '사아' ni qayta yaratib tahlil qiladi. Inson yozuvlari ishlatilmagan.</p>
+  <p>Manba: Davis, S. &amp; Mermelstein, P. (1980). Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences. <i>IEEE Trans. ASSP</i>, 28(4), 357–366. · Park, D. S. va boshq. (2019). SpecAugment: A Simple Data Augmentation Method for Automatic Speech Recognition. <i>Interspeech 2019</i>. · Radford, A. va boshq. (2022). Robust Speech Recognition via Large-Scale Weak Supervision (Whisper).</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="ep01.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

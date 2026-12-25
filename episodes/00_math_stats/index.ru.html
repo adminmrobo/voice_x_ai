@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Урок 0 · Математика и статистика звука — машина, которая слушает звук, и машина, которая его создаёт</title>
+<meta name="description" content="Синусоида, децибелы, комплексные числа, Фурье, векторы, Байес, нормальное распределение, автокорреляция, цепь Маркова, градиентный спуск. Десять понятий, которые постоянно появляются при работе со звуком; слушаем, двигаем и осваиваем их.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Урок 0 · Математика и статистика звука">
+<meta property="og:description" content="Слушаем, смотрим и двигаем руками десять понятий математики и статистики. Первый шаг к созданию голосов Хару, Сии и Моа.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep00.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Урок 0 · Математика и статистика звука — машина, которая слушает звук, и машина, которая его создаёт">
+<meta name="dc.title" content="Урок 0 · Математика и статистика звука — машина, которая слушает звук, и машина, которая его создаёт">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Машина, которая слушает звук, и машина, которая создаёт звук — голос × ИИ">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Машина, которая слушает звук, и машина, которая его создаёт</a> · Урок 0</div>
+  <h1>Математика и статистика звука</h1>
+  <p class="sub">От синусоиды до градиентного спуска: слушаем и двигаем десять понятий, которые постоянно встречаются при работе со звуком.</p>
+  <p class="by">Автор: Ан Сансон (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">об авторе</a>) · генеральный директор M-Robo · v0.1 (2026-12-18)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep00.webp" width="1600" height="900" alt="Доктор рисует синусоиду и колоколообразное распределение; X1, X2 и X3 держат три карточки с формами волн в лаборатории">
+</header>
+
+<section id="intro">
+  <div class="box key">
+    <h3>Для тех, кто здесь впервые — эта страница в трёх строках</h3>
+    <ol class="three">
+      <li><b>Что:</b> десять математических и статистических понятий, которые неизбежно встречаются, когда звук переводят в числа. Сначала знакомимся со звуком и картинками, а не с формулами.</li>
+      <li><b>Зачем:</b> распознавание речи и синтез речи в конечном счёте — комбинации этих десяти понятий. Если познакомиться с ними здесь, уроки 1–8 пойдут легче.</li>
+      <li><b>На практике:</b> при создании голосов Хару, Сии и Моа высота (синусоида), громкость (децибелы), тембр (Фурье, векторы) и дыхание (нормальное распределение) — это именно те рычаги, которые мы будем двигать.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">Знать код и формулы не обязательно. Звук лучше всего слушать в наушниках. Сначала сделайте звук тише.</p>
+    <details><summary>Расшифровка английских сокращений на этой странице</summary>
+      <p style="margin:0">Гц (герц, сколько колебаний в секунду) · дБ (децибел, громкость, измеренная логарифмически) · БПФ (быстрое преобразование Фурье) · ДПФ (дискретное преобразование Фурье — преобразование Фурье для дискретного ряда чисел) · F0 (основная частота, высота голоса) · PSD (спектральная плотность мощности, распределение энергии по частотам) · HMM (скрытая марковская модель) · MFCC (мел-частотные кепстральные коэффициенты, сводка звука в нескольких числах)</p>
+    </details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>Персонажи</h2>
+  <div class="cast">
+    <div class="who"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><b>Доктор</b> руководитель лаборатории. Сегодня он ещё и учитель математики.</div>
+    <div class="who"><img src="../../assets/chars/asst_smile.webp" alt="Хару"><b>Хару</b> ассистент. Когда появляются формулы, задаёт вопросы за читателя. Обладательница первого голоса.</div>
+    <div class="who"><img src="../../assets/chars/sia_smile.webp" alt="Сия"><b>Сия</b> стажёр. Обладательница второго голоса.</div>
+    <div class="who"><img src="../../assets/chars/moa_smile.webp" alt="Моа"><b>Моа</b> стажёр. Обладательница третьего голоса.</div>
+    <div class="who"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><b>АбаБот</b> считает быстро, но делает выводы поспешно. Роль ИИ, который выдаёт результат.</div>
+    <div class="who"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><b>Дрозофила</b> всегда сомневается и говорит: «Нажми на это».</div>
+    <div class="who"><img src="../../assets/chars/x1_smile.webp" alt="X1"><b>X1</b> новый член команды. В каждом уроке собирает то, что относится к <b>слушанию</b> (распознаванию).</div>
+    <div class="who"><img src="../../assets/chars/x2_smile.webp" alt="X2"><b>X2</b> новый член команды. В каждом уроке собирает то, что относится к <b>речи</b> (порождению голоса).</div>
+    <div class="who"><img src="../../assets/chars/x3_smile.webp" alt="X3"><b>X3</b> новый член команды. Одной строкой связывает, как слушание и речь переходят друг в друга.</div>
+    <div class="who"><img src="../../assets/chars/teacher_smile.webp" alt="Иллюстратор"><b>Художник-учитель</b> старший учитель лаборатории. В презентации голосов урока 8 участвует как четвёртый голос.</div>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Разбор на слух и речь <span class="badge">Основы — инструменты, общие для слушания и речи</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Слушание — слышим звук и распознаём его</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> готовит инструменты, чтобы <b>читать</b> звук через сумму синусоид (Фурье), децибелы и распределения (нормальное, Байес). Машинные уши в следующих уроках слышат именно по этой формуле.</p></div></div>
+    <div class="side speak"><h4>Речь — создаём звук и говорим</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> <b>складывает</b> те же синусоиды, чтобы создать звук, и впервые задаёт высоты голосов трёх персонажей.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> математика чтения и математика создания — одна и та же формула. Просто направление обратное.</p></div>
+</section>
+
+<section id="why">
+  <h2>Зачем сначала математика и статистика</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b> В конце этой серии мы сами создадим голоса Хару, Сии и Моа. Но для компьютера голос — это всего лишь ряд чисел.</p></div>
+    <div class="line"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p><b>Хару</b> Ряд чисел? Мой голос? Значит, надо хорошо знать математику?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b> Вычисления компьютер делает за секунду. Наша задача — понять, что означают эти числа. Поэтому сегодня сначала слушаем звук, а не формулы.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>Большая картина — где применяются десять понятий</h2>
+  <p>Серия идёт тремя актами. В первом акте мы <b>распознаём</b> звук, во втором создаём <b>шум</b>, исходный материал звука, а в третьем <b>создаём</b> звук. Нажмите на понятие слева: акт, в котором оно используется, подсветится; нажмите ещё раз, чтобы перейти к этому шагу.</p>
+  <div class="panel">
+    <svg id="mapSvg" class="chart" viewBox="0 0 900 470" role="img" aria-label="Карта связей десяти понятий математики и статистики с актом 1 (распознавание), актом 2 (шум) и актом 3 (генерация)"></svg>
+    <p class="note" id="mapNote" style="margin:8px 0 0">Нажмите на карточку понятия.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Оглавление шагов">
+    <b>Шаги сегодня</b>
+    <ol>
+      <li><a href="#s1">Синусоида — кирпичик звука</a></li>
+      <li><a href="#s2">Логарифм и децибелы — линейка громкости</a></li>
+      <li><a href="#s3">Комплексные числа и формула Эйлера — вращающаяся стрелка</a></li>
+      <li><a href="#s4">Преобразование Фурье — разбираем смешанный звук</a></li>
+      <li><a href="#s5">Векторы и расстояние — координаты голоса</a></li>
+      <li><a href="#s6">Условная вероятность и Байес — вычисления при распознавании</a></li>
+      <li><a href="#s7">Равномерное и нормальное распределения — материал шума</a></li>
+      <li><a href="#s8">Автокорреляция — глаз, который ищет повторы</a></li>
+      <li><a href="#s9">Цепь Маркова — выбор следующего звука</a></li>
+      <li><a href="#s10">Максимальное правдоподобие и градиентный спуск — подбор через ошибки</a></li>
+    </ol>
+    <a href="#voice">→ Голоса сегодня</a> · <a href="#links">→ Читать дальше на ahnboat.xyz</a>
+  </nav>
+</section>
+
+<!-- ============ 단계 1 ============ -->
+<section class="step" id="s1">
+  <span class="badge tag">Шаг 1</span><span class="badge">Метод: сложение синусоид</span><span class="badge">Где используется: акт 1</span>
+  <h2>Синусоида — кирпичик звука (период, частота, фаза)</h2>
+  <p>Доктор спрашивает: «Почему нота «ля» на пианино и звук «а», который произносит Хару, при одной и той же высоте звучат по-разному?» Ответ: звук — это <b>сумма нескольких синусоид</b>. Какие синусоиды и в каком количестве смешаны, то и определяет тембр.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: реальная форма звуковой волны неровная, по ней трудно что-то понять с первого взгляда.</p>
+      <p>Решение: берём синусоиду — самое гладкое колебание — как кирпичик и описываем звук как «какие кирпичики и сколько». Одну синусоиду можно записать тремя числами: частотой, амплитудой и фазой.</p>
+      <p><b>Проще говоря:</b> звук похож на то, как вы одновременно толкаете несколько качелей. У каждых качелей свой темп и высота.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">После sin длинные скобки. Объясните по одной части, пожалуйста!</p></div>
+      <p class="note" style="margin:0">В школьной математике: график тригонометрической функции (период и амплитуда)</p>
+      <div class="eq">y(t) = A · sin(2π f t + φ)</div>
+      <table>
+        <tr><td>t</td><td>Время (секунды). Какая сейчас секунда.</td></tr>
+        <tr><td>A</td><td>Амплитуда. Насколько высоко взлетают качели = громкость звука.</td></tr>
+        <tr><td>f</td><td>Частота (Гц). Сколько раз в секунду туда-обратно = высота звука.</td></tr>
+        <tr><td>φ</td><td>Фаза, читается как «фи». Насколько раньше или позже начат толчок.</td></tr>
+        <tr><td>2π</td><td>Полный оборот (360°). Один туда-обратно — это один оборот.</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем на примере.</b> A = 1, f = 440, φ = 0. Что в момент t = 1/1760 с (четверть периода)?</p>
+        <p>2π × 440 × 1/1760 = 2π × 0.25 = π/2, и sin(π/2) = 1. Качели в самой верхней точке.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Ага, чем выше f, тем быстрее качели доходят до этой верхней точки.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту:</b> если короче прижать струну гитары, она быстрее дрожит (f растёт) и звучит выше.</div>
+    <div><b>В работе со звуком:</b> задать высоту голоса (F0) — значит задать f самой низкой синусоиды.</div>
+  </div>
+  <h3>Сначала послушаем</h3>
+  <p>220 Гц, 440 Гц и 880 Гц отличаются вдвое по частоте. В музыке это называют октавой. Слушая, смотрите, становится ли рисунок вдвое плотнее.</p>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep00/sine_220.wav" data-label="순음 220Hz (라3)"></div>
+    <div class="clip" data-src="../../audio/ep00/sine_440.wav" data-label="순음 440Hz (라4)"></div>
+    <div class="clip" data-src="../../audio/ep00/sine_880.wav" data-label="순음 880Hz (라5)"></div>
+    <div class="clip" data-src="../../audio/ep00/sum_220_440_880.wav" data-label="세 사인파의 합"></div>
+    <div class="clip" data-src="../../audio/ep00/chord_a_major.wav" data-label="라장조 화음"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b> Что будет звучать, если сложить три синусоиды?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b> Расчёт готов! Я сложил три звука, значит, они будут слышны по отдельности!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b> Правда? Поставь частоты 220, 440, 880 и нажми «Играть сумму». Сравни с аккордом.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Синтезатор синусоид — раскачайте три качели сами</h4>
+    <canvas id="synthCv" width="900" height="300" aria-label="Три синусоиды и форма их суммы"></canvas>
+    <div class="ctl" id="synthCtl"></div>
+    <div class="ctl">
+      <button id="synthPlay">Играть сумму</button>
+      <button id="synthStop">Стоп</button>
+      <button id="synthAnim">Смотреть, как складываются</button>
+      <button data-preset="oct">Обертоны (220·440·880)</button>
+      <button data-preset="chord">Аккорд (220·277·330)</button>
+      <button data-preset="beat">Биения (220·223)</button>
+    </div>
+    <div class="out" id="synthOut"></div>
+  </div>
+  <p><b>Разбор.</b> Если частоты кратны (220·440·880), три синусоиды сливаются в один «более насыщенный звук 220 Гц». Такие кратные составляющие называются <b>обертонами</b>. Если кратности нет (аккорд), звуки слышны отдельно; если частоты почти равны (220·223), громкость колеблется три раза в секунду — это <b>биения</b>. Вывод АбаБота был верен только наполовину.</p>
+  <p class="limit">Предел этого шага: настоящий голос состоит из десятков синусоид, и их громкости постоянно меняются. Поэтому на шаге 4 понадобится способ «обратно разобрать смешанный звук».</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>y = np.sin(2*np.pi*440*t)   # одна синусоида 440 Гц
+y = s1 + 0.5*s2 + 0.25*s3    # сложить три с разными амплитудами</code></pre>
+    <p class="note" style="margin:0">Первая строка — формула выше записанная в коде, вторая означает «добавить кирпичики в заданном количестве».</p>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Проверочный вопрос. Что изменится, если частоту поменять с 440 Гц на 880 Гц?</div>
+    <div class="opts"><button>Громкость станет вдвое больше</button><button>Звук станет на одну октаву выше</button><button>Изменится только тембр</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Частота (f) задаёт высоту. При удвоении звук поднимается на одну октаву. Громкость задаёт амплитуда (A).</template>
+  </div>
+</section>
+
+<!-- ============ 단계 2 ============ -->
+<section class="step" id="s2">
+  <span class="badge tag">Шаг 2</span><span class="badge">Метод: измерение логарифмом</span><span class="badge">Где используется: акт 1</span>
+  <h2>Логарифм и децибелы — линейка громкости</h2>
+  <p>Доктор спрашивает: «Шёпот и звук самолёта отличаются по мощности примерно в 10 миллиардов раз. Как поместить это на одну линейку?» Шаг 1 касался высоты, а теперь — <b>громкости</b>.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: ухо не воспринимает удвоение мощности звука как «вдвое громче». Каждое умножение ощущается как ещё одна ступенька.</p>
+      <p>Решение: переход от «во сколько раз» к «на сколько ступенек» делает логарифм. Децибел (дБ) — громкость, измеренная логарифмически.</p>
+      <p><b>Проще говоря:</b> как при подъёме по лестнице считают этажи, так и для громкости считают не разы, а ступеньки.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Когда появляется log, у меня голова идёт кругом. Что это значит?</p></div>
+      <p class="note" style="margin:0">В школьной математике: логарифмическая функция (сколько раз умножить на 10)</p>
+      <div class="eq">dB = 20 · log<sub>10</sub>(A / A<sub>0</sub>)</div>
+      <table>
+        <tr><td>A</td><td>Текущая амплитуда звука.</td></tr>
+        <tr><td>A<sub>0</sub></td><td>Опорная амплитуда. В цифровом звуке обычно максимум 1.</td></tr>
+        <tr><td>log<sub>10</sub></td><td>Вопрос: «сколько раз умножить 10, чтобы получить это значение?»</td></tr>
+        <tr><td>20</td><td>Произведение 2 (степень, переводящая амплитуду в мощность) и 10 (для децибела, единицы в одну десятую бела).</td></tr>
+      </table>
+      <div class="calc"><p><b>Проверим на цифрах</b> Что будет, если уменьшить амплитуду вдвое (A/A<sub>0</sub> = 0.5)?</p>
+        <p>log<sub>10</sub>0.5 ≈ −0.301; умножив на 20, получаем примерно <b>−6.0 дБ</b>. Каждое уменьшение вдвое снижает уровень на 6 дБ.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Умножение превращается в вычитание, и шкала становится равномерной.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту:</b> одно деление на индикаторе громкости телефона примерно соответствует «во сколько раз больше». Поэтому даже на низких уровнях разница хорошо слышна.</div>
+    <div><b>В работе со звуком:</b> логарифмическая мел-спектрограмма из урока 1 использует именно этот логарифм. Whisper и Tacotron тоже смотрят на звук по этой шкале.</div>
+  </div>
+  <div class="clips"><div class="clip" data-src="../../audio/ep00/db_steps_440.wav" data-label="440Hz를 0 → −6 → −12 → −18dB로"></div></div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b> Амплитуда звука уменьшалась вдвое несколько раз. На каком шаге его почти не слышно?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b> Амплитуда 0.125 — это одна восьмая от исходной! Почти не слышно!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b> Ты же сказал, что ухо слышит ступеньками, а не разами? Покрути ручку ниже сам.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Ручка амплитуды и шкала децибелов</h4>
+    <canvas id="dbCv" width="900" height="260" aria-label="Кривая зависимости амплитуды и децибелов"></canvas>
+    <div class="ctl">
+      <label>Амплитуда A <input type="range" id="dbA" min="0.001" max="1" step="0.001" value="0.5"><output id="dbAo"></output></label>
+      <button id="dbPlay">Послушать на этой громкости</button>
+    </div>
+    <div class="out" id="dbOut"></div>
+  </div>
+  <p><b>Разбор.</b> Амплитуда 0.125 соответствует −18 дБ: тише, но отчётливо слышно. Потому что ухо воспринимает громкость скорее по числу ступенек (логарифму), чем по умножению. Вывод эксперимента можно сформулировать так: <b>при половинной амплитуде звук воспринимается на 6 дБ тише.</b></p>
+  <p class="limit">Предел этого шага: децибел даёт только общую громкость. Какой из тонов громче, он не скажет — поэтому нужен шаг 4, который разбивает звук по частотам.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>db = 20 * np.log10(np.abs(y).max())   # максимальная амплитуда в дБ</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Проверочный вопрос. Что будет в децибелах, если амплитуду уменьшить в 4 раза?</div>
+    <div class="opts"><button>−4dB</button><button>−25dB</button><button>Примерно −12 дБ</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Половина дважды даёт −6 дБ дважды, то есть примерно −12 дБ. (20 × log₁₀0.25 ≈ −12.04)</template>
+  </div>
+</section>
+
+<!-- ============ 단계 3 ============ -->
+<section class="step" id="s3">
+  <span class="badge tag">Шаг 3</span><span class="badge">Метод: вращающаяся стрелка</span><span class="badge">Где используется: акты 1 и 3</span>
+  <h2>Комплексные числа и формула Эйлера — вращающаяся стрелка</h2>
+  <p>Доктор спрашивает: «Фаза φ из шага 1 означала «насколько раньше начат толчок». Есть ли удобный способ её записать?» Ответ: представить синусоиду как <b>тень стрелки, вращающейся по кругу</b>.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: при сложении или сдвиге синусоид формулы из тригонометрии становятся длинными.</p>
+      <p>Решение: комплексное число, которое кодирует длину стрелки (амплитуду) и угол (фазу) в одном числе. Сдвиг становится «поворотом», а усиление — «растяжением».</p>
+      <p><b>Проще говоря:</b> если посветить сбоку фонариком на конец стрелки часов, тень на стене будет двигаться вверх-вниз, как синусоида.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Говорят, что i в квадрате даёт −1. Такие числа существуют на самом деле?</p></div>
+      <p class="note" style="margin:0">В школьной математике: комплексные числа, тригонометрия и единичная окружность</p>
+      <div class="eq">e<sup>iθ</sup> = cos θ + i · sin θ</div>
+      <table>
+        <tr><td>θ</td><td>Угол, читается как «тэта». На сколько повернулась стрелка.</td></tr>
+        <tr><td>i</td><td>Обозначение «горизонтальной оси». Вещественная ось — горизонтальная, i — вертикальная.</td></tr>
+        <tr><td>cos θ</td><td>Горизонтальное положение конца стрелки.</td></tr>
+        <tr><td>sin θ</td><td>Вертикальное положение конца стрелки = синусоида.</td></tr>
+        <tr><td>e<sup>iθ</sup></td><td>Стрелка длины 1 под углом θ, записанная одной буквой.</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем на примере.</b> Что будет при θ = π/2 (90°)?</p>
+        <p>cos(π/2) = 0, sin(π/2) = 1, значит e<sup>iπ/2</sup> = 0 + i·1 = <b>i</b>. Стрелка смотрит строго вверх. Число i означает «направление, повёрнутое на 90°».</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Значит, i — не странное число, а просто метка направления «повернуть на 90 градусов».</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту:</b> если нарисовать высоту одной кабинки колеса обозрения во времени, получится синусоида.</div>
+    <div><b>В работе со звуком:</b> результатом преобразования Фурье на шаге 4 как раз являются такие стрелки. Griffin-Lim в акте 3 восстанавливает утерянные углы (фазы) стрелок.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b> Если стрелка будет вращаться вдвое быстрее, как изменится тень?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b> Тень станет вдвое больше! Ведь она быстрее!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b> Скорость вращения и длина стрелки — разные ручки. Подвигай их отдельно.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Вращающаяся стрелка и её тень</h4>
+    <canvas id="phCv" width="900" height="300" aria-label="Анимация: стрелка вращается по окружности, её вертикальная тень рисует синусоиду"></canvas>
+    <div class="ctl">
+      <label>Скорость вращения <input type="range" id="phF" min="0.25" max="3" step="0.25" value="1"><output id="phFo"></output></label>
+      <label>Длина стрелки <input type="range" id="phA" min="0.2" max="1" step="0.05" value="0.8"><output id="phAo"></output></label>
+      <label>Начальный угол φ <input type="range" id="phP" min="0" max="360" step="15" value="0"><output id="phPo"></output></label>
+      <button id="phRun">Стоп</button>
+    </div>
+  </div>
+  <p><b>Разбор.</b> Если вдвое увеличить скорость, волна тени станет вдвое плотнее (частота). Чтобы изменить высоту волны, меняем длину стрелки (амплитуду). Начальный угол 90° сдвигает волну на четверть периода (фаза). Одна стрелка хранит все три числа синусоиды.</p>
+  <p class="limit">Предел этого шага: одна стрелка — это одна синусоида. Как извлекать стрелки из смешанного звука, покажем в следующем шаге.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>z = A * np.exp(1j * (2*np.pi*f*t + phi))   # вращающаяся стрелка
+y = z.imag                                   # вертикальная тень = синусоида</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Проверочный вопрос. Какому понятию синусоиды соответствует «угол» стрелки?</div>
+    <div class="opts"><button>Фаза (момент старта)</button><button>Амплитуда (громкость)</button><button>Частота дискретизации</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Угол — это фаза. Длина стрелки — амплитуда, скорость вращения — частота.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 4 ============ -->
+<section class="step" id="s4">
+  <span class="badge tag">Шаг 4</span><span class="badge">Метод: преобразование Фурье</span><span class="badge">Где используется: акт 1</span>
+  <h2>Преобразование Фурье — разбираем смешанный звук</h2>
+  <p>Доктор спрашивает: «Можно ли по вкусу сока угадать, какие фрукты в него положили?» На шаге 1 мы <b>складывали</b> синусоиды, а теперь <b>вынимаем</b> их из смешанного звука. Это первый шаг почти любого распознавания звука.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: по одной форме волны не понять, какие высоты звука и в каком количестве в ней смешаны (ограничение шага 2).</p>
+      <p>Решение: для каждой пробной частоты измеряем, насколько хорошо она совпадает с сигналом. Частоты, которые «попадают в такт», получают большой балл.</p>
+      <p><b>Проще говоря:</b> включаем по очереди метрономы разного темпа и ищем тот, который точно совпадает со звуком.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Здесь сумма Σ и экспонента с i всё вместе!</p></div>
+      <p class="note" style="margin:0">В школьной математике: сумма ряда Σ и вращающиеся стрелки шага 3</p>
+      <div class="eq">X[k] = Σ<sub>n</sub> x[n] · e<sup>−i2πkn/N</sup></div>
+      <table>
+        <tr><td>x[n]</td><td>Значение звука в n-й момент времени.</td></tr>
+        <tr><td>N</td><td>Количество измеренных значений.</td></tr>
+        <tr><td>k</td><td>Номер пробной частоты. «Стрелка, которая делает k оборотов за N отсчётов».</td></tr>
+        <tr><td>e<sup>−i2πkn/N</sup></td><td>Направление, которое пробная стрелка k показывает в момент n.</td></tr>
+        <tr><td>Σ</td><td>«Сигма». Знак «сложить все результаты».</td></tr>
+        <tr><td>|X[k]|</td><td>Длина результирующей стрелки = сколько содержится частоты k.</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем на примере.</b> x = [1, 0, −1, 0] (N = 4, звук, делающий один оборот за 4 отсчёта). Чему равно значение для k = 1?</p>
+        <p>Направления для k = 1: 1, −i, −1, i. Умножаем и складываем: 1·1 + 0 + (−1)(−1) + 0 = <b>2</b>. Для k = 0: 1 + 0 − 1 + 0 = <b>0</b>. Значит, есть только составляющая с одним оборотом.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">То есть если такт совпадает, значения копятся в одну сторону, а если нет, то гасят друг друга.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту:</b> полоски эквалайзера в музыкальном приложении — это и есть результат преобразования Фурье.</div>
+    <div><b>В работе со звуком:</b> если делать преобразование Фурье для коротких кусочков и склеивать их, получится спектрограмма (урок 1). БПФ — быстрый способ выполнить эти вычисления.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b> Сколько столбиков будет в преобразовании Фурье звука из синтезатора шага 1?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b> Волна такая сложная, значит столбиков будет десятки!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b> Ингредиентов же было три. Переключай кнопками и посчитай сам.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Волна (сверху) и спектр (снизу) — связаны с синтезатором шага 1</h4>
+    <canvas id="specCv" width="900" height="340" aria-label="Волна звука синтезатора и гистограмма преобразования Фурье"></canvas>
+    <div class="ctl">
+      <button data-preset="oct">Обертоны (220·440·880)</button>
+      <button data-preset="chord">Аккорд (220·277·330)</button>
+      <button data-preset="beat">Биения (220·223)</button>
+      <button id="specNoise">Добавить немного шума</button>
+      <button id="specPlay">Слушать</button>
+    </div>
+    <div class="out" id="specOut"></div>
+  </div>
+  <p><b>Разбор.</b> Даже сложная на вид волна даёт всего три столбика. Количество столбиков определяют ингредиенты, а не форма волны. Биения (220 и 223 Гц) выглядят как два почти слившихся столбика; чтобы разделить такие близкие звуки, нужно слушать дольше. Этот компромисс ведёт к эксперименту «длина окна» в уроке 1.</p>
+  <p class="limit">Ограничение этого шага: преобразование Фурье показывает, что именно смешано, но не то, чей это голос. Для сравнения нужно расстояние между наборами чисел (шаг 5).</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>X = np.fft.rfft(y)            # быстрое преобразование Фурье
+mag = np.abs(X)               # длина стрелки = сколько содержится</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Проверочный вопрос. В спектре три столбика. Что они означают?</div>
+    <div class="opts"><button>Звук длится 3 секунды</button><button>Смешаны три синусоиды</button><button>Громкость звука равна 3</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Каждый столбик — одна синусоида. Горизонтальное положение — частота, высота — сколько содержится.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 5 ============ -->
+<section class="step" id="s5">
+  <span class="badge tag">Шаг 5</span><span class="badge">Метод: измерение расстояния</span><span class="badge">Где используется: акты 1 и 3</span>
+  <h2>Векторы и расстояние — координаты голоса</h2>
+  <p>Доктор спрашивает: «Если дать послушать запись и спросить, «это голос Хару?», что нужно сравнить?» Когда звук сжат до нескольких чисел (вектора), между голосами можно измерить <b>расстояние</b>.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: один и тот же человек каждый раз даёт разную волну. Прямое сравнение волн почти всегда показывает «не совпадает».</p>
+      <p>Решение: сжимаем звук в несколько признаков (высоту F0, яркость и т.д.), превращаем в точку на координатной плоскости и ищем ближайшую.</p>
+      <p><b>Проще говоря:</b> это как найти на карте ближайшую к себе станцию метро.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Слово «вектор» непонятно. Это стрелка или число?</p></div>
+      <p class="note" style="margin:0">В школьной математике: теорема Пифагора (расстояние между двумя точками)</p>
+      <div class="eq">d = √((x₁ − x₂)² + (y₁ − y₂)²)</div>
+      <table>
+        <tr><td>(x, y)</td><td>Вектор. Упорядоченный набор чисел = точка на карте.</td></tr>
+        <tr><td>x₁ − x₂</td><td>Насколько далеко по горизонтали.</td></tr>
+        <tr><td>²</td><td>Квадрат. Убирает минус и делает большие различия ещё больше.</td></tr>
+        <tr><td>√</td><td>Квадратный корень. Возвращает единицы к исходным.</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем на примере.</b> Расстояние между точками (0, 0) и (3, 4)?</p>
+        <p>√(3² + 4²) = √(9 + 16) = √25 = <b>5</b>. Это длина гипотенузы прямоугольного треугольника.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Вектор — это набор чисел, а если поставить его как точку, можно измерить расстояние.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту:</b> «похожие товары» в магазине — это результат, когда товары превращены в наборы чисел и выбираются ближайшие.</div>
+    <div><b>В работе со звуком:</b> MFCC из урока 1 — это вектор из 13 чисел, а эмбеддинг голоса в уроке 7 — вектор из сотен чисел. Расчёт расстояния тот же.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b> Мы нанесли на карту неизвестный голос. С кем он ближе всего?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b> Расчёт расстояний готов! Если числа высоты похожи, значит, это один и тот же человек!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b> По горизонтали Гц, по вертикали яркость. Единицы разные — можно ли сложить их как есть? Включи и выключи «выравнивание шкал».</p></div>
+  </div>
+  <div class="panel">
+    <h4>Карта голосов — нажмите на пустое место, чтобы поставить неизвестный голос</h4>
+    <canvas id="vecCv" width="900" height="380" aria-label="Хару, Сия и Моа и неизвестный голос на двух осях — высоте и яркости"></canvas>
+    <div class="ctl">
+      <button id="vecScale">Выравнивание шкал: выкл.</button>
+      <span class="note">Горизонталь: высота F0 (Гц) · вертикаль: яркость (насколько сильны высокие обертоны, от 0 до 1)</span>
+    </div>
+    <div class="out" id="vecOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>Уголок ИИ — можно ли верить ответу АбаБота?</h4>
+    <p style="margin:0">АбаБот не выравнивал шкалы и измерил расстояние как есть. По горизонтали разница в десятки Гц, а по вертикали всего 0.1–0.3, поэтому расстояние определяется почти <b>только высотой</b>. Если включить выравнивание (делить каждую ось на типичный разброс), яркость тоже начинает учитываться. Когда видите ответ ИИ «самый близкий голос», сначала спросите: <b>одинаковые ли единицы у осей?</b></p>
+  </div>
+  <p><b>Разбор.</b> Даже для одной и той же точки после выравнивания ближайший персонаж может измениться. Расстояние зависит от того, <b>что и в каких единицах измерено</b>. Здесь положение точек упрощено для наглядности.</p>
+  <p class="limit">Предел этого шага: расстояние говорит «ближе» или «дальше», но не говорит, «насколько мы уверены». Чтобы измерять уверенность в числах, нужна вероятность (шаг 6).</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>d = np.linalg.norm(a - b)          # расстояние между векторами
+z = (x - x.mean()) / x.std()       # выравнивание шкал (стандартизация)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Проверочный вопрос. Что нужно сделать перед измерением расстояния, если единицы осей разные?</div>
+    <div class="opts"><button>Просто измерить</button><button>Убрать большую ось</button><button>Выровнять шкалы каждой оси (стандартизация)</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Если вычесть среднее по каждой оси и разделить на разброс, все оси будут равноценно влиять на расстояние.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 6 ============ -->
+<section class="step" id="s6">
+  <span class="badge tag">Шаг 6</span><span class="badge">Метод: теорема Байеса</span><span class="badge">Где используется: акт 1</span>
+  <h2>Условная вероятность и теорема Байеса — вычисления при распознавании</h2>
+  <p>Доктор спрашивает: «Звук «с» даёт шумовой рисунок от выдыхаемого воздуха. Если видим шумовой рисунок, значит ли это «с»?» Распознавание речи в сущности — это вычисление того, <b>какой текст наиболее вероятен, если услышали этот звук</b>.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: мы знаем, «какова вероятность шумового рисунка, если это «с»», а хотим знать обратное — «если шум, то какова вероятность «с»».</p>
+      <p>Решение: теорема Байеса переворачивает направление. При этом обязательно учитываем, «как часто вообще встречается «с»» (априорная вероятность).</p>
+      <p><b>Проще говоря:</b> если сработала пожарная сигнализация, это не значит, что горит. Пожар редок, а пригорание тоста случается часто.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Вертикальная черта в P(A|B) — это деление?</p></div>
+      <p class="note" style="margin:0">В школьной математике: условная вероятность</p>
+      <div class="eq">P(с | шум) = P(шум | с) · P(с) / P(шум)</div>
+      <table>
+        <tr><td>P(с)</td><td>Априорная вероятность. Доля «с» среди всех звуковых фрагментов.</td></tr>
+        <tr><td>P(шум | с)</td><td>«Вероятность шумового рисунка, если это “с”». Вертикальная черта читается как «при условии».</td></tr>
+        <tr><td>P(шум)</td><td>Общая вероятность появления шумового рисунка, какой бы звук ни был.</td></tr>
+        <tr><td>P(с | шум)</td><td>Апостериорная вероятность. Вероятность, что это «с», если видим шумовой рисунок.</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем на примере.</b> P(с) = 0.1, P(шум|с) = 0.9, вероятность шумового рисунка, когда это не «с», = 0.2.</p>
+        <p>P(шум) = 0.9 × 0.1 + 0.2 × 0.9 = 0.09 + 0.18 = 0.27.</p>
+        <p>P(с|шум) = 0.09 / 0.27 ≈ <b>0.33</b>. Даже увидев шумовой рисунок, вероятность, что это «с», всего одна треть.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">«С» встречается редко, поэтому нельзя верить одному лишь рисунку.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту:</b> спам-фильтр считает «вероятность спама, если есть это слово» по теореме Байеса.</div>
+    <div><b>В работе со звуком:</b> распознаватель HMM из урока 2 расширяет этот расчёт на всё предложение. Поиск «самого правдоподобного предложения» и есть распознавание.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b> Видим шумовой рисунок. Какова вероятность, что это «с»?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b> Шумовой рисунок у «с» в 90% случаев! Значит, это «с» на 90%!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>направление перевёрнуто. Посчитайте сами по 1000 звуковых фрагментов.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Байес на 1000 звуковых фрагментов</h4>
+    <canvas id="bayesCv" width="900" height="250" aria-label="Рисунок: 1000 звуковых фрагментов, разделённых на «с» и остальные, по наличию шумового узора"></canvas>
+    <div class="ctl">
+      <label>Исходная доля «с» <input type="range" id="bP" min="0.01" max="0.5" step="0.01" value="0.1"><output id="bPo"></output></label>
+      <label>Шумовой узор, когда это «с» <input type="range" id="bS" min="0.5" max="1" step="0.01" value="0.9"><output id="bSo"></output></label>
+      <label>Шумовой узор, когда это не «с» <input type="range" id="bF" min="0" max="0.5" step="0.01" value="0.2"><output id="bFo"></output></label>
+    </div>
+    <div class="out" id="bayesOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>Угол суждения ИИ — откуда взялось «90%»</h4>
+    <p style="margin:0">АбаБот перевернул «вероятность шумового узора, если это «с»» в «вероятность «с», если есть шумовой узор». Когда смотрите на вероятность от ИИ, обязательно спрашивайте: <b>«Вероятность чего при каком условии?»</b> и <b>«Насколько это вообще часто встречается?»</b>. «Х», вздохи и шум ветра тоже дают шумовой узор.</p>
+  </div>
+  <p><b>Решение.</b> Среди 270 фрагментов с шумовым узором «с» только 90, то есть около 33%. Если поднять исходную долю до 0,3, вероятность подскочит примерно до 66%. Одно и то же свидетельство даёт разные выводы в зависимости от <b>априорной вероятности</b>.</p>
+  <p class="limit">Ограничение этого шага: в реальных звуках «шумовой узор» — не да/нет, а непрерывное число. Чтобы считать вероятности непрерывных значений, нужно распределение (шаг 7).</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>post = sens*prior / (sens*prior + fa*(1-prior))   # формула Байеса</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Вопрос для проверки. При тех же условиях, если «с» станет реже, какова вероятность «с» при шумовом узоре?</div>
+    <div class="opts"><button>Уменьшится</button><button>Увеличится</button><button>Не изменится</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Чем меньше априорная вероятность, тем меньше апостериорная. Проверьте с помощью ручки выше.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 7 ============ -->
+<section class="step" id="s7">
+  <span class="badge tag">Шаг 7</span><span class="badge">Метод: генерация случайных чисел</span><span class="badge">Где используется: 2 акт</span>
+  <h2>Равномерное и нормальное распределения, математическое ожидание и дисперсия — материал шума</h2>
+  <p>Доктор спрашивает: «Что нужно, чтобы компьютер сделал звук «ш-ш-ш»?» Ответ: <b>случайные числа, выбранные наугад</b>. Если вывести случайные числа как звук, получится белый шум — материал для вздоха, шёпота и «с».</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: вероятности шага 6 касались только да/нет. Шум — непрерывные значения, поэтому нужно нарисовать, «какое значение how often появляется».</p>
+      <p>Решение: рисуем форму, в которой появляются значения. Если равномерно от 0 до 1 — равномерное распределение; если колокол с горбом посередине — нормальное. Метод Бокса–Мюллера превращает два равномерных случайных числа в два нормальных.</p>
+      <p><b>Проще говоря:</b> один кубик — равномерное распределение; если бросить много кубиков и сложить, получится форма колокола.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Математическое ожидание и дисперсия — это то же, что среднее?</p></div>
+      <p class="note" style="margin:0">По школьной математике: среднее и дисперсия распределения</p>
+      <div class="eq">E[X] = среднее,&nbsp;&nbsp; Var[X] = E[(X − E[X])²]</div>
+      <table>
+        <tr><td>E[X]</td><td>Математическое ожидание. Среднее при очень большом числе выборок.</td></tr>
+        <tr><td>Var[X]</td><td>Дисперсия. Насколько разброс от среднего (среднее квадратов расстояний).</td></tr>
+        <tr><td>σ</td><td>«Сигма». Квадратный корень из дисперсии = стандартное отклонение.</td></tr>
+        <tr><td>U</td><td>Равномерное случайное число от 0 до 1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Проверьте на числах</b> Каковы среднее и дисперсия значений 2, 4, 6?</p>
+        <p>Среднее = (2 + 4 + 6) / 3 = 4. Дисперсия = ((2−4)² + 0² + (6−4)²) / 3 = 8 / 3 ≈ <b>2,67</b>.</p>
+        <p>Равномерное случайное число от 0 до 1 имеет среднее 0,5 и дисперсию 1/12 ≈ 0,083. Сравните с числами из эксперимента ниже.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Среднее — центр, дисперсия — разброс. В звуке дисперсия — это громкость шума, наверное?</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Проще говоря:</b> рост или оценки на экзамене обычно разбросаны в форме колокола. Много мелких случайностей, сложенных вместе, дают колокол.</div>
+    <div><b>В звуковой работе:</b> на шаге 5 белый шум делается методом Бокса–Мюллера, а DiffWave на шаге 8 вылепливает голос из шума с нормальным распределением.</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep00/noise_uniform.wav" data-label="균등 난수 잡음"></div>
+    <div class="clip" data-src="../../audio/ep00/noise_gauss.wav" data-label="정규 난수 잡음 (Box-Muller)"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Можно ли на слух различить равномерный и нормальный шум?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Формы распределений совершенно разные, значит и звук будет совсем другой!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Послушайте: оба звучат как «ш-ш-ш». Форму посмотрите на столбчатой диаграмме, звук проверьте ушами отдельно.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Машина вытаскивания случайных чисел — как складываются столбцы</h4>
+    <canvas id="histCv" width="900" height="280" aria-label="Столбчатая диаграмма вытянутых случайных чисел"></canvas>
+    <div class="ctl">
+      <button data-dist="uni" class="on">Равномерное случайное число</button>
+      <button data-dist="sum">Сумма 12 равномерных случайных чисел</button>
+      <button data-dist="bm">Нормальное случайное число Бокса–Мюллера</button>
+      <button id="histRun">Вытянуть 2000 чисел</button>
+      <button id="histPlay">Вытянутые числа — в звук</button>
+    </div>
+    <div class="out" id="histOut"></div>
+  </div>
+  <p><b>Решение.</b> У равномерного случайного числа столбцы плоские, а сумма 12 таких чисел или преобразование Бокса–Мюллера дают форму колокола. Но на слух оба звучат похоже «ш-ш-ш». Ухо реагирует не на распределение значений, а на то, <b>ровна ли сила по частотам</b>. Это свойство связано с автокорреляцией на следующем шаге.</p>
+  <p class="limit">Ограничение этого шага: распределение говорит, как разбросано каждое значение, но не говорит, похожи ли соседние значения.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>r = np.sqrt(-2*np.log(u1)); z = r*np.cos(2*np.pi*u2)   # Бокс–Мюллер
+x.mean(), x.var()                                     # оценка среднего и дисперсии</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Вопрос для проверки. Если дисперсия вырастет, что станет со звуком шума?</div>
+    <div class="opts"><button>Станет выше</button><button>Станет громче (сильнее)</button><button>Исчезнет</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Дисперсия — разброс, то есть величина амплитуды. Если дисперсия больше, шум сильнее. К высоте она не относится.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 8 ============ -->
+<section class="step" id="s8">
+  <span class="badge tag">Шаг 8</span><span class="badge">Метод: сравнение с самим собой</span><span class="badge">Где используется: 2 акт, поиск F0 в 2 выпуске</span>
+  <h2>Автокорреляция и спектральная плотность мощности — глаз, который ищет повторение</h2>
+  <p>Доктор спрашивает: «В гласной «а» есть повторяющийся узор, в «с» его нет. Как узнать, есть ли повторение, в числах?» Способ — немного сдвинуть сигнал и <b>наложить его на себя самого</b>. Это и есть автокорреляция.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: распределение шага 7 не говорит, похожи ли соседние значения.</p>
+      <p>Решение: сдвигаем сигнал на k шагов и умножаем на исходный, затем складываем. На величине периода повторения всё совпадает и получается большое значение. Этот период и есть высота голоса (F0).</p>
+      <p><b>Проще говоря:</b> если наложить два куска обоев и двигать, есть место, где узор совпадает точно. Расстояние до этого места — период узора.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Что значит «сравнивать с самим собой»?</p></div>
+      <p class="note" style="margin:0">По школьной математике: сумма ряда, сумма произведений двух рядов</p>
+      <div class="eq">r[k] = Σ<sub>n</sub> x[n] · x[n + k]</div>
+      <table>
+        <tr><td>k</td><td>Число сдвинутых шагов (задержка по времени).</td></tr>
+        <tr><td>x[n]·x[n+k]</td><td>Произведение текущего значения и значения на k шагов вперёд. При одинаковом знаке — плюс.</td></tr>
+        <tr><td>r[k]</td><td>Насколько похоже, если сдвинуть на k шагов.</td></tr>
+        <tr><td>PSD</td><td>Преобразование Фурье от r[k] = сила по частотам. Это пара.</td></tr>
+      </table>
+      <div class="calc"><p><b>Проверьте на числах</b> Для x = [1, −1, 1, −1] чему равны r[0] и r[1]?</p>
+        <p>r[0] = 1+1+1+1 = 4. r[1] = (1)(−1) + (−1)(1) + (1)(−1) = <b>−3</b>. Сдвиг на один шаг даёт противоположный знак, два шага — снова совпадение. Период — 2 шага.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Значит, период — это количество шагов до следующего сильного совпадения!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Проще говоря:</b> так же работает кардиограф, измеряющий интервалы пульса.</div>
+    <div><b>В звуковой работе:</b> на 2 выпуске автокорреляцией находим F0 у Хару, Сии и Моа, а на 5 выпуске различаем белый, розовый и коричневый шум по наклону PSD.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Насколько будет похож белый шум, если сдвинуть его на один шаг?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>На один шаг почти ничего не меняется, значит похожи на 99%!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Белый шум — каждый раз новые числа. Меняйте сигнал ниже.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Сигнал (сверху) и автокорреляция (снизу)</h4>
+    <canvas id="acCv" width="900" height="340" aria-label="График сигнала и его автокорреляции"></canvas>
+    <div class="ctl">
+      <button data-ac="sine" class="on">Синусоида 220 Гц</button>
+      <button data-ac="voice">Голос с обертонами 220 Гц</button>
+      <button data-ac="noise">Белый шум</button>
+      <button data-ac="mix">Голос + шум</button>
+    </div>
+    <div class="out" id="acOut"></div>
+  </div>
+  <p><b>Решение.</b> У синусоиды и голоса с обертонами пики снова появляются каждые примерно 4,5 мс (1/220 с). У белого шума пик только при сдвиге 0, при сдвиге на 1 шаг он почти 0. Это значит, что соседние значения не похожи, и это то же, что «сила ровна по всем частотам (PSD плоская)». Даже при шуме пики остаются, поэтому высоту можно найти и в шумном месте.</p>
+  <p class="limit">Ограничение этого шага: автокорреляция находит повторы, но не говорит, «какой звук будет дальше». Инструменты для работы с порядком — на девятом шаге.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>r = np.correlate(x, x, mode="full")[len(x)-1:]   # автокорреляция
+f0 = sr / (r[40:].argmax() + 40)                # оценка высоты по первому пику</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Вопрос для проверки. Пик автокорреляции появляется каждые 5 мс. Какова высота этого звука?</div>
+    <div class="opts"><button>5Hz</button><button>50Hz</button><button>200Hz</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Обратное значение периода 0,005 с: 1 / 0,005 = 200 Гц.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 9 ============ -->
+<section class="step" id="s9">
+  <span class="badge tag">Шаг 9</span><span class="badge">Метод: смена состояний</span><span class="badge">Где используется: 1 и 3 акты</span>
+  <h2>Марковская цепь — выбор следующего звука</h2>
+  <p>Доктор спрашивает: «В речи после тишины что чаще всего идёт дальше?» Речь — поток, в котором тишина, гласные и согласные <b>меняются в определённом порядке</b>. Модель, которая определяет вероятность следующего состояния только по текущему, и есть марковская цепь.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: до шага 8 мы смотрели только на один момент звука. В речи порядок важен: предыдущий звук ограничивает следующий.</p>
+      <p>Решение: одна таблица (переходные вероятности) вроде «если сейчас гласная, то дальше гласная 70%, согласная 20%, тишина 10%» задаёт порядок. Предполагаем, что смотрим только на предыдущий шаг, поэтому расчёт простой.</p>
+      <p><b>Проще говоря:</b> как предсказывать завтрашнюю погоду, глядя только на сегодняшнюю.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Под s стоят t, t+1, t−1, и я путаюсь.</p></div>
+      <p class="note" style="margin:0">По школьной математике: рекуррентная формула, вероятность независимых событий как произведение</p>
+      <div class="eq">P(s<sub>t+1</sub> | s<sub>t</sub>, s<sub>t−1</sub>, …) = P(s<sub>t+1</sub> | s<sub>t</sub>)</div>
+      <table>
+        <tr><td>s<sub>t</sub></td><td>Состояние (тишина, гласная, согласная) в момент t.</td></tr>
+        <tr><td>s<sub>t+1</sub></td><td>Состояние в следующий момент.</td></tr>
+        <tr><td>= справа</td><td>Допущение: «далёкое прошлое забываем, важно только текущее».</td></tr>
+      </table>
+      <div class="calc"><p><b>Проверьте на числах</b> Сейчас гласная. Гласная→гласная 0,7, гласная→согласная 0,2. Какова вероятность последовательности «гласная, гласная, согласная»?</p>
+        <p>0,7 × 0,2 = <b>0,14</b>. Вероятность последовательности — произведение вероятностей каждого шага.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Одна таблица позволяет создать бесконечно продолжающуюся последовательность.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Проще говоря:</b> когда телефон подсказывает следующее слово при наборе, он выбирает то, что часто идёт после текущего.</div>
+    <div><b>В звуковой работе:</b> HMM на 2 выпуске — это та же цепь с добавлением «скрытых состояний», а WaveNet на 7 выпуске тоже предсказывает следующий отсчёт по предыдущим (авторегрессия).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Что будет слышно, если вероятность остаться в гласной поднять до 0,95?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Будут бесконечно идти гласные! Согласных не останется!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>5% — не ноль. Вытяните цепочку несколько раз и послушайте.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Цепь тишина–гласная–согласная — вытянуть и послушать</h4>
+    <canvas id="mkCv" width="900" height="200" aria-label="Полоса из 40 состояний, вытянутых марковской цепью"></canvas>
+    <div class="ctl">
+      <label>Вероятность остаться в гласной <input type="range" id="mkV" min="0.3" max="0.95" step="0.05" value="0.7"><output id="mkVo"></output></label>
+      <button id="mkRun">Вытянуть заново</button>
+      <button id="mkPlay">Послушать</button>
+    </div>
+    <div class="out" id="mkOut"></div>
+  </div>
+  <p><b>Решение.</b> Если вероятность остаться равна p, то в этом состоянии в среднем задерживаемся на 1 / (1 − p) шагов. При 0,7 — около 3,3 шага, при 0,95 — 20 шагов. Согласные становятся реже, но не исчезают, и меняется «речевой ритм» с длинными гласными. Звук упрощён: гласная = обертоны 220 Гц, согласная = шум, тишина = беззвучие.</p>
+  <p class="limit">Ограничение этого шага: переходные вероятности задал человек. Чтобы подобрать их по данным, нужен поиск значений, лучше всего объясняющих данные (шаг 10).</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>s = rng.choice(3, p=P[s])    # вытянуть следующее состояние из строки текущего</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Вопрос для проверки. Если вероятность остаться равна 0,8, сколько шагов в среднем задерживаемся?</div>
+    <div class="opts"><button>0,8 шага</button><button>5 шагов</button><button>8 шагов</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>1 / (1 − 0,8) = 1 / 0,2 = 5 шагов.</template>
+  </div>
+</section>
+
+<!-- ============ 단계 10 ============ -->
+<section class="step" id="s10">
+  <span class="badge tag">Шаг 10</span><span class="badge">Метод: градиентный спуск</span><span class="badge">Где используется: 1 и 3 акты, в основном</span>
+  <h2>Максимальное правдоподобие, производная и градиентный спуск — учимся, ошибаясь</h2>
+  <p>Доктор спрашивает: «Допустим, мы не знаем амплитуду записанного звука. Как её найти?» Загадываем значение, измеряем, насколько ошиблись, и <b>понемногу меняем в сторону меньшей ошибки</b>. Всё обучение с 1 по 3 акт работает этим способом.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: как на шаге 9 с переходными вероятностями, если числа модели задаёт человек, они расходятся с данными.</p>
+      <p>Решение: измеряем, «какова вероятность (правдоподобие) получить данные при этих числах», и выбираем самые вероятные значения (максимальное правдоподобие). Если шум нормальный, это равносильно «сделать сумму квадратов ошибок наименьшей». Минимум находим, двигаясь по наклону (производной) вниз.</p>
+      <p><b>Проще говоря:</b> в тумане идёте по склону вниз шаг за шагом — и попадаете в долину.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Над a стрелка, и η я вижу впервые.</p></div>
+      <p class="note" style="margin:0">По школьной математике: производная (наклон касательной), вершина квадратичной функции</p>
+      <div class="eq">a ← a − η · dL/da</div>
+      <table>
+        <tr><td>a</td><td>То, что хотим найти (здесь — амплитуда).</td></tr>
+        <tr><td>L(a)</td><td>Функция потерь. Насколько текущее a ошибается относительно данных.</td></tr>
+        <tr><td>dL/da</td><td>Производная = наклон. На сколько изменится L, если немного увеличить a.</td></tr>
+        <tr><td>η</td><td>Скорость обучения, читается «эта». Размер шага.</td></tr>
+        <tr><td>←</td><td>«Заменить значением справа».</td></tr>
+      </table>
+      <div class="calc"><p><b>Проверьте на числах</b> L(a) = (a − 3)², наклон 2(a − 3), η = 0,25, начальное a = 1.</p>
+        <p>Шаг 1: наклон 2(1 − 3) = −4, a = 1 − 0,25 × (−4) = <b>2</b>.</p>
+        <p>Шаг 2: наклон 2(2 − 3) = −2, a = 2 − 0,25 × (−2) = <b>2,5</b>. Приближаемся к ответу 3 вдвое каждый раз.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Если наклон отрицательный — идём вправо, если положительный — влево.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Проще говоря:</b> как понемногу подкручивать температуру душа. Если крутить слишком сильно, то горячо и холодно попеременно.</div>
+    <div><b>В звуковой работе:</b> Баум–Велш в HMM на 2 выпуске ищет максимальное правдоподобие, а нейросети с 3 выпуска используют градиентный спуск.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Если сделать скорость обучения η большой, быстрее подберём?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Большой шаг — всегда быстрее доберётся! Ставьте максимум!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Можно перепрыгнуть долину. Поставьте 1,1 и нажимайте шаг за шагом.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Подгонка амплитуды звука с шумом — слева: синусоида, подогнанная под данные, справа: кривая потерь и шаги спуска</h4>
+    <canvas id="gdCv" width="900" height="300" aria-label="Рисунок подгонки амплитуды синусоиды под зашумлённые данные и шаги градиентного спуска по кривой потерь"></canvas>
+    <div class="ctl">
+      <label>Скорость обучения η <input type="range" id="gdLr" min="0.05" max="1.2" step="0.05" value="0.3"><output id="gdLro"></output></label>
+      <button id="gdStep">Один шаг</button>
+      <button id="gdAuto">10 шагов</button>
+      <button id="gdReset">Сначала</button>
+    </div>
+    <div class="out" id="gdOut"></div>
+  </div>
+  <p><b>Решение.</b> При маленькой скорости обучения приближаемся медленно и уверенно, при 0,5 почти сразу попадаем. Между 0,5 и 1 перескакиваем через долину туда-сюда и приближаемся, при значении больше 1 с каждым шагом отдаляемся. Размер шага — компромисс между «быстро» и «устойчиво». Функция потерь здесь — квадратичная от одной амплитуды, поэтому границы (0,5 и 1) видны ясно. В нейросетях всё не так аккуратно.</p>
+  <p class="limit">Ограничение этого шага: одну амплитуду подобрать легко, а нейросеть подбирает миллионы чисел одновременно. Это продолжим в статье на ahnboat.xyz «Нейросеть учится, ошибаясь».</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>grad = -2*np.mean((y - a*s) * s)   # наклон функции потерь
+a = a - lr*grad                    # один шаг</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Вопрос для проверки. Если производная dL/da равна +3, в какую сторону сдвигаем a?</div>
+    <div class="opts"><button>Уменьшаем</button><button>Увеличиваем</button><button>Оставляем</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Если наклон положительный, то увеличение a увеличивает потери, поэтому идём в противоположную сторону — уменьшаем.</template>
+  </div>
+</section>
+
+<!-- ============ 오늘의 목소리 ============ -->
+<section id="voice">
+  <h2>Голос сегодня — определяем высоты Хару, Сии и Моа</h2>
+  <p>Используя только шаг 1 (синусоида) и шаг 4 (обертоны), определяем <b>высоты</b> трёх голосов. Слова ещё не говорят, звучит «а—», но эти числа станут основой готового голоса на 8 выпуске. Ручками меняйте высоту (F0) и яркость и слушайте.</p>
+  <div class="voice-cards" id="voiceCards"></div>
+  <p class="note">Текущие значения — <b>черновик</b> до задания персонажа (<a href="../../voices/voice_design.json">voices/voice_design.json</a>). Заранее сделанные звуковые файлы тоже созданы в коде с этими значениями. На 2 выпуске добавим форманты, на 5 — шум дыхания, на 6 — таблицу дизайна тембра.</p>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p><b>Хару</b>Моя высота начинается с 220 Гц. У Моа чуть ниже, у Сии немного выше.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Моа"><p><b>Моа</b>Я уменьшила яркость, чтобы было мягче. Высокие обертоны звучат тише.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>Эти числа — «каркас голоса». Высоты, которые выбрали сегодня, станут опорой для следующих выпусков.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>Читать дальше на ahnboat.xyz</h2>
+  <p>Общие понятия машинного обучения, глубокого обучения и математики читайте в других статьях лаборатории. Этот цикл сосредоточен на том, как эти понятия используются <b>в звуке</b>.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Шаги сегодня</th><th>Статьи, которые стоит прочесть дальше</th><th>Что ещё можно посмотреть</th></tr>
+    <tr><td>Всё</td><td><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/">Справочник — математическая основа для ИИ</a></td><td>Функции, векторы и матрицы, вероятность, производные — в одной книге</td></tr>
+    <tr><td>Всё</td><td><a href="https://adminmrobo.github.io/math_for_ai_lab/">Математика для ИИ</a></td><td>Как читать формулы и базовые упражнения</td></tr>
+    <tr><td>Шаги 1·4·8</td><td><a href="https://adminmrobo.github.io/numpy_basic_lab/">NumPy с практикой</a></td><td>Работа с числовыми массивами в ноутбуке</td></tr>
+    <tr><td>Шаг 5</td><td><a href="https://adminmrobo.github.io/data_to_numbers_lab/">Все данные становятся числами</a></td><td>Общая картина: звук, текст и картинки превращаются в векторы</td></tr>
+    <tr><td>Шаги 6·10</td><td><a href="https://adminmrobo.github.io/likelihood_vs_probability/">Вероятность и правдоподобие</a></td><td>Разница между вероятностью и правдоподобием, максимальное правдоподобие</td></tr>
+    <tr><td>Шаги 6·7</td><td><a href="https://adminmrobo.github.io/statistics_note/">Наука случайности: статистика</a></td><td>Условная вероятность, математическое ожидание и дисперсия</td></tr>
+    <tr><td>Шаг 7</td><td><a href="https://adminmrobo.github.io/probability_distribution_dictionary/">Словарь распределений и лаборатория таблиц</a></td><td>Формы равномерного, нормального и других распределений</td></tr>
+    <tr><td>Шаг 9</td><td><a href="https://adminmrobo.github.io/timeseries-trilogy/">Трилогия о временных рядах · ARIMA и LSTM</a></td><td>Авторегрессия: предсказание следующего значения по предыдущим</td></tr>
+    <tr><td>Шаг 10</td><td><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/">Нейросеть учится, ошибаясь</a></td><td>Как градиентный спуск распространяется на всю нейросеть</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Итог — мост к следующему выпуску</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Десять шагов сегодня отвечают на один вопрос: <b>«Если превратить звук в числа, что из этих чисел можно прочесть?»</b></p>
+    <ol>
+      <li>Высота и громкость: f и A синусоиды, а также децибелы (шаги 1·2)</li>
+      <li>Смешанные ингредиенты: вращающаяся стрелка и преобразование Фурье (шаги 3·4)</li>
+      <li>Чей это голос: векторы, расстояние, Байес (шаги 5·6)</li>
+      <li>Шум и повторение: распределения и автокорреляция (шаги 7·8)</li>
+      <li>Порядок и обучение: марковская цепь и градиентный спуск (шаги 9·10)</li>
+    </ol>
+    <p style="margin-bottom:0">В 1 выпуске «Звук — это числа» мы дискретизируем настоящую запись, разбиваем её на короткие куски и соединяем преобразования Фурье, рисуя спектрограмму. Шаги 1, 2 и 4 сегодняшнего занятия используются прямо там.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Сия"><p><b>Сия</b>Я не запомнила все формулы, но поняла, что означает каждое число для звука.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="АбаБот"><p><b>АбаБот</b>Сегодня я был поспешен десять раз…. В следующий раз буду нажимать сначала, как Дрозофила.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Дрозофила"><p><b>Дрозофила</b>Вычисления оставьте мне, а вы спрашивайте только «значение при каком условии?»</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Доктор"><p><b>Доктор</b>Если что-то оказалось трудным — ничего страшного. В следующем выпуске мы встретим те же понятия на настоящем звуке.</p></div>
+  </div>
+  <p><a href="../../index.html">← К оглавлению цикла</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/00_math_stats.ipynb">Практический ноутбук выпуска 0</a> · <a href="../01_sound_is_numbers/index.html">Выпуск 1 «Звук — это числа» →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__00_math_stats__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "ru": "шум"}, "page": "episodes__00_math_stats__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "episodes__00_math_stats__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "episodes__00_math_stats__index", "anchor": "#s5", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:concept/autocorrelation", "type": "Concept", "label": {"ko": "자기상관(ACF·PACF)", "en": "autocorrelation (ACF, PACF)"}, "page": "episodes__00_math_stats__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "현재 값이 자기 자신의 과거 값과 얼마나 닮았는지."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance"}, "page": "episodes__00_math_stats__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "ru": "среднее"}, "page": "episodes__00_math_stats__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:method/gradient-descent", "type": "Method", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "episodes__00_math_stats__index", "anchor": "#s10", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "fin", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "예측 → 오차 → 책임 나누기 → 반대 방향으로 조금 옮기기를 반복한다."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "episodes__00_math_stats__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "ru": "Статус"}, "page": "episodes__00_math_stats__index", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/normal-distribution", "type": "Concept", "label": {"ko": "정규분포", "en": "normal distribution"}, "page": "episodes__00_math_stats__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__00_math_stats__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/derivative", "type": "Concept", "label": {"ko": "미분", "en": "Derivative"}, "page": "episodes__00_math_stats__index", "anchor": "#s10", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "곡선 위 한 점에서의 기울기를 극한으로 다루는 개념이다."}}, {"id": "lab:concept/conditional-probability", "type": "Concept", "label": {"ko": "조건부확률", "en": "conditional probability"}, "page": "episodes__00_math_stats__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "B가 일어났다는 조건 아래에서 A가 일어날 확률. P(A|B) = P(A∩B)/P(B)."}}, {"id": "lab:term/maximum-likelihood", "type": "Term", "label": {"ko": "최대우도", "en": "maximum likelihood"}, "page": "episodes__00_math_stats__index", "anchor": "#s10", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "관측한 데이터가 나올 확률(우도)을 가장 크게 만드는 모수를 고르는 방법."}}, {"id": "lab:concept/expectation", "type": "Concept", "label": {"ko": "기댓값과 분산", "en": "expectation and variance"}, "page": "episodes__00_math_stats__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "결과가 우연에 달린 수와, 값 × 확률을 모두 더한 긴 평균."}}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "loss"}, "page": "episodes__00_math_stats__index", "anchor": "#s10", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균."}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/autocorrelation", "type": "Topic", "label": {"ko": "자기상관", "en": "Autocorrelation"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/gradient-descent", "type": "Topic", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "ru": "рекуррентная нейронная сеть"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/continuous-distributions", "type": "Topic", "label": {"ko": "연속분포", "en": "Continuous distributions"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/conditional-probability", "type": "Topic", "label": {"ko": "조건부확률", "en": "Conditional probability"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/maximum-likelihood", "type": "Topic", "label": {"ko": "최대우도", "en": "Maximum likelihood"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/expectation-variance", "type": "Topic", "label": {"ko": "기댓값·분산", "en": "Expectation and variance"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#s5", "confidence": "medium"}, {"s": "lab:concept/autocorrelation", "p": "lab:broader", "o": "lab:topic/autocorrelation", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:method/gradient-descent", "p": "lab:broader", "o": "lab:topic/gradient-descent", "anchor": "#s10", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:concept/normal-distribution", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/derivative", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s10", "confidence": "medium"}, {"s": "lab:concept/conditional-probability", "p": "lab:broader", "o": "lab:topic/conditional-probability", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:term/maximum-likelihood", "p": "lab:broader", "o": "lab:topic/maximum-likelihood", "anchor": "#s10", "confidence": "medium"}, {"s": "lab:concept/expectation", "p": "lab:broader", "o": "lab:topic/expectation-variance", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#s10", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:prerequisiteOf", "o": "lab:concept/gradient", "anchor": "#s10", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/gradient", "p": "lab:partOf", "o": "lab:method/gradient-descent", "anchor": "#s8", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/gradient-descent", "p": "lab:relatedTo", "o": "lab:concept/gradient", "anchor": "#s10", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/expectation", "p": "lab:prerequisiteOf", "o": "lab:concept/variance", "anchor": "#s7", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"0회차 · 소리를 읽는 수학·통계 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/vector-2d"},{"@id":"lab:concept/vector"},{"@id":"lab:concept/autocorrelation"},{"@id":"lab:concept/variance"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s5","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}]},{"@id":"lab:concept/autocorrelation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"자기상관(ACF·PACF)","@language":"ko"},{"@value":"autocorrelation (ACF, PACF)","@language":"en"}],"skos:definition":[{"@value":"현재 값이 자기 자신의 과거 값과 얼마나 닮았는지.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/autocorrelation"}],"skos:broader":[{"@id":"lab:topic/autocorrelation"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:method/gradient-descent","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"skos:definition":[{"@value":"예측 → 오차 → 책임 나누기 → 반대 방향으로 조금 옮기기를 반복한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s10","lab:broader":[{"@id":"lab:topic/gradient-descent"}],"skos:broader":[{"@id":"lab:topic/gradient-descent"}],"lab:relatedTo":[{"@id":"lab:concept/gradient"}],"skos:related":[{"@id":"lab:concept/gradient"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"lab:partOf":[{"@id":"lab:method/gradient-descent"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/normal-distribution","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정규분포","@language":"ko"},{"@value":"normal distribution","@language":"en"}],"skos:definition":[{"@value":"종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/derivative","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"미분","@language":"ko"},{"@value":"Derivative","@language":"en"}],"skos:definition":[{"@value":"곡선 위 한 점에서의 기울기를 극한으로 다루는 개념이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s10","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/conditional-probability","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조건부확률","@language":"ko"},{"@value":"conditional probability","@language":"en"}],"skos:definition":[{"@value":"B가 일어났다는 조건 아래에서 A가 일어날 확률. P(A|B) = P(A∩B)/P(B).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/conditional-probability"}],"skos:broader":[{"@id":"lab:topic/conditional-probability"}]},{"@id":"lab:term/maximum-likelihood","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"최대우도","@language":"ko"},{"@value":"maximum likelihood","@language":"en"}],"skos:definition":[{"@value":"관측한 데이터가 나올 확률(우도)을 가장 크게 만드는 모수를 고르는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s10","lab:broader":[{"@id":"lab:topic/maximum-likelihood"}],"skos:broader":[{"@id":"lab:topic/maximum-likelihood"}]},{"@id":"lab:concept/expectation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기댓값과 분산","@language":"ko"},{"@value":"expectation and variance","@language":"en"}],"skos:definition":[{"@value":"결과가 우연에 달린 수와, 값 × 확률을 모두 더한 긴 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/expectation-variance"}],"skos:broader":[{"@id":"lab:topic/expectation-variance"}],"lab:prerequisiteOf":[{"@id":"lab:concept/variance"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"loss","@language":"en"}],"skos:definition":[{"@value":"그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s10","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}],"lab:prerequisiteOf":[{"@id":"lab:concept/gradient"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/autocorrelation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"자기상관","@language":"ko"},{"@value":"Autocorrelation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/gradient-descent","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/continuous-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"연속분포","@language":"ko"},{"@value":"Continuous distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/conditional-probability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"조건부확률","@language":"ko"},{"@value":"Conditional probability","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/maximum-likelihood","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"최대우도","@language":"ko"},{"@value":"Maximum likelihood","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/expectation-variance","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"기댓값·분산","@language":"ko"},{"@value":"Expectation and variance","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Урок 0 · Математика и статистика звука — машина, которая слушает звук, и машина, которая его создаёт", "number": "01", "series": "Машина, которая слушает звук, и машина, которая создаёт звук — голос × ИИ", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/vector-2d", "lab:concept/vector", "lab:concept/autocorrelation", "lab:concept/variance"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/00_math_stats/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 0회차 · 소리를 읽는 수학·통계 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "0회차 · 소리를 읽는 수학·통계 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 0회차 · 소리를 읽는 수학·통계 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["ru"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Автор · Ан Сангсун (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">об авторе</a>) · генеральный директор M-Robo</p>
+  <p>Все звуки этой страницы созданы кодом (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep00.py">tools/make_audio_ep00.py</a>, CC0). Записи реальных голосов не используются. Графики и анимации считаются на этой странице без внешних библиотек.</p>
+  <p>Ссылки: Box, G. E. P. &amp; Muller, M. E. (1958). A Note on the Generation of Random Normal Deviates. <i>Annals of Mathematical Statistics</i>, 29(2), 610–611. · Rabiner, L. R. (1989). A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition. <i>Proceedings of the IEEE</i>, 77(2), 257–286.</p>
+</footer>
+</div>
+<script src="ep00.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

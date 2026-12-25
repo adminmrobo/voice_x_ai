@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5回目 · ノイズは音の原材料 — 音を聞く機械、音を作る機械</title>
+<meta name="description" content="取り除くべきノイズが声の材料になります。コンピュータの乱数、Box-MullerとZigguratで作る正規乱数、Kasdinフィルタで作る色付きノイズ、息づかいと「ㅅ」の音、拡散モデルの最初の一歩まで、実際に聞いて動かしてみます。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="5回目 · ノイズは声の原材料">
+<meta property="og:description" content="Box-Muller・Ziggurat・Kasdinでノイズを作り、ハル・シア・モアの息づかいの色を決めます。">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep05.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="5回目 · ノイズは音の原材料 — 音を聞く機械、音を作る機械">
+<meta name="dc.title" content="5回目 · ノイズは音の原材料 — 音を聞く機械、音を作る機械">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="音を聞く機械、音を作る機械 — 音声 × 人工知能">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">音を聞く機械、音を作る機械</a> · 5回目 · <a href="../04_whisper/index.html">← 4回目</a></div>
+  <h1>ノイズは音の原材料</h1>
+  <p class="sub">1幕ではノイズは認識を邪魔する敵でした。2幕からは矢印を逆にして音を作ります。その最初の材料がノイズです。息づかい、「ㅅ」の風の音、8回目の拡散モデルの出発点はすべてノイズです。</p>
+  <p class="by">文・安相宣(<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a>) · (株)M-Robo代表 · v0.1(2026-12-19) · 基準論文:Box &amp; Muller (1958)、Marsaglia &amp; Tsang (2000)、Kasdin (1995)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep05.webp" width="1600" height="900" alt="白・ピンク・茶色のノイズのびんを持つX1・X2・X3と、息づかいをするモア">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>初めての方へ — このページを3行で</h3>
+    <ol class="three">
+      <li><b>何を:</b>コンピュータが乱数を作る方法、一様乱数を釣り鐘型(正規分布)の乱数に変える二つの方法、ノイズに「色」をつける方法を、直接聞いて見ます。</li>
+      <li><b>なぜ重要か:</b> 声の息づかいや「ㅅ・ㅎ」のような音は、ノイズを整えて作られます。8回目の拡散モデルは、まさに純粋なノイズから出発して声を作ります。</li>
+      <li><b>実際には:</b>ノイズの「形」(分布)と「色」(周波数ごとの強さ)を誤って選ぶと、声が粗くなったりこもったりします。今日はハル・シア・モアの息づかいの色を決めます。</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">コードや数式を知らなくても大丈夫です。すべてのノイズは、このページがその場で作って聞かせます。最初は音を小さくしてください。</p>
+    <details><summary>このページに出てくる英語の略語の説明</summary>
+      <p style="margin:0">PRNG(擬似乱数生成器)· LCG(線形合同法)· HNR(倍音対雑音比)· SNR(信号対雑音比)· 1/f(周波数に反比例する強さ)· dB/oct(1オクターブごとに減るデシベル)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>聴くことと話すことに分けて見る <span class="badge">話す側の回(聴くことにつながる橋)</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>聴き取り — 音を聞いて理解する</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> ノイズの中で聞き取りがどれだけ難しくなるか(信号対雑音比)を確かめます。</p></div></div>
+    <div class="side speak"><h4>発話 — 音を作って話す</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> ノイズを<b>材料</b>として使います。息づかい・ㅅ・ㅎの土台であり、8回目の拡散モデルの出発点です。</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> 聞くことでは消したいノイズが、話すことでは欠かせない材料になります。</p></div>
+</section>
+
+<section id="why">
+  <h2>なぜノイズから作るのか</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>モアの声には少し息が混じっていますね。2回目から入れておいた値です。その息づかいは何でできているのでしょう?</p></div>
+    <div class="line"><img src="../../assets/chars/moa_smile.webp" alt="モア"><p><b>モア</b>うーん…本当の息を録音したわけではないですよね? 私たちは録音を使わないんですから。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>その通りです。コンピュータが作った乱数です。でもコンピュータは決まった計算しかしない機械なのに、どうやって「でたらめ」を作るのでしょう? そこから始めます。</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>大きな流れ — 今日積み上げる順番</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① コンピュータの一様乱数 → ② Box-Muller: 一様乱数を釣り鐘型に → ③ Ziggurat: より速く → ④ ノイズの色（白・ピンク・茶） → ⑤ Kasdinフィルタで色をつける → ⑥ 息づかい = 整えたノイズ → ⑦ 「ㅅ」「ㅎ」= 整えたノイズ → ⑧ 音にノイズを少しずつ足す（拡散の第一歩）</p>
+    <p style="margin-bottom:0">0回目の<b>Box-Muller・正規分布</b>(段階7)と<b>デシベル・フーリエ</b>(段階2・3)が、この回全体を支えます。1回目の水増し(段階9)で使った白色ノイズが、ここでは材料になります。</p>
+  </div>
+  <nav class="toc box soft" aria-label="段階の目次">
+    <b>今日の段階</b>
+    <ol>
+      <li><a href="#s1">コンピュータの「でたらめ」</a></li>
+      <li><a href="#s2">Box-Muller — 一様乱数を釣り鐘型に</a></li>
+      <li><a href="#s3">Ziggurat — 階段を積んでもっと速く</a></li>
+      <li><a href="#s4">ノイズの色</a></li>
+      <li><a href="#s5">Kasdinフィルタ — 好きな色をつける</a></li>
+      <li><a href="#s6">息づかいは整えたノイズ</a></li>
+      <li><a href="#s7">「ㅅ」と「ㅎ」も整えたノイズ</a></li>
+      <li><a href="#s8">音にノイズを少しずつ — 拡散の第一歩</a></li>
+    </ol>
+    <a href="#voice">→ 今日の声</a> · <a href="#links">→ ahnboat.xyzでさらに読む</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">段階1</span><span class="badge">方法:擬似乱数生成器</span>
+  <h2>コンピュータの「でたらめ」</h2>
+  <p>博士が問います。「サイコロを振らず、計算だけで乱数を作れるでしょうか?」コンピュータの乱数は、決まった式をくり返して作る<b>擬似乱数</b>です。同じ種(開始値)を入れると、いつも同じ列が出ます。だからこのシリーズの音は、誰がいつ作っても同じになります。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの方法を使うのか</h4>
+      <p>問題:本当のランダム(電気の雑音、放射線)は遅く、同じ結果を再現できません。</p>
+      <p>解決策:前の数から次の数を計算しますが、結果が均等に広がり、規則が目立たない式を使います。種だけ記録すれば、実験をそのまま繰り返せます。</p>
+      <p><b>簡単に言うと:</b> とても長い乱数表の本を一冊持っていて、種は「何ページから読むか」を決めることです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">いちばん簡単な乱数の式はどんな形ですか?</p></div>
+      <p class="note" style="margin:0">学校の数学で見ると:剰余、漸化式</p>
+      <div class="eq">x<sub>n+1</sub> = (a · x<sub>n</sub> + c) mod m, &nbsp; u<sub>n</sub> = x<sub>n</sub> / m</div>
+      <table>
+        <tr><td>mod m</td><td>mで割った余り。結果はいつも 0 ~ m−1。</td></tr>
+        <tr><td>a, c</td><td>掛ける数と足す数。うまく選ぶと均等に広がります。</td></tr>
+        <tr><td>u</td><td>0以上1未満の一様乱数。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> a = 5、c = 3、m = 16、種 x₀ = 7。</p>
+        <p>5×7+3 = 38 → 38 mod 16 = <b>6</b>、5×6+3 = 33 → <b>1</b>、5×1+3 = <b>8</b>、5×8+3 = 43 → <b>11</b>、5×11+3 = 58 → <b>10</b>。u = 6/16、1/16、8/16 … = 0.375、0.0625、0.5、0.6875、0.625。m = 16なら、16個ごとに同じ列がくり返されます。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">mをとても大きくすれば、くり返しはほとんど見えなくなりますね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>、ゲームの「マップの種の番号」を友だちに教えると、友だちも同じ地図を手に入れるようなものです。</div>
+    <div><b>音の作業では</b>生成モデルは種が変わると、同じ文でも少しずつ違う声で読みます。気に入った結果は種を記録しておかないと、再現できません。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>mが16の小さな式と、このシリーズが使う32ビットの乱数生成器を比べてみましょう。棒グラフと音を一緒に見てください。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>どちらも計算で作った乱数だから、聞けば同じに聞こえるはずです!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>m = 16のほうを聞いてみて。「シー」という音じゃなくて、ピッという音が混じったら、それはくり返しのせいだよ。</p></div>
+  </div>
+  <div class="panel">
+    <h4>一様乱数1万個の棒グラフ(上)と、最初の200個の列(下)</h4>
+    <canvas id="rngCv" width="900" height="300" aria-label="一様乱数の棒グラフと数列"></canvas>
+    <div class="ctl"><button data-rng="lcg" class="on">小さな式 (m = 16)</button><button data-rng="mul">32ビット生成器</button><button data-seed="1">種1</button><button data-seed="2">種2</button><button id="rngPlay">1秒聴く</button></div>
+    <div class="out" id="rngOut"></div>
+  </div>
+  <p><b>解説。</b>小さな式(m = 16)は棒が16本の所にしか立たず、列は16個ごとに同じようにくり返します。聞くと1秒間に1,000回(16,000 / 16)くり返すピッという音が混じります。32ビットの生成器は棒が均等で、列に規則が見えません。種を変えると列全体が変わりますが、同じ種に戻すと最初の列がそのまま再び出ます。</p>
+  <p class="limit">この段階の限界:一様乱数は、どの値も同じ確率です。自然界のノイズの多くは、真ん中の値が多い釣り鐘型(正規分布)です。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>rng = np.random.default_rng(seed=1)   # 種を記録しておけば再現できる
+u = rng.random(16000)                  # 0~1の一様乱数、1秒分</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">確認の質問。同じ種で乱数生成器を二回回すと?</div>
+    <div class="opts"><button>毎回違う列</button><button>半分だけ同じ列</button><button>まったく同じ列</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>決まった式をくり返すので、種が同じなら列も同じになります。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">段階2</span><span class="badge">方法:Box-Muller変換</span><span class="badge">0回目の段階7とつながる</span>
+  <h2>Box-Muller — 一様乱数を釣り鐘型に</h2>
+  <p>博士が問います。「0~1の一様乱数二つで、正規分布の乱数を作れるでしょうか?」BoxとMuller(1958)は、一様乱数二つを<b>半径と角度</b>とみなし、座標に変換すると正規分布の乱数二つが得られることを示しました。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの方法を使うのか</h4>
+      <p>問題:正規分布の累積分布を逆に解く式は、簡単な公式では書けません。</p>
+      <p>解決策:正規分布の乱数二つを平面に打つと、どの方向も同じ確率です(角度は均等)。原点からの距離の二乗は指数分布に従います。だから角度は一様乱数で、距離は対数で作ればよいのです。</p>
+      <p><b>簡単に言うと:</b>的にダーツを投げるのを、「どの方向に(角度)」「どれだけ遠くへ(半径)」に分けて別々に決めることです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">式を一つだけ見せてください。数字で真似してみます。</p></div>
+      <p class="note" style="margin:0">学校の数学で見ると:対数関数、三角関数</p>
+      <div class="eq">R = √(−2 ln u₁), &nbsp; θ = 2π u₂, &nbsp; z₀ = R cos θ, &nbsp; z₁ = R sin θ</div>
+      <table>
+        <tr><td>u₁, u₂</td><td>0より大きく1以下の一様乱数二つ。</td></tr>
+        <tr><td>R</td><td>半径。u₁が小さいほど遠くへ出ます。</td></tr>
+        <tr><td>z₀, z₁</td><td>平均0、標準偏差1の正規乱数二つ。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> u₁ = 0.5、u₂ = 0.25。</p>
+        <p>R = √(−2 × ln 0.5) = √1.386 ≈ <b>1.177</b>, θ = 2π × 0.25 = π/2(90°). z₀ = 1.177 × cos 90° = <b>0</b>, z₁ = 1.177 × sin 90° = <b>1.177</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">一様乱数の二つが正規乱数の二つになりましたね。一つも捨てずに。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常で言えば</b>人の身長や試験の点数のように、小さな要因が多く足し合わさった値は釣り鐘型になります。マイクの電気ノイズもそうです。</div>
+    <div><b>音の作業では</b>拡散モデル(8回目)が毎ステップ足したり引いたりするノイズが、まさにこの正規乱数です。ハルの声1秒を作るのに数百万個使われることもあります。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>左の四角の中の一様な点が、右側でどう広がるかアニメーションで見てください。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>均等にばらまいた点だから、右も四角の中に均等に広がるんでしょう!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>右の棒グラフを釣り鐘曲線と重ねて見て。そして一様なノイズと正規のノイズを交互に聞いてみて。</p></div>
+  </div>
+  <div class="panel">
+    <h4>(u₁, u₂) 一様な点 → (z₀, z₁) 正規の点。下:zの棒グラフと正規分布曲線</h4>
+    <canvas id="bmCv" width="900" height="420" aria-label="Box-Muller変換アニメーションと棒グラフ"></canvas>
+    <div class="ctl"><button id="bmGo">点2,000個を動かす</button><button id="bmPlayU">一様なノイズを聞く</button><button id="bmPlayN">正規のノイズを聞く</button></div>
+    <div class="out" id="bmOut"></div>
+  </div>
+  <p><b>解説。</b>四角の中に均等にあった点が、原点まわりの丸い雲に変わります。中心は密で、外側へ行くほどまばらになります。棒グラフは釣り鐘曲線と重なります。音としては、二つのノイズの大きさ(標準偏差)を合わせれば耳で見分けるのは難しくなります。しかし正規ノイズには、ときどき非常に大きな値が混じります。その違いは確率計算(8回目)では重要です。</p>
+  <p class="limit">この段階の限界:乱数一つごとに対数・平方根・三角関数を計算します。何百万個も必要だと遅くなります。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>u1, u2 = 1 - rng.random(n), rng.random(n)
+R = np.sqrt(-2 * np.log(u1)); z0, z1 = R * np.cos(2*np.pi*u2), R * np.sin(2*np.pi*u2)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">確認の質問。u₁ = 1ならRは?</div>
+    <div class="opts"><button>0</button><button>1</button><button>無限大</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>ln 1 = 0なので R = 0。点は原点に置かれます。逆にu₁が0に近いとRが非常に大きくなるので、u₁ = 0は避けます。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">段階3</span><span class="badge">方法:Ziggurat棄却サンプリング</span>
+  <h2>Ziggurat — 階段を積んでもっと速く</h2>
+  <p>博士が問います。「釣り鐘曲線の下に点を均等に打てば、その点の横座標が正規乱数になります。曲線の下を速く当てるにはどうしますか?」MarsagliaとTsang(2000)は、曲線を<b>面積が等しい階段(層)</b>で覆いました。ほとんどの点は曲線の内側の四角に落ちるので、掛け算一回と比較一回で済みます。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの方法を使うのか</h4>
+      <p>問題:Box-Mullerは毎回、対数・平方根・三角関数が必要です。</p>
+      <p>解決策:層を一つ選び(整数の乱数)、その層の中で横の位置を選びます。上の層の幅より内側なら曲線の下だと確実なので、すぐに受け入れます。端に落ちたまれな場合だけ曲線の値を計算して、受け入れるか捨てる(棄却)かを決めます。</p>
+      <p><b>簡単に言うと:</b>階段状のピラミッド(ジグラット)を積んで山の形を覆い、大半は「確実に山の中」である階段の内側だけを見て判定することです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">すぐ受け入れる割合はどう計算するのですか?</p></div>
+      <p class="note" style="margin:0">学校の数学で見ると:面積の比、確率</p>
+      <div class="eq">速い道の割合 = (1/N) Σ<sub>i</sub> x<sub>i+1</sub> / x<sub>i</sub></div>
+      <table>
+        <tr><td>N</td><td>層の数。実際は128や256を使います。</td></tr>
+        <tr><td>x<sub>i</sub></td><td>層 i の右端(幅)。層ごとに面積が等しくなるように決めます。</td></tr>
+        <tr><td>x<sub>i+1</sub> / x<sub>i</sub></td><td>層 i で「確実に曲線の内側」の部分の割合。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> ある層の幅が x<sub>i</sub> = 1.0で、その一つ上の層の幅が x<sub>i+1</sub> = 0.9なら、この層に落ちた点の90%は計算なしで受け入れます。</p>
+        <p>このページが計算した表では、層が4つなら速い道が約<b>56%</b>、128個なら約<b>97%</b>です。層が多いほど階段が曲線に張りつきます。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">100回のうち97回は比較一回で終わるんですね!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常で言えば</b>空港の保安検査で、大半は金属探知機だけを通過し、音が鳴った数人だけが精密検査を受ける方式と同じです。</div>
+    <div><b>音の作業では</b>NumPyの正規乱数(<span class="mono">default_rng().standard_normal</span>)はZiggurat系の方法を使います。私たちが2回目から使ってきた乱数も、そのおかげで速いのです。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>層の数を変えながら、緑の点(速い道)と橙の点(精密検査)の割合を見てください。そして二つの方法の速さ比べもやってみましょう。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>Ziggurat は必ず何倍も速いはずです! 論文がそう言っていますから!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>論文の速さはC言語の話だよ。このブラウザで自分で測ってみて。</p></div>
+  </div>
+  <div class="panel">
+    <h4>Ziggurat の層と標本点(右半分だけ描画、左は符号を変えて使用)</h4>
+    <canvas id="zigCv" width="900" height="360" aria-label="Ziggurat の層と標本点"></canvas>
+    <div class="ctl"><span>層の数</span><button data-zn="4" class="on">4</button><button data-zn="8">8</button><button data-zn="16">16</button><button data-zn="128">128</button><button id="zigRace">速さ比べ(それぞれ200万個)</button></div>
+    <div class="out" id="zigOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI判定コーナー —「この方法は何倍速い」という答えを聞いたとき</h4>
+    <p style="margin:0">アバボットは論文の数字をそのまま写しました。速さは言語、コンピュータ、乱数を何個作るか、表を前もって作っておいたかによって変わります。確かめるべきこと:「どんな環境で測ったのか?」「同じ個数で比べたか?」「結果の分布(平均0、標準偏差1)まで合っているか確かめたか?」速くても間違った乱数は役に立ちません。このページは速さと一緒に標準偏差も見せます。</p>
+  </div>
+  <p><b>解説。</b>層が4つのときは橙の点(精密検査)が多いですが、128になるとほぼすべての点が緑になります。速さ比べの結果はブラウザやコンピュータによって違います。JavaScriptでは対数や三角関数がすでに速く、表を読む費用が相対的に大きいので、差が小さかったり逆転したりすることもあります。「速い」という言葉には、いつも「どこで測ったか」を付けなければなりません。</p>
+  <p class="limit">この段階の限界:正規ノイズを速く作れるようになりましたが、そのノイズはすべての高さ(周波数)が同じ強さの「白い」ノイズです。自然界の音は高さごとに強さが違います。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>i = rng.integers(N); x = rng.random() * X[i]
+if x &lt; X[i+1]: return x                 # 速い道(大半)
+y = f(X[i]) + rng.random() * (f(X[i+1]) - f(X[i]))
+if y &lt; np.exp(-x*x/2): return x          # 精密検査を通過</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">確認の質問。層の数を増やすと速い道の割合は?</div>
+    <div class="opts"><button>減る</button><button>増える</button><button>そのまま</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>層が細かいほど階段が曲線に沿い、精密検査が必要な端が減ります。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">段階4</span><span class="badge">概念:ノイズの色(スペクトルの傾き)</span><span class="badge">0回目の段階3とつながる</span>
+  <h2>ノイズの色 — 白・ピンク・茶色</h2>
+  <p>博士が問います。「雨の音、滝の音、テレビの砂嵐は、すべてノイズなのにどうして違って聞こえるのでしょう?」ノイズをフーリエ変換すると、高さ(周波数)ごとの強さが見えます。すべての高さが同じなら<b>白いノイズ</b>、高さが二倍になるたびに力が半分なら<b>ピンクノイズ</b>(1/f)、四分の一なら<b>茶色のノイズ</b>(1/f²)と呼びます。光の色にたとえた名前です。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの区別が必要か</h4>
+      <p>問題:白いノイズは高い音が強く、「シー」と耳障りです。息づかいや遠くの風の音のような柔らかいノイズは、低いほうが強いです。</p>
+      <p>解決策:ノイズの強さを周波数に応じて傾けます。傾き α(アルファ)が0なら白、1ならピンク、2なら茶色です。</p>
+      <p><b>簡単に言うと:</b>同じ砂の音でも、細かい砂(高い音)と粗い石(低い音)のどちらが多いかで、感じ方が変わります。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">「高さが二倍なら半分」をデシベルで言うと?</p></div>
+      <p class="note" style="margin:0">学校の数学で見ると:べき乗、対数</p>
+      <div class="eq">力 P(f) ∝ 1 / f<sup>α</sup>、&nbsp; 1オクターブごとの変化 = −10 log₁₀(2<sup>α</sup>) dB</div>
+      <table>
+        <tr><td>α = 0</td><td>白いノイズ:傾き 0dB/オクターブ。</td></tr>
+        <tr><td>α = 1</td><td>ピンクノイズ:−3dB/オクターブ。</td></tr>
+        <tr><td>α = 2</td><td>茶色のノイズ:−6dB/オクターブ(ランダムウォークと同じ)。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> α = 1なら、高さが二倍のとき力は 2<sup>−1</sup> = 1/2 → 10 log₁₀ 0.5 = <b>−3.01dB</b>。</p>
+        <p>α = 2の場合は 1/4 → <b>−6.02dB</b>。1000Hzから4000Hz（2オクターブ）へ行くと、ピンクは−6dB、ブラウンは−12dBです。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">0回の デシベルが、ノイズの「色」を測る物差しになりましたね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>、寝るときに聞く「ホワイトノイズ」アプリの多くは、実はピンクやブラウンのノイズです。ホワイトノイズは耳にキツく感じるからです。</div>
+    <div><b>音の作業では</b>、オーディオ機器の周波数特性を測るときにピンクノイズを使います。オクターブごとのエネルギーが等しく、人の耳の感じ方に近いからです。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>：3種類のノイズを聞いて、スペクトルの傾きを比べてみてください。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>：ホワイトノイズが一番「フラット」なノイズですから、一番楽に聞こえるはずです！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>：3つを同じ大きさに揃えてあるよ。どれが一番耳障りか、自分で聞いてみて。</p></div>
+  </div>
+  <div class="panel">
+    <h4>3つのノイズの平均スペクトル（横：対数周波数、縦：dB）と傾き</h4>
+    <canvas id="colCv" width="900" height="300" aria-label="白色・ピンク・ブラウンのノイズスペクトル"></canvas>
+    <div class="ctl"><button data-col="0">ホワイトノイズを聞く</button><button data-col="1">ピンクノイズを聞く</button><button data-col="2">ブラウンノイズを聞く</button></div>
+    <div class="out" id="colOut"></div>
+  </div>
+  <p><b>解説。</b>対数周波数軸で3つのノイズのスペクトルはほぼ直線で、傾きはそれぞれ約0、−3、−6dB/オクターブです。ホワイトは「シーッ」、ピンクは「ザーッ」、ブラウンは「ゴーッ」に近く聞こえます。3つの全体の大きさ（RMS）を揃えてもホワイトが一番鋭く聞こえるのは、耳が2〜5kHzに特に敏感だからです。</p>
+  <p class="limit">この段階の限界：0・1・2だけでなく、その間の色（例：α = 1.3）や、狙った色を正確に作るには方法が必要です。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>f, P = scipy.signal.welch(noise, fs=16000, nperseg=1024)
+slope = np.polyfit(np.log2(f[1:]), 10*np.log10(P[1:]), 1)[0]   # dB/オクターブ</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">確認問題。ピンクノイズで500Hzと2000Hzのエネルギー差は？</div>
+    <div class="opts"><button>0dB</button><button>−3dB</button><button>−6dB</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>500 → 2000Hzは2オクターブなので、−3dB × 2 = −6dBです。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">ステップ5</span><span class="badge">方法：Kasdin分数差分フィルター</span><span class="badge">Kasdin (1995)</span>
+  <h2>Kasdinフィルター — 狙った色を付ける</h2>
+  <p>博士が尋ねます。「ホワイトノイズにフィルターをかけて、α = 1.3のような中間の色を作れるでしょうか？」Kasdin（1995）は、1/f<sup>α</sup>ノイズを作るフィルターの係数を簡単な漸化式にまとめました。ホワイトノイズをこの係数で<b>加重平均</b>（畳み込み）すると、狙った色になります。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの方法を使うのか</h4>
+      <p>問題：ブラウンノイズ（α = 2）は、ホワイトノイズを足し続ければ（ランダムウォーク）作れますが、α = 1や1.3はそう簡単にはいきません。</p>
+      <p>解決：「ホワイトノイズを α/2 回足す」という分数回の足し算を、係数の列に置き換えます。過去の値に少しずつ小さくなる重みを付けて足すと、重みがゆっくり減るほど低い音が強くなります。</p>
+      <p><b>簡単に言うと：</b>今日の気分が昨日・一昨日・先週の気分を少しずつ引き継ぐとしたら、どれだけ長く引き継ぐかでノイズの色が決まります。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">係数はどうやって求めるのですか？</p></div>
+      <p class="note" style="margin:0">学校の数学でいえば：漸化式、数列の積</p>
+      <div class="eq">h₀ = 1, &nbsp; h<sub>k</sub> = h<sub>k−1</sub> × (k − 1 + α/2) / k, &nbsp; y<sub>n</sub> = Σ<sub>k</sub> h<sub>k</sub> w<sub>n−k</sub></div>
+      <table>
+        <tr><td>w</td><td>白色正規ノイズ（ステップ2・3）。</td></tr>
+        <tr><td>h<sub>k</sub></td><td>k個前のノイズにかける重み。</td></tr>
+        <tr><td>y</td><td>色の付いたノイズ。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> α = 1（ピンク）：h₁ = 1 × (0 + 0.5) / 1 = <b>0.5</b>、h₂ = 0.5 × 1.5 / 2 = <b>0.375</b>、h₃ = 0.375 × 2.5 / 3 = <b>0.3125</b>。</p>
+        <p>α = 2（ブラウン）：h<sub>k</sub> = h<sub>k−1</sub> × k / k = 1 → すべての重みが1、つまり過去のノイズをすべて足すランダムウォークです。α = 0ならh₁以降は0で、ホワイトノイズのままです。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">α一つでホワイトからブラウンまでつながるんですね！</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>、川の水位、株価、心拍の間隔のように「過去を長く覚えている」データは、1/fに近い性質を示します。</div>
+    <div><b>音の作業では</b>、このフィルターで声の息の色、声の高さのごくわずかな揺れ（ジッター）の色を決められます。今日の声で使います。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>：αのつまみを動かして、重みの棒グラフとスペクトルの傾きが一緒に変わるか見てください。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>：α = 1.5なら傾きはきっかり −4.5dB/オクターブになるはずです！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>：重みを512個で切ってるから、すごく低いところではズレるはずだよ。測定値と目標値を一緒に見て。</p></div>
+  </div>
+  <div class="panel">
+    <h4>Kasdin重み h<sub>k</sub>（上、最初の40個）と作ったノイズのスペクトル（下）</h4>
+    <canvas id="kasCv" width="900" height="380" aria-label="Kasdinフィルター係数とスペクトル"></canvas>
+    <div class="slid"><span>色 α</span><input type="range" id="kasA" min="0" max="2" step="0.1" value="1" aria-label="ノイズの色 アルファ"><b id="kasAo">1.0</b></div>
+    <div class="ctl"><button id="kasPlay">この色を聞く</button></div>
+    <div class="out" id="kasOut"></div>
+  </div>
+  <p><b>解説。</b>αが大きいほど重みはゆっくり減り（長く覚えている）、低い音が強くなってスペクトルの傾きが急になります。測定した傾きは目標値（−3α dB/オクターブ）に近いですが、完全には一致しません。重みを512個で切ったため、ごく低い周波数（約30Hz以下）を十分に持ち上げられず、平均に使う区間の数が有限なので揺れがあるためです。</p>
+  <p class="limit">この段階の限界：色は決まりましたが、ノイズはまだ「ただのノイズ」です。声のように聞こえるには、声の形（フォルマント）と時間の流れを加える必要があります。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>h = np.ones(512)
+for k in range(1, 512): h[k] = h[k-1] * (k - 1 + alpha/2) / k
+colored = np.convolve(rng.standard_normal(n), h)[:n]</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">確認問題。α = 0のとき、Kasdinフィルターの重みは？</div>
+    <div class="opts"><button>h₀ = 1、残りは0</button><button>すべて1</button><button>すべて0.5</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>h₁ = 1 × (0 + 0) / 1 = 0で、その後も0です。ノイズをそのまま通すので、ホワイトノイズです。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">ステップ6</span><span class="badge">方法：息のミックス・HNR</span>
+  <h2>息の音は整えたノイズ</h2>
+  <p>博士が尋ねます。「ささやく声には声帯の振動がありません。それなのに「ア」に聞こえるのはなぜでしょう？」ささやきは、声帯の代わりに<b>息（ノイズ）</b>が口の形（フォルマント）を通って出る音です。普通の声にも息が少し混ざっていて、その量が声のやわらかさ・ざらつきを決めます。倍音と雑音のエネルギー比（HNR）で測ります。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの方法を使うのか</h4>
+      <p>問題：1回から使ってきた合成音声は声帯のパルスだけで作ったので、澄みすぎて機械的です。</p>
+      <p>解決：パルス（倍音）に色の付いたノイズ（息）を混ぜ、同じフォルマントフィルターに通します。息の量を増やすとやわらかくささやくような感じになり、減らすとはっきりした感じになります。</p>
+      <p><b>簡単に言うと：</b>笛の音に風の抜ける音をどれだけ混ぜるかで、楽器の性格が変わるのと同じです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">HNRはいくつなら澄んだ声ですか？</p></div>
+      <p class="note" style="margin:0">学校の数学でいえば：対数、比</p>
+      <div class="eq">HNR = 10 log₁₀(倍音の強さ / 雑音の強さ) dB</div>
+      <table>
+        <tr><td>倍音</td><td>声帯のパルスから出る規則的な部分。</td></tr>
+        <tr><td>雑音</td><td>息から出る不規則な部分。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> 倍音の強さが雑音の100倍なら 10 log₁₀ 100 = <b>20dB</b>、10倍なら<b>10dB</b>、同じなら0dB。</p>
+        <p>健康な成人の持続母音はおよそ20dB前後とされ、息の多い声はそれより低くなります。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">SNRと同じ計算ですが、ここでは雑音が声の一部なんですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>、風邪で声がかすれると息が混ざってHNRが下がります。ラジオのアナウンサーのはっきりした声はHNRが高いです。</div>
+    <div><b>音の作業では</b>、息の量はキャラクターの性格表現に直接使われます。雰囲気の仮案の「モア：やわらかさ・照れ → 息は少しだけ」がこのつまみです。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>：母音「ア」に息の量と色を変えて混ぜてみましょう。HNRはどう変わりますか？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>：息はノイズですから、0が最高です！澄んでいるほど良い声ですよ！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>：息0と0.1を交互に聞いてみて。どっちが人っぽい？</p></div>
+  </div>
+  <div class="panel">
+    <h4>母音「ア」のスペクトログラム — 息の量と色</h4>
+    <canvas id="brCv" width="900" height="280" aria-label="息の音を混ぜた母音アのスペクトログラム"></canvas>
+    <div class="slid">
+      <span>息の量</span><input type="range" id="brAmt" min="0" max="1" step="0.05" value="0.1" aria-label="息の量"><b id="brAmto">0.10</b>
+      <span>息の色 α</span><input type="range" id="brAl" min="0" max="2" step="0.1" value="1" aria-label="息の色"><b id="brAlo">1.0</b>
+    </div>
+    <div class="ctl"><button id="brPlay">聞く</button><button id="brWhisper">ささやき（パルスなしで息だけ）</button></div>
+    <div class="out" id="brOut"></div>
+  </div>
+  <p><b>解説。</b>息を増やすと横線（倍音）の間がノイズで埋まり、HNRが下がります。息が0だと澄んでいますが機械的に聞こえ、0.05〜0.3の間（HNR約10〜25dB）で人の声に近く聞こえます。1に近づけるとHNRは0dB近くまで下がり、かすれた声になります。息の色αを上げると高い「シ」の音が減って、やわらかくなります。ささやきボタンはパルスを止めて息だけをフォルマントに通します。声の高さ（F0）がなくなっても「ア」に聞こえます。母音を決めているのはフォルマントだという証拠です。</p>
+  <p class="limit">この段階の限界：母音に混ぜる息は扱いましたが、子音の中には雑音が主役の音（「ス」「ハ」）があります。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>exc = pulses + breath * kasdin_noise(len(pulses), alpha)   # パルス + 色の付いた息
+y = formant_filter(exc, F=(800, 1200, 2500, 3500))</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">確認問題。倍音の強さが雑音の1000倍なら、HNRは？</div>
+    <div class="opts"><button>3dB</button><button>30dB</button><button>1,000dB</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>10 log₁₀ 1000 = 30dBです。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">ステップ7</span><span class="badge">方法：帯域通過ノイズ</span>
+  <h2>「ス」と「ハ」も整えたノイズ</h2>
+  <p>博士が尋ねます。「「サ」の「ス」と「ハ」の「ハ」はどちらも風の音なのに、なぜ違って聞こえるのでしょう？」「ス」は舌先と歯茎の間のせまい隙間から出る風なので、<b>とても高い帯域</b>（約4〜8kHz）にエネルギーが集まります。「ハ」は喉から出た息が<b>次の母音の口の形</b>をそのまま通るので、母音と同じフォルマントを帯びたノイズになります。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこう作るのか</h4>
+      <p>問題：同じホワイトノイズでも、どの帯域を残すかで「ス」「シ」「ハ」「フ」の風の音になります。</p>
+      <p>解決：ホワイトノイズに帯域通過フィルターをかけ、中心周波数と幅を決めます。「ハ」は帯域の代わりに次の母音のフォルマントフィルターを使います（2回目の合成器ですでにそうしました）。</p>
+      <p><b>簡単に言うと：</b>同じ風でも、細い隙間から吹けば「スー」、口を開けて吐けば「ハー」と鳴るのと同じです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">帯域の幅はどう表しますか？</p></div>
+      <p class="note" style="margin:0">学校の数学で見ると: 割合</p>
+      <div class="eq">Q = 中心周波数 / 帯域幅</div>
+      <table>
+        <tr><td>中心周波数</td><td>ノイズが最も強い高さ。</td></tr>
+        <tr><td>帯域幅</td><td>エネルギーが半分（−3dB）になる2点の間隔。</td></tr>
+        <tr><td>Q</td><td>大きいほど細く鋭い帯域（口笛に近い）。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> 中心5,500Hz、幅2,500Hz → Q = 5500 / 2500 = <b>2.2</b>。このシリーズの「ス」の設定です。</p>
+        <p>幅を250Hzに狭めるとQ = 22。ノイズがほぼ一つの高さに集まり、「ヒュー」と鳴る口笛のように聞こえます。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">Qが大きいと、ノイズにも音の高さができるんですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>、電話で「サ」と「パ」を聞き違えるのは、電話が3.4kHz以上を切るため「ス」の高い帯域が消えてしまうからです。</div>
+    <div><b>音の作業では</b>、1回で16kHz（ナイキスト8kHz）を使う理由の一つが、この「ス」の帯域を生かすためです。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>：中心周波数と幅を動かして、「ス」が「ハ」や口笛に変わる境目を探してみてください。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>：中心周波数だけ決めればいいんです！幅は関係ありません！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>：中心を5,500Hzに置いて、幅だけ狭めてみて。まだ「ス」に聞こえる？</p></div>
+  </div>
+  <div class="panel">
+    <h4>帯域通過ノイズのスペクトルと「ス+ア」</h4>
+    <canvas id="frCv" width="900" height="260" aria-label="帯域通過ノイズのスペクトル"></canvas>
+    <div class="slid">
+      <span>中心周波数</span><input type="range" id="frF" min="500" max="7500" step="100" value="5500" aria-label="中心周波数"><b id="frFo">5500Hz</b>
+      <span>帯域幅</span><input type="range" id="frB" min="100" max="4000" step="100" value="2500" aria-label="帯域幅"><b id="frBo">2500Hz</b>
+    </div>
+    <div class="ctl"><button id="frPlay">ノイズだけを聞く</button><button id="frSa">ノイズ + 「ア」を聞く</button><button id="frHa">比較：「ハ」（息が「ア」のフォルマントを通る）</button></div>
+    <div class="out" id="frOut"></div>
+  </div>
+  <p><b>解説。</b>中心周波数を4kHz以上に置いて幅を広くすると「ス」に聞こえます。2kHz以下に下げると「ハ」や「フ」寄りにぼやけ、幅をとても狭く（Qが大きく）すると音の高さが生まれて口笛のようになります。「ハ」の比較ボタンは同じノイズを「ア」のフォルマントに通したもので、風の音の中ですでに「ア」の色が聞こえます。</p>
+  <p class="limit">この段階の限界：ここまではノイズを整えて音の一部として使いました。8回目では逆に、ノイズだけから始めて音声全体を取り戻します。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>s = resonator(rng.standard_normal(n), freq=5500, bw=2500, sr=16000)   # 「ス」
+h = formant_filter(rng.standard_normal(n), F=(800, 1200, 2500, 3500))  # 「ハ」（後ろの母音「ア」）</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">確認問題。電話（3.4kHz以上を切る）で最も聞き取りにくくなる音は？</div>
+    <div class="opts"><button>「ア」</button><button>「ム」</button><button>「ス」</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>「ス」はエネルギーが4kHz以上に集まっているので、切り取られてしまいます。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">ステップ8</span><span class="badge">先取り：拡散の前半</span><span class="badge">8回目へつながる</span>
+  <h2>音にノイズを少しずつ — 拡散の第一歩</h2>
+  <p>博士が尋ねます。「ハルの声にノイズを本当に少しずつ、何十回も足すと、最後には何が残るでしょう？」結局、純粋なノイズだけが残ります。拡散モデル（DiffWave、8回目）はこの過程を<b>逆向き</b>に学びます。今日は前半（足す過程）だけを見ます。信号を少し減らし、ノイズを少し足す式一つで済みます。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこう足すのか</h4>
+      <p>問題：ノイズをそのまま足し続けると、音全体がどんどん大きくなってしまいます。</p>
+      <p>解決：各ステップで信号を √ᾱ 倍に縮め、ノイズを √(1−ᾱ) 倍足すことで、全体の大きさ（分散）を1に保ちます。ᾱ（アルファバー）が1なら元の音、0なら純粋なノイズです。</p>
+      <p><b>簡単に言うと：</b>絵の具の入ったコップから少し捨て、その分だけ透明な水を注ぐのを繰り返すようなものです。コップの量は同じで、色だけが薄くなります。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">ᾱ = 0.64なら、音はどれだけ残りますか？</p></div>
+      <p class="note" style="margin:0">学校の数学でいえば：平方根、分散の和</p>
+      <div class="eq">x<sub>t</sub> = √ᾱ<sub>t</sub> · x₀ + √(1 − ᾱ<sub>t</sub>) · ε</div>
+      <table>
+        <tr><td>x₀</td><td>元の音（大きさを合わせたもの）。</td></tr>
+        <tr><td>ε（イプシロン）</td><td>正規ノイズ（ステップ2・3）。</td></tr>
+        <tr><td>ᾱ<sub>t</sub></td><td>t段階まで残った信号の割合。段階が進むほど小さくなる。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> ᾱ = 0.64 → x = √0.64 · x₀ + √0.36 · ε = <b>0.8 x₀ + 0.6 ε</b>。</p>
+        <p>信号対雑音のエネルギー比 = 0.64 / 0.36 ≈ 1.78 → 10 log₁₀ 1.78 ≈ <b>2.5dB</b>。0.8² + 0.6² = 1なので、全体の大きさはそのままです。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">1回のSNR増強と似ていますが、大きさを保つところが違うんですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>、写真をコピー機で何十回も繰り返しコピーすると、最後には灰色のシミしか残らないのと同じです。拡散モデルは、シミから写真を取り戻す方法を学びます。</div>
+    <div><b>音の作業では</b>、DiffWaveはこのような段階を50回（学習）踏み、戻すときには6回で済ませる速い方法も使います。8回目で直接見ます。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>：段階のつまみを0から50まで動かし、ハルの「ハル」がノイズに埋もれていく過程を聞いて見てください。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>：50段階まで行けば音は完全に消えますね！25段階でもう半分はなくなっているはずです。</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>：ᾱは一定の割合で減っていないよ。25段階と50段階の√ᾱを直接読んでみて。</p></div>
+  </div>
+  <div class="panel">
+    <h4>前半の過程：ハルの声の「ハル」にノイズを段階的に混ぜる（DiffWaveの標準スケジュール、50段階）</h4>
+    <canvas id="difCv" width="900" height="300" aria-label="拡散の前半の波形と信号の割合の曲線"></canvas>
+    <div class="slid"><span>段階 t</span><input type="range" id="difT" min="0" max="50" step="1" value="10" aria-label="拡散段階"><b id="difTo">10</b></div>
+    <div class="ctl"><button id="difPlay">この段階を聞く</button><button id="difAnim">0 → 50 アニメーション</button></div>
+    <div class="out" id="difOut"></div>
+  </div>
+  <p><b>解説。</b>DiffWaveの標準スケジュール（βが0.0001から0.05まで均等に増える）では、最初の10段階は音がほとんどそのままです（信号の割合 √ᾱ ≈ 0.98）。半分の25段階でも √ᾱ ≈ 0.86、SNR ≈ +4dBで「ハル」がはっきり聞こえます。音がノイズより弱くなるのは40段階あたり（SNR ≈ −1dB）で、50段階でも √ᾱ ≈ 0.53（SNR ≈ −4dB）なので、まだ完全に純粋なノイズではありません。それでもDiffWaveは生成時に完全なノイズから始めます。最後の段階と純粋なノイズの差が小さく、ニューラルネットが補えるからです。ここでは単純化しましたが、画像用の拡散モデルでは1,000段階でᾱを0.0001以下まで下げます。</p>
+  <p class="limit">この段階の限界：前半の過程は式一つで済みますが、逆向きに進むには「このノイズの中の音がもともと何だったか」を推測するニューラルネットが必要です（7・8回目）。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>beta = np.linspace(1e-4, 0.05, 50); alpha_bar = np.cumprod(1 - beta)
+x_t = np.sqrt(alpha_bar[t]) * x0 + np.sqrt(1 - alpha_bar[t]) * rng.standard_normal(len(x0))</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">確認問題。ᾱ = 0.36なら、信号とノイズにかける数は？</div>
+    <div class="opts"><button>0.6と0.8</button><button>0.36と0.64</button><button>0.5と0.5</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>√0.36 = 0.6、√(1 − 0.36) = √0.64 = 0.8です。</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>今日の声 — キャラクターごとの息の色</h2>
+  <p>雰囲気の仮案（ハル：明るさ・活気、シア：落ち着き・はっきり感、モア：やわらかさ・照れ）に合わせて、3人の<b>息の量</b>と<b>息の色 α</b>を決めます。今日決めた値は <a href="../../voices/voice_design.json">voice_design.json</a> にv3として保存し、6回目からの合成器がこの値を使います。</p>
+  <div class="scroll"><table class="t">
+    <tr><th>キャラクター</th><th>息の量</th><th>息の色 α</th><th>理由</th></tr>
+    <tr><td style="color:#0f8f84"><b>ハル</b></td><td>0.08</td><td>0.6（白と桃色の間）</td><td>明るく活気のある感じ：息は少なく、高い方を少し残して生き生きと</td></tr>
+    <tr><td style="color:#d6336c"><b>シア</b></td><td>0.05</td><td>1.0（桃色）</td><td>落ち着いてはっきりと：息は最も少なく</td></tr>
+    <tr><td style="color:#5f3dc4"><b>モア</b></td><td>0.28</td><td>1.5（桃色と茶色の間）</td><td>やわらかく照れた感じ：息を多く、高い方を減らしてふんわりと</td></tr>
+  </table></div>
+  <div class="panel">
+    <h4>3人の「ア」 — 息なし（2回目の値）と今日の息の比較</h4>
+    <div class="ctl"><button data-vw="haru" class="on">ハル</button><button data-vw="sia">シア</button><button data-vw="moa">モア</button><button id="vwOld">2回目の値で聞く</button><button id="vwNew">今日の値で聞く</button></div>
+    <canvas id="vwCv" width="900" height="240" aria-label="キャラクターごとの息の音の比較スペクトログラム"></canvas>
+    <div class="out" id="vwOut"></div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep05/haru_aa_breath.wav" data-label="하루 '아' (오늘의 숨)"></div>
+    <div class="clip" data-src="../../audio/ep05/sia_aa_breath.wav" data-label="시아 '아' (오늘의 숨)"></div>
+    <div class="clip" data-src="../../audio/ep05/moa_aa_breath.wav" data-label="모아 '아' (오늘의 숨)"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p><b>ハル</b>私は息が少なめで、高い方の「シ」が少しあるので、キラキラした感じです。</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="シア"><p><b>シア</b>私はHNRが一番高いです。はっきり聞こえないといけないので。</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="モア"><p><b>モア</b>私の息は茶色寄りなので「フー」とふんわりしています。2回目よりずっと人っぽいですよ！</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>この値もまだ仮案です。6回目で文を話させてから、また調整します。</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>ahnboat.xyzでさらに読む</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>今日の段階</th><th>続けて読む解説</th><th>ほかに何が見られるか</th></tr>
+    <tr><td>ステップ1・2</td><td><a href="https://adminmrobo.github.io/probability_distribution_dictionary/">確率分布辞典</a></td><td>一様分布・正規分布・指数分布の形</td></tr>
+    <tr><td>ステップ2・3</td><td><a href="https://adminmrobo.github.io/statistics_note/">偶然の科学・統計学</a></td><td>正規分布が自然界に多い理由</td></tr>
+    <tr><td>ステップ4・5</td><td><a href="https://adminmrobo.github.io/timeseries/">時系列研究室</a></td><td>過去を長く覚えているデータ、自己相関</td></tr>
+    <tr><td>8段階</td><td><a href="https://adminmrobo.github.io/character_x_ai_generate/">生成編・描く手</a></td><td>絵を作る拡散モデル（音と同じ原理）</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>まとめ — 次の回への橋</h2>
+  <div class="box soft">
+    <p style="margin-top:0">今日の問いは<b>「ノイズはどう作り、どう声の材料にするか？」</b>でした。</p>
+    <ol>
+      <li>作る：擬似乱数 → Box-Muller・Zigguratで正規ノイズ（ステップ1〜3）</li>
+      <li>色を付ける：1/f<sup>α</sup>、Kasdinフィルター（ステップ4・5）</li>
+      <li>使う：息の音、「ス」「ハ」（ステップ6・7）</li>
+      <li>先取り：音をノイズに溶かす拡散の前半（ステップ8）</li>
+    </ol>
+    <p style="margin-bottom:0">6回目「ルールで話す」では、声帯パルス、ノイズ、フォルマントフィルターを組み合わせて、ハル・シア・モアに<b>文</b>を話させます。そして、スペクトログラムだけから音を取り戻すGriffin-Lim、文字からスペクトログラムを作るTacotronの考え方も見ます。</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p><b>ハル</b>ノイズは敵ではなく材料だったんですね！</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="アバボット"><p><b>アバボット</b>息は0が最高だと言ったのに…人の声には息が必要だったんですね。</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>「速い」と言うなら、どこで測ったのか。「きれい」と言うなら、それが良いことなのかを問うんだよ。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="博士"><p><b>博士</b>Kasdinの漸化式が難しく感じたら、α = 0、1、2の3つだけ手で計算してみてください。残りはその間をつなぐだけです。</p></div>
+  </div>
+  <p><a href="../../index.html">← シリーズ目次へ</a> · <a href="../04_whisper/index.html">← 4回目</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/05_noise.ipynb">5回目の実習ノートブック</a> · <a href="../06_rule_based_speech/index.html">6回目 →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__05_noise__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "ja": "雑音"}, "page": "episodes__05_noise__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "episodes__05_noise__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/normal-distribution", "type": "Concept", "label": {"ko": "정규분포", "en": "normal distribution"}, "page": "episodes__05_noise__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다."}}, {"id": "lab:concept/diffusion", "type": "Concept", "label": {"ko": "확산 모델", "en": "Diffusion model"}, "page": "episodes__05_noise__index", "anchor": "#lp", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터"}}, {"id": "lab:concept/spectrogram", "type": "Term", "label": {"ko": "스펙트로그램", "en": "Spectrogram"}, "page": "episodes__05_noise__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "소리를 시간×높낮이로 펼친 그림"}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "ja": "平均"}, "page": "episodes__05_noise__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/shuffling", "type": "Concept", "label": {"ko": "섞기", "en": "Shuffling"}, "page": "episodes__05_noise__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "에포크마다 순서를 섞어 묶음. 경로는 달라도 같은 답 근처에 도착한다."}}, {"id": "lab:concept/recurrence", "type": "Concept", "label": {"ko": "점화식", "en": "Recurrence relations"}, "page": "episodes__05_noise__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__05_noise__index", "anchor": "#zigOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/weighted-mean", "type": "Concept", "label": {"ko": "가중평균", "en": "weighted mean"}, "page": "episodes__05_noise__index", "anchor": "#s5", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "항목마다 중요도(가중치)를 곱해 더한 뒤 가중치 합으로 나눈 평균."}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/continuous-distributions", "type": "Topic", "label": {"ko": "연속분포", "en": "Continuous distributions"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/diffusion", "type": "Topic", "label": {"ko": "확산 모델", "en": "Diffusion models"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/audio-signal", "type": "Topic", "label": {"ko": "소리 신호의 수치화", "en": "Digitizing audio"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/sgd-minibatch", "type": "Topic", "label": {"ko": "확률적 경사하강·미니배치", "en": "SGD and mini-batches"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/recurrence", "type": "Topic", "label": {"ko": "점화식", "en": "Recurrence relations"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__05_noise__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/normal-distribution", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/diffusion", "p": "lab:broader", "o": "lab:topic/diffusion", "anchor": "#lp", "confidence": "medium"}, {"s": "lab:concept/spectrogram", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/shuffling", "p": "lab:broader", "o": "lab:topic/sgd-minibatch", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/recurrence", "p": "lab:broader", "o": "lab:topic/recurrence", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#zigOut", "confidence": "medium"}, {"s": "lab:concept/weighted-mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s5", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/gradient"},{"@id":"lab:concept/normal-distribution"},{"@id":"lab:concept/diffusion"},{"@id":"lab:concept/spectrogram"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/normal-distribution","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정규분포","@language":"ko"},{"@value":"normal distribution","@language":"en"}],"skos:definition":[{"@value":"종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:concept/diffusion","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion model","@language":"en"}],"skos:definition":[{"@value":"섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#lp","lab:broader":[{"@id":"lab:topic/diffusion"}],"skos:broader":[{"@id":"lab:topic/diffusion"}]},{"@id":"lab:concept/spectrogram","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"스펙트로그램","@language":"ko"},{"@value":"Spectrogram","@language":"en"}],"skos:definition":[{"@value":"소리를 시간×높낮이로 펼친 그림","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/shuffling","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"섞기","@language":"ko"},{"@value":"Shuffling","@language":"en"}],"skos:definition":[{"@value":"에포크마다 순서를 섞어 묶음. 경로는 달라도 같은 답 근처에 도착한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/sgd-minibatch"}],"skos:broader":[{"@id":"lab:topic/sgd-minibatch"}]},{"@id":"lab:concept/recurrence","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"점화식","@language":"ko"},{"@value":"Recurrence relations","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/recurrence"}],"skos:broader":[{"@id":"lab:topic/recurrence"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#zigOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/weighted-mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중평균","@language":"ko"},{"@value":"weighted mean","@language":"en"}],"skos:definition":[{"@value":"항목마다 중요도(가중치)를 곱해 더한 뒤 가중치 합으로 나눈 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise__index","lab:anchor":"#s5","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/continuous-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"연속분포","@language":"ko"},{"@value":"Continuous distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion models","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/audio-signal","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"소리 신호의 수치화","@language":"ko"},{"@value":"Digitizing audio","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/sgd-minibatch","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확률적 경사하강·미니배치","@language":"ko"},{"@value":"SGD and mini-batches","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/recurrence","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"점화식","@language":"ko"},{"@value":"Recurrence relations","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "5回目 · ノイズは音の原材料 — 音を聞く機械、音を作る機械", "number": "06", "series": "音を聞く機械、音を作る機械 — 音声 × 人工知能", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/gradient", "lab:concept/normal-distribution", "lab:concept/diffusion", "lab:concept/spectrogram"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/05_noise/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 5회차 · 잡음은 소리의 원재료 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["ja"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>文 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a>） · 株式会社M-Robo 代表</p>
+  <p>このページの音はすべてコードで作っています（<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep05.py">tools/make_audio_ep05.py</a>、<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>、CC0）。人の録音は使っていません。</p>
+  <p>参考：Box, G. E. P. &amp; Muller, M. E. (1958). A Note on the Generation of Random Normal Deviates. <i>Ann. Math. Statist.</i>, 29(2), 610–611. · Marsaglia, G. &amp; Tsang, W. W. (2000). The Ziggurat Method for Generating Random Variables. <i>J. Statistical Software</i>, 5(8). · Kasdin, N. J. (1995). Discrete Simulation of Colored Noise and Stochastic Processes and 1/f<sup>α</sup> Power Law Noise Generation. <i>Proc. IEEE</i>, 83(5), 802–827. · Kong, Z. ほか (2021). DiffWave. <i>ICLR</i>.</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="ep05.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

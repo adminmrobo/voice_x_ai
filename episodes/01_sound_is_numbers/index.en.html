@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Episode 1 · Sound is numbers — machines that hear sound, machines that make sound</title>
+<meta name="description" content="Reading waveforms, sampling and Nyquist, cleanup, pre-emphasis, window functions, STFT, mel filters and log, MFCC and F0, augmentation. Run the preprocessing that turns sound into numbers used by both recognizers and synthesizers, one step at a time.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Episode 1 · Sound is numbers">
+<meta property="og:description" content="From the waveform to the log-mel spectrogram. Listen to and manipulate the preprocessing shared by recognition and generation, one step at a time.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep01.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Episode 1 · Sound is numbers — machines that hear sound, machines that make sound">
+<meta name="dc.title" content="Episode 1 · Sound is numbers — machines that hear sound, machines that make sound">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Machines that hear sound, machines that make sound — speech × AI">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Machines that hear sound, machines that make sound</a> · Episode 1 · <a href="../00_math_stats/index.html">← Episode 0</a></div>
+  <h1>Sound is numbers</h1>
+  <p class="sub">From the waveform to the log-mel spectrogram, run the preprocessing shared by recognizers and synthesizers one step at a time.</p>
+  <p class="by">Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">author profile</a>) · CEO, M-Robo Inc. · v0.1 (2026-12-18)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep01.webp" width="1600" height="900" alt="Haru's voice turning from waveform into spectrogram, with X1, X2, and X3 helping with recording, observation, and cutting">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>For first-time readers — this page in three lines</h3>
+    <ol class="three">
+      <li><b>What:</b> Nine steps that turn the vibrations entering a microphone into a number picture the computer uses (log-mel spectrogram), run one at a time.</li>
+      <li><b>Why it matters:</b> Recognizers like Whisper <b>read</b> this picture, and synthesizers like Tacotron <b>write</b> it. It is the meeting point of recognition and generation.</li>
+      <li><b>In practice:</b> With poor recording quality, even the best model gets things wrong. The habit of checking preprocessing before changing the model changes results the most.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">You don't need to know code or formulas. The voice "sa-" on this page is not a human recording but a sound made with code (source-filter synthesis, covered in detail in Episode 6).</p>
+    <details><summary>Glossary of the English abbreviations on this page</summary>
+      <p style="margin:0">kHz (kilohertz, 1,000 times per second) · DC (direct current, a value skewed to one side of zero) · VAD (finding speech segments) · LUFS (a loudness unit matching perceived volume) · FFT (fast Fourier transform) · STFT (Fourier transform of short slices) · MFCC (mel-frequency cepstral coefficients) · F0 (fundamental frequency, voice pitch) · ZCR (zero-crossing rate) · SNR (signal-to-noise ratio) · ASR (automatic speech recognition) · TTS (text-to-speech)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Divided into listening and speaking <span class="badge">Listening-side episodes</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Listening — hearing sound and understanding it</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Converts the microphone's vibrations into waveform → short slices → log-mel spectrogram → MFCC. This is the preprocessing by which the machine ear takes in sound.</p></div></div>
+    <div class="side speak"><h4>Speaking — making sound and talking</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> The same spectrogram becomes the <b>target picture</b> on the speaking side. The timbre of the voice to be made is set with this picture.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> One spectrogram picture is both the input for listening and the target for speaking.</p></div>
+</section>
+
+<section id="why">
+  <h2>Why start with preprocessing</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> In Episode 0 we said sound is a sum of sine waves and can be split by the Fourier transform. Today we apply that, step by step, to a real voice.</p></div>
+    <div class="line"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p><b>Haru</b> Can't we just feed the recording file into the model as it is?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Each recording differs in loudness, length, and noise. Unless they are cleaned to the same standard, the model won't see the "same word" as the same picture. The order of that cleanup is today's ladder.</p></div>
+  </div>
+</section>
+
+<section id="ladder">
+  <h2>The big picture — the preprocessing ladder</h2>
+  <p>Recognition goes down from top to bottom, shedding information as it goes; generation climbs back up the same rungs in reverse. Press a rung to go to that step. <b>⑦ Log-mel</b> is where the two directions meet.</p>
+  <div class="panel">
+    <svg id="ladderSvg" class="chart" viewBox="0 0 900 520" role="img" aria-label="Preprocessing ladder of nine rungs from waveform to features, with the recognition and generation directions"></svg>
+  </div>
+  <nav class="toc box soft" aria-label="Step contents">
+    <b>Today's steps</b>
+    <ol>
+      <li><a href="#s1">Looking into the waveform</a></li>
+      <li><a href="#s2">Sampling and Nyquist</a></li>
+      <li><a href="#s3">Cleanup: offset, level, silence, clipping</a></li>
+      <li><a href="#s4">Pre-emphasis</a></li>
+      <li><a href="#s5">Framing and window functions</a></li>
+      <li><a href="#s6">STFT and spectrogram</a></li>
+      <li><a href="#s7">Mel filterbank and log</a></li>
+      <li><a href="#s8">Classic features: MFCC, F0, zero-crossing rate</a></li>
+      <li><a href="#s9">Augmentation: deliberately shaking it</a></li>
+    </ol>
+    <a href="#voice">→ Today's voices</a> · <a href="#links">→ Read more at ahnboat.xyz</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Step 1</span><span class="badge">Method: Reading the waveform</span><span class="badge">Connects to Step 1 of Round 0</span>
+  <h2>Examining the waveform — amplitude, pitch, silence</h2>
+  <p>The Doctor asks: "I opened the recording and got a squiggly line. What can we read from it?" A waveform is <b>air pressure over time</b>. Width shows loudness, the spacing of repeating patterns shows pitch, and flat stretches are silence.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: Before feeding a model, you need to know whether the recording was captured properly.</p>
+      <p>Solution: zoom way in on the waveform and tell the two kinds of patterns apart. A vowel repeats the same shape, while a consonant like 'ㅅ' is patternless noise.</p>
+      <p><b>In plain terms:</b> It's like reading an ECG to check whether the heartbeat is regular.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How many numbers are in the waveform?</p></div>
+      <p class="note" style="margin:0">School math: proportions, reciprocals</p>
+      <div class="eq">Number of samples = sampling rate × duration, &nbsp;period (in samples) = sampling rate / F0</div>
+      <table>
+        <tr><td>16 kHz</td><td>It means measuring 16,000 times per second (the standard for speech recognition).</td></tr>
+        <tr><td>F0</td><td>Voice pitch: how many times the vocal folds vibrate per second.</td></tr>
+        <tr><td>Period</td><td>The number of sample slots taken up by one repeating pattern.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> Measuring 0.25 seconds of silence at 16 kHz gives 16,000 × 0.25 = <b>4,000 numbers</b>.</p>
+        <p>If the pitch of "ah" is 220 Hz, one repeating pattern is 16,000 / 220 ≈ <b>72.7 samples</b> (about 4.5 ms).</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Even a one-second "sa-ah" has over ten thousand numbers. So we need a way to summarize them.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> you can see where speech starts just by looking at the waveform bars in a recording app.</div>
+    <div><b>In sound work</b> before using thousands of training clips, people open a few and inspect the waveforms by eye. Clipped recordings, silent files, and noise-only files get filtered out at this stage.</div>
+  </div>
+  <div class="clips"><div class="clip" data-src="../../audio/ep01/saa_22k.wav" data-label="코드로 만든 '사아' (22.05kHz)"></div></div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> What differs when you zoom in on the 'ㅅ' section and the 'ah' section?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> They both look squiggly, so they're exactly the same!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly Researcher</b> Cut out just 20 ms and line them up. See if there's a repeating shape.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Waveform magnifier</h4>
+    <canvas id="wvCv" width="900" height="330" aria-label="Full waveform of &quot;sa-ah&quot; and a zoomed 20 ms section"></canvas>
+    <div class="ctl">
+      <button data-zoom="s">'ㅅ' section 20ms</button>
+      <button data-zoom="a" class="on">'ah' section, 20 ms</button>
+      <button data-zoom="sil">Silent section, 20 ms</button>
+      <button id="wvPlay">Play whole</button>
+    </div>
+    <div class="out" id="wvOut"></div>
+  </div>
+  <p><b>Solution.</b> 'Ah' repeats the same shape about every 4.5ms. That is one vibration of the vocal folds in a 220Hz voice. 'ㅅ' is noise with no repetition, and it wiggles up and down much more densely (high frequency). Silence is nearly 0. Summed up as an interpretation: <b>"If there's a repeating pattern, it's a sound with pitch; if not, it's a wind sound."</b></p>
+  <p class="limit">Limits of this step: What you can read by eye stops here. There are too many numbers, and you can't see how many frequencies are mixed together.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>y, sr = librosa.load("saa.wav", sr=None)   # number of samples and sampling rate
+plt.plot(y[8000:8320])                     # zoom to 20 ms</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Check question. How many numbers are in a two-second recording made at 16 kHz?</div>
+    <div class="opts"><button>2,000</button><button>16,000</button><button>32,000</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>16,000 × 2 = 32,000.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Step 2</span><span class="badge">Method: Sampling and quantization</span><span class="badge">Settings: recognition 16 kHz, synthesis 22.05–24 kHz</span>
+  <h2>Sampling and Nyquist — how often do we need to measure?</h2>
+  <p>The Doctor asks: "How many times per second must we measure so we don't miss the sound?" If you measure too rarely, high sounds <b>turn into false lower sounds</b>. This effect is called aliasing (folding).</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: Recording devices sample at different rates, such as 44.1 kHz, 48 kHz, or 8 kHz.</p>
+      <p>Solution: Following the Nyquist theorem, unify everything to a common rate, where content goes only up to half the sampling rate (resampling). When reducing the rate, you must <b>filter out</b> the high frequencies that won't fit first, or folding will occur. Stereo is mixed down to mono.</p>
+      <p><b>In plain terms:</b> It's like a wagon wheel in a film appearing to spin backward. The camera captured too rarely.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">What frequency does a folded sound become?</p></div>
+      <p class="note" style="margin:0">School math: absolute value, finding the nearest multiple</p>
+      <div class="eq">Highest representable frequency = f<sub>s</sub> / 2,&nbsp; folded frequency = | f − k·f<sub>s</sub> |</div>
+      <table>
+        <tr><td>f<sub>s</sub></td><td>Sampling rate: how many measurements per second.</td></tr>
+        <tr><td>f<sub>s</sub>/2</td><td>Nyquist frequency: sounds above this cannot be represented.</td></tr>
+        <tr><td>k</td><td>The integer that makes the nearest multiple of f<sub>s</sub> to f.</td></tr>
+        <tr><td>bits</td><td>The number of scale steps used per measurement. 16 bits = 65,536 steps.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> Measured at 8 kHz, only up to 4,000 Hz is captured. If you measure a 5,000 Hz sound without filtering, it folds to |5,000 − 1 × 8,000| = <b>3,000 Hz</b>.</p>
+        <p>Each added bit doubles the number of steps, so the noise headroom is about 6 dB per bit. At 16 bits that's about <b>96 dB</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So high sounds get folded down into the low range. That's why they must be filtered first.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> old telephone voices sound muffled because the old phone network sampled at 8 kHz, so nothing above 4 kHz exists.</div>
+    <div><b>In audio work,</b> speech recognition is set to 16kHz (up to 8kHz), and synthesis to 22.05–24kHz (up to 11–12kHz). The sharp sounds of 'ㅅ' and 'ㅊ' sit high up, so synthesis measures more finely.</div>
+  </div>
+  <h3>Listen first</h3>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep01/saa_22k.wav" data-label="'사아' 22.05kHz (원본)"></div>
+    <div class="clip" data-src="../../audio/ep01/saa_16k.wav" data-label="'사아' 16kHz (인식용)"></div>
+    <div class="clip" data-src="../../audio/ep01/saa_8k.wav" data-label="'사아' 8kHz (전화 음질)"></div>
+    <div class="clip" data-src="../../audio/ep01/sweep_22k.wav" data-label="스윕 100Hz→10kHz (원본)"></div>
+    <div class="clip" data-src="../../audio/ep01/sweep_7k_alias.wav" data-label="7.35kHz, 거르지 않고 줄임"></div>
+    <div class="clip" data-src="../../audio/ep01/sweep_7k_clean.wav" data-label="7.35kHz, 먼저 걸러서 줄임"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Listen to the sweep marked "without filtering, reduced." Does the sound keep rising?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> The original keeps rising, so of course it rises all the way up!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly Researcher</b> I hear a sound that comes back down in the middle. Use the lower slider to raise the frequency above Nyquist.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Sampling and folding — top: original sine and sample points, bottom: quantization steps</h4>
+    <canvas id="smpCv" width="900" height="380" aria-label="Sine wave and sample points, folded sine wave, quantized staircase"></canvas>
+    <div class="ctl">
+      <label>Sound frequency f <input type="range" id="smpF" min="200" max="15000" step="100" value="5000"><output id="smpFo"></output></label>
+      <label>Sampling rate f<sub>s</sub> <input type="range" id="smpS" min="4000" max="24000" step="1000" value="8000"><output id="smpSo"></output></label>
+      <label>bits <input type="range" id="smpB" min="2" max="16" step="1" value="4"><output id="smpBo"></output></label>
+      <button id="smpPlay">Listen to 'sa-ah' at this bit depth</button>
+    </div>
+    <div class="out" id="smpOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI judgment corner — "8 kHz is enough"</h4>
+    <p style="margin:0">Even if a speech recognition model's manual says "8kHz recordings work too," feeding that recording to a 16kHz model gives it a picture with the 4–8kHz bins completely empty. Errors that confuse 'ㅅ' and 'ㅆ' can increase. Before trusting the result, first check <b>"Is my recording at the same sampling rate the model was trained on?"</b></p>
+  </div>
+  <p><b>Explanation.</b> A 5,000 Hz tone measured at 8 kHz places its points on a 3,000 Hz sine. From the points alone you can't tell what the original sound was. That's why the sweep reduced without filtering bends back down in the middle. Lowering the bit depth to 4 makes the staircase coarse and adds a "crackling" noise.</p>
+  <p class="limit">Limits of this step: Even at the same rate, each recording differs in loudness, offset, and leading/trailing silence.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>y16 = librosa.resample(y, orig_sr=sr, target_sr=16000)   # filter, then re-measure
+y = librosa.to_mono(y_stereo)                            # stereo to mono</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Check question. What is the highest sound that can be captured in a recording made at 16 kHz?</div>
+    <div class="opts"><button>16,000Hz</button><button>8,000Hz</button><button>32,000Hz</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>The Nyquist frequency is half the sampling rate: 8,000 Hz.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Step 3</span><span class="badge">Method: Offset, loudness, silence, and clipping cleanup</span>
+  <h2>Cleanup — tidying to a common standard</h2>
+  <p>The Doctor asks: "We have 100 recordings. Some are quiet, and some have three seconds of silence at the start. Can we use them as they are?" The cleanup step fixes four things: ① remove DC offset ② normalize loudness ③ trim leading and trailing silence (VAD) ④ detect clipped waveforms.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: Step 2 fixed the sampling rate, but microphones, distance, and recording habits make the same speech come out with very different numbers.</p>
+      <p>Solution: Subtract the mean to center at zero, scale to the largest peak (or perceived loudness in LUFS), and trim the ends where short-window energy falls below a threshold. Files flattened at the top or bottom can't be restored, so they get filtered out.</p>
+      <p><b>In plain terms:</b> Before using a photo, you straighten it, adjust the brightness, and crop the margins.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Why subtract the mean? Doesn't that change the sound?</p></div>
+      <p class="note" style="margin:0">School math: averages, proportions</p>
+      <div class="eq">x′ = x − mean(x),&nbsp;&nbsp; x″ = x′ × (0.9 / max|x′|)</div>
+      <table>
+        <tr><td>mean(x)</td><td>DC offset. It's a 0 Hz component, inaudible, but it shifts the picture to one side.</td></tr>
+        <tr><td>max|x′|</td><td>The largest amplitude. Scaling to 0.9 leaves a little headroom.</td></tr>
+        <tr><td>Energy threshold</td><td>If a 20 ms chunk's loudness (dB) is below this, it's treated as silence.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> The mean of [0.3, 0.5, 0.1] is 0.3. Subtracting it gives [0, 0.2, −0.2].</p>
+        <p>The maximum is 0.2, so multiplying by 0.9 / 0.2 = 4.5 gives [0, <b>0.9</b>, <b>−0.9</b>].</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">0 Hz isn't audible, so subtracting it leaves the sound unchanged and only moves the picture to the center.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> a music app that evens out volume between songs is doing normalization.</div>
+    <div><b>In sound work</b> TTS data also matches the length of silence before and after each sentence. If silences vary wildly, the synthesizer learns the habit of "pausing before speaking."</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Will just adjusting the loudness fix this messy recording?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> One normalization step and it's perfect!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly Researcher</b> See the red marks? Where the top is clipped, lowering the volume still leaves it flat. Turn them on one at a time.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Cleaning up a messy recording</h4>
+    <canvas id="clnCv" width="900" height="300" aria-label="Messy recording waveform and results after each cleanup step"></canvas>
+    <div class="ctl">
+      <button data-cln="dc">① Remove offset</button>
+      <button data-cln="norm">② Adjust loudness</button>
+      <button data-cln="vad">③ Trim leading/trailing silence</button>
+      <label>Silence threshold <input type="range" id="clnT" min="-60" max="-10" step="1" value="-35"><output id="clnTo"></output></label>
+      <button id="clnPlay">Listen to current state</button>
+    </div>
+    <div class="out" id="clnOut"></div>
+  </div>
+  <p><b>Solution.</b> Removing the offset moves the waveform to the center, and matching the level brings it to the same height as other recordings. If you set the silence threshold too high (toward −10dB), even 'ㅅ' gets cut off. Clipping can't be restored by cleanup, so for files with lots of red marks, <b>removing them from the data</b> is the answer.</p>
+  <p class="limit">Limits of this step: The standard is now met, but speech has strong low sounds and weak high sounds, so the picture still leans to one side.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>y = y - y.mean()                          # remove offset
+y = y / np.abs(y).max() * 0.9             # adjust loudness
+y, _ = librosa.effects.trim(y, top_db=35) # trim leading/trailing silence
+clipped = np.mean(np.abs(y) > 0.999)      # clipping ratio</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Check question. What is the safest way to handle a recording whose top and bottom are flattened (clipped)?</div>
+    <div class="opts"><button>Remove it from the training data</button><button>Solve it by lowering the volume</button><button>Solve it by trimming silence</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>The original shape of the clipped part is gone. Lowering the volume keeps it flat.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Step 4</span><span class="badge">Method: Pre-emphasis</span>
+  <h2>Pre-emphasis — boosting highs in advance</h2>
+  <p>The Doctor asks: "In the spectrum of 'ah,' the left side (low frequencies) is high and the right side is at the floor. Is the high-frequency information useless?" In human speech, energy weakens toward higher frequencies. So we <b>boost the highs in advance</b> to balance things out.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: Even after Step 3, low frequencies are too strong, so the high-frequency formants and consonant information are buried.</p>
+      <p>Solution: Subtract 0.97 times the previous value from the current one. Slowly changing (low-frequency) parts are nearly erased, while rapidly changing (high-frequency) parts are amplified.</p>
+      <p><b>In plain terms:</b> It's like raising the "treble" knob on an audio system a little in advance.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">What is n−1? Why 0.97?</p></div>
+      <p class="note" style="margin:0">School math: differences between neighboring terms of a sequence</p>
+      <div class="eq">y[n] = x[n] − 0.97 · x[n−1]</div>
+      <table>
+        <tr><td>x[n]</td><td>The n-th number (now).</td></tr>
+        <tr><td>x[n−1]</td><td>The previous number.</td></tr>
+        <tr><td>0.97</td><td>How much to subtract. The closer to 1, the more low frequencies are removed. By convention 0.95–0.97.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> A constant value [1, 1, 1, 1] (the lowest sound) becomes [1, <b>0.03</b>, 0.03, 0.03]. It's almost erased.</p>
+        <p>A value that flips every time, [1, −1, 1, −1] (the highest sound), becomes [1, <b>−1.97</b>, 1.97, −1.97]. It roughly doubles.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So if it's similar to the previous value it gets erased, and if it differs it grows.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> old vinyl records boosted the treble when cutting and lowered it again on playback. Same idea.</div>
+    <div><b>In sound work</b> classic recognizers using MFCC and some synthesizers still do this step. Recent deep learning models sometimes skip it, so matching what the model was trained with matters.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> If we raise the coefficient from 0 to 0.97, how will the spectrum tilt?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> We subtracted, so everything gets smaller!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly Researcher</b> Look at the low-frequency side and the high-frequency side separately. Move the slider.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Average spectrum of 'ah': gray = original, teal = after pre-emphasis</h4>
+    <canvas id="preCv" width="900" height="300" aria-label="Average spectrum before and after pre-emphasis"></canvas>
+    <div class="ctl">
+      <label>Coefficient α <input type="range" id="preA" min="0" max="0.99" step="0.01" value="0.97"><output id="preAo"></output></label>
+      <button id="prePlay">Listen to the audio after pre-emphasis</button>
+    </div>
+    <div class="out" id="preOut"></div>
+  </div>
+  <p><b>Explanation.</b> Low frequencies (around 200 Hz) drop and high frequencies (3–6 kHz) rise, flattening the spectrum. Not everything gets smaller; <b>the slope changes</b>. Listening to it, the sound becomes a bit "sharper."</p>
+  <p class="limit">Limits of this step: We still treated the whole sound as one block. Speech changes over time, so it must be cut into short pieces.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>y = np.append(y[0], y[1:] - 0.97 * y[:-1])</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Check question. What does pre-emphasis do?</div>
+    <div class="opts"><button>Reduces all sounds</button><button>Reduces lows and boosts highs</button><button>Removes noise</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Slowly changing low frequencies are nearly erased because neighboring values are similar, while rapidly changing high frequencies are amplified.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">Step 5</span><span class="badge">Settings: 25 ms frames, hop 10 ms</span>
+  <h2>Framing and window functions — cut short and smooth the edges</h2>
+  <p>The Doctor asks: "If you Fourier-transform 'sa-ah' as a whole, 'ㅅ' and 'ah' get mixed into one picture. What do we do?" Speech barely changes for about 20–30ms. So <b>cut it into 25ms pieces</b> and look at each piece separately.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: Simply cutting leaves the frame edges abruptly cut off. The Fourier transform reads that cut as "high sounds that aren't there" (leakage).</p>
+      <p>Solution: Multiply by a window (Hamming or Hann) that is 1 in the middle and tapers smoothly to 0 at the edges. Frames are advanced by 10 ms so they overlap, leaving no gaps.</p>
+      <p><b>In plain terms:</b> It's like folding the edges of a cut sample of cloth so the threads don't fray.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How many frames do we get? What is a window function?</p></div>
+      <p class="note" style="margin:0">School math: number of terms in an arithmetic sequence, cosine graphs</p>
+      <div class="eq">Number of frames = 1 + ⌊(total − frame length) / hop⌋,&nbsp; w[n] = 0.5 − 0.5·cos(2πn / (N−1))</div>
+      <table>
+        <tr><td>⌊ ⌋</td><td>Drop the fractional part.</td></tr>
+        <tr><td>N</td><td>Frame length (in samples). At 16 kHz, 25 ms = 400 samples.</td></tr>
+        <tr><td>w[n]</td><td>Hann window. 0 at n = 0, 1 in the middle.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> 1 second at 16kHz = 16,000 samples, piece 400 samples, hop 160 samples gives 1 + ⌊(16,000 − 400) / 160⌋ = 1 + 97 = <b>98 pieces</b>.</p>
+        <p>The window is 0.5 − 0.5 × cos 0 = <b>0</b> at n = 0, and 0.5 − 0.5 × cos π = <b>1</b> at n ≈ 200 in the middle.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">One second becomes 98 snapshots, each with its edges softened.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> a video is made of dozens of still photos per second. Same thing.</div>
+    <div><b>In sound work</b> Whisper uses 25 ms frames advanced by 10 ms, and synthesizers typically use 46 ms (1,024-sample) frames advanced by about 12 ms. Each model differs, so it must match.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> If we cut one sine wave with a rectangular window, will a single bar stand in the spectrum?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> It's one sine wave, so there's one bar! We learned that in Round 0!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly Researcher</b> That's when you cut it perfectly with no break. Change the window and look at the floor.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Top: frame sliding over the waveform · bottom: spectrum (dB) of one frame of a 1,030 Hz sine</h4>
+    <canvas id="winCv" width="900" height="380" aria-label="25 ms frame sliding over the waveform and leakage comparison by window function"></canvas>
+    <div class="ctl">
+      <button data-win="rect">Rectangular window (plain cut)</button>
+      <button data-win="hamming">Hamming window</button>
+      <button data-win="hann" class="on">Hann window</button>
+      <button id="winRun">Move frame</button>
+    </div>
+    <div class="out" id="winOut"></div>
+  </div>
+  <p><b>Explanation.</b> The rectangular window spreads a wide floor around the peak. That's leakage, making frequencies that don't exist appear. Hann and Hamming windows widen the peak a little but drop the floor much lower. It's a trade of width for cleanliness.</p>
+  <p class="limit">Limits of this step: The spectrum of one frame is just one moment. To see change over time, the frames must be stitched together.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>frames = librosa.util.frame(y, frame_length=400, hop_length=160)
+frames = frames * np.hanning(400)[:, None]</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Check question. What is the biggest reason to multiply by a window function?</div>
+    <div class="opts"><button>To make the sound louder</button><button>To reduce the number of frames</button><button>To reduce the fake frequencies (leakage) caused by abrupt cut ends</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Tapering the edges to 0 removes the abrupt cut, reducing leakage.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">Step 6</span><span class="badge">Method: STFT</span><span class="badge">Connects to Step 4 of Round 0</span>
+  <h2>STFT and the spectrogram — a time × frequency picture</h2>
+  <p>The Doctor asks: "If we line up the spectra of 98 frames side by side, what do we get?" A picture with time horizontal, frequency vertical, and brightness for intensity is a <b>spectrogram</b>.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: A single frame from Step 5 can't tell us "when" something happened.</p>
+      <p>Solution: Run a Fourier transform (FFT) on each frame, stand the results as vertical columns, and join them. Longer frames make frequencies finer but blur time, and shorter frames do the opposite.</p>
+      <p><b>In plain terms:</b> It's like sheet music: time flows horizontally, and vertical position is pitch.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Why can't both be fine at once?</p></div>
+      <p class="note" style="margin:0">School math: inverse proportion</p>
+      <div class="eq">Frequency bin spacing Δf = f<sub>s</sub> / N,&nbsp;&nbsp; time span = N / f<sub>s</sub></div>
+      <table>
+        <tr><td>N</td><td>Frame length (in samples).</td></tr>
+        <tr><td>Δf</td><td>Frequency width of one vertical bin. Smaller means better at separating pitches.</td></tr>
+        <tr><td>Time span</td><td>The time covered by one frame. Shorter catches moments better.</td></tr>
+        <tr><td>Product</td><td>Δf × time span = 1. Shrinking one makes the other grow.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> At 16 kHz with 25 ms (400 samples), Δf = 16,000 / 400 = <b>40 Hz</b>.</p>
+        <p>Stretching it to 100 ms (1,600 samples) gives Δf = <b>10 Hz</b>, finer, but each frame covers 0.1 seconds, smearing short sounds.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">The product is always 1, so it's like a seesaw.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> a long photo exposure shows dark areas clearly, but moving things blur. Same thing.</div>
+    <div><b>In sound work</b> speech mixes short consonants and long vowels, so people compromise between 20 and 50 ms. The Griffin-Lim step in Act 3 works backward from this picture to restore sound.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> 440 Hz and 500 Hz sound together, with a "click" now and then. How do you choose the frame length?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Longer makes everything clear! Let's use 100 ms!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly Researcher</b> Then where did the click go? Lower the slider down to 5 ms.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Window-length slider and spectrogram (the two tones are zoomed to 250–650 Hz vertically)</h4>
+    <canvas id="stftCv" width="900" height="360" aria-label="Spectrogram changing with window length, plus animation of the window sliding over the waveform and filling in columns"></canvas>
+    <div class="ctl">
+      <button data-sig="tones" class="on">Two tones + click</button>
+      <button data-sig="saa">'sa-ah' (vertical 0–8 kHz)</button>
+      <label>Window length <input type="range" id="stftN" min="5" max="120" step="1" value="25"><output id="stftNo"></output></label>
+      <button id="stftRun">Fill as the window slides</button>
+      <button id="stftPlay">Listen</button>
+    </div>
+    <div class="out" id="stftOut"></div>
+  </div>
+  <p><b>Explanation.</b> At 5 ms the click is a crisp vertical line, but the two tones blur into one mass. At 100 ms the two tones separate into two lines, but the click spreads out. To separate two tones 60 Hz apart, a single frame's peak width (about twice Δf) must be narrower than 60 Hz, which takes more than about 35 ms. There is no single correct answer; it's <b>a knob you choose based on what you want to see</b>.</p>
+  <p class="limit">Limits of this step: The vertical axis doesn't match human hearing. People easily hear the difference between 100 Hz and 200 Hz, but barely perceive the difference between 7,000 Hz and 7,100 Hz.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>S = np.abs(librosa.stft(y, n_fft=512, win_length=400, hop_length=160))
+S_db = librosa.amplitude_to_db(S)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Check question. What happens if we lengthen the window?</div>
+    <div class="opts"><button>Frequency gets finer, time blurs</button><button>Both get finer</button><button>Time gets finer, frequency blurs</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Since Δf = fs / N, a larger N narrows the frequency bins, and each frame covers a longer time.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">Step 7</span><span class="badge">Method: Mel filterbank + log</span><span class="badge">The meeting point of recognition and generation</span>
+  <h2>Mel filterbank and log — grouping and measuring like the ear</h2>
+  <p>The Doctor asks: "Should we treat all 257 vertical bins of the spectrogram equally?" The ear is sensitive to differences in low frequencies and dull to differences in high frequencies. So we group the low frequencies finely and the high frequencies broadly into <b>80 triangular filters</b>, and apply the log from Round 0 to get a decibel sense.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: The Step 6 picture has too many bins at high frequencies, and the power differences span thousands of times, so only bright spots are visible.</p>
+      <p>Solution: ① Warp the vertical axis with the mel scale so it's divided at the spacing the ear perceives. ② In each bin, gather energy with triangular weights. ③ Apply a log so quiet sounds become visible.</p>
+      <p><b>In plain terms:</b> Like piano keys, the same Hz difference at a low pitch sounds like a bigger interval.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Where does the number 2595 come from?</p></div>
+      <p class="note" style="margin:0">School math: logarithmic functions</p>
+      <div class="eq">mel(f) = 2595 · log<sub>10</sub>(1 + f / 700)</div>
+      <table>
+        <tr><td>f</td><td>Frequency (Hz).</td></tr>
+        <tr><td>700</td><td>The bend point: nearly linear below this, curving logarithmically above.</td></tr>
+        <tr><td>2595</td><td>A constant chosen so that 1,000 Hz maps to 1,000 mels.</td></tr>
+        <tr><td>Log mel</td><td>10·log<sub>10</sub> applied to the power of a filter output (dB).</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> mel(1,000) = 2595 × log<sub>10</sub>(2.43) ≈ <b>1,000 mels</b>. mel(2,000) ≈ <b>1,521 mels</b>.</p>
+        <p>Hz doubled, but mels only grew by 521. That's why bins get wider at high frequencies. A power of 0.0001 becomes 10 × log<sub>10</sub>(0.0001) = <b>−40 dB</b>, making it visible in the picture.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So the ear groups the parts it's dull at into big bins to save numbers.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> it's like drawing your own neighborhood in detail on a map and a distant city as a single dot.</div>
+    <div><b>In sound work</b> Whisper <b>reads</b> the 80-bin log mel, and Tacotron <b>writes</b> an 80-bin log mel. Vocoders like HiFi-GAN restore waveforms from this picture.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> What would it look like if we drew it without the log?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> The log only changes the numbers, so the picture stays the same!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly Researcher</b> Press 'Turn off log.' Is 'ㅅ' still there?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Top: mel triangular filters · bottom: three-way comparison of waveform / spectrogram / log mel spectrogram</h4>
+    <canvas id="melCv" width="900" height="560" aria-label="Mel triangular filters and comparison of waveform, spectrogram, and log mel spectrogram"></canvas>
+    <div class="ctl">
+      <label>Number of filters <input type="range" id="melN" min="10" max="80" step="1" value="40"><output id="melNo"></output></label>
+      <button id="melLog" class="on">Log on</button>
+    </div>
+    <div class="out" id="melOut"></div>
+  </div>
+  <p><b>Solution.</b> The filters are narrow and dense at low pitch and get wider toward high pitch. With log turned off, only the low-pitch peaks of 'ah' stay bright and 'ㅅ' almost disappears. The log is what "lets even quiet sounds show up in the same picture." Even though 257 bins shrank to 80, the shape of 'sa-ah' is still easy to recognize.</p>
+  <p class="limit">Limits of this step: Even 80 bins is a lot for classic models (HMMs), and neighboring bins resemble each other. We need a further-condensed set of summary numbers.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>M = librosa.feature.melspectrogram(y=y, sr=16000, n_fft=512, hop_length=160, n_mels=80)
+logM = librosa.power_to_db(M)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Check question. Why are mel filters wider at high frequencies?</div>
+    <div class="opts"><button>Because high frequencies don't matter</button><button>Because the ear is poor at detecting small differences at high frequencies</button><button>A calculation error</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Dull regions are grouped broadly to match the ear. High frequencies aren't discarded; they're held in one wide bin.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">Step 8</span><span class="badge">Method: MFCC, F0, zero-crossing rate, energy</span><span class="badge">Round 2 HMM · Round 6 design sheet</span>
+  <h2>Classic features — a frame reduced to a few numbers</h2>
+  <p>The Doctor asks: "80 bins per frame is still a lot. How few numbers could capture a voice's 'fingerprint'?" Classic recognizers use, per frame, ① 13 MFCCs ② pitch F0 ③ energy ④ zero-crossing rate: <b>summary numbers chosen by people</b>.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: The 80 bins of Step 7 resemble their neighbors, so information overlaps.</p>
+      <p>Solution: Apply a discrete cosine transform (DCT) to the log mel to gather the "overall shape" into the first 13 numbers (MFCC). Add F0 from Round 0's autocorrelation, and the zero-crossing rate from how often the sign changes.</p>
+      <p><b>In plain terms:</b> It's like remembering a person by a few measurements, such as distance between the eyes and nose length, instead of a face photo.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">What does the zero-crossing rate count?</p></div>
+      <p class="note" style="margin:0">School math: counting outcomes, ratios</p>
+      <div class="eq">ZCR = (number of neighboring pairs where the sign flips) / (number of neighboring pairs)</div>
+      <table>
+        <tr><td>ZCR</td><td>Zero-crossing rate. How often it crosses zero = how rapidly it oscillates.</td></tr>
+        <tr><td>F0</td><td>The reciprocal of the first peak of the autocorrelation (Round 0, Step 8).</td></tr>
+        <tr><td>MFCC</td><td>Log-mel, then DCT, keeping only the first 13 coefficients. Lower coefficients carry the larger shape.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> In [1, −1, −1, 1, 1] there are 4 adjacent pairs, and the sign changes in <b>2</b> of them: (1,−1) and (−1,1). ZCR = 2/4 = <b>0.5</b>.</p>
+        <p>If the repeating pattern of 'a' spans 72.7 samples, then F0 = 16,000 / 72.7 ≈ <b>220 Hz</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">'ㅅ' jitters densely, so its ZCR is high, and 'ah' should have an F0.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> the pitch bar on a karaoke machine is F0 measured in real time.</div>
+    <div><b>In voice work</b> the DTW and HMM of unit 2 use MFCC, and the timbre design table of unit 6 uses F0 and formants. Deep learning learns this summary on its own (unit 3).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> In the F0 graph, how many Hz is the 'ㅅ' section?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> If there's a number, there's a pitch! Probably around 6,000 Hz!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly Researcher</b> In unit 0 we saw that no repetition means no pitch. Raise the autocorrelation peak threshold.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Per-frame features of 'sa-a': energy · zero-crossing rate · F0 · 13 MFCCs</h4>
+    <canvas id="featCv" width="900" height="460" aria-label="Per-frame energy, zero-crossing rate, F0, and MFCC heatmap"></canvas>
+    <div class="ctl">
+      <label>Voiced threshold (autocorrelation peak) <input type="range" id="featV" min="0.1" max="0.9" step="0.05" value="0.5"><output id="featVo"></output></label>
+    </div>
+    <div class="out" id="featOut"></div>
+  </div>
+  <p><b>Solution.</b> 'ㅅ' has medium energy but a very high zero-crossing rate, and with no repetition it has no F0. 'Ah' has a low zero-crossing rate and an F0 that slowly descends from about 220Hz. If you set the voiced threshold too low, a bogus F0 shows up even on 'ㅅ'. <b>F0 is a number you can trust only "when there is repetition."</b></p>
+  <p class="limit">Limits of this step: numbers chosen by people miss information people did not notice. They shift easily with noise and intonation. That is why we deliberately perturb the training data (unit 9).</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>mfcc = librosa.feature.mfcc(y=y, sr=16000, n_mfcc=13)
+zcr  = librosa.feature.zero_crossing_rate(y)
+f0, voiced, _ = librosa.pyin(y, fmin=80, fmax=400, sr=16000)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Check question. Which sound is most likely for a frame with a high zero-crossing rate and no F0?</div>
+    <div class="opts"><button>Wind sounds like 'ㅅ' (unvoiced)</button><button>A vowel like 'a'</button><button>Complete silence</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>A rapidly vibrating sound without repetition is an unvoiced fricative. Silence has almost zero energy.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 9 ===== -->
+<section class="step" id="s9">
+  <span class="badge tag">Unit 9</span><span class="badge">Method: noise mixing, speed change, masking</span><span class="badge">Act 2: noise makes its first appearance</span>
+  <h2>Augmentation: deliberately perturbing to make it robust</h2>
+  <p>The Doctor asks: "Will a recognizer trained only on recordings made in a quiet room understand speech on a subway?" During training we <b>deliberately add noise, change the speed, and mask parts of the spectrogram</b> so the model gets used to perturbation. This is augmentation.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: the features from unit 8 shift easily when noise or speaking rate changes.</p>
+      <p>Remedy: create many slightly different versions of the same recording for training. Mix white noise at a set ratio (SNR), change speed by 0.9–1.1×, and mask time and frequency bands of the spectrogram (SpecAugment).</p>
+      <p><b>Simply put:</b> it is like practicing dictation in a noisy classroom.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">If SNR is 10 dB, how much noise are you mixing in?</p></div>
+      <p class="note" style="margin:0">In school math: logarithms and powers</p>
+      <div class="eq">SNR = 10 · log<sub>10</sub>(P<sub>signal</sub> / P<sub>noise</sub>)</div>
+      <table>
+        <tr><td>P</td><td>power, the mean of squared values (variance from unit 0).</td></tr>
+        <tr><td>SNR</td><td>How many dB the signal exceeds the noise by. The larger, the cleaner.</td></tr>
+        <tr><td>0dB</td><td>Signal and noise have the same power.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> At 10 dB, P<sub>signal</sub> / P<sub>noise</sub> = 10<sup>10/10</sup> = 10×.</p>
+        <p>If the signal power is 0.1, the noise power is <b>0.01</b>, so sample noise with standard deviation √0.01 = <b>0.1</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">The standard normal random numbers and decibels from unit 0 are used together here.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> this is like teaching a photo recognizer by rotating photos and changing brightness to multiply the number of examples.</div>
+    <div><b>In voice work</b> white noise here is an <b>obstacle</b>. In unit 5 we make this noise ourselves, and in unit 8 noise is flipped into the <b>raw material</b> for the voice.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> If we lower SNR to 0 dB, can we still recognize 'sa-a'?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> When noise and signal are the same size, nothing is visible!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly Researcher</b> White noise spreads evenly, while 'a' is concentrated in a few lines. Look at the picture yourself.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Log-mel spectrogram of augmented 'sa-a'</h4>
+    <canvas id="augCv" width="900" height="300" aria-label="Log-mel spectrogram with noise, speed, and masking applied"></canvas>
+    <div class="ctl">
+      <label>SNR <input type="range" id="augS" min="-5" max="40" step="1" value="40"><output id="augSo"></output></label>
+      <label>Speed <input type="range" id="augR" min="0.8" max="1.2" step="0.05" value="1"><output id="augRo"></output></label>
+      <button id="augMask">SpecAugment masking off</button>
+      <button id="augPlay">Listen to the augmented sound</button>
+    </div>
+    <div class="out" id="augOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI verdict corner — where was "99% accuracy" measured?</h4>
+    <p style="margin:0">If you test only on quiet recordings, even a model trained without augmentation shows high accuracy. Before you measure again on test data mixed with noise similar to where it will be used (subway, meeting room, phone), first ask: <b>"under what conditions was that 99% measured?"</b></p>
+  </div>
+  <p><b>Solution.</b> Even at 0dB, the harmonic lines of 'ah' stand out above the noise, because the power is concentrated in a few lines. 'ㅅ', on the other hand, is a widely spread sound and gets buried by noise first. Changing the speed (here, simply re-measuring) changes the pitch along with the length. How to change only the speed while keeping the pitch is covered in Part 6.</p>
+  <p class="limit">Limit of this unit: we learned to convert sound into numbers, but have not yet judged from these numbers "what is being said." In unit 2 we build a first recognizer using MFCC, DTW and HMM.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>noise = rng.standard_normal(len(y)) * np.sqrt(np.mean(y**2) / 10**(snr/10))
+y_aug = y + noise                                       # mix noise to the target SNR
+M[:, t0:t0+20] = M.min()                                 # mask a time band</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Check question. For SNR 20 dB, how many times is the signal power greater than the noise power?</div>
+    <div class="opts"><button>2×</button><button>20×</button><button>100×</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>10^(20/10) = 10² = 100×.</template>
+  </div>
+</section>
+
+<!-- ===== 오늘의 목소리 ===== -->
+<section id="voice">
+  <h2>Voice of today — the target timbres of the three characters, pictured</h2>
+  <p>Adding <b>formant scaling</b> to the pitch chosen in unit 0, we synthesized code voices for the three characters saying 'sa-a'. Drawn with the same front end (16 kHz, 25 ms / 10 ms, 80 mel bands), the differences among the three voices appear in the picture. The spacing of the horizontal lines (harmonics) shows pitch, and the position of the bright bands (formants) shows timbre.</p>
+  <div class="voice-cards" id="voiceCards"></div>
+  <p class="note">All values are <b>provisional</b> (<a href="../../voices/voice_design.json">voices/voice_design.json</a>: Haru 220 Hz, scale 1.00; Sia 262 Hz, 1.08; Moa 196 Hz, 0.94). The formant scale multiplies the reference formants of 'a' (800, 1,200, 2,500 Hz). We will revise these once the character designs are received.</p>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b> My picture has wide line spacing and the bright bands are higher, right? That means my voice is higher and brighter.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b> Mine has dense lines and the bands sit a bit lower. The low, round timbre shows up in the picture too.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> This picture is the target picture for this series. In unit 8 we will compare the real voice we build against it.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>Read more on ahnboat.xyz</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Today's steps</th><th>Commentary to read next</th><th>What else you can look at</th></tr>
+    <tr><td>All</td><td><a href="https://adminmrobo.github.io/data_to_numbers_lab/">All data becomes numbers</a></td><td>The big picture: sound, text, and images become numbers</td></tr>
+    <tr><td>Units 1, 5, 6</td><td><a href="https://adminmrobo.github.io/numpy_basic_lab/">Learning NumPy by doing</a></td><td>Slicing number lines, overlapping slices, multiplication</td></tr>
+    <tr><td>Units 2, 7</td><td><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/">Math dictionary — mathematical foundations for AI</a></td><td>Basics of log, trigonometric and Fourier functions</td></tr>
+    <tr><td>Step 9</td><td><a href="https://adminmrobo.github.io/probability_distribution_dictionary/">Probability distribution dictionary and distribution tables lab</a></td><td>Normal-distribution noise and variance</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Summary — the bridge to the next episode</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Today's question was <b>"How do we turn a recording into a picture the model can read?"</b></p>
+    <ol>
+      <li>Measure: read the waveform, match the rate, filter out high-frequency noise (units 1–2)</li>
+      <li>Clean up: fix bias, scale, silence and clipping, boost highs in advance (units 3–4)</li>
+      <li>Draw: slice into short frames, apply a window, STFT, group into mel bands and take log (units 5–7)</li>
+      <li>Summarize and contrast: MFCC, F0, zero-crossing rate, and augmentation (units 8–9)</li>
+    </ol>
+    <p style="margin-bottom:0">In unit 2 "Listening with hand-written rules," we will build DTW and HMM recognizers from today's MFCC, and set the criteria for distinguishing the three voices by F0 and formants.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b> You went down nine steps to turn one recording into an 80-line picture.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b> I thought having a good model was enough, but if the picture is broken the model is useless…</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Fruit Fly"><p><b>Fruit Fly Researcher</b> If results look odd, check the sampling rate and window length before the model.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Doctor"><p><b>Doctor</b> Even if each step felt unfamiliar today, that's fine. This ladder is climbed up and down again throughout the remaining units.</p></div>
+  </div>
+  <p><a href="../../index.html">← Series index</a> · <a href="../00_math_stats/index.html">← Unit 0</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/01_sound_is_numbers.ipynb">Unit 1 lab notebook</a> · <a href="../02_rule_based_listening/index.html">Unit 2 →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__01_sound_is_numbers__index", "nodes": [{"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s5", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/spectrogram", "type": "Term", "label": {"ko": "스펙트로그램", "en": "Spectrogram"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "소리를 시간×높낮이로 펼친 그림"}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/energy-function", "type": "Concept", "label": {"ko": "에너지", "en": "Energy function"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "답안마다 매기는 높이. 낮을수록 좋은 답."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#smpOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:method/quantization", "type": "Method", "label": {"ko": "양자화", "en": "Quantization"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가중치를 2ᵇ개 눈금 중 가장 가까운 값으로"}}, {"id": "lab:metric/accuracy", "type": "Metric", "label": {"ko": "정확도", "en": "Accuracy"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#augOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "맞힌 비율. 불균형 데이터에서 속기 쉽다."}}, {"id": "lab:method/upscale", "type": "Method", "label": {"ko": "키우기(업스케일)", "en": "Upscaling"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "4x-AnimeSharp로 4배 키운 뒤 절반으로 줄여 2배. 832×1216 → 1664×2432."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#preOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/feature", "type": "Concept", "label": {"ko": "특징", "en": "feature"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#melOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "길이와 무게 같은 변수에서 분류에 쓸 단서로 뽑아낸 값이다."}}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/audio-signal", "type": "Topic", "label": {"ko": "소리 신호의 수치화", "en": "Digitizing audio"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/asset-pipeline", "type": "Topic", "label": {"ko": "에셋 파이프라인", "en": "Asset pipelines"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/feature-engineering", "type": "Topic", "label": {"ko": "특징 공학", "en": "Feature engineering"}, "page": "episodes__01_sound_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s5", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:concept/spectrogram", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/energy-function", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#smpOut", "confidence": "medium"}, {"s": "lab:method/quantization", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:metric/accuracy", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#augOut", "confidence": "medium"}, {"s": "lab:method/upscale", "p": "lab:broader", "o": "lab:topic/asset-pipeline", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#preOut", "confidence": "medium"}, {"s": "lab:concept/feature", "p": "lab:broader", "o": "lab:topic/feature-engineering", "anchor": "#melOut", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"1회차 · 소리는 숫자다 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/token"},{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/spectrogram"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/energy-function"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s5","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/spectrogram","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"스펙트로그램","@language":"ko"},{"@value":"Spectrogram","@language":"en"}],"skos:definition":[{"@value":"소리를 시간×높낮이로 펼친 그림","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/energy-function","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"에너지","@language":"ko"},{"@value":"Energy function","@language":"en"}],"skos:definition":[{"@value":"답안마다 매기는 높이. 낮을수록 좋은 답.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#smpOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:method/quantization","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"양자화","@language":"ko"},{"@value":"Quantization","@language":"en"}],"skos:definition":[{"@value":"가중치를 2ᵇ개 눈금 중 가장 가까운 값으로","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:metric/accuracy","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"정확도","@language":"ko"},{"@value":"Accuracy","@language":"en"}],"skos:definition":[{"@value":"맞힌 비율. 불균형 데이터에서 속기 쉽다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#augOut","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:method/upscale","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"키우기(업스케일)","@language":"ko"},{"@value":"Upscaling","@language":"en"}],"skos:definition":[{"@value":"4x-AnimeSharp로 4배 키운 뒤 절반으로 줄여 2배. 832×1216 → 1664×2432.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/asset-pipeline"}],"skos:broader":[{"@id":"lab:topic/asset-pipeline"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#preOut","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/feature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"특징","@language":"ko"},{"@value":"feature","@language":"en"}],"skos:definition":[{"@value":"길이와 무게 같은 변수에서 분류에 쓸 단서로 뽑아낸 값이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#melOut","lab:broader":[{"@id":"lab:topic/feature-engineering"}],"skos:broader":[{"@id":"lab:topic/feature-engineering"}]},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/audio-signal","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"소리 신호의 수치화","@language":"ko"},{"@value":"Digitizing audio","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/asset-pipeline","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"에셋 파이프라인","@language":"ko"},{"@value":"Asset pipelines","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/feature-engineering","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"특징 공학","@language":"ko"},{"@value":"Feature engineering","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_sound_is_numbers__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Episode 1 · Sound is numbers — machines that hear sound, machines that make sound", "number": "02", "series": "Machines that hear sound, machines that make sound — speech × AI", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/token", "lab:concept/mc-noise", "lab:concept/spectrogram", "lab:concept/mean", "lab:concept/energy-function"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/01_sound_is_numbers/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 1회차 · 소리는 숫자다 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "1회차 · 소리는 숫자다 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 1회차 · 소리는 숫자다 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["en"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">about the author</a>) · CEO, M-Robo Inc.</p>
+  <p>All sounds on this page were generated with code (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep01.py">tools/make_audio_ep01.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>, CC0). The experiment panel regenerates a 16 kHz 'sa-a' on the page the same way and analyzes it. No human recordings were used.</p>
+  <p>References: Davis, S. &amp; Mermelstein, P. (1980). Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences. <i>IEEE Trans. ASSP</i>, 28(4), 357–366. · Park, D. S. et al. (2019). SpecAugment: A Simple Data Augmentation Method for Automatic Speech Recognition. <i>Interspeech 2019</i>. · Radford, A. et al. (2022). Robust Speech Recognition via Large-Scale Weak Supervision (Whisper).</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="ep01.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

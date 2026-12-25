@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 2 回 · 用人制定的规则来听 — 听声音的机器，制造声音的机器</title>
+<meta name="description" content="用 DTW 对齐速度不同的话语，用 HMM 的 Forward·Viterbi·Baum-Welch 以概率听懂。在页面中直接构建一个能听懂 Haru·Sia·Moa 名字的小识别器。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第 2 回 · 用人制定的规则来听">
+<meta property="og:description" content="用 DTW 和 HMM 构建能听懂 Haru·Sia·Moa 名字的基于规则的识别器。">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep02.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.grid-toy{display:inline-grid;gap:3px;margin:8px 0;user-select:none}
+.grid-toy button{width:44px;height:38px;padding:0;font-size:13px;border-radius:6px;border:1px solid var(--line);color:var(--ink);background:#fff}
+.grid-toy button.path{background:var(--teal);color:#fff;border-color:var(--teal)}
+.grid-toy button.best{box-shadow:inset 0 0 0 3px var(--amber)}
+.grid-toy .hd{font-size:12px;color:var(--muted);display:grid;place-items:center}
+@media (max-width:520px){.grid-toy{gap:2px}.grid-toy button{width:32px;height:32px;font-size:12px}}
+.obs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.obs button{min-width:46px}
+table.alpha td,table.alpha th{text-align:center;font-variant-numeric:tabular-nums}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第 2 回 · 用人制定的规则来听 — 听声音的机器，制造声音的机器">
+<meta name="dc.title" content="第 2 回 · 用人制定的规则来听 — 听声音的机器，制造声音的机器">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="听声音的机器，做声音的机器 —— 语音 × 人工智能">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">听声音的机器，制造声音的机器</a> · 第 2 回 · <a href="../01_sound_is_numbers/index.html">← 第 1 回</a></div>
+  <h1>用人制定的规则来听</h1>
+  <p class="sub">用 DTW 对齐速度不同的话语，用 HMM 以概率听懂。亲手构建能听懂 Haru·Sia·Moa 名字的小识别器。</p>
+  <p class="by">撰文 · 安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a>）· (株)M-Robo 代表 · v0.1（2026-12-18）· 参考论文：Rabiner (1989)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep02.webp" width="1600" height="900" alt="在用规则听声音的机器前，X1·X2 与博士对齐两条声音丝带">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>写给初次来访的你——三行看懂本页</h3>
+    <ol class="three">
+      <li><b>做什么：</b>用第 1 回做出的 MFCC 数字，亲手运行两种基于规则的方法（DTW、HMM），判断「这是什么话」。</li>
+      <li><b>为什么重要：</b>1970~2000 年代的语音识别几乎都用这些方法，如今的深度学习识别器（CTC·Whisper）也继承了这一问题定义。</li>
+      <li><b>实际上：</b>在干净声音上表现良好，但对噪声很脆弱。用数字确认这一弱点是今天最后的实验。</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">无需懂代码和公式。本页的「Haru」「Sia」「Moa」都是用代码生成的声音，三个角色用暂定音色（v2）发声。</p>
+    <details><summary>本页出现的英文缩写注释</summary>
+      <p style="margin:0">DTW（动态时间规整，对齐速度不同的两条线）· HMM（隐马尔可夫模型）· MFCC（梅尔频率倒谱系数）· CMN（特征去均值）· SNR（信噪比）· F0（基频，音高）· EM（期望最大化，边猜隐藏值边学习）</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>按听辨与发声分开看 <span class="badge">听辨相关的回</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>听懂——听声音并理解</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> 用人制定的规则（DTW 长度对齐，HMM）听出名字。</p></div></div>
+    <div class="side speak"><h4>发声——制作声音并说出来</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> 用音高（F0）建立区分三种声音的标准。它会成为衡量之后做出的声音是否听起来不同的尺子。</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> 听的规则会直接成为说的检查表。</p></div>
+</section>
+
+<section id="why">
+  <h2>为什么先看规则？</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>第 1 回我们把声音变成了 MFCC 数字列。今天我们看这串数字，判断是「Haru」「Sia」还是「Moa」。</p></div>
+    <div class="line"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p><b>Haru</b>机器能听懂我的名字？如果我说得快呢？</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>这正是第一个问题。我们依次看人类用什么规则解决它。了解规则的局限，才能明白为什么第 3 回需要深度学习。</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>大图 — 今天要搭建的顺序</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① 同一句话的长度也会不同 → ② 逐帧计算距离 → ③ <b>DTW</b> 拉伸压缩对齐 → ④ 构建名字识别器 → ⑤ 把话语看作<b>隐藏状态</b>的链（HMM）→ ⑥ 这段声音出现的概率（Forward）→ ⑦ 最可能的状态序列（Viterbi）→ ⑧ 从数据学习概率（Baum-Welch）→ ⑨ 规则的局限</p>
+    <p style="margin-bottom:0">第 0 回的<b>向量与距离</b>（步骤 5）支撑 ①~④，<b>贝叶斯·马尔可夫链·最大似然</b>（步骤 6·9·10）支撑 ⑤~⑧。Rabiner (1989) 将 HMM 的三个问题总结为评估、解码、学习，本页的 ⑥⑦⑧ 就是这三个问题。</p>
+  </div>
+  <nav class="toc box soft" aria-label="步骤目录">
+    <b>今天的步骤</b>
+    <ol>
+      <li><a href="#s1">同一句话，不同长度</a></li>
+      <li><a href="#s2">逐帧距离表</a></li>
+      <li><a href="#s3">DTW — 拉伸压缩对齐</a></li>
+      <li><a href="#s4">DTW 名字识别器</a></li>
+      <li><a href="#s5">HMM — 隐藏状态的链</a></li>
+      <li><a href="#s6">评估：Forward 算法</a></li>
+      <li><a href="#s7">解码：Viterbi 算法</a></li>
+      <li><a href="#s8">学习：Baum-Welch 算法</a></li>
+      <li><a href="#s9">基于规则的局限 — 噪声</a></li>
+    </ol>
+    <a href="#voice">→ 今天的声音</a> · <a href="#links">→ 在 ahnboat.xyz 继续阅读</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">步骤 1</span><span class="badge">问题：说话的速度</span>
+  <h2>同一句话，不同长度</h2>
+  <p>博士问："Haru 把「하루」快速说一遍，慢速说一遍。把两条 MFCC 列逐格配对比较就行了吗？"说得快时帧数变少，说得慢时帧数变多。<b>帧数不同就无法一一配对。</b></p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么这是问题</h4>
+      <p>问题：人会以不同速度说同一句话，而且各部分拉长、缩短的程度也不同。元音会拉长，辅音几乎不变。</p>
+      <p>天真的解法：把较短的一方均匀拉长以对齐长度。但如果拉长的只是元音，辅音的位置就会错位。</p>
+      <p><b>简单说：</b>就像把两段用不同节拍唱同一首歌的录音从头开始每秒对齐，歌词就会错开。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">帧数相差多少？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：比例式</p>
+      <div class="eq">帧数 ≈ 语音时长 / 10ms</div>
+      <table>
+        <tr><td>10ms</td><td>第 1 回的帧移。</td></tr>
+        <tr><td>速度</td><td>快 1.4 倍时时长为 1/1.4，慢到 0.7 倍时为 1/0.7。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一下</b> 普通速度的「하루」语音为 0.5 秒，约 <b>50 帧</b>。</p>
+        <p>快 1.4 倍时 0.5 / 1.4 ≈ 0.36 秒 → 约 <b>36 帧</b>，慢到 0.7 倍时 0.5 / 0.7 ≈ 0.71 秒 → 约 <b>71 帧</b>。36 帧和 71 帧无法一一配对。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">差了将近两倍。直接叠加是不行的。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>慢慢写的签名和快速写的签名形状相同，但每一笔花的时间不同。</div>
+    <div><b>在语音工作中</b>第 3 幕的合成器也在反向解决同一问题。给每个字符分配多少个声音帧（时长预测）是合成的核心问题。</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep02/haru_says_haru_fast.wav" data-label="하루가 '하루' (1.4배 빠르게)"></div>
+    <div class="clip" data-src="../../audio/ep02/haru_says_haru.wav" data-label="하루가 '하루' (보통)"></div>
+    <div class="clip" data-src="../../audio/ep02/haru_says_haru_slow.wav" data-label="하루가 '하루' (0.7배 느리게)"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>把较短的一方均匀拉长后再对齐会怎样？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>均匀拉长就完美对齐了！毕竟是同一句话！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>看下面的图，“ㄹ”的位置是否和均匀拉伸的线条确实在同一处？</p></div>
+  </div>
+  <div class="panel">
+    <h4>快速「하루」（上）与慢速「하루」（下）的 MFCC 列 — 灰色虚线：均匀拉长的配对，橙色线：根据声音对齐的配对（第 3 步的 DTW）</h4>
+    <canvas id="lenCv" width="900" height="320" aria-label="快速与慢速「하루」的 MFCC 热图及均匀拉长的配对"></canvas>
+    <div class="out" id="lenOut"></div>
+  </div>
+  <p><b>解读。</b>橙线（依声音对齐的配对）与灰色虚线（均匀拉长的配对）会逐渐错开。即使这个合成器对所有音素按相同比例缩短，去除首尾静音和平滑连接边界的过程也会造成错位。实际人类快速说话时主要缩短元音、辅音缩短较少，错位会更大。<b>应该拉伸多少，需要看声音来决定</b>。</p>
+  <p class="limit">本步骤的局限：要决定如何配对，首先需要用数字知道「两帧有多相似」。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>a = mfcc(fast); b = mfcc(slow)       # (帧数, 12)
+print(len(a), len(b))                # 长度不同</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">确认问题。同一句话慢到两倍，MFCC 帧数大约是？</div>
+    <div class="opts"><button>不变</button><button>增加到两倍</button><button>减少到一半</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>帧每 10ms 一个，时长翻倍，帧数也大约翻倍。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">步骤 2</span><span class="badge">方法：帧间距离</span><span class="badge">与第 0 回步骤 5 相连</span>
+  <h2>逐帧距离表 — 一次计算所有配对</h2>
+  <p>博士问："如果不知道哪一帧与哪一帧配对，该怎么办？"答案是<b>把所有可能配对的距离做成一张表</b>。横轴是一条录音的帧，纵轴是另一条录音的帧，格子的值是两帧 MFCC 的距离。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：像步骤 1 那样事先决定配对可能会出错。</p>
+      <p>解决：在决定配对之前，先计算所有组合的距离。相似的配对会呈现为亮格，如果是同一句话，亮格会从左下到右上连成一条带。</p>
+      <p><b>简单说：</b>就是先做一张表，记录两座城市所有街区对之间的距离。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">12 个数字组成的帧之间的距离怎么算？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：勾股定理的推广</p>
+      <div class="eq">c(i, j) = √( Σ<sub>k</sub> (a<sub>i,k</sub> − b<sub>j,k</sub>)² )</div>
+      <table>
+        <tr><td>a<sub>i</sub></td><td>第一条录音的第 i 帧（12 个 MFCC）。</td></tr>
+        <tr><td>b<sub>j</sub></td><td>第二条录音的第 j 帧。</td></tr>
+        <tr><td>k</td><td>MFCC 编号（1~12）。把差值平方后全部相加。</td></tr>
+        <tr><td>c(i, j)</td><td>距离表中的一格。越小越相似。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一下</b> 若两帧为 (1, 2) 和 (4, 6)，则 √((4−1)² + (6−2)²) = √(9 + 16) = <b>5</b>。</p>
+        <p>即使是 12 个数字，做法也一样：把 12 个差值平方后相加，再开平方根。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">这和第 0 回声音地图中使用的距离完全相同，只是维度变成了 12。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>这就像比较两个人的一天的日程，逐个时段对比，找出「同一件事发生的时段」的表。</div>
+    <div><b>在语音工作中</b>就像第 1 回减去录音的平均值一样，MFCC 也会对每条录音减去均值（CMN）后再计算距离。这样可以减少麦克风差异的影响。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>「하루」与「하루」的距离表，和「하루」与「모아」的距离表有什么不同？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>两张都是数字，应该看起来一模一样吧！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>看亮格是否连成一条线。换比较对象试试。</p></div>
+  </div>
+  <div class="panel">
+    <h4>距离表：横轴 = 慢速「하루」，纵轴 = 要比较的话（越亮越相似）</h4>
+    <canvas id="costCv" width="900" height="440" aria-label="两条录音的逐帧距离表与最优路径"></canvas>
+    <div class="ctl">
+      <button data-cmp="haru" class="on">快速「하루」</button>
+      <button data-cmp="sia">"Sia"</button>
+      <button data-cmp="moa">"Moa"</button>
+      <button id="costPath">叠加显示 DTW 路径</button>
+    </div>
+    <div class="out" id="costOut"></div>
+  </div>
+  <p><b>解读。</b>相同的话中亮带会从左下到右上连接。斜率不为 1 是因为速度不同。不同的话中亮带会断开或变暗。接下来要做的是<b>沿着这条亮带走出一条路径</b>。</p>
+  <p class="limit">本步骤的局限：虽然做出了表，但还没有决定沿哪些格子前进。格子有成千上万个，不可能穷举所有路径。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>C = np.linalg.norm(a[:, None] - b[None], axis=2)   # 所有配对的距离</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">确认问题。如果同一句话用相同速度说，亮带会是什么形状？</div>
+    <div class="opts"><button>对角线（斜率 1）</button><button>水平线</button><button>没有亮带</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>第 i 帧与第 j = i 帧相似，所以是对角线。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">步骤 3</span><span class="badge">方法：DTW（动态时间规整）</span>
+  <h2>DTW — 拉伸压缩对齐</h2>
+  <p>博士问："从距离表的左下角到右上角，经过的格子距离之和最小的路径是什么？"路径只能向右、向上或斜向移动（时间不能倒流）。<b>如果在每个格子记录「到达此处的最小代价」</b>，就能一次得到答案。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：可能的路径数量随格子数呈爆炸式增长（步骤 2 的局限）。</p>
+      <p>解决：到达某格子的最小路径 = 「左、下、左下三个邻格中最小的值 + 本格距离」。从左下角开始依次填写，每个格子只计算一次（动态规划）。</p>
+      <p><b>简单说：</b>就像在地铁线路图上为每站记录「最快到达此处的时间」，最终求出到终点的最短时间。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">D 中又出现了 D，这样真的能计算吗？</p></div>
+      <p class="note" style="margin:0">学校数学中的：递推式（用前一项求下一项）</p>
+      <div class="eq">D(i, j) = c(i, j) + min{ D(i−1, j), D(i, j−1), D(i−1, j−1) }</div>
+      <table>
+        <tr><td>c(i, j)</td><td>步骤 2 距离表中的格值。</td></tr>
+        <tr><td>D(i, j)</td><td>从起点到此格的最小路径之和。</td></tr>
+        <tr><td>min</td><td>三个邻格中的最小值。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一下</b> a = [1, 3, 4]，b = [1, 1, 3, 4]，距离为 |aᵢ − bⱼ|。</p>
+        <p>第一行 D：0, 0, 2, 5。第二行：2, 2, <b>0</b>, 1。第三行：5, 5, 1, <b>0</b>。</p>
+        <p>终点格为 <b>0</b>，说明两列是「速度不同但形状相同」。路径为 (1,1) → (1,2) → (2,3) → (3,4)：a 的第一个值被重复了两次，从而对齐。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">原来 D 使用了前面已经算好的 D，所以才能计算啊！</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>导航软件求最短路线就是同样的原理（动态规划）。</div>
+    <div><b>在语音工作中</b>卡拉OK评分的节拍对齐，以及两段朗读录音的字幕时间对齐，也使用 DTW。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>我们在下面的小表格里亲手画出路径吧？从左下角的格子点击到右上角。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>直线走到对角线就是最短的！距离最短的线嘛！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>不是线越短越好，要看格子值的总和更小。试着画一次对角线，再沿亮带画一次，比较总和。</p></div>
+  </div>
+  <div class="panel">
+    <h4>手动画 DTW 路径 — 格子数字为两列的距离 |aᵢ − bⱼ|</h4>
+    <div class="scroll"><div id="toyGrid" class="grid-toy" aria-label="DTW 手绘网格"></div></div>
+    <div class="ctl">
+      <button id="toyUndo">撤销一格</button>
+      <button id="toyReset">从头开始</button>
+      <button id="toyBest">查看正确路径</button>
+    </div>
+    <div class="out" id="toyOut"></div>
+  </div>
+  <p><b>解读。</b>只走对角线要么无法到达终点，要么会经过昂贵的格子。最便宜的路径会让一条序列在多个格子上停留（拉伸）以追上另一条。正确路径的总和越小，说明两者越接近「速度不同但形状相同」。DTW 就用这个总和（除以长度）作为两条录音的<b>距离</b>。</p>
+  <p class="limit">本步骤的局限：已经有了对齐两条录音的方法。接下来要判断「说的是什么」，就需要与参考录音（模板）进行比较。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>D = np.full((I+1, J+1), np.inf); D[0, 0] = 0
+for i in range(1, I+1):
+    for j in range(1, J+1):
+        D[i, j] = C[i-1, j-1] + min(D[i-1, j], D[i, j-1], D[i-1, j-1])</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">确认问题。DTW 的路径为什么不能向左（时间倒流）移动？</div>
+    <div class="opts"><button>计算会变慢</button><button>格值会变成负数</button><button>语音的顺序不会颠倒</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>即使把「하루」说快，也不会变成「루하」。路径只是保持顺序地拉伸和压缩。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">步骤 4</span><span class="badge">方法：模板匹配（与样本比较）</span>
+  <h2>DTW 名字识别器 — 听懂 Haru·Sia·Moa</h2>
+  <p>博士问：“拿三段样本录音，新录音和哪个样本的 DTW 距离最近，就选哪个，这样就能做出识别器了吧？”这就是只识别几个词的早期语音识别器的原理。样本是<b>小夏以普通语速说的三个名字</b>。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：第 3 步只给出两段录音之间的距离。</p>
+      <p>解法：每个词准备一个样本，计算新录音与所有样本的 DTW 距离，回答距离最近的词（最近邻）。</p>
+      <p><b>简单说：</b>把第一次听到的人的话，和我熟悉的几种发音逐一对照，选出最相似的那个。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">argmin 是什么？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：求最小值</p>
+      <div class="eq">答案 = argmin<sub>w</sub> DTW(新录音, 样本<sub>w</sub>)</div>
+      <table>
+        <tr><td>w</td><td>候选词（小夏·莉亚·茉雅）。</td></tr>
+        <tr><td>argmin</td><td>表示“让值最小的候选”。它返回的不是值，而是候选的名字。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一下</b>若距离是小夏 3.1、莉亚 7.4、茉雅 6.2，则 min 是 3.1，argmin 是 <b>“小夏”</b>。</p>
+        <p>与第二近的茉雅的差距（6.2 − 3.1 = 3.1）越大，答案越有把握。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">min 是“多少”，argmin 是“谁”。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>旧手机的“语音拨号”，每个名字录一次，然后像这样做比较。</div>
+    <div><b>在声音工作中</b>第 8 回完成的三个角色声音，需要用识别器再听一遍来验证。今天是这种验证器最简单的版本。</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep02/haru_says_haru.wav" data-label="본보기: 하루가 '하루'"></div>
+    <div class="clip" data-src="../../audio/ep02/haru_says_sia.wav" data-label="본보기: 하루가 '시아'"></div>
+    <div class="clip" data-src="../../audio/ep02/haru_says_moa.wav" data-label="본보기: 하루가 '모아'"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>样本只有小夏的声音。茉雅慢慢说的“莉亚”，也能答对吗？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>声音不一样，肯定全错！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>MFCC 里已经减去了平均值。换说话人和语速，亲自试试看。</p></div>
+  </div>
+  <div class="panel">
+    <h4>名字识别器——选择要测试的录音</h4>
+    <div class="ctl">
+      <span>说话人</span><button data-who="haru" class="on">小夏</button><button data-who="sia">莉亚</button><button data-who="moa">茉雅</button>
+    </div>
+    <div class="ctl">
+      <span>词</span><button data-wd="haru">小夏</button><button data-wd="sia" class="on">莉亚</button><button data-wd="moa">茉雅</button>
+      <label>速度 <input type="range" id="recSp" min="0.6" max="1.6" step="0.1" value="1"><output id="recSpo"></output></label>
+    </div>
+    <canvas id="recCv" width="900" height="220" aria-label="与三个样本的 DTW 距离条形图"></canvas>
+    <div class="ctl">
+      <button id="recPlay">听测试录音</button>
+      <button id="recAll">全部 27 种测试（3 人 × 3 词 × 语速 0.7·1.0·1.4）</button>
+    </div>
+    <div class="out" id="recOut"></div>
+  </div>
+  <p><b>解析。</b>即使样本只有小夏一人的声音，在干净录音中也能正确识别其他人、其他语速的名字。原因是 MFCC 更多地包含口型（共振峰）而非音高（F0），减去平均值能减少说话人差异，而 DTW 能吸收语速差异。</p>
+  <p class="limit">本步骤的局限：每个词都需要单独录制样本，词汇达到数万个时，需要比较的样本也会有数万个。“小夏”和“小夏呀”这类相近的词，也没有区分标准。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>scores = {w: dtw(query, tpl[w]) for w in tpl}
+answer = min(scores, key=scores.get)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">确认问题。在 DTW 识别器中，要让它能识别多一个词，应该怎么做？</div>
+    <div class="opts"><button>修改 DTW 公式</button><button>加入该词的样本录音</button><button>把 MFCC 从 13 个增加到 14 个</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>这是样本比较方式，因此每个新词都需要样本。这一点在大词汇量时会成为瓶颈。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">第 5 步</span><span class="badge">方法：HMM（隐马尔可夫模型）</span><span class="badge">与第 0 回第 6·9 步相连</span>
+  <h2>HMM —— 隐藏状态的链条</h2>
+  <p>博士问：“不用一段样本录音，而是把‘Haru’这个词<b>是什么样</b>用概率记下来怎么样？”HMM把说话看作：“看不见的状态（音素）依次变化，每个状态按概率输出特征数值”的过程。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：第 4 步的样本依赖一段录音，连这段录音的偶然习惯也会被照搬。</p>
+      <p>解法：在多段录音中学习“在 ㅏ 状态下常出现这种 MFCC”“ㅏ 之后会接 ㄹ”这些概率。只需三组数：① 初始状态概率 π ② 状态间转移概率 A ③ 状态输出特征的概率 B（发射）。</p>
+      <p><b>简单说：</b>在看不到外面的房间里，只凭进来的人带的雨伞（观测）去猜外面的天气（隐藏状态）。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">出现了 λ = (π, A, B) 这组字母。</p></div>
+      <p class="note" style="margin:0">用学校数学来看：条件概率、独立试验的乘积</p>
+      <div class="eq">P(状态序列, 观测) = π<sub>s₁</sub>·b<sub>s₁</sub>(o₁) · a<sub>s₁s₂</sub>·b<sub>s₂</sub>(o₂) · …</div>
+      <table>
+        <tr><td>λ</td><td>“lambda”。给一组模型（π、A、B 的组合）起的名字。</td></tr>
+        <tr><td>π<sub>s</sub></td><td>第一个状态是 s 的概率。</td></tr>
+        <tr><td>a<sub>ij</sub></td><td>从状态 i 转到 j 的概率（第0轮的转移概率）。</td></tr>
+        <tr><td>b<sub>j</sub>(o)</td><td>状态 j 输出观测 o 的概率。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一下</b>在下面的玩具模型中（元音 V、辅音 C，观测为过零率高 H、低 L），状态序列 C → V、观测 H, L 的概率是多少？</p>
+        <p>π<sub>C</sub> 0.6 × b<sub>C</sub>(H) 0.8 × a<sub>CV</sub> 0.6 × b<sub>V</sub>(L) 0.9 = <b>0.2592</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">每走一步就是“转移概率 × 输出概率”相乘。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>手机用步数判断“走路中/跑步中/坐着”，也是同样的结构。</div>
+    <div><b>在声音工作中</b>实际识别器对每个音素使用从左到右的 3 个状态，输出用 MFCC 上的高斯混合（GMM）。为了理解原理，今天简化为 2 个状态、2 种观测。</div>
+  </div>
+  <div class="panel">
+    <h4>“小夏”词的从左到右 HMM（上）与今天计算用的玩具 HMM（下）</h4>
+    <svg id="hmmSvg" class="chart" viewBox="0 0 900 430" role="img" aria-label="小夏词的 HMM 状态转移图与元音、辅音两状态的玩具 HMM"></svg>
+    <p class="note" style="margin:8px 0 0">上图：每个状态都有指向自身的环（停留），用于吸收语速差异。这相当于把 DTW 的“拉长”换成了概率。数字只是说明用的示例。</p>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>“ㅏ”状态停留的概率为 0.8，那么平均持续几个帧（片段）是“ㅏ”呢？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>0.8 所以是 0.8 个帧！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>第 0 回第 9 步算过啦。1 / (1 − 0.8)。</p></div>
+  </div>
+  <p><b>解答。</b>停留概率为 0.8 时，平均在该状态停留 1 / 0.2 = 5 个帧（50ms）。状态长度并不固定，而是按概率伸缩，因此语速不同，同一模型也能解释。</p>
+  <p class="limit">本步骤的局限：模型画出来了，但要计算观测到的声音由该模型产生的概率，必须把所有可能的状态路径加起来。路径数随片段数爆炸式增长。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>pi = np.array([0.4, 0.6])                  # V, C
+A  = np.array([[0.7, 0.3], [0.6, 0.4]])    # 转移
+B  = np.array([[0.9, 0.1], [0.2, 0.8]])    # 发射: (L, H)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">确认问题。HMM 中“隐藏”的是什么？</div>
+    <div class="opts"><button>MFCC 数字</button><button>录音文件</button><button>当前是哪个音素（状态）</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>我们看到的是特征数字（观测），而其后的音素状态是看不见的。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">第 6 步</span><span class="badge">HMM 问题 1：评估</span><span class="badge">方法：前向算法（Forward）</span>
+  <h2>评估 —— 这段声音由该模型产生的概率</h2>
+  <p>博士问：“有‘小夏’模型、‘莉亚’模型、‘茉雅’模型，哪个模型最能解释新的声音？”对每个模型求 <b>P(观测 | 模型)</b>，选最大的即可。难点在于要把所有状态路径加起来，但像 DTW 那样逐格填表，就能快速完成。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：状态 2 个、片段 100 个时，路径数是 2¹⁰⁰（第 5 步的局限）。</p>
+      <p>解法：记下时刻 t 处于状态 j 的“前向概率” α<sub>t</sub>(j)。下一格用前面各格的 α 乘以转移概率相加，再乘以输出概率即可。不逐条数路径，而是在每格合并。</p>
+      <p><b>简单说：</b>在每个岔路口，记下“到达这里的所有可能情况”的计算。DTW 只取最省的路（min），Forward 则把所有路都加起来（Σ）。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">α 上面带了两个下标呢。</p></div>
+      <p class="note" style="margin:0">用学校数学来看：递推式，概率的加法与乘法定理</p>
+      <div class="eq">α<sub>t+1</sub>(j) = [ Σ<sub>i</sub> α<sub>t</sub>(i) · a<sub>ij</sub> ] · b<sub>j</sub>(o<sub>t+1</sub>)</div>
+      <table>
+        <tr><td>α<sub>t</sub>(i)</td><td>从开头一直看到第 t 个观测，t 时刻处于状态 i 的概率。</td></tr>
+        <tr><td>Σ<sub>i</sub></td><td>把前一状态 i 全部加起来。</td></tr>
+        <tr><td>P(O | λ)</td><td>把最后时刻的所有 α 加起来得到的值。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一下</b>观测 H, L, L。</p>
+        <p>t=1: α(V) = 0.4 × 0.1 = 0.04, α(C) = 0.6 × 0.8 = 0.48.</p>
+        <p>t=2: α(V) = (0.04 × 0.7 + 0.48 × 0.6) × 0.9 = <b>0.2844</b>, α(C) = (0.04 × 0.3 + 0.48 × 0.4) × 0.2 = <b>0.0408</b>.</p>
+        <p>t=3: α(V) = 0.201204, α(C) = 0.020328 → P = <b>0.221532</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">没有逐一数 8 条路径，只算了 6 格就得到结果。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>天气应用计算“今天下午下雨的可能性”时，把多种情景合并计算，就是同样的思路。</div>
+    <div><b>在声音工作中</b>对每个词模型求 P(观测 | 模型)，再用第 0 回的贝叶斯定理乘上该词的先验概率，选出最大的词作为答案。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>再添加一个观测，概率会变大还是变小？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>信息多了，概率也会变大！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>不断乘以小于 1 的数，难道不是变小吗？随着增加观测，看看末格的值。</p></div>
+  </div>
+  <div class="panel">
+    <h4>Forward 表——点击观测来改变，用 + / − 调整长度</h4>
+    <div class="obs" id="fwObs"></div>
+    <div class="ctl"><button id="fwAdd">+ 增加观测</button><button id="fwDel">− 减少观测</button></div>
+    <div class="scroll"><table class="t alpha" id="fwTable"></table></div>
+    <div class="out" id="fwOut"></div>
+  </div>
+  <p><b>解析。</b>观测越多，P(O | λ) 就越小，因为不断乘以小于 1 的概率。当片段达到数百个时，小到电脑会当作 0 处理，因此实际中会取对数变为加法，或在每格重新调整尺度。重要的是，模型之间是在<b>同一观测上</b>进行比较的。</p>
+  <p class="limit">本步骤的局限：P(O | λ) 只告诉我们“有多大可能”，并不告诉我们哪个片段对应哪个音素（对齐）。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>alpha = pi * B[:, o[0]]
+for t in range(1, T):
+    alpha = (alpha @ A) * B[:, o[t]]
+P = alpha.sum()</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">确认问题。Forward 与 DTW 最大的区别是什么？</div>
+    <div class="opts"><button>Forward 把所有路径的概率加起来，DTW 只选最省的一条路</button><button>Forward 使用距离，DTW 使用概率</button><button>两者完全相同</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>填表的方式很像，但 Forward 用 Σ（求和），DTW 用 min（求最小值）。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">第 7 步</span><span class="badge">HMM 问题 2：解码</span><span class="badge">方法：维特比算法（Viterbi）</span>
+  <h2>解码 —— 最可能的状态序列</h2>
+  <p>博士问：“观测为 H, L, L 时，背后隐藏的状态顺序最可能是什么？”把Forward的 Σ 换成 <b>max</b>，并在每格记下“从哪里来”，最后倒推即可。这就是维特比算法，也是得出识别结果（音素序列）的步骤。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：第 6 步只给出概率之和，没有告诉我们哪个片段对应哪个音素。</p>
+      <p>解法：在每格记下“到达这里的最可能的一条路”的概率 δ 及其前一状态。从末端最大的格子开始沿箭头倒推，就得到最优状态序列。</p>
+      <p><b>简单说：</b>像侦探看脚印，倒推出“最可能的一条移动路线”。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">与 Forward 的公式有什么不同？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：最大值，递推式</p>
+      <div class="eq">δ<sub>t+1</sub>(j) = max<sub>i</sub> [ δ<sub>t</sub>(i) · a<sub>ij</sub> ] · b<sub>j</sub>(o<sub>t+1</sub>)</div>
+      <table>
+        <tr><td>δ<sub>t</sub>(j)</td><td>“delta”。到达 t 时刻并以状态 j 结束的最可能路径的概率。</td></tr>
+        <tr><td>max<sub>i</sub></td><td>不是求和，而是取最大的一个。</td></tr>
+        <tr><td>回溯</td><td>记下取得 max 的 i，最后从末端倒着追溯。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一下</b>观测 H, L, L。</p>
+        <p>t=1：δ(V) 0.04，δ(C) 0.48。t=2：δ(V) = max(0.04×0.7, <b>0.48×0.6</b>) × 0.9 = 0.2592（来自 C），δ(C) = 0.0384。</p>
+        <p>t=3：δ(V) = max(<b>0.2592×0.7</b>, 0.0384×0.6) × 0.9 = <b>0.163296</b>（来自 V）。回溯得到 <b>C → V → V</b>。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">“辅音之后接一个拉长的元音”，也就是像 'ㅅ' 之后接 '아' 这样的形状吧。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>手机输入法纠正错字时，寻找“最可能的词序”也用到了维特比算法。</div>
+    <div><b>在声音工作中</b>制作合成数据时，也用维特比把文字与声音片段对齐（强制对齐）。第 1 回提到的“让文本与声音区间对齐”就是这个。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>每个时刻只挑概率最大的状态连起来，结果会和维特比相同吗？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>每一刻都选最好的，整体也就是最好的！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>还要看看这条路径能不能真的连上。改变第 6 步的观测，运行格子动画看看。</p></div>
+  </div>
+  <div class="panel">
+    <h4>维特比格子——使用与第 6 步相同的观测</h4>
+    <canvas id="vitCv" width="900" height="300" aria-label="维特比格子与回溯得到的最优状态路径"></canvas>
+    <div class="ctl"><button id="vitRun">格子填充动画</button></div>
+    <div class="out" id="vitOut"></div>
+  </div>
+  <p><b>说明。</b>每格只保留一条粗箭头，从末端倒推得到的路径就是答案。逐时刻单独挑选的状态（该时刻α最大的状态）有时与维特比路径不同，因为单独挑选可能混入实际上很难发生的转移。</p>
+  <p class="limit">本步骤的局限：π、A、B 是人工设定的。要符合真实录音，需要从数据中学习。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>delta = pi * B[:, o[0]]; back = []
+for t in range(1, T):
+    s = delta[:, None] * A; back.append(s.argmax(0))
+    delta = s.max(0) * B[:, o[t]]</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">确认问题。维特比为什么要在每格记下“从哪里来”？</div>
+    <div class="opts"><button>为了把概率加起来</button><button>为了从末端倒着追溯，找回完整的最优路径</button><button>为了把计算做两遍</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>只看末格的值无法知道路径。必须沿着记下的箭头回溯，才能得到状态序列。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">第 8 步</span><span class="badge">HMM 问题 3：学习</span><span class="badge">方法：Baum-Welch（EM）</span><span class="badge">与第 0 回第 10 步相连</span>
+  <h2>学习 —— 用数据校准概率</h2>
+  <p>博士问：“录音很多，但没有哪个片段对应哪个音素的标注表。还能学到 π、A、B 吗？”Baum-Welch 会<b>用当前模型推测隐藏状态</b>（期望），<b>再用这些推测重新统计数字</b>（最大化），并反复进行。每次重复，数据的似然都不会下降。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么用这个方法</h4>
+      <p>问题：状态没有标签，就无法直接数出“元音到辅音出现了几次”这样的次数（第 7 步的局限）。</p>
+      <p>解法：利用 Forward（从前往后）和 Backward（从后往前）的概率，求出“t 时刻处于状态 i 的概率”，并把这些概率作为 0.7 次、0.3 次这样的<b>小数次数</b>来计数，从而重新计算比例。</p>
+      <p><b>简单说：</b>没有标准答案时批改试卷。先凭现在的水平猜答案，用这个猜测去学习，再重新猜。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">ξ 和 γ 是第一次见到的字母。</p></div>
+      <p class="note" style="margin:0">用学校数学来看：比例，加权平均</p>
+      <div class="eq">新 a<sub>ij</sub> = Σ<sub>t</sub> ξ<sub>t</sub>(i, j) / Σ<sub>t</sub> γ<sub>t</sub>(i)，&nbsp;&nbsp; 新 μ<sub>j</sub> = Σ<sub>t</sub> γ<sub>t</sub>(j)·o<sub>t</sub> / Σ<sub>t</sub> γ<sub>t</sub>(j)</div>
+      <table>
+        <tr><td>γ<sub>t</sub>(i)</td><td>“gamma”。t 时刻处于状态 i 的概率（小数次数的 1 份）。</td></tr>
+        <tr><td>ξ<sub>t</sub>(i, j)</td><td>“xi”。t 时刻为 i、t+1 时刻为 j 的概率。</td></tr>
+        <tr><td>μ<sub>j</sub></td><td>“mu”。状态 j 输出的特征的平均值。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一下</b>把推测的小数次数相加，若从元音离开的次数为 10 次，其中转到元音的为 7 次，则新的 a<sub>VV</sub> = 7 / 10 = <b>0.7</b>。</p>
+        <p>若特征值 0.1、0.2、0.6 分别带有属于元音的概率 1、1、0.5，则新的 μ<sub>V</sub> = (0.1 + 0.2 + 0.3) / 2.5 = <b>0.24</b>。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">不太确定的片段就只计一半。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>店主只看收据把客人分为“常客/路人”，再根据分类结果修改标准，然后重新分类。</div>
+    <div><b>在声音工作中</b>第 1 幕 B 的深度学习也继承了“在推测隐藏对齐的同时学习”。第 3 回的 CTC 正是把 Forward·Backward 引入神经网络学习的方法。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>我们用小夏说的“小夏”的过零率曲线，来学习一个两状态的 HMM。初始数字随便给。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>开头乱来，最后也会乱来！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>多按几次“再学一次”，看看似然曲线走向哪里。</p></div>
+  </div>
+  <div class="panel">
+    <h4>“小夏”的过零率（点）与学到的状态（颜色）· 右：每次重复的对数似然</h4>
+    <canvas id="bwCv" width="900" height="320" aria-label="Baum-Welch 学习过程中状态划分的变化与对数似然曲线"></canvas>
+    <div class="ctl"><button id="bwStep">再学一次</button><button id="bwAuto">学 10 次</button><button id="bwReset">用初始数字</button></div>
+    <div class="out" id="bwOut"></div>
+  </div>
+  <p><b>解答。</b>刚开始两个状态的均值几乎相同，难以区分；反复迭代几次后，一个状态会分化为过零率高的 'ㅅ'，另一个分化为过零率低的元音。对数似然每次迭代都会上升，直到停止。不过 Baum-Welch 可能停在<b>附近的山峰</b>上，因此给出好的初始值也是关键。</p>
+  <p class="limit">本步骤的局限：模型结构（状态数、输出分布形状）和特征（MFCC）仍由人决定。学习的只是其中的数字。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>from hmmlearn import hmm
+m = hmm.GaussianHMM(n_components=2, n_iter=20).fit(zcr.reshape(-1, 1))</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">确认问题。反复进行 Baum-Welch，数据的似然会怎样？</div>
+    <div class="opts"><button>必然达到最好的值</button><button>上下波动</button><button>不下降，持续上升后在某处停止</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>EM 不会减小似然，但它可能停在并非最高的近处山峰上。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 9 ===== -->
+<section class="step" id="s9">
+  <span class="badge tag">第 9 步</span><span class="badge">测试：噪声中的识别率</span><span class="badge">与第 1 回第 9 步相连</span>
+  <h2>基于规则的局限 —— 混入噪声时</h2>
+  <p>博士问：“第 4 步的名字识别器在干净录音中几乎全对。地铁里也能做到吗？”和第 1 回的数据增强一样，把白噪声按 SNR 混入，再用 27 种情况重新测试。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>为什么要做这个测试</h4>
+      <p>问题：样本和 MFCC 都是以干净声音为基准制作的。</p>
+      <p>确认：噪声会填满高频的梅尔滤波器组，改变 MFCC 的形状。像 'ㅅ' 这样分布较宽的声音会最先被掩盖。然后用识别率来衡量这一结果。</p>
+      <p><b>简单说：</b>只在安静的教室里练习听写的学生，去吵闹的餐厅参加考试。</p>
+    </div>
+    <div class="mathq">
+      <h4>看不懂公式的助手替你提问</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">识别率就是答对的个数吗？</p></div>
+      <p class="note" style="margin:0">用学校数学来看：比例，百分比</p>
+      <div class="eq">识别率 = 答对的次数 / 测试的次数 × 100%</div>
+      <table>
+        <tr><td>27</td><td>3 人 × 3 词 × 3 种语速。</td></tr>
+        <tr><td>偶然</td><td>三选一乱猜的话，大约是 33%。</td></tr>
+      </table>
+      <div class="calc"><p><b>用数字试一下</b>27 个中答对 18 个，则 18 / 27 = <b>66.7%</b>。是乱猜 33.3% 的两倍，但仍有三分之一会错。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">还要看“比偶然高多少”呢。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>用日常来比喻</b>语音助手在安静的家里能很好地听懂，但在车里总是反复追问，就是这种情况。</div>
+    <div><b>在声音工作中</b>第 4 回的 Whisper 用 68 万小时带噪数据克服了这一弱点。第 8 回的验证也会在干净声音和带噪声音两种条件下进行。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>把 SNR 从 40dB 降到 0dB，画出识别率的变化吧。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>干净时是 100%，有噪声也能超过 90% 吧！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>按按钮直接看条形图。还能看到哪个名字会被错认成哪个。</p></div>
+  </div>
+  <div class="panel">
+    <h4>各噪声强度下 DTW 名字识别率（每组 27 种）</h4>
+    <canvas id="noiseCv" width="900" height="280" aria-label="各 SNR 下识别率的柱状图"></canvas>
+    <div class="ctl"><button id="noiseRun">测试 40·20·10·5·0dB</button></div>
+    <div class="out" id="noiseOut">点击按钮后，将在本页面计算 135 次 DTW 比较（需要几秒钟）。</div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI 判断角 —— 听到“识别率 100%”的发布时</h4>
+    <p style="margin:0">同一个识别器，在干净声音中为 100%，在 10dB 噪声下会降到 70% 以下。看识别率数字时，请同时问：<b>“测试声音与实际使用场景相似吗？”</b>、<b>“比偶然（33%）高多少？”</b>、<b>“做样本的人也参与了测试吗？”</b>。在这个测试中，小夏的声音和样本是同一个人，因此占有优势。</p>
+  </div>
+  <p><b>解答。</b>噪声越大，“시아”最先被误识别成别的名字，因为 'ㅅ' 是类似噪声的宽频声音，最先被掩盖。基于规则的识别器依赖人工选择的特征（MFCC）和人工设定的结构（模板、状态数），因此噪声、口音或说话人一变就容易崩溃。<b>这一局限正是第 3 回合转向深度学习的原因</b>。</p>
+  <p class="limit">本回的局限：今天的识别器只认识三个词。句子听写、各种噪声、大量说话人，将在第 3、4 回讨论。</p>
+  <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
+    <pre><code>for snr in [40, 20, 10, 5, 0]:
+    acc = np.mean([recognize(add_noise(x, snr)) == w for x, w in tests])</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">确认问题。三词识别器的识别率为 35%，这意味着什么？</div>
+    <div class="opts"><button>与乱猜（约 33%）差不多</button><button>相当可用</button><button>能对一半</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>只有三个候选时，随便猜也有 33%。必须和偶然水平一起看。</template>
+  </div>
+</section>
+
+<!-- ===== 오늘의 목소리 ===== -->
+<section id="voice">
+  <h2>今天的声音 —— 用 F0 确定三种声音的区分标准</h2>
+  <p>参考视频中提炼出的氛围（小夏明亮活泼，莉亚冷静清晰，茉雅柔和害羞）已把声音草案修订为 <b>v2</b>。从今天制作的 9 个词（3 人 × 3 个名字）中，逐段测量 F0，并用箱线图画出每人的分布。若箱子互不重叠，仅凭 F0 就能区分三种声音。</p>
+  <div class="scroll"><table class="t">
+    <tr><th>角色</th><th>氛围</th><th>平均音高</th><th>音高范围</th><th>共振峰倍率</th><th>明亮度·气声</th></tr>
+    <tr><td style="color:#0f8f84"><b>小夏</b></td><td>明亮 · 活泼 · 俏皮</td><td>250Hz (v1 220)</td><td>±25%（较宽）</td><td>×1.08</td><td>明亮</td></tr>
+    <tr><td style="color:#d6336c"><b>莉亚</b></td><td>沉稳 · 清晰 · 干练</td><td>230Hz (v1 262)</td><td>±10%（较窄）</td><td>×1.00</td><td>普通</td></tr>
+    <tr><td style="color:#5f3dc4"><b>茉雅</b></td><td>柔和 · 害羞 · 温暖</td><td>200Hz (v1 196)</td><td>±12%</td><td>×0.95</td><td>偏暗，气声略多</td></tr>
+  </table></div>
+  <div class="clips" id="voiceClips"></div>
+  <div class="panel">
+    <h4>每人 F0 分布的箱线图与区分参考线</h4>
+    <canvas id="boxCv" width="900" height="300" aria-label="小夏、莉亚、茉雅的 F0 分布箱线图"></canvas>
+    <div class="out" id="boxOut"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p><b>小夏</b>我的箱子最长，因为我说话起伏大，是明亮的语气。</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="莉亚"><p><b>莉亚</b>我的箱子短，位于中间。因为我说话沉稳。</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="茉雅"><p><b>茉雅</b>我在最下方。不过我的箱子末端和莉亚有点重叠呢？</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>所以只靠音高是不够的，还要一起看共振峰和气声。第 6 回的音色设计表整理了这三个调节旋钮。</p></div>
+  </div>
+  <p class="note">所有数值都是<b>草案</b>，角色设定确认前有待定（<a href="../../voices/voice_design.json">voices/voice_design.json</a>，<a href="../../voices/README.md">氛围草案</a>）。参考视频只用于用语言整理氛围，视频中的声音未被保存、分析或用于学习。</p>
+</section>
+
+<section id="links">
+  <h2>在 ahnboat.xyz 继续阅读</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>今天的步骤</th><th>接着读的解说</th><th>还能看什么</th></tr>
+    <tr><td>第 5·6·7 步</td><td><a href="https://adminmrobo.github.io/statistics_note/">偶然的科学 统计学</a></td><td>条件概率，概率的乘法定理</td></tr>
+    <tr><td>第 8 步</td><td><a href="https://adminmrobo.github.io/likelihood_vs_probability/">概率 vs 似然（似然度）</a></td><td>似然与最大似然，为什么要提高似然</td></tr>
+    <tr><td>第 9 步之后</td><td><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/">神经网络边犯错边学习</a></td><td>进入第 3 回深度学习识别前的准备</td></tr>
+    <tr><td>第 2·4 步</td><td><a href="https://adminmrobo.github.io/data_to_numbers_lab/">所有数据都会变成数字</a></td><td>向量间距离与最近邻</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>总结——通往下一回的桥梁</h2>
+  <div class="box soft">
+    <p style="margin-top:0">今天的问题是 <b>“只用人定的规则，能听懂语言吗？”</b></p>
+    <ol>
+      <li>对齐：用距离表与DTW吸收语速差异，用样本比较识别名字（第1~4步）</li>
+      <li>用概率来看：HMM的评估（Forward）、解码（Viterbi）、学习（Baum-Welch）（第5~8步）</li>
+      <li>局限：噪声中识别率大幅下降（第9步）</li>
+    </ol>
+    <p style="margin-bottom:0">第 3 回「用数据来听」中，神经网络将学习以前由人选择的特征和对齐规则。CTC 是把今天的 Forward·Backward 引入神经网络学习的方法，PANNs 则像阅读照片一样读取频谱图，识别声音的名称。</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p><b>小夏</b>我的名字被机器听懂了。只要没有噪声的话。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="算盘宝"><p><b>算盘宝</b>我差点只看干净的测试就喊出 100%……</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="果蝇"><p><b>果蝇研究员</b>识别率旁边一定要标注“用什么声音测试的”。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="博士"><p><b>博士</b>如果 Forward 和 Viterbi 的表格看不懂，请用两三个观测在第 6、7 步里再点一遍。只要掌握填表的方式，其余都是同样形状的重复。</p></div>
+  </div>
+  <p><a href="../../index.html">← 返回系列目录</a> · <a href="../01_sound_is_numbers/index.html">← 第 1 回</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/02_rule_based_listening.ipynb">第 2 回实习笔记本</a> · <a href="../03_learning_to_listen/index.html">第 3 回 →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__02_rule_based_listening__index", "nodes": [{"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "zh": "状态"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "zh": "噪声"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "zh": "平均"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#voice", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/rule-based", "type": "Concept", "label": {"ko": "규칙 기반", "en": "Rule-based system"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s9", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "neuro"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#noiseOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:term/baseline", "type": "Term", "label": {"ko": "기준선", "en": "Baseline"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#voiceClips", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "biz", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "실험 결과가 나아졌는지 판단할 때 비교하는 기준 점수이다."}}, {"id": "lab:concept/connected", "type": "Concept", "label": {"ko": "연결", "en": "connected space"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:term/maximum-likelihood", "type": "Term", "label": {"ko": "최대우도", "en": "maximum likelihood"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "fin", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "관측한 데이터가 나올 확률(우도)을 가장 크게 만드는 모수를 고르는 방법."}}, {"id": "lab:concept/validation", "type": "Concept", "label": {"ko": "검증", "en": "validation"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "biz", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "하이퍼파라미터를 고르기 위한 채점. 시험과 구분한다."}}, {"id": "lab:concept/recurrence", "type": "Concept", "label": {"ko": "점화식", "en": "Recurrence relations"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/candidate", "type": "Term", "label": {"ko": "후보", "en": "Candidate"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "이번 걸음에 셀 상태에 적을 새 내용. tanh로 −1~1 사이 값이다."}}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "zh": "循环神经网络"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/rule-vs-learning", "type": "Topic", "label": {"ko": "규칙 기반 vs 학습 기반", "en": "Rule-based vs learned systems"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/maximum-likelihood", "type": "Topic", "label": {"ko": "최대우도", "en": "Maximum likelihood"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/data-splitting", "type": "Topic", "label": {"ko": "훈련·검증·시험 분리", "en": "Train/validation/test split"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/recurrence", "type": "Topic", "label": {"ko": "점화식", "en": "Recurrence relations"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/human-in-the-loop-creation", "type": "Topic", "label": {"ko": "사람이 고르는 반복 제작", "en": "Human-in-the-loop creation"}, "page": "episodes__02_rule_based_listening__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}], "edges": [{"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#voice", "confidence": "medium"}, {"s": "lab:concept/rule-based", "p": "lab:broader", "o": "lab:topic/rule-vs-learning", "anchor": "#s9", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#noiseOut", "confidence": "medium"}, {"s": "lab:term/baseline", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#voiceClips", "confidence": "medium"}, {"s": "lab:concept/connected", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#map", "confidence": "medium"}, {"s": "lab:term/maximum-likelihood", "p": "lab:broader", "o": "lab:topic/maximum-likelihood", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/validation", "p": "lab:broader", "o": "lab:topic/data-splitting", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/recurrence", "p": "lab:broader", "o": "lab:topic/recurrence", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/candidate", "p": "lab:broader", "o": "lab:topic/human-in-the-loop-creation", "anchor": "#s4", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2회차 · 사람이 짠 규칙으로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/hidden-state"},{"@id":"lab:concept/token"},{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/rule-based"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#voice","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/rule-based","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반","@language":"ko"},{"@value":"Rule-based system","@language":"en"}],"skos:definition":[{"@value":"사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s9","lab:broader":[{"@id":"lab:topic/rule-vs-learning"}],"skos:broader":[{"@id":"lab:topic/rule-vs-learning"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#noiseOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:term/baseline","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"기준선","@language":"ko"},{"@value":"Baseline","@language":"en"}],"skos:definition":[{"@value":"실험 결과가 나아졌는지 판단할 때 비교하는 기준 점수이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#voiceClips","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/connected","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연결","@language":"ko"},{"@value":"connected space","@language":"en"}],"skos:definition":[{"@value":"서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}]},{"@id":"lab:term/maximum-likelihood","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"최대우도","@language":"ko"},{"@value":"maximum likelihood","@language":"en"}],"skos:definition":[{"@value":"관측한 데이터가 나올 확률(우도)을 가장 크게 만드는 모수를 고르는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/maximum-likelihood"}],"skos:broader":[{"@id":"lab:topic/maximum-likelihood"}]},{"@id":"lab:concept/validation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"검증","@language":"ko"},{"@value":"validation","@language":"en"}],"skos:definition":[{"@value":"하이퍼파라미터를 고르기 위한 채점. 시험과 구분한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/data-splitting"}],"skos:broader":[{"@id":"lab:topic/data-splitting"}]},{"@id":"lab:concept/recurrence","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"점화식","@language":"ko"},{"@value":"Recurrence relations","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/recurrence"}],"skos:broader":[{"@id":"lab:topic/recurrence"}]},{"@id":"lab:concept/candidate","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"후보","@language":"ko"},{"@value":"Candidate","@language":"en"}],"skos:definition":[{"@value":"이번 걸음에 셀 상태에 적을 새 내용. tanh로 −1~1 사이 값이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/human-in-the-loop-creation"}],"skos:broader":[{"@id":"lab:topic/human-in-the-loop-creation"}]},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/rule-vs-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반 vs 학습 기반","@language":"ko"},{"@value":"Rule-based vs learned systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/maximum-likelihood","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"최대우도","@language":"ko"},{"@value":"Maximum likelihood","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/data-splitting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"훈련·검증·시험 분리","@language":"ko"},{"@value":"Train/validation/test split","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/recurrence","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"점화식","@language":"ko"},{"@value":"Recurrence relations","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"},{"@id":"lab:topic/human-in-the-loop-creation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"사람이 고르는 반복 제작","@language":"ko"},{"@value":"Human-in-the-loop creation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_listening__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第 2 回 · 用人制定的规则来听 — 听声音的机器，制造声音的机器", "number": "03", "series": "听声音的机器，做声音的机器 —— 语音 × 人工智能", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/hidden-state", "lab:concept/token", "lab:concept/mc-noise", "lab:concept/mean", "lab:concept/rule-based"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/02_rule_based_listening/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 2회차 · 사람이 짠 규칙으로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "2회차 · 사람이 짠 규칙으로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 2회차 · 사람이 짠 규칙으로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["zh"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>文 · 安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a>） · M-Robo 公司 CEO</p>
+  <p>本页面的所有声音都是用代码生成的（<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep02.py">tools/make_audio_ep02.py</a>，<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>，CC0）。实验面板也以同样方法在页面内重新生成 16kHz 词汇并进行分析。未使用真人录音。</p>
+  <p>参考：Rabiner, L. R. (1989). A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition. <i>Proceedings of the IEEE</i>, 77(2), 257–286. · Sakoe, H. &amp; Chiba, S. (1978). Dynamic programming algorithm optimization for spoken word recognition. <i>IEEE Trans. ASSP</i>, 26(1), 43–49.</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="ep02.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

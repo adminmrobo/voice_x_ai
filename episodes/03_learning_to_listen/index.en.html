@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Episode 3 · Listening through data — a machine that hears sound, a machine that makes sound</title>
+<meta name="description" content="A recognizer that learns from examples instead of rules. On this page you train logistic regression, a small neural network, a CTC phoneme recognizer that learns without knowing where each sound falls, and a sound-event classifier that learns from weak labels, like PANNs.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Episode 3 · Listening through data">
+<meta property="og:description" content="Train a CTC phoneme recognizer and a sound-event classifier right in your browser, in seconds.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep03.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.paths{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.paths span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;padding:2px 8px;border-radius:6px;background:var(--soft)}
+.paths span.ok{background:#e6f4ea;color:#1e7b34}
+.paths span.no{color:#adb5bd;text-decoration:line-through}
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:520px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+input.mono{font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:220px}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Episode 3 · Listening through data — a machine that hears sound, a machine that makes sound">
+<meta name="dc.title" content="Episode 3 · Listening through data — a machine that hears sound, a machine that makes sound">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Machines that hear sound, machines that make sound — speech × AI">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">A machine that hears sound, a machine that makes sound</a> · Episode 3 · <a href="../02_rule_based_listening/index.html">← Episode 2</a></div>
+  <h1>Listening through data</h1>
+  <p class="sub">Instead of writing rules by hand, show the machine examples and let it learn. Train, right on this page, CTC, which learns without knowing where each sound falls, and a sound-event classifier that learns from loose labels.</p>
+  <p class="by">Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">author bio</a>) · CEO, M-Robo Inc. · v0.1 (2026-12-19) · Reference papers: Graves et al. (2006) CTC, Kong et al. (2020) PANNs</p>
+  <img class="hero-img" src="../../assets/img/cover_ep03.webp" width="1600" height="900" alt="A small neural network of light bulbs learning to listen, with Sia, Moa, Haru, and X1, X2, X3 along for the ride">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>For first-time readers — this page in three lines</h3>
+    <ol class="three">
+      <li><b>What:</b> Instead of Episode 2's rules (comparing templates, a phoneme table set by people), we build a small neural network recognizer that learns on its own from hundreds of examples.</li>
+      <li><b>Why it matters:</b> Today's speech recognition and sound classification all work this way. CTC in particular let models learn without marks showing which frame is which letter, which greatly cut the cost of collecting data.</li>
+      <li><b>In practice:</b> It only knows what it was trained on. Faced with seams or noise it never saw, it can do worse than rules. We check that directly too.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">You don't need code or equations. Press the train button and this page synthesizes sound with code, then trains the network on that sound for a few seconds. It takes 5 to 15 seconds depending on your computer.</p>
+    <details><summary>Glossary of the English abbreviations on this page</summary>
+      <p style="margin:0">CTC (Connectionist Temporal Classification: learns a letter sequence without position marks) · PANNs (pretrained sound neural networks) · MLP (basic neural network with several layers) · SED (sound event detection) · BCE (binary cross-entropy, a yes/no loss) · MFCC (Mel-frequency cepstral coefficients) · SNR (signal-to-noise ratio)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Divided into listening and speaking <span class="badge">Listening-side episodes</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Listening — hearing sound and understanding it</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> The neural network and CTC learn to recognize phonemes from data.</p></div></div>
+    <div class="side speak"><h4>Speaking — making sound and talking</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> Using CTC alignment, we measure how long each sound of "Haru" lasts, and use that as the basis for the speaking-duration table.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> It also tells us how many seconds the recognizing model holds each sound when it speaks.</p></div>
+</section>
+
+<section id="why">
+  <h2>Why learn from data?</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> The name recognizer in Episode 2 knew only three samples. To understand a new word, you have to record the sample again.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b> If we recognize "Haru", don't we know "Ha" and "ru" separately? Then we should be able to recognize "Ruha" too.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b>Exactly. Instead of learning whole words, you learn the <b>sound units (phonemes)</b>, and then even words you've never heard can be transcribed. The catch is that it needs lots of examples, and how to teach from those examples is today's topic.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>The big picture — the order we build today</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① Drawing a line through examples (logistic regression) → ② stacking layers to bend the boundary (neural network) → ③ outputting phoneme probabilities per frame, but with no position for the answer → ④ CTC's blank rule → ⑤ summing the probabilities of every valid path into a loss → ⑥ training directly → ⑦ facing things not in the data → ⑧ naming the sound (the PANNs approach)</p>
+    <p style="margin-bottom:0">Episode 0's <b>gradient descent</b> (step 10) supports the learning in ①②⑥, and Episode 2's <b>Forward table</b> (step 6) supports the calculation in ⑤. If you want to see how neural networks work from the ground up, you can read the ahnboat.xyz explanation under "Further reading" below first.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Step contents">
+    <b>Today's steps</b>
+    <ol>
+      <li><a href="#s1">Drawing a line through examples</a></li>
+      <li><a href="#s2">Stacking layers bends the boundary</a></li>
+      <li><a href="#s3">Probabilities per frame, but no position for the answer</a></li>
+      <li><a href="#s4">CTC's blank rule</a></li>
+      <li><a href="#s5">The loss that sums over all paths</a></li>
+      <li><a href="#s6">A phoneme recognizer that trains directly</a></li>
+      <li><a href="#s7">Facing things not in the data</a></li>
+      <li><a href="#s8">What does it mean — learning with weak labels</a></li>
+    </ol>
+    <a href="#voice">→ Today's voices</a> · <a href="#links">→ Read more at ahnboat.xyz</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Step 1</span><span class="badge">Method: logistic regression</span><span class="badge">Linked to Episode 0, step 10</span>
+  <h2>Drawing a line through examples — the boundary that separates "a" from "i"</h2>
+  <p>The Doctor asks: "In lesson 2, people picked baseline values like 228 Hz and 262 Hz. How would you have the machine pick the baseline <b>by looking at examples</b>?" We plot each vowel sound "a" and "i" as two numbers (first and second formants), then use gradient descent to find the line that separates them.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why use this model?</h4>
+      <p>Problem: If people set the reference line, it's hard to guess where to draw it once there are just two or three features.</p>
+      <p>Limit of the earlier method: Episode 2's rule used one feature (F0) and one reference value.</p>
+      <p>Solution: For each point, define a formula that computes the probability it is "a", then nudge the formula's numbers (weights) a little for each mistake.</p>
+      <p><b>Put simply:</b> The machine repeats hundreds of times the job of moving the pass line a little after seeing the grading results.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Why does a line give probabilities?</p></div>
+      <p class="note" style="margin:0">In school math: a linear function y = ax + b, the exponential function</p>
+      <div class="eq">z = w₁x₁ + w₂x₂ + b, &nbsp; p = σ(z) = 1 / (1 + e<sup>−z</sup>)</div>
+      <table>
+        <tr><td>x₁, x₂</td><td>Two features of one frame (first and second formants, centered to mean 0).</td></tr>
+        <tr><td>w₁, w₂, b</td><td>Numbers to learn. They set the slope and position of the line.</td></tr>
+        <tr><td>z = 0</td><td>The boundary. Large z means the "a" side, small z means the "i" side.</td></tr>
+        <tr><td>sigma (sigma)</td><td>An S-shaped curve that turns z into a probability between 0 and 1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it once by hand</b> x = (1.0, −0.5), w = (2, −1), b = −1 gives z = 2 × 1.0 + (−1) × (−0.5) − 1 = <b>1.5</b>.</p>
+        <p>σ(1.5) = 1 / (1 + e<sup>−1.5</sup>) = 1 / (1 + 0.223) ≈ <b>0.818</b>. That's an 82% chance it's "a".</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So the farther from the line, the more confident. Right on the line it's exactly 50%!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> it's like drawing a line that separates size M from size L using two numbers, height and weight, based on past sales records.</div>
+    <div><b>In sound work</b> small classifiers like this are also used to decide whether an audio frame is speech or not (VAD from Episode 1).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> The first line is placed arbitrarily. If we fix it step by step, where does it go?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> One step is enough! Once you know the slope, you've got the answer!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> Count how many times you have to press "One step" before the wrong points drop to zero.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Vowel map — x-axis: first formant (jaw opening), y-axis: second formant (tongue front/back). Background color: probability of "a"</h4>
+    <canvas id="logCv" width="900" height="380" aria-label="The a and i frame points and the logistic regression boundary"></canvas>
+    <div class="ctl"><button id="logStep">One step</button><button id="logAuto">Train to the end</button><button id="logReset">Back to the first line</button></div>
+    <div class="out" id="logOut"></div>
+  </div>
+  <p><b>Result.</b> As steps accumulate, the line moves between the two groups and the wrong points drop to zero. Train further and the line barely moves, but the background shading gets sharper, because the model is also pushed to be more confident on the points it already gets right. Unlike Episode 2, the reference line was set not by people but by <b>examples and the loss</b>.</p>
+  <p class="limit">Limit of this step: The line is a single straight line. For four vowels with several groups tangled together, a straight line isn't enough.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>p = 1 / (1 + np.exp(-(X @ w + b)))   # probability each point is 'a'
+w -= lr * X.T @ (p - y) / len(y)      # correct by the amount of error
+b -= lr * np.mean(p - y)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Check question. What is the probability of "a" at z = 0?</div>
+    <div class="opts"><button>0</button><button>1</button><button>0.5</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>σ(0) = 1 / (1 + 1) = 0.5. A point on the boundary is a coin flip.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Step 2</span><span class="badge">Method: hidden-layer neural network + softmax</span>
+  <h2>Stacking layers bends the boundary — but is that always good?</h2>
+  <p>The Doctor asks: "If there are four vowels (a, i, u, o), how many lines do we need? And what about closely related groups like 'u' and 'o'?" We widen the output to four slots (softmax) and insert a <b>hidden layer</b> between input and output to bend the boundary. This time the points are spread out so that "u" and "o" overlap, and each vowel gets only 12 points to learn from.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why use this model?</h4>
+      <p>Problem: There are often several groups and the boundary needs to be curved. As speakers differ, their formants shift a little and the groups stretch out.</p>
+      <p>Limit of the earlier method: Logistic regression can only draw a straight line.</p>
+      <p>Solution: Draw several straight lines first (the units in the hidden layer), then mix their results again. The more units, the freer the boundary can bend.</p>
+      <p><b>Put simply:</b> It's like connecting several short rulers to draw a curve that one ruler can't.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How do we turn four scores into four probabilities?</p></div>
+      <p class="note" style="margin:0">In school math: exponential functions, composed functions</p>
+      <div class="eq">h = tanh(W₁x + b₁), &nbsp; z = W₂h + b₂, &nbsp; p<sub>k</sub> = e<sup>z<sub>k</sub></sup> / Σ<sub>j</sub> e<sup>z<sub>j</sub></sup></div>
+      <table>
+        <tr><td>h</td><td>Hidden layer. The results of several straight lines, squashed into −1 to 1.</td></tr>
+        <tr><td>z<sub>k</sub></td><td>The score for vowel k.</td></tr>
+        <tr><td>p<sub>k</sub></td><td>Softmax. Grow the scores exponentially, then divide so they sum to 1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it once by hand</b> Scores z = (2, 1, 0) give e² = 7.389, e¹ = 2.718, e⁰ = 1, total 11.107.</p>
+        <p>The probabilities are 7.389 / 11.107 = <b>0.665</b>, 2.718 / 11.107 = <b>0.245</b>, 1 / 11.107 = <b>0.090</b>. They add up to 1.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">A score gap of 1 becomes a probability gap of nearly three times!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> it's a two-stage screening: you score an application on "documents, interview, practical test" separately (hidden layer), then mix the results to pick a department (output layer).</div>
+    <div><b>In sound work</b> real speech recognizers stack this structure dozens of layers deep. Today we look at the principle with a single hidden layer.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Try training with 0, 8, and 64 hidden units. How do the boundary shape and the two accuracy rates change?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> More units is always better! 100 units, 100 points!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> Besides the points you trained on, also check the accuracy on <b>new points</b>.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Four-vowel map and the boundary drawn by the neural network (background color = most likely vowel)</h4>
+    <canvas id="mlpCv" width="900" height="380" aria-label="Four-vowel frame points and the neural network boundary"></canvas>
+    <div class="ctl"><span>Hidden units</span><button data-hid="0">0 (line only)</button><button data-hid="8" class="on">8</button><button data-hid="64">64</button><button id="mlpTrain">Train</button></div>
+    <div class="out" id="mlpOut"></div>
+  </div>
+  <p><b>Result.</b> With 0 hidden units the boundary is a straight line, and as units grow the boundary bends and wedges between "u" and "o". The accuracy on the trained points (●) rises 88% → 94% → 98%. But the accuracy on new points (○) stays around 86–89%. The added units were used to <b>memorize</b> a few overlapping points. If accuracy on new points matches the trained points, the rule was learned; if they diverge, it was memorized (overfitting). These values were measured when this text was written; the same points train each time, so you'll get the same numbers.</p>
+  <p class="limit">Limit of this step: Bending the boundary only helps when there's enough data. And here each frame had a correct "this is 'a'" label attached. Real recordings don't have such labels.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>h = np.tanh(X @ W1 + b1)
+z = h @ W2 + b2
+p = np.exp(z) / np.exp(z).sum(1, keepdims=True)   # softmax</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Check question. If you add up all four softmax probabilities, what do you get?</div>
+    <div class="opts"><button>Always 1</button><button>The sum of the scores</button><button>The number of vowels (4)</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Each exponential is divided by the total, so the sum is 1.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Step 3</span><span class="badge">Problem: no position for the answer</span>
+  <h2>Probabilities per frame, but no position for the answer</h2>
+  <p>The Doctor asks: "The recording usually only has the text 'Haru' attached. Nobody marks which frame the 'h' ends on. So how do we give an answer to each frame?" If we run the step 2 network on every MFCC frame from lesson 1, each frame gets a table of phoneme probabilities. The problem is that we have no <b>per-frame answer</b> to grade that table against.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why is this a problem?</h4>
+      <p>Problem: To train the network, each output needs an answer. But having people label an answer every 10 ms is far too expensive.</p>
+      <p>The old solution: With Episode 2's HMM and Viterbi, we first fixed the positions (forced alignment) and then used those positions as answers. If the alignment is wrong, training is wrong too.</p>
+      <p><b>Put simply:</b> It's like having the lyrics of a song but no score showing which second each letter of the lyrics falls on.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How long does it take to measure by hand?</p></div>
+      <p class="note" style="margin:0">In school math: unit conversion</p>
+      <div class="eq">Number of frames = recording length (seconds) / 0.01 s</div>
+      <table>
+        <tr><td>0.01 s</td><td>Frame hop of 10 ms.</td></tr>
+        <tr><td>Phoneme table</td><td>For each frame, probabilities over 9 slots: blank and 8 phonemes (h, a, l, u, s, i, m, o).</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> 1 hour of recording = 3,600 seconds → 3,600 / 0.01 = <b>360,000 pieces</b>.</p>
+        <p>Even labeling each frame with just one second of effort would take 100 hours. Whisper in Episode 4 learned from 680,000 hours.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">That's impossible by hand. We should give only the letter sequence and let it figure out the rest.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> it's like a recording where you have the meeting transcript but not which minute each person spoke.</div>
+    <div><b>In sound work</b> to train the synthesizer in Episode 6, we need the sound frames for each letter in reverse. At the end of today's lesson we pull out those lengths with CTC.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Before we've trained the neural network, what does its probability table look like when it hears "Haru"?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>It's a neural network, so from the start you'll see "haaru"! Just kidding!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> Before training, the table is probably just faint stripes. Compare the rows above and below.</p></div>
+  </div>
+  <div class="panel">
+    <h4>The waveform of "Haru" as spoken by Sia (top) and the per-frame phoneme probability table of the untrained neural network (bottom, brighter means higher)</h4>
+    <canvas id="postCv" width="900" height="360" aria-label="Waveform and the probability table before training"></canvas>
+    <div class="out" id="postOut"></div>
+  </div>
+  <p><b>Explanation.</b> Before training, the network spreads its probability almost evenly across every frame. To push this table toward "h·a·l·u" we need a correct answer, but we only have the <b>order of letters</b> and no positions. The next step's blank rule fills this gap.</p>
+  <p class="limit">Limit of this step: We've only confirmed the problem; there's no solution yet.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>X = stack(mfcc(y), 3)      # 84 numbers made by joining 3 pieces before and after
+logp = net(X)              # (number of pieces, 9) log-probability table</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Check question. How many 10 ms frames are in a 10-minute recording?</div>
+    <div class="opts"><button>6,000</button><button>60,000</button><button>600,000</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>600 seconds / 0.01 seconds = 60,000 pieces.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Step 4</span><span class="badge">Method: CTC blank and collapsing overlaps</span><span class="badge">Graves et al. (2006)</span>
+  <h2>CTC's blank rule — folding a frame sequence into a letter sequence</h2>
+  <p>The Doctor asks: "We have 50 frames but only 4 letters. Can we pick one rule that turns the answers for 50 frames into 4 letters?" CTC adds a fake symbol called the <b>blank (_)</b> and does two things: ① merge runs of the same letter into one, ② delete the blanks.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why use this rule?</h4>
+      <p>Problem: The frame sequence and the letter sequence have different lengths, and we don't know where they change.</p>
+      <p>Solution: Let each frame emit any letter or the blank, and count every frame sequence that folds into the target letter sequence as a "valid path." We don't pick a position; we accept <b>all possible positions</b>.</p>
+      <p>Why blanks are needed: In "aa", two identical letters only stay separate if a blank sits between them. Also, frames with no sound need an answer to give.</p>
+      <p><b>In plain terms:</b> Read "hh_aaa_l uu" out loud, drop the stretched sounds and the pauses, and "haru" remains.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How many valid paths are there?</p></div>
+      <p class="note" style="margin:0">In school math: counting ways</p>
+      <div class="eq">B(π) = y &nbsp; (B: merge repeats → remove blanks)</div>
+      <table>
+        <tr><td>π (pi)</td><td>A frame-by-frame choice of one letter per frame (a path).</td></tr>
+        <tr><td>B</td><td>The folding rule. B("aa_") = "a".</td></tr>
+        <tr><td>y</td><td>The target letter sequence.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it once by hand</b> 3 frames, target "a". Each slot is either a or _, so there are 2³ = 8 paths.</p>
+        <p>Paths that fold to "a": aaa, aa_, a__, _aa, _a_, __a → <b>6</b>. "a_a" folds to "aa", and "___" becomes empty and drops out.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So 6 of the 8 paths are correct answers. We don't pick a position, so there are several valid answers.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> even if someone stutters, saying "h-h-ruuu", the listener still hears "Haru". We fold the stretched sounds when listening.</div>
+    <div><b>In sound work</b> most dictation and automatic captioning systems use CTC, or a model that combines it with CTC.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Write a frame sequence yourself in the box above, then below let's count the valid paths for each answer.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> For "aa" you just write "a" in two frames! Very simple!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> Pick the "aa" answer and check whether the valid paths really include a blank in the middle.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Folding calculator and valid path count (underscore _ = blank)</h4>
+    <p style="margin:0 0 6px">Enter a frame sequence: <input id="ctcIn" class="mono" value="hh_aaa_ruu" aria-label="Enter a frame sequence"> → Folded result: <b id="ctcCol" class="mono"></b></p>
+    <div class="ctl"><span>Answer · number of frames</span><button data-lab="a,3" class="on">"a" · 3 pieces</button><button data-lab="ha,4">"ha" · 4 pieces</button><button data-lab="aa,4">"aa" · 4 pieces</button><button data-lab="ha,5">"ha" · 5 pieces</button></div>
+    <div class="paths" id="ctcPaths"></div>
+    <div class="out" id="ctcOut"></div>
+  </div>
+  <p><b>Solution.</b> "aa" needs at least one blank in the middle for two a's to remain after collapsing. So there are fewer paths that fit "aa" into 4 pieces than "ha." Each time a piece is added, the number of valid paths grows quickly, so instead of counting paths one by one, you have to fill in a table the way Forward does in Part 2.</p>
+  <p class="limit">Limit of this step: We've fixed what counts as a valid path, but we don't yet have a "how wrong were we" (loss) to train the network with.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>import itertools
+def collapse(s):
+    out = [c for i, c in enumerate(s) if i == 0 or c != s[i-1]]
+    return ''.join(c for c in out if c != '_')
+ok = [p for p in itertools.product('_a', repeat=3) if collapse(p) == 'a']   # 6 paths</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Check question. What does "a_aa_" fold to?</div>
+    <div class="opts"><button>a</button><button>aaa</button><button>aa</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Merge the repeated aa into one: a_a_ → remove blanks: aa.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">Step 5</span><span class="badge">Method: CTC loss (Forward table)</span><span class="badge">Linked to Episode 2, step 6</span>
+  <h2>The loss that sums over all paths</h2>
+  <p>The Doctor asks: "If several paths are valid, what is the probability the network produces the correct answer?" The answer is the <b>sum of the probabilities of every valid path</b>. The loss is that sum with −log applied, computed quickly with the same table method as the Forward pass in lesson 2.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: We don't know which path is the true one, so we can't grade a single path.</p>
+      <p>Solution: Add up the probabilities of every valid path. If we tune the network to raise this sum, the network learns to place letters in plausible positions by itself. Position becomes a <b>result</b> of learning.</p>
+      <p><b>Put simply:</b> It's like a navigation app giving points for any route that gets you there. The more likely routes to arrive there are, the higher the score.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How do we compute the path probability, and why apply log?</p></div>
+      <p class="note" style="margin:0">In school math: products of independent trials, logarithms</p>
+      <div class="eq">P(y | x) = Σ<sub>B(π)=y</sub> Π<sub>t</sub> p<sub>t</sub>(π<sub>t</sub>), &nbsp; loss = −ln P(y | x)</div>
+      <table>
+        <tr><td>Π<sub>t</sub></td><td>The probability of one path = the product of each frame's probability for its letter.</td></tr>
+        <tr><td>Σ</td><td>Sum over all valid paths.</td></tr>
+        <tr><td>−ln</td><td>Probability 1 gives loss 0; the smaller the probability, the larger the loss.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it once by hand</b> 2 frames, target "a", both frames p(a) = 0.6, p(_) = 0.4.</p>
+        <p>Valid paths: aa = 0.6 × 0.6 = 0.36, a_ = 0.6 × 0.4 = 0.24, _a = 0.4 × 0.6 = 0.24. Sum <b>0.84</b>, loss = −ln 0.84 ≈ <b>0.174</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">It's the same calculation as summing over HMM state paths in Episode 2!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> however a parcel passes through logistics hubs, its arrival probability is the sum of the probabilities of each possible route.</div>
+    <div><b>In sound work</b> the gradient of this loss tells us how much to change the probability of letter k at frame t. We get it by multiplying the Forward and Backward tables.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Three frames, target "a". Move each frame's probability of a to minimize the loss.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Just make every frame 100% a! Loss 0!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> That's an answer too. What if only the first frame is 100% a and the rest 100% blank?</p></div>
+  </div>
+  <div class="panel">
+    <h4>3-frame CTC calculator — target "a"</h4>
+    <div class="slid">
+      <span>Frame 1's p(a)</span><input type="range" id="pA1" min="0" max="1" step="0.05" value="0.6" aria-label="Frame 1's probability of a"><b id="pA1o">0.60</b>
+      <span>p(a) at piece 2</span><input type="range" id="pA2" min="0" max="1" step="0.05" value="0.6" aria-label="Frame 2's probability of a"><b id="pA2o">0.60</b>
+      <span>p(a) at piece 3</span><input type="range" id="pA3" min="0" max="1" step="0.05" value="0.2" aria-label="Frame 3's probability of a"><b id="pA3o">0.20</b>
+    </div>
+    <canvas id="ctc3Cv" width="900" height="250" aria-label="Probability bars for the 6 valid paths and their sum"></canvas>
+    <div class="out" id="ctc3Out"></div>
+  </div>
+  <p><b>Result.</b> The sum of the six valid-path bars is the probability of the correct answer. There is more than one way to get zero loss. Make every frame a, or make only one frame a and the rest blank, and the sum reaches 1. Which shape settles depends on training. In large recognizers a letter often spikes sharply in one frame while the rest are blank. In the next step we'll see directly which shape our small network chooses.</p>
+  <p class="limit">Limit of this step: We've defined the loss, but now we have to actually train the network, which needs hundreds of examples.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>import torch.nn.functional as F
+loss = F.ctc_loss(log_probs, targets, input_lengths, target_lengths, blank=0)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Check question. If the probability of the correct answer P = 1, what is the CTC loss?</div>
+    <div class="opts"><button>1</button><button>0</button><button>Infinity</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>−ln 1 = 0. There is nothing left to correct.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">Step 6</span><span class="badge">Practice: training the CTC phoneme recognizer</span>
+  <h2>A phoneme recognizer that trains directly</h2>
+  <p>The Doctor asks: "If we teach it with random sound strings and never show it 'Haru', 'Sia', or 'Moa', will it still transcribe those three names?" This page generates 240 random strings like "moruі" and "sahio" in three character voices, then trains the step 2 network (48 hidden units) with CTC loss. After training, we test it on 27 cases (3 speakers × 3 names × 3 speeds).</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why train this way?</h4>
+      <p>Problem: The Episode 2 recognizer only knew the names it had templates for.</p>
+      <p>Solution: Training on examples that shuffle 8 phonemes in many orders makes the network learn <b>phonemes and how they join</b>, not whole words. So it can transcribe words that weren't in the training data.</p>
+      <p><b>Put simply:</b> Instead of memorizing word cards, you learn the Korean alphabet, and then you can read words you've never seen before.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How many neural network numbers do we adjust?</p></div>
+      <p class="note" style="margin:0">In school math: multiplication and addition</p>
+      <div class="eq">Input 84 → hidden 48 → output 9 (blank + 8 phonemes)</div>
+      <table>
+        <tr><td>84</td><td>12 MFCCs × 7 pieces (3 before and after).</td></tr>
+        <tr><td>Weights</td><td>84 × 48 + 48 (bias) + 48 × 9 + 9 (bias).</td></tr>
+        <tr><td>One pass</td><td>Going through all 240 examples once.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it once by hand</b> 84 × 48 = 4,032, 48 × 9 = 432. Biases 48 + 9 = 57.</p>
+        <p>Total 4,032 + 432 + 57 = <b>4,521</b>. Whisper in Episode 4 (the largest) has about 1.5 billion.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">4천 5백 개로도 이름을 받아 적는다면 신기하겠어요.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> it's like learning a foreign pronunciation from phonetic symbols instead of a word list.</div>
+    <div><b>In sound work</b>, the output slots are usually not phonemes but letters or word pieces. Korean uses jamo or syllables; English uses letters or word fragments.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Press the Train button and watch the loss curve. At the end of every round the test score is shown as well.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Once the loss gets close to 0, the test is a guaranteed perfect score!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly Researcher</b> Check whether the loss curve and the test score always move together. Sometimes they go in opposite directions.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Training record — line: training loss (left axis); bars: correct count on the three named test sets (out of 27)</h4>
+    <canvas id="trainCv" width="900" height="260" aria-label="CTC training loss curve and correct test count"></canvas>
+    <div class="ctl"><button id="trainGo">Start training (240 samples · 25 rounds)</button><button id="trainPlay">Listen to test sound</button></div>
+    <div class="out" id="trainOut">Not yet learned.</div>
+    <h4 style="margin-top:16px">Phoneme probability table for Sia's "Haru" after training (same sound as Stage 3)</h4>
+    <canvas id="postAfterCv" width="900" height="300" aria-label="Phoneme probability table after training"></canvas>
+  </div>
+  <p><b>Solution.</b> The loss drops sharply in the first few rounds, and the test score climbs while going up and down afterward. Loss and score don't always move together because the loss is measured on the <b>training examples</b> and the score on <b>three names it hears for the first time</b>. Looking at the probability table after training, the blurry stripes turn into a staircase in the order ㅎ → ah → ㄹ → oo, and the pieces after the sound ends are taken by the blank (bottom row). This small neural network chose a shape where each phoneme takes its whole span, instead of the "spiky" shape from step 5. Nobody told it the positions, yet the staircase positions match the sound. It starts randomly, so the score differs a little each time you press. When I tried it while writing this, the final score was usually 20–27.</p>
+  <p class="limit">Limits of this stage: the test sounds come from the same synthesizer, with the same three voices and the same clean conditions as the training examples. What happens when the conditions change?</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>for epoch in range(25):
+    for X, label in train:
+        logp = net(X)                       # (frames, 9)
+        loss, grad = ctc(logp, label)       # Forward·Backward table
+        net.backward(grad); adam.step()</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Check question. How was this recognizer able to transcribe "Haru"?</div>
+    <div class="opts"><button>By learning phonemes and the joins between them</button><button>By memorizing a template of "Haru"</button><button>By using an F0 baseline</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>"Haru" wasn't among the training examples. The network learned the phonemes ㅎ, ah, ㄹ, oo and their joins and combined them.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">Stage 7</span><span class="badge">Test: conditions it never trained on</span>
+  <h2>Facing what was not in the data</h2>
+  <p>The Doctor asks: "The rule-based DTW got 18 of 27 right at 10dB noise. How many will the neural network we just learned get right?" And one more: what happens if we remove <b>a vowel directly followed by a vowel</b> (Sia's "i→a," Moa's "o→a") from the training examples and teach it again?</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why run this test</h4>
+      <p>Problem: a trained neural network is only reliable within the range its training examples cover. When it meets sounds outside that range (noise, new joins), it confidently gives wrong answers.</p>
+      <p>Solution: the only real path is to deliberately vary the test conditions, and to add the missing cases to the training data (augmentation, as in Episode 1).</p>
+      <p><b>Put simply:</b> a driver who only practiced on dry roads is weak in the rain. You have to add rain practice.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How do you count how many phonemes were wrong?</p></div>
+      <p class="note" style="margin:0">Schoolbook math: ratios</p>
+      <div class="eq">Phoneme error rate = (substitutions + deletions + insertions) / number of reference phonemes</div>
+      <table>
+        <tr><td>Substitutions</td><td>Writes ㄹ as ㅁ.</td></tr>
+        <tr><td>Deletions</td><td>A phoneme that should be there is missing.</td></tr>
+        <tr><td>Insertions</td><td>A phoneme that shouldn't be there is added.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try the numbers once.</b> Reference "sia" (3 phonemes) written as "siua": 1 insertion → 1 / 3 ≈ <b>33%</b>.</p>
+        <p>Written as "si": 1 deletion → again 33%. As words both are "wrong," but as phonemes it got 2 of 3 right.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">The word error rate (WER) we meet in Episode 4 should use the same kind of count, right?</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> it's like a dictation app trained only on standard-language news writing nonsense when it hears a dialect.</div>
+    <div><b>In sound work</b>, when we check the voice we create in Episode 8, we first have to ask: "Has the checker ever learned sounds like this?"</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> First, let's run the noise test on the neural network we trained in Stage 6.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> It's deep learning, so surely it's stronger against noise than the rule-based one!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly Researcher</b> First ask yourself whether there was any noise at all in the training examples.</p></div>
+  </div>
+  <div class="panel">
+    <h4>The same 27 tests, correct count by condition — grey: DTW from Episode 2; color: the neural network learned today</h4>
+    <canvas id="gapCv" width="900" height="270" aria-label="Bar chart comparing correct counts by condition"></canvas>
+    <div class="ctl"><button id="noiseGo">10 dB noise test</button><button id="gapGo">Retrain without vowel→vowel</button></div>
+    <div class="out" id="gapOut">Please train the Stage 6 model first. This stage's button uses the trained neural network.</div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI judgment corner — when you hear "deep learning recognizers beat rules"</h4>
+    <p style="margin:0">On clean sound, the neural network learned today does about as well as or better than the Part 2 DTW, but if the training had no noise, it can be far worse than DTW at 10dB noise. Ask: "What data was it trained on?", "Is the test sound within that range?", "Did you listen to the wrong examples yourself?" In the experiment that removes vowel→vowel, the overall score may look similar, but new mistakes appear, such as writing "Sia" as "si." It drops the final "a" entirely, and the network still gives a confident output even then. Confidence is not the same as being right.</p>
+  </div>
+  <p><b>Solution.</b> In the noise test, the neural network gets most of the answers wrong because it has never seen noisy fragments before. DTW wins in round two not because it is smarter, but because its way of comparing against templates is less affected by noise. The experiment with vowel→vowel cases removed shows that a <b>small gap</b> in the data is hard to see from one overall score; it shows up as specific errors on specific words. That is why you have to look at the wrong answers one by one. In round four, Whisper addressed this problem with "680,000 hours of very diverse sound."</p>
+  <p class="limit">Limits of this stage: adding noisy examples and training again helps, but with this small neural network (4,521 parameters) it is hard to get back to the clean-sound level. Model size and data volume both have to grow together.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>noisy = y + rng.normal(0, np.sqrt(power(y) / 10**(10/10)), len(y))   # 10dB
+pred = greedy_decode(net(stack(mfcc(noisy), 3)))</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Check question. On conditions not in the training examples, what is the most direct way to improve the neural network's performance?</div>
+    <div class="opts"><button>Train for longer</button><button>Reduce the number of hidden units</button><button>Add examples of that condition to the training data</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>No matter how long it trains, it can't learn a condition it has never seen. You have to include examples of that condition (augmentation included).</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">Stage 8</span><span class="badge">Method: weak labels · multiple labels</span><span class="badge">Kong et al. (2020) PANNs</span>
+  <h2>What the sound is — learning from weak labels</h2>
+  <p>The Doctor asks: "What about a clip where sounds are mixed, like 'applause in the rain'? Each clip only has the names 'applause, rain,' with no time information." PANNs is a sound neural network trained on 2 million YouTube clips (AudioSet, 527 label names) using these <b>weak labels</b>. Today we do a small version of the same thing with five code-generated sounds (applause, whistle, rain, bell, speech).</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method</h4>
+      <p>Problem: several sounds can be mixed in one clip (multiple labels), and the labels carry no time information (weak labels).</p>
+      <p>Solution ①: instead of softmax, apply <b>sigmoid</b> separately to each output, judging "applause present or not" and "bell present or not" independently. ② Give each frame a score, then <b>gather</b> them across the whole clip (pooling). Depending on whether you gather by averaging or by taking the maximum, short sounds may get lost.</p>
+      <p><b>Put simply:</b> even if you're only told "there's a cat in this video," after watching many, you start to pinpoint which seconds it appears.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Does it really matter whether you gather by average or by maximum?</p></div>
+      <p class="note" style="margin:0">Schoolbook math: averages, maximums, logarithm functions</p>
+      <div class="eq">Clip score = average<sub>t</sub> p<sub>t</sub> or max<sub>t</sub> p<sub>t</sub>, &nbsp; loss = −[y ln q + (1 − y) ln(1 − q)]</div>
+      <table>
+        <tr><td>p<sub>t</sub></td><td>Probability that the sound is in frame t.</td></tr>
+        <tr><td>q</td><td>Clip score. y is the label (1 if present, 0 if not).</td></tr>
+      </table>
+      <div class="calc"><p><b>Try the numbers once.</b> Applause is in only one of four frames, so p = (0.1, 0.9, 0.1, 0.1).</p>
+        <p>Average = 1.2 / 4 = <b>0.3</b> → loss −ln 0.3 ≈ 1.20. Maximum = <b>0.9</b> → loss −ln 0.9 ≈ 0.105. Averaging dilutes short sounds.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So a short clap has to be gathered by maximum to survive.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> a security camera has to catch the sound of glass breaking, and it can't miss even a one-second sound.</div>
+    <div><b>In sound work</b>, in Episode 8 we use this kind of sound classifier to check whether the voice we made contains noise or odd sounds.</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep03/clap.wav" data-label="박수"></div>
+    <div class="clip" data-src="../../audio/ep03/whistle.wav" data-label="휘파람"></div>
+    <div class="clip" data-src="../../audio/ep03/rain.wav" data-label="빗소리"></div>
+    <div class="clip" data-src="../../audio/ep03/bell.wav" data-label="종"></div>
+    <div class="clip" data-src="../../audio/ep03/mix_rain_clap_speech.wav" data-label="섞인 소리: 빗소리 + 박수 + 말소리"></div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Learn both gathering by average and gathering by maximum. Which one matches clips better, and which one pinpoints the time of the sound better?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Average is fairer, so average will win!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly Researcher</b> After training, check whether the applause row in the stripes below lights up only at the real applause moments.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Sound event classifier — top: test clip waveform and actual sound intervals; bottom: per-frame sound probability (brighter = higher)</h4>
+    <canvas id="sedCv" width="900" height="380" aria-label="Test clip and per-frame sound probability"></canvas>
+    <div class="ctl"><span>Gather</span><button data-pool="mean">Average</button><button data-pool="max" class="on">Maximum</button><button id="sedTrain">Train (200 clips · 30 rounds)</button></div>
+    <div class="ctl"><span>Test clip</span><button data-mix="clap,bell" class="on">Applause + bell</button><button data-mix="rain,speech">Rain + speech</button><button data-mix="whistle,clap">Whistle + applause</button><button data-mix="speech">Speech only</button><button id="sedPlay">Listen</button></div>
+    <div class="out" id="sedOut">Not yet learned.</div>
+  </div>
+  <p><b>Explanation.</b> Gathered by average, the scores for short claps and bells get diluted and never exceed 0.5, so clip accuracy is low. Gathered by maximum, clip accuracy rises sharply, and the per-frame stripes light up near the real sound intervals. It pinpoints position even though it was never given timing information — that is the power of learning from weak labels. PANNs' CNN14 balances this by combining average and maximum on top of a convolutional network that reads spectrograms like pictures.</p>
+  <p class="limit">이 단계의 한계: 다섯 소리는 코드로 만든 단순한 소리이고 클립도 200개뿐입니다. 실제 PANNs는 2백만 개 클립과 8천만 개 숫자를 씁니다. 대신 그렇게 배운 모델을 가져와 우리 일에 맞춰 조금만 더 가르치는 <b>전이 학습</b>이 다음 회차들의 기본 방법이 됩니다.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>frame_p = torch.sigmoid(net(logmel))      # (frames, 5)
+clip_p = frame_p.max(dim=0).values         # or .mean(dim=0)
+loss = F.binary_cross_entropy(clip_p, labels)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Check question. To get a clip with "applause and rain together" right, what should be applied to the output?</div>
+    <div class="opts"><button>One softmax</button><button>Sigmoid for each sound</button><button>Nothing</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Softmax sums to 1, so it pushes toward picking one. When several can be present together, apply sigmoid to each sound separately.</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>Today's voices — aligning "Haru" with CTC</h2>
+  <p>Using the neural network learned in Stage 6, we <b>force-align</b> "Haru," "Sia," and "Moa" as spoken by the three characters. We give the correct letter sequence and choose the single most plausible path (Viterbi from Episode 2) through the table from Stage 5, which tells us how many frames each phoneme took. This path becomes the starting point when the Episode 6 synthesizer decides how long to hold each phoneme.</p>
+  <div class="panel">
+    <h4>Forced alignment — colored bands over the waveform: phoneme spans (blank frames attached to the preceding phoneme)</h4>
+    <div class="ctl"><span>Speaker</span><button data-aw="haru" class="on">Haru</button><button data-aw="sia">Sia</button><button data-aw="moa">Moa</button><button id="alignGo">Align the three names</button></div>
+    <canvas id="alignCv" width="900" height="330" aria-label="Forced alignment results for the three names"></canvas>
+    <div class="out" id="alignOut">Please train in Stage 6 first.</div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b> The "ㄹ" in my name is really short. It's a sound made by flicking the tongue once.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b> "ㅅ" is long. The wind sound goes on for a while.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b> If I read these lengths in reverse, I could set the rhythm of my voice in Episode 6!</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> Right. For now, though, the correct lengths are values we gave the synthesizer, so this is also a test of how well the alignment recovers them. Compare with the "length we inserted" column in the table.</p></div>
+  </div>
+  <p class="note">CTC alignment was trained to get the order of letters right, not to place boundaries exactly, so boundaries can be tens of ms late or early (especially in "i→a," where vowels run together). That is why real synthesis data preparation uses CTC and HMM alignment together, or a model that learns alignment alone.</p>
+</section>
+
+<section id="links">
+  <h2>Read more on ahnboat.xyz</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Today's steps</th><th>Commentary to read next</th><th>What else you can look at</th></tr>
+    <tr><td>Stages 1·2</td><td><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/">Neural networks learn by being wrong</a></td><td>The process of learning with loss and gradient descent</td></tr>
+    <tr><td>Stage 2</td><td><a href="https://adminmrobo.github.io/neural_net_from_scratch_lab/">Neural networks from scratch, part 1 (XOR)</a></td><td>Why a hidden layer bends the straight line</td></tr>
+    <tr><td>Stage 6</td><td><a href="https://adminmrobo.github.io/backprop_lab/">Backpropagation lab</a></td><td>How to fix thousands of numbers at once</td></tr>
+    <tr><td>Step 7</td><td><a href="https://adminmrobo.github.io/Over_fitting_lab/">Overfitting lab</a></td><td>When training and test scores split apart</td></tr>
+    <tr><td>Step 8</td><td><a href="https://adminmrobo.github.io/CNN-neural-network-tutorial/">A network that slides filters (CNN)</a></td><td>How PANNs reads spectrograms</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Summary — the bridge to the next episode</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Today's question was <b>"What changes when we learn from examples instead of rules?"</b></p>
+    <ol>
+      <li>Learn boundaries from examples and loss (Stages 1·2)</li>
+      <li>Learn from the letter sequence alone, without position labels: CTC (Stages 3–6)</li>
+      <li>Weak outside the range it learned (Stage 7)</li>
+      <li>Learn sound types and even positions from weak labels: the PANNs approach (Stage 8)</li>
+    </ol>
+    <p style="margin-bottom:0">In Episode 4, "a machine that understands any sound," we look at Whisper, which solves the weakness from Stage 7 with "a very large and diverse amount of data." Unlike CTC, which outputs a letter per frame, it reads the whole sound and writes the letters down one after another.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b> It transcribed my name even though nobody ever taught it!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b> Against noise it lost to the Episode 2 DTW…</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Fruit Fly"><p><b>Fruit Fly Researcher</b> So "what it was trained on" comes before "how smart it is."</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Doctor"><p><b>Doctor</b> If the CTC loss felt hard, just remembering the path weights from Stage 4 is enough. The rest is a trick for adding up the probabilities of those paths quickly, using a table.</p></div>
+  </div>
+  <p><a href="../../index.html">← Back to series index</a> · <a href="../02_rule_based_listening/index.html">← Episode 2</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/03_learning_to_listen.ipynb">Episode 3 practice notebook</a> · <a href="../04_whisper/index.html">Episode 4 →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__03_learning_to_listen__index", "nodes": [{"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "loss"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#logOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/classification", "type": "Concept", "label": {"ko": "분류", "en": "Classification"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "biz", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범주를 맞히는 문제."}}, {"id": "lab:term/hidden-layer", "type": "Term", "label": {"ko": "은닉층", "en": "hidden layer"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "입력과 출력 사이의 층. 입력을 새 좌표(특성)로 바꾼다."}}, {"id": "lab:concept/softmax", "type": "Concept", "label": {"ko": "소프트맥스", "en": "Softmax"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "점수 여러 개를 합이 1인 확률로"}}, {"id": "lab:term/baseline", "type": "Term", "label": {"ko": "기준선", "en": "Baseline"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "biz", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "실험 결과가 나아졌는지 판단할 때 비교하는 기준 점수이다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#gapOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:method/gradient-descent", "type": "Method", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "fin", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "예측 → 오차 → 책임 나누기 → 반대 방향으로 조금 옮기기를 반복한다."}}, {"id": "lab:concept/sigmoid", "type": "Concept", "label": {"ko": "시그모이드", "en": "Sigmoid"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "점수를 0~1 사이 확률로 바꾸는 함수."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/mlp", "type": "Topic", "label": {"ko": "다층 퍼셉트론", "en": "Multilayer perceptron"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/activation-function", "type": "Topic", "label": {"ko": "활성화 함수", "en": "Activation function"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/gradient-descent", "type": "Topic", "label": {"ko": "경사하강법", "en": "Gradient descent"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "episodes__03_learning_to_listen__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#logOut", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s7", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/classification", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:term/hidden-layer", "p": "lab:broader", "o": "lab:topic/mlp", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/softmax", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:term/baseline", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#gapOut", "confidence": "medium"}, {"s": "lab:method/gradient-descent", "p": "lab:broader", "o": "lab:topic/gradient-descent", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/sigmoid", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:prerequisiteOf", "o": "lab:concept/gradient", "anchor": "#logOut", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/gradient", "p": "lab:partOf", "o": "lab:method/gradient-descent", "anchor": "#s1", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/gradient-descent", "p": "lab:relatedTo", "o": "lab:concept/gradient", "anchor": "#map", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/classification", "p": "lab:measuredBy", "o": "lab:term/baseline", "anchor": "#s8", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"3회차 · 데이터로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/token"},{"@id":"lab:concept/loss"},{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/classification"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"loss","@language":"en"}],"skos:definition":[{"@value":"그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#logOut","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}],"lab:prerequisiteOf":[{"@id":"lab:concept/gradient"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/classification","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분류","@language":"ko"},{"@value":"Classification","@language":"en"}],"skos:definition":[{"@value":"범주를 맞히는 문제.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}],"lab:measuredBy":[{"@id":"lab:term/baseline"}]},{"@id":"lab:term/hidden-layer","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"은닉층","@language":"ko"},{"@value":"hidden layer","@language":"en"}],"skos:definition":[{"@value":"입력과 출력 사이의 층. 입력을 새 좌표(특성)로 바꾼다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/mlp"}],"skos:broader":[{"@id":"lab:topic/mlp"}]},{"@id":"lab:concept/softmax","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"소프트맥스","@language":"ko"},{"@value":"Softmax","@language":"en"}],"skos:definition":[{"@value":"점수 여러 개를 합이 1인 확률로","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}]},{"@id":"lab:term/baseline","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"기준선","@language":"ko"},{"@value":"Baseline","@language":"en"}],"skos:definition":[{"@value":"실험 결과가 나아졌는지 판단할 때 비교하는 기준 점수이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#gapOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:method/gradient-descent","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"skos:definition":[{"@value":"예측 → 오차 → 책임 나누기 → 반대 방향으로 조금 옮기기를 반복한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/gradient-descent"}],"skos:broader":[{"@id":"lab:topic/gradient-descent"}],"lab:relatedTo":[{"@id":"lab:concept/gradient"}],"skos:related":[{"@id":"lab:concept/gradient"}]},{"@id":"lab:concept/sigmoid","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"시그모이드","@language":"ko"},{"@value":"Sigmoid","@language":"en"}],"skos:definition":[{"@value":"점수를 0~1 사이 확률로 바꾸는 함수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"lab:partOf":[{"@id":"lab:method/gradient-descent"}]},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/mlp","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"다층 퍼셉트론","@language":"ko"},{"@value":"Multilayer perceptron","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/activation-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"활성화 함수","@language":"ko"},{"@value":"Activation function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/gradient-descent","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"경사하강법","@language":"ko"},{"@value":"Gradient descent","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_listen__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Episode 3 · Listening through data — a machine that hears sound, a machine that makes sound", "number": "04", "series": "Machines that hear sound, machines that make sound — speech × AI", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/token", "lab:concept/loss", "lab:concept/mc-noise", "lab:concept/mean", "lab:concept/classification"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/03_learning_to_listen/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 3회차 · 데이터로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "3회차 · 데이터로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 3회차 · 데이터로 듣기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["en"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">about the author</a>) · CEO, M-Robo Inc.</p>
+  <p>All sounds and training data on this page were made with code (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep03.py">tools/make_audio_ep03.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/sfx.py">tools/sfx.py</a>, CC0). The neural network trains from scratch inside your browser, without external models or recordings by people.</p>
+  <p>References: Graves, A., Fernández, S., Gomez, F. &amp; Schmidhuber, J. (2006). Connectionist Temporal Classification. <i>ICML</i>. · Kong, Q. et al. (2020). PANNs: Large-Scale Pretrained Audio Neural Networks for Audio Pattern Recognition. <i>IEEE/ACM TASLP</i>, 28, 2880–2894.</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="../../assets/js/voice-ml.js"></script>
+<script src="../../assets/js/voice-sounds.js"></script>
+<script src="ep03.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

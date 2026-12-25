@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6-seriya · Qoidalar bilan gapirish — tovushni eshitadigan mashina, tovush yasaydigan mashina</title>
+<meta name="description" content="Manba-filtr modeliga koreys talaffuz qoidalari va ohang qoidalarini qo‘shib, Bugun, Sia va Moa gap aytadi. Faqat spektrogrammadan tovushni qayta tiklaydigan Griffin-Lim va spektrogrammani o‘rganadigan Tacotron g‘oyasini ham o‘zingiz sinab ko‘rasiz.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="6-seriya · Qoidalar bilan gapirish">
+<meta property="og:description" content="Harf → fonema → uzunlik·balandlik → tovush. Faqat qoidalar bilan yasalgan koreyscha nutq mashinasi, Griffin-Lim va Tacotron.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep06.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.txtin{width:100%;max-width:520px;font-size:17px;padding:8px 10px;border:1px solid #dfe4ea;border-radius:8px;font-family:inherit}
+#moText{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.mo-wrap{display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:16px;align-items:start}
+.mo-face{margin:8px 0 0;max-width:200px}
+.mo-face img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.mo-face figcaption{font-size:12px;color:var(--muted)}
+.mo-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.mo-row > span:first-child{font-size:13px;color:var(--muted);width:78px;flex:none}
+.mo-row button{font-size:15px;padding:5px 10px;min-width:44px}
+.mo-row button small{display:block;font-size:11px;color:var(--muted)}
+.mo-strip{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;font-family:"Times New Roman",serif;font-size:18px}
+.mo-strip span{padding:2px 6px;border-radius:6px;background:var(--soft)}
+.mo-strip span.on{background:#f08ca0;color:#fff}
+@media(max-width:760px){.mo-wrap{grid-template-columns:1fr}}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="6-seriya · Qoidalar bilan gapirish — tovushni eshitadigan mashina, tovush yasaydigan mashina">
+<meta name="dc.title" content="6-seriya · Qoidalar bilan gapirish — tovushni eshitadigan mashina, tovush yasaydigan mashina">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Ovozni eshituvchi mashina, ovoz yaratuvchi mashina — nutq × sun'iy intellekt">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Tovushni eshitadigan mashina, tovush yasaydigan mashina</a> · 6-seriya · <a href="../05_noise/index.html">← 5-seriya</a></div>
+  <h1>Qoidalar bilan gapirish</h1>
+  <p class="sub">5-seriyagacha yig‘ilgan materiallarni (impulslar, shovqin, formant filtri) yig‘amiz. Koreys talaffuz qoidalari va balandlik qoidalari qo‘shilsa, bitta yozuv yozmasdan Bugun, Sia va Moa gap aytadi. So‘ng shu qoidalarni odam emas, mashina o‘rganadigan yo‘l (Tacotron) ning birinchi g‘oyasini ko‘ramiz.</p>
+  <p class="by">Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · M-Robo kompaniyasi rahbari · v0.1 (2026-12-19) · Asosiy maqolalar: Fant (1960), Klatt (1980), Griffin &amp; Lim (1984), Wang va boshq. Tacotron (2017)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep06.webp" width="1600" height="900" alt="Og‘iz kesimi modelining tili klaviatura bilan boshqariladigan Bugun, og‘iz shaklini chizadigan rassom, yon tomondagi X1·X2·X3">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>Birinchi marta kirganlar uchun — bu sahifa 3 qatorda</h3>
+    <ol class="three">
+      <li><b>Nima:</b> harfni tovush belgisiga aylantiramiz (talaffuz qoidasi), har bir tovushga uzunlik va balandlik belgilaymiz (ohang qoidasi), manba-filtr sintezatori bilan tovush yasaymiz. Kiritish qutisiga yozilgan koreyscha gapni uch personaj darhol o‘qiydi.</li>
+      <li><b>Nega muhim:</b> bugungi neyron TTS ham ichini ochsangiz xuddi shu uch bosqichni (harf → tovush belgisi·uzunlik → tovush) bosib o‘tadi. Qoida bilan bir marta yasab ko‘rsangiz, neyron tarmoq nimani o‘zi o‘rganishini ko‘rasiz.</li>
+      <li><b>Amalda:</b> qoida sintezatori yengil va oldindan aytiladigan, lekin mashinaga o‘xshab eshitiladi. Odamga o‘xshashlik qoidalar bilan yozish qiyin bo‘lgan nozik o‘zgarishlardan keladi. Shu cheklov 7-seriyaga (neyron tarmoq) olib boradi.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">Kod va formulalarni bilish shart emas. Barcha tovushlarni bu sahifa o‘sha joyning o‘zida yasaydi. Odam yozuvi ishlatilmaydi.</p>
+    <details><summary>Bu sahifadagi ingliz qisqartmalari izohi</summary>
+      <p style="margin:0">TTS (matnni ovozda o‘qib beradigan texnologiya) · G2P (harfni tovush belgisiga) · VOT (portlashdan bo‘g‘iz tebranishigacha vaqt) · F0 (ovoz balandligi) · F1·F2 (birinchi·ikkinchi formant) · STFT (qisqa bo‘laklarga Furye o‘zgartirishi) · SC (spektr yaqinlashish xatosi) · seq2seq (qatorni qatorga aylantiruvchi neyron tarmoq)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Tinglash va gapirishga bo‘lib ko‘rish <span class="badge">gapirish qismi</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Eshitish — tovushni tinglab tushunish</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Unli xaritasi (F1·F2) tinglovchi tomonda unlilarni ajratadigan mezon. Yaqin unlilar adashadi.</p></div></div>
+    <div class="side speak"><h4>Nutq — tovushni yaratib gapirish</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> Til, lab va jag‘ni harakatlantirib formantlar yaratiladi va koreys talaffuz qoidalari bilan gap aytiladi. Quyidagi "Talaffuz belgilari va til" da og‘iz ichidagi harakatni o‘zingiz ko‘rasiz.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> Til harakatlansa formantlar harakatlanadi, formantlar harakatlansa boshqa unli bo‘lib eshitiladi.</p></div>
+</section>
+
+<section id="why">
+  <h2>Nega avval qoida bilan yasab ko‘ramiz</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b>Hozirgacha uchta qahramon faqat "Haru", "Sia", "Moa" so'zlarini aytdi. Bugun istalgan gapni o'qitib ko'ramiz.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>Nega to'g'ridan-to'g'ri neyron tarmoq bilan qilmaymiz? Hozirgi TTSlarning hammasi neyron tarmoq-ku.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>Neyron tarmoq o'rganadigan material (o'nlab soat odam ovozi yozuvi) talab qiladi va nimani o'rganganini tushunish qiyin. 1980-yillarda odamlar qoidalar bilan nimani yozgan bo'lsa, avval shuni kuzatsak, neyron tarmoq aynan nimani o'rganayotganini ko'ramiz. Bu yerda bir oz sekinroq yursak ham bo'ladi.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>Katta rasm — bugun ketma-ketlikni yigʻamiz</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① Manba va filtrni alohida belgilash → ② Koreys unlilarining yetti joyi → ③ Portlovchi tovushlar va VOT → ④ Harflarni tovush belgilariga (talaffuz qoidalari) → ⑤ Uzunlik va balandlik (prosodiya) → ⑥ Hammasini birlashtirib gap aytish → ⑦ Faqat spektrogrammadan tovushni tiklash (Griffin-Lim) → ⑧ Qoidalar o'rniga o'rganish (Tacotron)</p>
+    <p style="margin-bottom:0">1-bo'limning <b>formantlari va spektrogrammasi</b>, 2-bo'limning <b>so'z sintezatori</b>, 3-bo'limning <b>tekislash (CTC)</b>, 4-bo'limning <b>e'tibor (attention)</b>, 5-bo'limning <b>nafas tovushlari va ㅅ·ㅎ</b> — hammasi shu yerda uchrashadi.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Bosqichlar mundarijasi">
+    <b>Bugungi bosqichlar</b>
+    <ol>
+      <li><a href="#s1">Manba va filtrni alohida belgilash</a></li>
+      <li><a href="#s2">Koreys unlilarining yetti joyi xaritasi</a></li>
+      <li><a href="#s3">Portlovchi tovushlar va VOT</a></li>
+      <li><a href="#s4">Harflarni tovush belgilariga</a></li>
+      <li style="list-style:none"><a href="#mouth">Batafsil: talaffuz belgilari va til — og'iz ichida nima bo'ladi</a></li>
+      <li><a href="#s5">Uzunlik va balandlik — prosodiya</a></li>
+      <li><a href="#s6">Hammasini birlashtirib gap aytish</a></li>
+      <li><a href="#s7">Griffin-Lim — faqat kattalik qolgan spektrogrammadan tovushni tiklash</a></li>
+      <li><a href="#s8">Tacotron — qoidalar o'rniga o'rganish</a></li>
+    </ol>
+    <a href="#voice">→ Bugungi ovoz</a> · <a href="#links">→ ahnboat.xyz da ko‘proq o‘qish</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">1-bosqich</span><span class="badge">Usul: manba-filtr modeli</span><span class="badge">1-bo'lim 7-bosqich bilan bog'liq</span>
+  <h2>Manba va filtrni alohida belgilash</h2>
+  <p>Doktor so'raydi: "Bir xil 'a'ni baland ham, past ham aytish mumkin. Balandlik va unli qayerda alohida belgilanadi?" Fant (1960) ovozni <b>manba</b> (bo'g'iz hosil qiladigan impulslar, balandlikni belgilaydi) va <b>filtr</b> (og'iz va bo'g'iz shakli, unlini belgilaydi) ko'paytmasi deb qaradi. Ikkalasini alohida ishlatish mumkinligi qoidaga asoslangan sintezning boshlanishidir.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu modelni ishlatamiz</h4>
+      <p>Muammo: har bir balandlik × har bir unli tovushini alohida yozib olib bo'lmaydi.</p>
+      <p>Yechim: balandlik impulslar oralig'i bilan, unli esa to'rtta formant bilan alohida belgilanib ko'paytiriladi. Ikki dastak bilan deyarli barcha unli tovushlarni hosil qilish mumkin.</p>
+      <p><b>Oddiy qilib aytganda:</b> bir xil nay tovushini (manba) qo'lda yasalgan turli shakldagi quvurlarga (filtr) puflasak, turli tovush chiqadi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Garmonikalar va formantlar qanday uchrashadi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: karrali sonlar, funksiyalar ko'paytmasi</p>
+      <div class="eq">Tovush spektri = manba (garmonikalar f0, 2f0, 3f0 …) × filtr (formant cho'qqilari F1–F4)</div>
+      <table>
+        <tr><td>f0</td><td>Ovoz balandligi. Garmonikalar faqat f0 ning karrali joylarida turadi.</td></tr>
+        <tr><td>F1, F2</td><td>Og'iz shakli hosil qilgan cho'qqilar. Unlini belgilaydi.</td></tr>
+        <tr><td>×</td><td>Filtr cho'qqilarining shakli garmonikalar kuchini pasaytiradi.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlar bilan sinab ko'ring</b> Haruning balandligi f0 = 250 Hz bo'lsa, garmonikalar 250, 500, <b>750</b>, 1 000, 1 250 … Hz. "A"ning F1 = 800 Hz qiymati uchinchi (750) va to'rtinchi (1 000) garmonikalar orasida, shuning uchun uchinchi garmonika eng kuchli qoladi.</p>
+        <p>Moa (f0 = 200 Hz) uchun to'rtinchi garmonika aynan 800 Hz da bo'lib, eng kuchli qoladi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Balandlik o'zgarsa ham cho'qqi joylari o'zgarmaydi, shuning uchun bir xil "a" deb eshitiladi.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> bir qo'shiqni erkak va ayol xonanda aytsa ham so'zlar (unlilar) bir xil eshitiladi. Faqat balandlik (manba) farq qiladi, og'iz shakli (filtr) bir xil.</div>
+    <div><b>Ovoz ishida</b> ovoz balandligini o'zgartirish effekti (pitch shift) qilganda filtrni ham birga ko'chirsak, "chipmunk ovozi" bo'lib qoladi. Faqat manbani ko'chirish tabiiy chiqadi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>Balandlik dastagi va unli tugmalarini alohida harakatlantirib ko'ring. Tayoqchalar (garmonikalar) va egri chiziq (filtr) qanday harakatlanadi?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Balandlikni oshirsangiz, formantlar ham birga ko'tariladi! Tovush balandlashdi-ku!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Balandlikni 100 dan 400 gacha surganda to'q sariq egri chiziq qimirlaydimi, qarab ko'r.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Garmonikalar (tayoqchalar, manba) va formant filtri (egri chiziq) — gorizontal: chastota 0–5 kHz, vertikal: dB</h4>
+    <canvas id="sfCv" width="900" height="300" aria-label="Garmonikalar va formant filtr spektri"></canvas>
+    <div class="ctl"><span>Unli</span><button data-sv="a" class="on">a</button><button data-sv="e">e</button><button data-sv="i">i</button><button data-sv="o">o</button><button data-sv="u">u</button><button data-sv="eo">ə</button><button data-sv="eu">ɯ</button></div>
+    <div class="slid"><span>Balandlik f0</span><input type="range" id="sfF0" min="100" max="400" step="10" value="250" aria-label="Ovoz balandligi"><b id="sfF0o">250Hz</b></div>
+    <div class="ctl"><button id="sfPlay">Tinglash</button></div>
+    <div class="out" id="sfOut"></div>
+  </div>
+  <p><b>Izoh.</b> Balandlikni oshirsak tayoqchalar orasi kengayadi, lekin to‘q sariq egri chiziq (filtr) o‘zgarmaydi. Shuning uchun unli saqlanadi. Biroq f0 ≈ 400Hz atrofida tayoqchalar siyrak bo‘lib, cho‘qqi shaklini «chizish»ga tayoqcha yetmaydi. Juda baland ovozda unlilarni ajratish qiyinlashishining sababi shu.</p>
+  <p class="limit">Bu bosqichning chegarasi: faqat bitta unlini cho'zib aytdik. Nutqda unli o'nlab marta almashadi, koreys tilida esa yetti unli bor (standart oddiy unlilar, ㅐ va ㅔ birlashtirilgan holda).</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>harmonics = f0 * np.arange(1, 5000 // f0)            # manba: garmonikalar joylari
+gain = np.prod([resonance(harmonics, F, B) for F, B in formants], axis=0)   # filtr</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Tekshiruv savoli. Ovoz balandligi (f0) ni ikki baravar oshirsak, F1 formant qanday o'zgaradi?</div>
+    <div class="opts"><button>Ikki baravar boʻladi</button><button>O'zgarmaydi</button><button>Yarmiga tushadi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Balandlikni manba, formantni filtr belgilaydi. Ikkalasi alohida harakatlanadi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">2-bosqich</span><span class="badge">Usul: unli trapetsiyasi (F1–F2 xaritasi)</span>
+  <h2>Koreys unlilarining yetti joyi xaritasi</h2>
+  <p>Doktor so'raydi: "'o' va 'u'ni chalkashtiradigan chet ellik o'quvchilar ko'p. Raqamlarda buning sababi nimada?" Unlilar deyarli F1 (og'iz qanchalik ochiq) va F2 (til oldida yoki orqada) bilan belgilanadi. Ikkalasini gorizontal va vertikal joylashtirsak, og'iz ichidagi xarita hosil bo'ladi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu xaritadan foydalanamiz</h4>
+      <p>Muammo: sintezatorga har bir unli uchun to'rtta formant raqami berish kerak, qaysi qiymatlar yaxshi ekanligini bilmaymiz.</p>
+      <p>Yechim: F1 ni vertikal (pastga qarab katta), F2 ni gorizontal (chapga qarab katta) qo'ysak, haqiqiy og'izdagi til joyiga o'xshash shakl chiqadi. Yaqin unlilar osonlikcha chalkashadi.</p>
+      <p><b>Oddiy qilib aytganda:</b> har bir unliga og'iz ichidagi xaritada alohida manzil beriladi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Unlilar bir-biriga qanchalik yaqinligini qanday o'lchaymiz?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: koordinatalar tekisligi, ikki nuqta orasidagi masofa</p>
+      <div class="eq">Masofa = √((F1 farqi)² + (F2 farqi)²)</div>
+      <table>
+        <tr><td>F1</td><td>Og'iz qanchalik ochilsa, shuncha katta ("a" eng katta).</td></tr>
+        <tr><td>F2</td><td>Til qanchalik oldinga chiqsa, shuncha katta ("i" eng katta).</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlar bilan sinab ko'ring</b> "e" (500, 1 900) va "i" (300, 2 300): √(200² + 400²) = √200 000 ≈ <b>447 Hz</b>.</p>
+        <p>"o" (450, 800) va "u" (320, 800): √(130² + 0²) = <b>130 Hz</b>. Xaritada bir-biriga juda yaqin, shuning uchun chalkashadi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">0-bo'limdagi Pifagor masofasi aynan shu!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> hozirgi Seul shevasida "gae" va "ge"ni ko'pchilik tovush bilan farqlamaydi. ㅐ va ㅔ ning uy manzili deyarli bir xil bo'lib qolgan. Bu sahifa ham ularni bitta qilib ishlatadi.</div>
+    <div><b>Ovoz ishida</b> qahramon ovozini yaratishda formantlarning umumiy kengligini biroz kattalashtirib yoki kichraytirib (ko'paytma) tana tuzilishi hissini beramiz. Haru 1.08, Moa 0.95 — shu qiymatlar.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>Xaritadagi nuqtalarni bosib har bir unlini eshiting. Qahramonni almashtirsangiz butun xarita biroz siljiydi.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Moaning formantlari 0.95 barobar, demak Moaning "i"si Haruning "e"siga o'xshab eshitiladi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Ko'paytma barcha nuqtalarni bir xil nisbatda siljitadi. Tartib o'zgaryaptimi, xaritada tekshirib ko'r.</p></div>
+  </div>
+  <div class="panel">
+    <h4>F1–F2 unli xaritasi (gorizontal: F2, chapga katta · vertikal: F1, pastga katta) — nuqtani bosing, eshiting</h4>
+    <canvas id="vmCv" width="900" height="360" aria-label="Koreys unlilari F1 F2 xaritasi"></canvas>
+    <div class="ctl"><button data-vmw="haru" class="on">Haru</button><button data-vmw="sia">Sia</button><button data-vmw="moa">Moa</button><button id="vmAll">Yetti unlini ketma-ket eshitish</button></div>
+    <div class="out" id="vmOut"></div>
+  </div>
+  <p><b>Izoh.</b> Qahramonni almashtirsangiz yetti nuqta birga siljiydi, lekin ular orasidagi tartib va shakl saqlanadi. Shu sababli Moaning "i"si ham "i" bo'lib eshitiladi. Eng yaqin juftlik "o–u" (130 Hz), keyin "o–ə" (250 Hz) va "a–ə" (283 Hz). Sintezator "o" va "u"ni aniq ajratishi uchun F1 farqini kattalashtirish yoki lab shaklini (F2·F3) yanada boshqacharoq qilish kerak.</p>
+  <p class="limit">Bu bosqichning chegarasi: unli tovushning tanasi xolos. "Ga", "da", "ba"ni farqlaydigan narsa unlidan oldingi juda qisqa lahzadir.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>VOWELS = {"a": (800, 1200), "e": (500, 1900), "i": (300, 2300), "o": (450, 800), "u": (320, 800), "eo": (600, 1000), "eu": (350, 1300)}
+dist = lambda p, q: np.hypot(VOWELS[p][0] - VOWELS[q][0], VOWELS[p][1] - VOWELS[q][1])</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Tekshiruv savoli. Og'izni eng keng ochadigan unlining F1 qanday?</div>
+    <div class="opts"><button>Eng katta</button><button>Eng kichik</button><button>F1 bilan bog'liq emas</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Og'iz qanchalik keng ochilsa, F1 shunchalik katta bo'ladi. "a" ning F1 (800 Hz) eng katta.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">3-bosqich</span><span class="badge">Usul: to'siq · portlash · VOT</span>
+  <h2>Portlovchi tovushlar va VOT</h2>
+  <p>Doktor so'raydi: "'ga', 'ka', 'kka' bir xil og'iz shakliga ega, nega boshqacha eshitiladi?" Uchala tovush ham til ildizi bilan yo'lni <b>to'sib</b> (sukut), keyin <b>portlatadi</b> (qisqa shovqin). Farq — portlashdan keyin bo'g'iz tebranishi boshlanguncha ketgan vaqt, <b>VOT</b>. Bu orada 5-bo'limdagi "ㅎ" kabi nafas oqadi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bunday qilinadi</h4>
+      <p>Muammo: 2-bo'limdagi sintezator faqat unli, burun va ㅅ·ㅎ tovushlarini chiqara olardi, "ㄱ·ㄷ·ㅂ" bor so'zlarni aytolmasdi.</p>
+      <p>Yechim: portlovchi tovushni uch qismga bo'lamiz. ① To'siq (30–70 ms sukut) ② Portlash (10 ms atrofidagi qisqa shovqin, ㄱ uchun 2 kHz, ㄷ uchun 4 kHz, ㅂ uchun 1 kHz yaqinida) ③ Nafas (VOT). Kuchli, oddiy va yutuqli tovushlar ③ ning uzunligi bilan farqlanadi.</p>
+      <p><b>Oddiy qilib aytganda:</b> shar og'zini qo'l bilan yopib, so'ng qo'yib yuborsangiz "pax" (portlash) bo'ladi, havo qancha uzoq chiqishi (VOT) tovush xarakterini belgilaydi.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">70 ms necha namunaga teng?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: birliklarni almashtirish, proporsiya</p>
+      <div class="eq">Namuna soni = vaqt (soniya) × namuna olish chastotasi (sekundiga namuna)</div>
+      <table>
+        <tr><td>Kuchli ㄲ</td><td>VOT taxminan 10 ms (bu sahifa qiymati)</td></tr>
+        <tr><td>Oddiy ㄱ</td><td>VOT taxminan 30 ms (so'z boshida), unlilar orasida qisqaroq</td></tr>
+        <tr><td>Nafasli ㅋ</td><td>VOT taxminan 70 ms</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlar bilan sinab ko'ring</b> 16 kHz da nafasli tovushning VOT 70 ms = 0.07 × 16 000 = <b>1 120 namuna</b>. Kuchli tovushning 10 ms si <b>160 namuna</b>.</p>
+        <p>1-bo'limdagi 25 ms tahlil oynasi (400 namuna) ichiga kuchli tovushning VOT ini to'liq sig'dirish mumkin, nafasli tovushniki esa uchta oynaga yoyiladi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">0.06 soniyalik farq bilan "ga" va "ka" ajraladi ekan!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> kaftingizni og'iz oldiga qo'yib "ka" va "kka"ni ayting. Faqat "ka"da nafas kuchli seziladi. O'sha nafas — VOT davomidagi oqimdir.</div>
+    <div><b>Ovoz ishida</b> haqiqiy o'lchovlar odamga, gapirish uslubiga va joyga qarab farq qiladi. Tadqiqotlarga ko'ra, hozirgi Seul shevasida oddiy va nafasli tovushlarni faqat VOT bilan emas, balki keyingi unlining balandligi bilan ham ajratiladi (oddiyidan keyin pastroq). Bu sahifa faqat VOT ni o'zgartirib soddaroq qilgan.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>VOT dastagini 0 dan 100 ms gacha surib "kka → ga → ka" o'zgarish nuqtasini toping. To'lqin shaklida ham uch qism ko'rinadi.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Portlash shovqini qanchalik katta bo'lsa, "ka" shunchalik aniq bo'ladi! Nafasli tovush bo'lgani uchun kuchliroq!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Portlash kuchini o'zgartirmay faqat VOT ni o'zgartirsangiz ham tovush o'zgarishini eshitib ko'r.</p></div>
+  </div>
+  <div class="panel">
+    <h4>"ㄱ+a" to'lqin shakli — to'siq (kulrang) · portlash (to'q sariq) · nafas VOT (ko'k) · unli (yashil)</h4>
+    <canvas id="vtCv" width="900" height="240" aria-label="Portlovchi tovush to'lqin shakli va uch qismi"></canvas>
+    <div class="slid"><span>VOT</span><input type="range" id="vtV" min="0" max="100" step="5" value="30" aria-label="VOT millisekund"><b id="vtVo">30ms</b></div>
+    <div class="ctl"><button data-vt="10">kka (10 ms)</button><button data-vt="30">ga (30 ms)</button><button data-vt="70">ka (70 ms)</button><span>Portlash joyi</span><button data-vb="bk" class="on">ㄱ 2 kHz</button><button data-vb="bt">ㄷ 4 kHz</button><button data-vb="bp">ㅂ 1 kHz</button><button id="vtPlay">Tinglash</button></div>
+    <div class="out" id="vtOut"></div>
+  </div>
+  <p><b>Izoh.</b> VOT 0–15 ms bo'lsa "kka"dek qattiq, 25–45 ms bo'lsa "ga", 60 ms dan oshsa havoli "ka" bo'lib eshitiladi. Portlash joyini 4 kHz ga ko'chirsak, o'sha VOT da "ta·da·ta", 1 kHz ga ko'chirsak "pa·ba·pa" tomonga o'tadi. Portlash 10 ms atrofida bo'lsa ham undosh joyini ko'rsatuvchi muhim belgi. Keyingi unliga o'tishda formantlarning egilishi ham shu ma'lumotni beradi (bu sahifadagi sintezator bu qismni soddalashtirgan).</p>
+  <p class="limit">Bu bosqichning chegarasi: tovush bo'laklari tayyor. Ammo "국물"ni yozilganidek "guk-mul" deb o'qisa, noqulay chiqadi. Koreys tilida harf va tovush ko'pincha boshqacha.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>units = [("_", 0.05), ("bk", 0.01), ("h", vot), ("a", 0.3)]   # to'siq · portlash · nafas · unli
+y = synth_units(units, keys, voice)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Tekshiruv savoli. "Ga" va "ka"ni ajratadigan eng katta farq nima?</div>
+    <div class="opts"><button>Unlining formantlari</button><button>To'siq vaqtidagi shovqin kuchi</button><button>Portlashdan keyin bo'g'iz tebranishi boshlanguncha vaqt</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>VOT (portlashdan bo'g'iz tebranishigacha vaqt) kuchli tovushlarda ancha uzun bo'ladi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">4-bosqich</span><span class="badge">Usul: G2P (harf → tovush belgisi) · koreys tilining standart talaffuz qoidalari</span>
+  <h2>Harflarni tovush belgilariga</h2>
+  <p>Doktor so'raydi: "'국물'ni aytilganidek yozsak?" "Gungmul" bo'ladi (궁물). Koreys yozuvida har bir harfda bosh, o'rta va oxirgi tovush bor, qo'shni harf bilan uchrashganda tovush o'zgaradi. Sintezator harfni emas, <b>o'zgargan tovushni</b> olishi kerak. Bu ish G2P deyiladi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu bosqich kerak</h4>
+      <p>Muammo: sintezatorning materiali (fonema) tovush birligi, kirish esa harf. Harfma-harf o‘qilsa, «kitob» «ki-tob» deb uziladi.</p>
+      <p>Yechim: ① harfni bosh, o'rta va oxirgi tovushlarga ajratamiz (Unicode hisobi) ② standart talaffuz qoidalarini ketma-ket qo'llaymiz (ulanish, burunlashish, lyuvkalashish, nafasli qilish, kuchaytirish) ③ natijani sintez birliklariga aylantiramiz.</p>
+      <p><b>Oddiy qilib aytganda:</b> nota (harf) ni haqiqiy ijro usuliga (tovush) ko'chirib yozadigan aranjirovka jarayoni.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Kompyuter "한"ni qanday qilib ㅎ, ㅏ, ㄴ ga ajratadi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: bo'linmaning butun qismi va qoldiq</p>
+      <div class="eq">Raqam = harf kodi − 44 032 · Bosh tovush = raqam ÷ 588 ning butun qismi · O'rta = (qoldiq ÷ 28) ning butun qismi · Oxirgi tovush = raqam ÷ 28 ning qoldig'i</div>
+      <table>
+        <tr><td>44,032</td><td>"가" ning Unicode raqami (16-lik AC00).</td></tr>
+        <tr><td>588</td><td>21 (o'rta tovushlar soni) × 28 (oxirgi tovushlar soni, yo'qi bilan).</td></tr>
+        <tr><td>19 × 21 × 28</td><td>= 11 172. Zamonaviy koreys harflarining umumiy soni.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqam bilan bir marta sinab koʻring</b> "한" kodi = 54,620 → 54,620 − 44,032 = <b>10,588</b>.</p>
+        <p>10,588 ÷ 588 = bo‘lindi <b>18</b> (ㅎ, 19 ta undoshdan 19-chisi), qoldiq 4 → 4 ÷ 28 = bo‘lindi <b>0</b> (ㅏ), oxirgi undosh = 10,588 ÷ 28 ning qoldig‘i = <b>4</b> (ㄴ). Demak: ㅎ + ㅏ + ㄴ.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Koreys harflari birikma qoidasi bo'yicha raqamlangan ekan, ikki marta bo'lish yetarli.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> diktantda "gungmul" deb eshitib "guk-mul" deb yozish kerak bo'lgandek — G2P aksincha ishlaydi: "국물"ni ko'rib "gungmul" deb o'qiydi.</div>
+    <div><b>Ovoz ishlarida</b> haqiqiy o‘zbek TTS G2P yuzlab qoidalar va istisno lug‘atiga ega (xorijiy so‘zlar, raqamlarni o‘qish «3 soat» → «uch soat»). Bu sahifada faqat oltita qoida.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>Namuna tugmalarini bosib qaysi qoida qayerda qo'llanishini ko'ring. O'zingiz gap yozsangiz ham bo'ladi.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Oltita qoida bilan koreys talaffuzining hammasi chiqadi-ku!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>«bugun», «3 soat», «AI»ni kiriting. Natija odam o‘qigandek bo‘ladimi?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Harf → bosh, o'rta va oxirgi tovush → qoidalar → sintez birliklari</h4>
+    <input class="txtin" id="g2pIn" value="음악을 좋아해요" aria-label="Koreys gapini kiritish">
+    <div class="ctl"><button id="g2pGo">Bo'lish</button><button data-gx="국물이 신라면">Bugun ertalab</button><button data-gx="학교에 갔다">maktabga bordim</button><button data-gx="축하해요!">Tabriklayman!</button><button data-gx="맛있다 3시 AI">mazali 3 soat AI</button><button id="g2pPlay">Sia ovozida tinglash</button></div>
+    <div class="out" id="g2pOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI hukm bo'limi — "talaffuz o'zgarishi tugallandi" degan javobni olganda</h4>
+    <p style="margin:0">«mazali» so‘zi standart talaffuzda [mazali] deb ham, [mazali] shaklida ham qabul qilinishi mumkin, lekin bu qoidalar jadvali faqat bitta variantni beradi. Jadval tanlagan javob «yagona to‘g‘ri» emas. «3 soat»dagi raqam va «AI»dagi lotin harflari umuman o‘qilmaydi va o‘tkazib yuboriladi. Savollar: «Raqamlar, xorijiy so‘zlar, qisqartmalar qanday o‘qiladi?», «Qoidalar bir-biriga zid kelganda qaysi biri birinchi?», «Lug‘atda yo‘q so‘zda nima bo‘ladi?» Chiqish ovozi silliq bo‘lsa ham, o‘qilgan mazmun noto‘g‘ri bo‘lishi mumkin.</p>
+  </div>
+  <p><b>Izoh.</b> «Bugun ertalab» da qo‘shilish (bugun → bugun ertalab) va bo‘g‘in ko‘chishi, «maktabga» da jarangsizlanish, «tabriklayman» da q/k tovushlari qo‘shilishi qoidalari qo‘llanadi. Qoidalar qo‘shni ikki harfga qarab ketma-ket qo‘llanadi. Bo‘sh joydan keyin qo‘llanmaydi (haqiqiy nutqda ulab o‘qilganda o‘tib ketishi mumkin).</p>
+  <p class="limit">Bu bosqichning chegarasi: nima aytishni hal qildik, lekin har bir tovushni qanchalik uzun va qanday balandlikda aytishni hali belgilamadik. Bir xil tovush qatori prosodiyaga qarab darak gap ham, so'roq gap ham bo'lishi mumkin.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>c = ord(ch) - 0xAC00
+L, V, T = c // 588, (c % 588) // 28, c % 28      # boshi · o‘rtasi · oxiri raqami
+syl, rules = g2p("Bugun ertalab")                  # tools/voice_tts.py</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Tekshiruv savoli. "신라" ni [실라] deb o'qish qaysi qoida?</div>
+    <div class="opts"><button>Ulanish</button><button>Lyuvkalashish</button><button>Burunlashish</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Jarangsizlanish — jarangli undosh jarangsiz undoshdan oldin keladi. Bu qoida ham o‘rinli, lekin tanlov misolda «Yunonistonlik» ko‘rinishida bo‘ladi.</template>
+  </div>
+</section>
+
+<!-- ===== 발음 기호와 혀 ===== -->
+<section class="step" id="mouth">
+  <span class="badge tag">Batafsil</span><span class="badge">Nutq: talaffuz belgilari ↔ og'iz harakati (artikulyatsiya)</span>
+  <h2>Talaffuz belgilari va til — og'iz ichida nima bo'ladi</h2>
+  <img class="part-img" src="../../assets/img/mouth_cutaway.webp" width="1200" height="675" alt="Doktor og'iz ichi kesma modelidagi tilni ko'rsatadi, X2 bo'g'izdan og'izgacha nafas yo'lini chizadi, Haru til joyini takrorlaydi" loading="lazy">
+  <p>Doktor so'raydi: "[i] va [u] belgilariga qarasak, til qayerda bo'lishi kerak?" Talaffuz belgisi tovushning nomi xolos. Uning ortida til, lab, jag' va yumshoq tanglay hosil qiladigan <b>og'iz ichidagi shakl</b> bor. Shakl o'zgarsa, tovush yanglirovchi bo'shliq (vokal trakt) o'zgaradi, shuning uchun formantlar (F1·F2) o'zgaradi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega og'iz ichini ham ko'rsatamiz</h4>
+      <p>Muammo: 2-bosqichdagi unli xaritasi faqat raqamlarni (F1·F2) ko'rsatadi. "Tilni ko'tar" degan gap F1 bilan qanday bog'liqligi aniq emas.</p>
+      <p>Yechim: belgini bossangiz, yon tomondan kesilgan og'iz ichi rasmi o'sha tovush shakliga o'tadi. Rasmdagi til balandligi va oldi-orqasi sintezator ishlatadigan formant raqamlaridan bevosita hisoblanadi. Shuning uchun rasm va tovush bir xil raqamlar bilan harakatlanadi.</p>
+      <p><b>Oddiy qilib aytganda:</b> naydagi teshikni yopayotgan barmoqqa (til va lab) qarab tovushni tinglash.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Formant raqamlaridan til joyini qanday teskari hisoblaymiz?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: chiziqli funksiya, qiymatni 0–1 oralig'iga kesish</p>
+      <div class="eq">Til balandligi = (820 − F1) ÷ 520 · Til oldi = (F2 − 750) ÷ 1 650 (ikkalasi ham 0–1 ga kesiladi)</div>
+      <table>
+        <tr><td>F1</td><td>Birinchi formant. Og'iz keng ochilib, til pastga tushsa katta bo'ladi.</td></tr>
+        <tr><td>F2</td><td>Ikkinchi formant. Til oldinga chiqsa katta bo'ladi.</td></tr>
+        <tr><td>820, 520</td><td>"a" (F1 taxminan 800) ni 0, "i" (F1 taxminan 300) ni 1 atrofiga qo'yish uchun qiymatlar.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlar bilan sinab ko'ring</b> "i" (F1 300, F2 2 300): balandlik = (820 − 300) ÷ 520 = <b>1.0</b>, old = (2 300 − 750) ÷ 1 650 ≈ <b>0.94</b> → til baland va oldda.</p>
+        <p>"u" (F1 320, F2 800): balandlik ≈ <b>0.96</b>, old = 50 ÷ 1 650 ≈ <b>0.03</b> → til baland va orqada, lab yumaloq.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Unli xaritasini teskari o'qisak og'iz ichi rasmi chiqadi-ku!</p></div>
+    </div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/x2_think.webp" alt="X2"><p><b>X2</b>Nutq tomonidan qarasak, tilni ko'tarib oldinga chiqarish — aynan "i" ni hosil qilish. Belgilarni bosib rasm va tovushni birga tekshiring.</p></div>
+    <div class="line"><img src="../../assets/chars/x1_think.webp" alt="X1"><p><b>X1</b>Tinglash tomonidan esa xuddi shu harakat F1 kichik, F2 katta tovush bo'lib keladi. 2-bosqich xaritasining chap yuqori nuqtasi aynan shu.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Rasm bo'lsa, endi haqiqiy til shakliga aynan o'xshaydi!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Haqiqatan ham shunday bo'ladimi? Odamlarda og'iz kattaligi turlicha, bu rasm esa bir necha raqam bilan chizilgan soddalashtirilgan model. "Qaysi tomonga harakatlanadi"ni ishonsangiz bo'ladi, aniq shaklni esa MRI ma'lumotlari bilan solishtiring.</p></div>
+    <div class="line"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p><b>X3</b>Demak belgi → og'iz shakli → formant → tovush — bu nutq yo'li, teskari o'qilsa tinglash yo'li bo'ladi.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Talaffuz belgisini bossangiz og'iz o'sha tovush shakliga harakatlanadi va tovush chiqadi</h4>
+    <div class="mo-wrap">
+      <div><div id="moBox" class="mo-box"></div>
+        <figure class="mo-face" id="moFace"><img src="../../assets/img/mouth_a.webp" width="600" height="600" alt="Haru &quot;a&quot; unlisini talaffuz qilganda og'iz shakli" loading="lazy"><figcaption>Haruning og'iz shakli (old tomondan) — a·e·i·o·u</figcaption></figure></div>
+      <div class="mo-keys">
+        <div class="mo-row"><span>Koreys unlilari</span><span id="moV"></span></div>
+        <div class="mo-row"><span>Koreys undoshlari</span><span id="moC"></span></div>
+        <div class="mo-row"><span>Ingliz tili</span><span id="moE"></span></div>
+        <p class="note" style="margin:6px 0 0">Bu panelning ovozi 8-bo'limda belgilangan hozirgi qiymat (v7, rassom tanlovi bilan). Yuqoridagi bosqichlardagi Haru 1.08 va Moa 0.95 kabi raqamlar 6-bo'limdagi qiymatlardir. Rasmni o'qish: chapda lab, o'ngda bo'g'iz. Pushti bo'lak — til, yuqoridagi kulrang chiziq — tanglay, o'ngdagi yuqori pushti shakl — yumshoq tanglay (pastga tushsa burunga nafas o'tadi), pastdagi yashil to'lqin — bo'g'iz tovush paychalari (tebranganda titraydi), ko'k nuqtali chiziq — nafas yo'li.</p>
+      </div>
+    </div>
+    <h4 style="margin-top:14px">Gapirganda og'iz ichini kuzatish</h4>
+    <input id="moText" type="text" value="안녕하세요, 하루예요." aria-label="Og'iz ichi harakatini ko'rsatuvchi gap">
+    <div class="ctl"><span>Gap</span><button data-ml="ko" class="on">한국어</button><button data-ml="en">English</button>
+      <span>Kim</span><button data-mw="haru" class="on">Haru</button><button data-mw="sia">Sia</button><button data-mw="moa">Moa</button><button data-mw="teacher">Rassom tanlovi</button>
+      <button id="moGo">▶ Gapirib kuzatish</button><button id="moSlow">Sekin gapirib kuzatish</button></div>
+    <div class="mo-strip" id="moStrip" aria-live="off"></div>
+  </div>
+  <p><b>Izoh.</b> Unli tovushlar til tanasining balandligi, oldi-orqasi va lab yumaloqligi bilan farqlanadi. "i" — til baland va oldda, "u" — baland va orqada, lab ham yumaloq. "a" — jag' pastga tushib til eng past. Undoshlar esa <b>qayerda to'silishi</b> (ikki lab ㅂ·ㅁ, til uchi va milk ㄷ·ㄴ·ㅅ, til orqasi va yumshoq tanglay ㄱ·ㅇ) va <b>burun orqali nafas chiqishi</b> (ㅁ·ㄴ·ㅇ da yumshoq tanglay tushadi) bilan farqlanadi. Gapni sekin aytsangiz, til to'xtovsiz keyingi joyga sirg'alib o'tishi ko'rinadi. Shu sirg'alish 3-bosqichdagi qisqa lahza (VOT) va formant o'tishidir.</p>
+  <p class="limit">Bu rasmning chegarasi: tilning yon shakli (ㄹ dagi yon tomondan chiqadigan nafas), til ildizi va bo'g'iz tovush paychalarining aniq harakati chizilmagan. Odamlarda og'iz ichi kattaligi turlicha bo'lgani uchun haqiqiy MRI kesimidan farqlari bor. Rasm — "qaysi tomonga harakatlanadi"ni ko'rsatuvchi soddalashtirilgan model.</p>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Tekshiruv savoli. ㅁ·ㄴ·ㅇ ni boshqa undoshlardan farqlaydigan narsa nima?</div>
+    <div class="opts"><button>Til umuman ishlatilmaydi</button><button>Yumshoq tanglay tushib burun orqali nafas chiqadi</button><button>Bo'g'iz tovush paychalari tebranmaydi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>ㅁ·ㄴ·ㅇ — burun tovushlari (nazal). Og'iz ichining biror joyi yopiq, yumshoq tanglay tushib burun orqali nafas chiqadi. Bo'g'iz tovush paychalari esa tebranadi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">5-bosqich</span><span class="badge">Usul: uzunlik qoidasi · ohang qoidasi (prosodiya)</span>
+  <h2>Uzunlik va balandlik — prosodiya</h2>
+  <p>Doktor so‘raydi: «‘Haru keldi.’ va ‘Haru keldimi?’ — tovush belgilari bir xil. Farq nimada?» Oxirgi ohangda. Har bir tovushning <b>cho‘ziqligi</b>, <b>balandligi</b> va to‘xtash joylarini birga <b>prosodiya</b> deb ataymiz. Qoidaga asoslangan sintezda insoniylikning yarmi prosodiyadan keladi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu qoidani ishlatamiz</h4>
+      <p>Muammo: barcha tovushlar bir xil uzunlikda va balandlikda aytilsa robot o'qiyotgandek bo'ladi. Gap turi (darak yoki so'roq) ham yetib bormaydi.</p>
+      <p>Yechim: bu sahifadagi qoidalar to'rtta. ① Unli asosiy 110 ms, bo'sh joydan oldin 1.15 barobar, gap oxirida 1.6 barobar ② Bo'sh joy bilan ajratilgan har bo'lakning birinchi bo'g'ini past, ikkinchisida ko'tariladi ③ Butun gap asta-sekin pastlaydi ④ Oxiri "." bo'lsa 0.8 barobar pastga, "?" bo'lsa 1.3 barobar yuqoriga.</p>
+      <p><b>Oddiy qilib aytganda:</b> bir xil so'zlarga boshqa kuy va takt qo'shib bastalash.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Oxirni 1.3 barobar ko'tarsak necha Hz bo'ladi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: proporsiya, chiziqli interpolatsiya (ikki nuqta orasini to'g'ri chiziq bilan bog'lash)</p>
+      <div class="eq">Balandlik(t) = asosiy balandlik × ko'paytma(t), ko'paytma har bo'g'inga belgilangan nuqtalar orasida chiziq bilan bog'lanadi</div>
+      <table>
+        <tr><td>Asosiy balandlik</td><td>Qahramonning f0 (Haru 250 Hz).</td></tr>
+        <tr><td>Ko'paytma</td><td>Har bo'g'in uchun belgilangan qiymat. Oralig'i chiziq bilan silliq bog'lanadi.</td></tr>
+        <tr><td>Balandlik kengligi</td><td>Har qahramonda ko'paytma tebranishini kengaytiradi (Haru) yoki torayatiradi (Sia).</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlar bilan sinab ko'ring</b> Asosiy 250 Hz (kenglik sozlamasisiz): darak gapning oxiri 0.8 barobar = <b>200 Hz</b>, so'roq gapning oxiri 1.3 barobar = <b>325 Hz</b>. Farq 125 Hz, taxminan 8.4 yarim ton (12 × log₂(325/200)).</p>
+        <p>Gap oxiridagi unli 110 ms × 1.6 = <b>176 ms</b>. Haru 1.12 barobar tez gapirgani uchun 176 ÷ 1.12 ≈ 157 ms.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Bitta so'roq belgisi balandlikni yarim oktavadan ko'proqqa o'zgartirar ekan!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> yozuvda "Ha." va "Ha?" bir harf farq qiladi, lekin og'zaki aytilganda ma'nosi teskari bo'lishi mumkin. Ohang tinish belgisi vazifasini bajaradi.</div>
+    <div><b>Ovoz ishida</b> navigatsiya ovoz xabarlari noqulay eshitilsa, ko'pincha sabab talaffuz emas, prosodiya (qayerda to'xtash va qayerga urg'u berish) bo'ladi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>Gap va so'roq gaplarni hamda «ohangni o'chirish»ni navbatma-navbat tinglab ko'ring. Yuqorida — tovush birligining uzunligi, pastda — balandlik egri chizig'i.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Tovush belgilari to'g'ri bo'lsa, gap hammasi tushuniladi! Ohang faqat bezak xolos!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>«Ohangni o'chirish» bilan so'roq gapni eshitib ko'r. Savol kabi eshitiladimi?</p></div>
+  </div>
+  <div class="panel">
+    <h4>«Haru keldi» — tovush birligining uzunligi (yuqorida) va balandlik egri chizig'i (pastda)</h4>
+    <canvas id="prCv" width="900" height="320" aria-label="Ohang: uzunlik tayoqchalari va balandlik egri chizig'i"></canvas>
+    <div class="ctl"><button data-pe="." class="on">Darak gap (.)</button><button data-pe="?">So'roq gap (?)</button><button data-pe="!">Undov (!)</button><button id="prFlat">Ohangni o'chirish: o'chiq</button><button id="prPlay">Haru ovozida tinglash</button></div>
+    <div class="out" id="prOut"></div>
+  </div>
+  <p><b>Izoh.</b> Tovush belgilari va uzunligi bir xil bo'lsa ham, oxiridagi balandlikni o'zgartirsangiz gap so'roqqa aylanadi. Ohangni o'chirsak, talaffuz o'sha-o'sha bo'lsa ham darak yoki so'roq ekanini bilib bo'lmaydi va ovoz monoton mashina ovozidek tuyuladi. Tayoqchalarga qarasangiz, unli (yashil) vaqtning ko'p qismini egallaydi, to'siq va portlash (kulrang, to'q sariq) esa juda qisqa. Shunga qaramay, shu qisqa bo'laklar bo'lmasa, undoshlar yo'qolib ketadi.</p>
+  <p class="limit">Bu bosqichning chegarasi: to'rtta qoida bilan yasalgan ohang har qanday gapga bir xil shablon qo'yadi. Odam esa urg'u, his-tuyg'u va oldingi-keyingi matnga qarab ohangni o'zgartiradi. Bularning hammasini qoida bilan yozish juda qiyin.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>keys, total = prosody(syl, units)                 # [(vaqt, koeffitsient), ...]
+f0 = voice["f0_hz"] * np.interp(t, *zip(*keys))    # nuqtalar orasini to'g'ri chiziq bilan bog'laydi</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Tekshiruv savoli. Asosiy balandlik 200 Hz bo'lsa, oxirida 1,3 barobar ko'tarilsa qancha bo'ladi?</div>
+    <div class="opts"><button>260Hz</button><button>230Hz</button><button>300Hz</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>200 × 1,3 = 260 Hz.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">6-bosqich</span><span class="badge">Usul: qoidaga asoslangan TTS (Klatt 1980 turkumi)</span>
+  <h2>Hammasini birlashtirib gapni aytish</h2>
+  <p>Doktor so'raydi: «Endi hamma materiallar tayyor. Istalgan gapni yozib ko'ramizmi?» Harf → tovush belgisi (4-bosqich) → uzunlik va balandlik (5-bosqich) → manba-filtr sintezi (1–3-bosqichlar, 5-qism nafas tovushi) ketma-ketligini ulasak, <b>qoidaga asoslangan TTS</b> hosil bo'ladi. Klatt (1980) formant sintezatori shu turkumning vakili.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega aynan shunday ulanadi</h4>
+      <p>Muammo: har bosqichda alohida yasalgan bo'laklarni yopishtirsangiz, chegaralarda «tiq» tovushi eshitiladi va formantlar uzilib qoladi.</p>
+      <p>Yechim: formant nishonlarini 12,5 ms kengligida silliq ulaymiz (og'iz shakli bir zumda sakramaydi), tovush kuchi va burun aralashuvi ham bir necha ms davomida o'zgaradi. Bu «oraliqni to'ldirish» ishi birgalikda aytishni (artikulyatsiyaning bog'lanishini) taqlid qiladi.</p>
+      <p><b>Oddiy qilib aytganda:</b> bir necha surat varaqlamasdan, oralig'iga rasm chizib animatsiya yasash demak.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Silliq ulash qanday hisoblanadi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: o'rtacha qiymat, harakatlanuvchi o'rtacha</p>
+      <div class="eq">Silliq qiymat(n) = oldi-orqadagi w ta nishon qiymatning o'rtachasi</div>
+      <table>
+        <tr><td>nishon qiymat</td><td>Har bir tovush birligi uchun belgilangan formant (pog'onasimon shakl).</td></tr>
+        <tr><td>w</td><td>O'rtacha olinadigan kenglik. 16 kHz da 12,5 ms = 200 ta namuna.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlarda bir marta ko'rib chiqamiz.</b> F2 «a» (1 200 Hz) dan «i» (2 300 Hz) ga o'tadigan chegarada, oldi va orqadagi yarmini o'rtacha olsak, chegara ustidagi qiymat (1 200 + 2 300) ÷ 2 = <b>1 750 Hz</b>.</p>
+        <p>Chegaradan 6,25 ms keyin «i» tomoni 3/4 bo'lgani uchun 1 200 × 0,25 + 2 300 × 0,75 = <b>2 025 Hz</b>. Pog'onalar qiyalikka aylanadi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Demak, 1-qismdagi harakatlanuvchi o'rtachani og'iz shakliga qo'llar ekanmiz-da.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> 1980–90-yillardagi telefon avtomatik axborot xizmati va Stiven Xoking uzoq ishlatgan ovoz qurilmasi shunday formant qoidali sintezatorlar edi. Aniq, lekin odam ovozidan sezilarli darajada farq qiladi.</div>
+    <div><b>Ovoz ishida</b> qoidali sintezatorlar bugun ham juda kichik qurilmalarda va juda tez o'qishda (ko'rish nuqsoni bo'lganlar uchun ekran o'quvchisining tez rejimi) ishlatiladi. Tez bo'lsa ham aniq eshitiladi va xotirani deyarli sarflamaydi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>Qutiga gap yozing, personajni tanlab tinglang. Spektrogramma ustida bo'g'in o'rinlari ko'rsatiladi.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Shu darajada bo'lsa, bu inson ovozi! Endi TTS tayyor!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Ikki daqiqa davomida tinglayotganingizni tasavvur qiling. Eng ko'p nimadan bezovta bo'lasiz?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Qoida bilan gapirish: kiritilgan gapning spektrogrammasi va bo'g'in o'rinlari</h4>
+    <input class="txtin" id="sayIn" value="안녕하세요. 오늘은 규칙으로 말해 볼게요." aria-label="O'qiladigan gap">
+    <div class="ctl"><button data-sw="haru" class="on">Haru</button><button data-sw="sia">Sia</button><button data-sw="moa">Moa</button><button id="sayGo">Gapirish</button><button data-sx="모아야, 같이 노래할래?">Masalan: qo'shiq aytasizmi?</button><button data-sx="잡음에서 목소리를 만들어요.">Masalan: shovqin ichida…</button></div>
+    <canvas id="sayCv" width="900" height="260" aria-label="Sintez qilingan gapning spektrogrammasi"></canvas>
+    <div class="out" id="sayOut"></div>
+  </div>
+  <p><b>Izoh.</b> Nima deyilayotganini asosan tushunish mumkin, lekin tez orada «mashina ovozi» ekanini sezasiz. Bezovta qiladigan joylar odatda: ① barcha unlilar bir xil uzunlik va kuchda bo'lgani uchun ritm doimiy bo'lishi, ② garmonikalar juda muntazam bo'lgani uchun g'ing'irlash, ③ undosh va unli orasidagi o'tish oddiy bo'lishi. Odam ovozida esa puls shakli, formant kengligi va nafas miqdori har bo'g'inda biroz o'zgarib turadi. Buni qoida bilan bir-bir yozish juda ko'p.</p>
+  <p class="limit">Bu bosqichning chegarasi: qoidaga asoslangan sintezatorning sifati odam yozgan qoidalar sifatidan oshmaydi. Shu sababli 1990-yillardan keyin odam yozuvlaridan bo'laklar ulanadigan usul (birlashtirib sintez), 2010-yillarning oxiridan esa yozuvlardan bevosita o'rganadigan neyron tarmoqlar asosiy bo'ldi.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>from voice_tts import speak, load_voices
+y, info = speak("Assalomu alaykum. Bugun qoida bilan gapiramiz.", load_voices()["sia"], sr=22050)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Tekshiruv savoli. Qoidali sintezator nega mashinaga o'xshab eshitiladi?</div>
+    <div class="opts"><button>Namuna olish chastotasi past bo'lgani uchun</button><button>Koreys qoidalari noto'g'ri bo'lgani uchun</button><button>Odam ovozidagi nozik o'zgarishlarni qoidalarda to'liq yozib bo'lmagani uchun</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Har bo'g'inda biroz o'zgaradigan puls shakli, kenglik va nafas kabi nozik o'zgarishlar odamiylikni yaratadi, lekin ularni qoidalar bilan to'liq yozish qiyin.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">7-bosqich</span><span class="badge">Usul: Griffin-Lim (1984) fazani tiklash</span>
+  <h2>Griffin-Lim — faqat kattaligi qolgan spektrogrammadan tovushni tiklash</h2>
+  <p>Doktor so'raydi: «Faqat spektrogramma rasmi bo'lsa, tovushni qayta tiklash mumkinmi?» Spektrogramma har bir chastotaning <b>kattaligini</b> saqlaydi, to'lqinni qayta yasash uchun kerak bo'lgan <b>fazani</b> (har bir tashkil etuvchi qachon boshlanishini) esa tashlab yuboradi. Griffin va Lim (1984) fazani takroriy hisob-kitob bilan taxmin qilish usulini taklif qildilar.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu usul kerak</h4>
+      <p>Muammo: neyron TTS (8-bosqich) odatda to'lqin emas, spektrogramma hosil qiladi. Quloq bilan eshitish uchun uni to'lqinga aylantirish kerak, lekin faza ma'lumoti yo'q.</p>
+      <p>Yechim: ① fazani ixtiyoriy tanlab to'lqin yasaymiz, ② shu to'lqinning spektrogrammasini qayta hisoblab, faqat fazasini olamiz, ③ kattaligini asl nusxadagisiga almashtiramiz. Buni takrorlasak, kattaligi mos keladigan to'lqinga asta-sekin yaqinlashamiz. Har bir qadamda xato ortmasligi isbotlangan.</p>
+      <p><b>Oddiy qilib aytganda:</b> bo'lak rangini (kattaligini) bilasiz, lekin yo'nalishini (fazasini) bilmaysiz. Taqqoslab, noto'g'ri joyning yo'nalishini tuzatib, qayta yig'ishni takrorlaysiz.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Qanchalik yaxshi tiklanganini raqam bilan qanday ko'rasiz?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: vektor uzunligi, nisbat</p>
+      <div class="eq">SC = ‖ asl kattalik − tiklangan kattalik ‖ ÷ ‖ asl kattalik ‖</div>
+      <table>
+        <tr><td>‖ ‖</td><td>Barcha katakchalar qiymatlarini kvadratga oshirib yig'indisini olib, kvadrat ildiz (Pifagor uzunligi).</td></tr>
+        <tr><td>SC</td><td>Spektral yaqinlashish xatosi. 0 bo'lsa kattaliklar to'liq bir xil.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlarda bir marta ko'rib chiqamiz.</b> Asl kattalik (3, 4), tiklangan kattalik (2, 4) → farq (1, 0), uzunligi 1, asl uzunlik √(9 + 16) = 5 → SC = 1 ÷ 5 = <b>0,2</b>.</p>
+        <p>Bu 20% xato degani. Takrorlagan sari bu qiymat kamayadi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Demak, nolinchi vektor uzunligi bilan xatoni o'lchayapmiz-da.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> bu nota (balandlik, kuchi) bor, lekin har bir cholg'u aniq necha millisekundda kamonni tortishini yozmagan partituraga o'xshaydi. Ijrochi esa taxminan to'g'ri ijro etadi.</div>
+    <div><b>Ovoz ishida</b> dastlabki Tacotron (2017) yasagan spektrogrammani 50 marta takrorlash orqali Griffin-Lim bilan tovushga aylantirgan. Unda o'ziga xos «metall» jaranglash qolgan, shuning uchun keyinchalik neyron vokoder (7-qism) bilan almashtirilgan.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>Siya «Siya» deganda yasagan kattalik spektrogrammasini qoldirib, fazasini tashlaganmiz. 0, 10 va 100 marta takrorlashni tinglang.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Kattaliklar bir xil bo'lsa, quloqqa ham bir xil eshitiladi! Quloq fazani eshitmaydi-ku!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Avval 0 marta (faza tasodifiy) ni tinglab ko'r. Haqiqatan asl tovushga o'xshaydimi?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Griffin-Lim: takrorlash soniga qarab SC (yuqorida) va tiklangan tovush to'lqini (pastda)</h4>
+    <canvas id="glCv" width="900" height="300" aria-label="Griffin-Lim yaqinlashish egri chizig'i va to'lqinlar"></canvas>
+    <div class="ctl"><button id="glRun">100 marta takrorlash</button><button data-gl="orig">Asl tovush</button><button data-gl="0">0 marta (faza tasodifiy)</button><button data-gl="10">10 marta</button><button data-gl="100">100 marta</button></div>
+    <div class="out" id="glOut"></div>
+  </div>
+  <p><b>Izoh.</b> 0 marta bo'lganda kattaliklar bir xil bo'lsa ham «shsh» deya shovqin aralashgan tovush eshitiladi. Quloq fazani ancha sezar ekan. Takrorlagan sari SC tez kamayib, keyin sekin kamayadi; 10 marta bo'lganda nutq tiriladi, 100 marta bo'lganda asliga yaqin, lekin biroz jaranglash qoladi. Xato ortmaydi, lekin nolga ham tushmaydi, chunki bir nechta mumkin bo'lgan fazadan birida qoladi.</p>
+  <p class="limit">Bu bosqichning chegarasi: spektrogrammadan tovush yasash usuli paydo bo'ldi. Endi qolgan masala — harfdan spektrogramma yasash. Qoida o'rniga yozuvdan o'rgantirsak bo'ladimi?</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>S = np.abs(librosa.stft(y, n_fft=512, hop_length=128))
+y_hat = librosa.griffinlim(S, n_iter=100, hop_length=128)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Tekshiruv savoli. Spektrogrammadan (kattaligidan) qaysi ma'lumot tashlab yuboriladi?</div>
+    <div class="opts"><button>Chastota</button><button>Faza</button><button>Vaqt</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Spektrogramma faqat kattaligini qoldirib, fazani tashlaydi. Griffin-Lim o'sha fazani takroriy hisob-kitob bilan taxmin qiladi.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">8-bosqich</span><span class="badge">Usul: Tacotron (2017) · diqqat (attention) moslashuvi</span><span class="badge">4-qism 4-bosqich bilan bog'liq</span>
+  <h2>Tacotron — qoida o'rniga o'rganish</h2>
+  <p>Doktor so'raydi: «4–6-bosqichlardagi qoidalarni odam yozmasdan, faqat harf va yozuv juftliklarini berib mashina o'rgansa bo'ladimi?» Tacotron (2017) harf qatorini kiritsa, spektrogramma qatorini chiqaradigan neyron tarmoq. 4-qismdagi Whisper bilan bir xil <b>kodlovchi–diqqat–dekoder</b> tuzilmasi, faqat yo'nalishi teskari. Bu yerda diqqat «hozir qaysi harfni o'qiyapmiz» ni o'zi topadi va bu 5-bosqichdagi uzunlik qoidasining o'rnini bosadi.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Nega bu modelni ishlatamiz</h4>
+      <p>Muammo: qoidali sintezator odam yozgan qoidalar darajasidagina tabiiy bo'ladi (6-bosqich), ayniqsa urg'u qoidalarini yozish juda qiyin (5-bosqich).</p>
+      <p>Yechim: harf → spektrogrammani butunicha o'rgatamiz. Talaffuz qoidalari, uzunlik va balandlikni yozuvdan birga o'rganadi. Asl maqolada ingliz tilidagi taxminan 24,6 soatlik yozuv bilan o'qitilib, odamlar baholagan 3,82 ball (MOS) olingan.</p>
+      <p><b>Oddiy qilib aytganda:</b> grammatika kitobini yodlatish o'rniga, kitobni o'qigan yozuvlarni ko'p eshittirib, ortidan o'qitish demak.</p>
+    </div>
+    <div class="mathq">
+      <h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">2 soniyalik nutq uchun dekoder necha marta aylanadi?</p></div>
+      <p class="note" style="margin:0">Maktab matematikasi bilan: bo'lish, birliklarni almashtirish</p>
+      <div class="eq">Dekoder qadamlari soni = (tovush uzunligi ÷ bo'lak oralig'i) ÷ r</div>
+      <table>
+        <tr><td>Bo'lak oralig'i</td><td>12,5 ms (Tacotron spektrogrammasi oralig'i).</td></tr>
+        <tr><td>r</td><td>Bir qadamda chiqariladigan bo'laklar soni. Asl maqolada r = 2.</td></tr>
+      </table>
+      <div class="calc"><p><b>Raqamlar bilan bir marta hisoblab koʻring</b> 2 soniya ÷ 0.0125 soniya = <b>160 boʻlak</b> → r = 2 boʻlsa, 160 ÷ 2 = <b>80 qadam</b>.</p>
+        <p>Agar matnda 20 ta harf boʻlsa, har bir harf oʻrtacha 4 qadam (8 boʻlak, 100 ms) davom etadi. Attention rasmida bu diagonalning ogʻmasi boʻladi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">r ni oshirsak, qadamlar kamayadi va tezlashadi-da.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> kitobni ovoz chiqarib o'qiganda barmog'ingizni harflar ustida yurgizganingizga o'xshaydi. Barmoq (diqqat) bir chiziq bo'ylab ketma-ket harakatlanishi kerak. Sakrasa yoki orqaga qaytsa, o'qish buziladi.</div>
+    <div><b>Ovoz ishida</b> Tacotron turkumining mashhur xatosi «so'z tashlab ketish» va «bir gapni takrorlash». Diqqat diagonaldan chetga chiqqanda shunday bo'ladi. Keyingi modellar (FastSpeech va boshqalar) 3-qismdagidek uzunlikni alohida bashorat qilib, bu muammoni kamaytirdi.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>To'g'ri moslashuv va buzilgan moslashuvni solishtiring. Rasm bu sahifadagi sintezatorning uzunliklari bilan yasalgan «to'g'ri javob moslashuvi», buzilgan ikki holat esa Tacotronda haqiqatan ko'rinadigan xatolarni taqlid qiladi.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Neyron tarmoq o'zi o'rganadi, shuning uchun qoidadan albatta yaxshiroq!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Tashlab ketishni tinglab ko'r. Tovushning o'zi silliq, lekin nimadir tushib qolgan.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Diqqat moslashuvi rasmi (vertikal: harflar, pastga qarab — keyinroq · gorizontal: spektrogramma bo'laklari, 12,5 ms)</h4>
+    <canvas id="tcCv" width="900" height="300" aria-label="Diqqat moslashuvi matritsasi"></canvas>
+    <div class="ctl"><button data-tc="ok" class="on">To'g'ri</button><button data-tc="skip">Sakrash</button><button data-tc="rep">Takrorlash</button><button id="tcPlay">Siya ovozida tinglash</button></div>
+    <div class="out" id="tcOut"></div>
+  </div>
+  <p><b>Izoh.</b> To'g'ri moslashuv yuqori chapdan pastki o'ngga uzilmagan zinapoya (diagonal). Sakrashda chiziq bir necha katakchani birdan sakrab tushadi va shu qadar gap («Siya bilan») tovushdan tushib qoladi. Takrorlashda chiziq orqaga qaytib, bir gapni ikki marta aytadi. Ikkala holatda ham har bir tovush silliq bo'lgani uchun asl matnni bilmagan tinglovchi buni sezishi qiyin. 4-qismdagi Whisper bilan matnni yozib, asl matn bilan solishtirish (WER) bunday xatolarni aniqlashga ishlatiladi.</p>
+  <p class="limit">Bu bosqichning chegarasi: Tacotron faqat spektrogrammagacha o'rgandi, tovushga aylantirishni Griffin-Lim (7-bosqich) ga qoldirdi. O'sha «metall» jarangni yo'qotish uchun spektrogrammadan to'lqin yasash qismini ham neyron tarmoq o'rganishi kerak. Bu 7-qismdagi WaveNet va HiFi-GAN.</p>
+  <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
+    <pre><code>A = attention_weights                     # [dekoder qadami, harf] matritsasi
+monotonic = np.all(np.diff(A.argmax(axis=1)) &gt;= 0)    # orqaga qaytish yo'qmi
+skips = np.diff(A.argmax(axis=1)).max() &gt; 1             # bir marta ikki katakdan ko'p sakraydimi</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Tekshiruv savoli. Diqqat moslashuvi rasmida chiziq yuqoriga qaytsa, tovushda nima yuz beradi?</div>
+    <div class="opts"><button>Bir gap takrorlanadi</button><button>Gap tezlashadi</button><button>Ovoz balandlashadi</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Oldin o'qilgan harflar qayta ko'rsatiladi, shuning uchun bir gap takrorlanadi.</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>Haru, Siya va Moa — uchta personajning birinchi o'zini tanishtirishi</h2>
+  <p>Uch personaj birinchi marta gap aytadi. 5-qismdagi nafas qiymatlariga <b>gapirish tezligi</b> va <b>gap oxiri</b>ni qo'shib, <a href="../../voices/voice_design.json">voice_design.json</a> v4 sifatida saqladik. Dastlabki g'oyaga (Haru: yorqin, faol; Siya: xotirjam, aniq; Moa: yumshoq, uyalchan) mos qiymatlar.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Xarakter</th><th>Balandlik f0</th><th>Balandlik kengligi</th><th>Gapirish tezligi</th><th>Gap oxiri</th><th>O'zini tanishtirish gapi</th></tr>
+    <tr><td style="color:#0f8f84"><b>Haru</b></td><td>250Hz</td><td>Keng (0,25)</td><td>1,12 barobar</td><td>Aniq pasayadi</td><td>Assalomu alaykum! Men Haruman. Bugun ham zo'r ishlaymiz!</td></tr>
+    <tr><td style="color:#d6336c"><b>Sia</b></td><td>230Hz</td><td>Tor (0,10)</td><td>1,0 barobar</td><td>Aniq pasayadi</td><td>Assalomu alaykum. Men Siyaman. Bosqichma-bosqich tushuntiraman.</td></tr>
+    <tr><td style="color:#5f3dc4"><b>Moa</b></td><td>200Hz</td><td>Oz (0,12)</td><td>0,88 barobar</td><td>Kamroq pasayib, xiralashadi</td><td>Assalomu alaykum… Men Moaman. Iltimos, yaxshi munosabatda bo'ling.</td></tr>
+  </table></div>
+  <div class="panel">
+    <h4>Brauzerda darhol yasab tinglash</h4>
+    <div class="ctl"><button data-iv="haru">Haru o'zini tanishtiradi</button><button data-iv="sia">Siya o'zini tanishtiradi</button><button data-iv="moa">Moa o'zini tanishtiradi</button></div>
+    <canvas id="ivCv" width="900" height="200" aria-label="O'zini tanishtirish balandlik egri chizig'i"></canvas>
+    <div class="out" id="ivOut">Tugmani bosing — shu joyda yasalgan tovush eshitiladi va balandlik egri chizig'i chiziladi.</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep06/haru_intro.wav" data-label="하루 자기소개 (파이썬으로 만든 파일)"></div>
+    <div class="clip" data-src="../../audio/ep06/sia_intro.wav" data-label="시아 자기소개 (파이썬으로 만든 파일)"></div>
+    <div class="clip" data-src="../../audio/ep06/moa_intro.wav" data-label="모아 자기소개 (파이썬으로 만든 파일)"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Nihoyat gap aytdim! Biroz robotga o'xshayman, lekin bu mening ovozim.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Siya</b>Talaffuz aniq, lekin ritm juda bir xil. Odamlar bunday gapirmaydi-ku.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b>Men oxirini xiralashtirgan bo'lsam, biroz uyalchanlik sezilar. Baribir yanada yumshoqroq bo'lsa yaxshi bo'lardi.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b>Bugun yasagan qoidali ovozlar 7 va 8-qismlarda neyron tarmoq o'rganadigan <b>material</b> bo'ladi. Odam yozuvi o'rniga shu ovoz bilan o'rgangani uchun mualliflik huquqi xavfi yo'q. Shu bilan birga, neyron tarmoq materialdan yaxshiroq bo'lishi qiyinligini ham tekshiramiz.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>ahnboat.xyz da yana o'qish</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Bugungi bosqichlar</th><th>Davom etib o'qish uchun sharhlar</th><th>Yana nimani ko'rish mumkin</th></tr>
+    <tr><td>4-bosqich</td><td><a href="https://adminmrobo.github.io/nlp20_five_floor_map/">Gapni raqamga aylantirishning 20 usuli</a></td><td>Harflarni mashina ishlaydigan belgilarga aylantirishning turli usullari</td></tr>
+    <tr><td>4-bosqich</td><td><a href="https://adminmrobo.github.io/data_to_numbers_lab/">Barcha ma'lumotlar raqamga aylanadi</a></td><td>Harf kodlari va raqamlash</td></tr>
+    <tr><td>8-bosqich</td><td><a href="https://adminmrobo.github.io/inference_engineering_study/week_02_article_01/">2-bob maqola · Transformer</a></td><td>Diqqat (attention) nimaga qarab og'irlik belgilaydi</td></tr>
+    <tr><td>8-bosqich</td><td><a href="https://adminmrobo.github.io/ai-nlp-data-analysis/">Tabiiy til tahlili laboratoriyasi</a></td><td>Qatorni qatorga aylantiruvchi model oqimi</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Xulosa — keyingi darsga ko'prik</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Bugungi savol: <b>«Faqat qoidalar bilan koreyscha gapni aytish mumkinmi?»</b> edi.</p>
+    <ol>
+      <li>Material: manba-filtr, yetti unli, portlovchi tovushlar (1–3-bosqichlar)</li>
+      <li>Qoida: harf → tovush belgisi, uzunlik va balandlik (4·5-bosqichlar)</li>
+      <li>Yig'ish: qoidaga asoslangan TTS bilan gapni aytish (6-bosqich)</li>
+      <li>Ko'prik: faqat kattalik bilan tovushni tiklash (Griffin-Lim), qoida o'rniga o'rganish (Tacotron) (7·8-bosqichlar)</li>
+    </ol>
+    <p style="margin-bottom:0">7-qism «Neyron tarmoq bilan gapirish»da WaveNetning tovushni namuna-namuna yasashi va HiFi-GANning spektrogrammani bir zumda to'lqinga aylantirishi prinsiplarini ko'ramiz. Bugun yasagan qoidali ovozni material qilib, kichik neyron tarmoqni o'zimiz o'qitamiz va uchta personajning ovozini «ovoz fazosi»dagi nuqtalar sifatida ko'ramiz.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Harf → tovush belgisi → uzunlik va balandlik → tovush. To'rt bosqichni eslab qolsam bo'ladi!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b>«Odam ovozi tayyor» dedingiz-ku… Ikki daqiqa tinglash qiyin bo'ldi.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Silliq eshitilish bilan to'g'ri o'qilishi ikki xil masala. Ikkalasini alohida tekshir.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Doktor"><p><b>Doktor</b>Qoidalar ko'p tuyulsa, 4-bosqichdagi namuna tugmalarini qayta bosib ko'ring. Bitta qoida bitta tovushni qanday o'zgartirishini ko'rsangiz, qolganlari shu takrorlanishdir.</p></div>
+  </div>
+  <p><a href="../../index.html">← Seriya mundarijasiga</a> · <a href="../05_noise/index.html">← 5-qism</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/06_rule_based_speech.ipynb">6-qism amaliy daftari</a> · <a href="../07_neural_speech/index.html">7-qism →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__06_rule_based_speech__index", "nodes": [{"id": "lab:concept/spectrogram", "type": "Term", "label": {"ko": "스펙트로그램", "en": "Spectrogram"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "소리를 시간×높낮이로 펼친 그림"}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/attention", "type": "Concept", "label": {"ko": "어텐션", "en": "attention", "uz": "attention"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "llm", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "질의와 키의 맞음 정도로 가중치를 정해 값들을 가중 평균하는 계산.", "uz": "Soʻrov va kalitning mosligiga qarab vazn belgilab, qiymatlarning vaznli oʻrtachasini oladigan hisob."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "uz": "O'rtacha"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/rule-based", "type": "Concept", "label": {"ko": "규칙 기반", "en": "Rule-based system"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "neuro"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#g2pOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "uz": "shovqin"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:method/encoder", "type": "Method", "label": {"ko": "인코더", "en": "Encoder"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "art", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "입력 64칸을 병목 값으로 줄이는 쪽. 이 편은 64-128-32-k 구조다."}}, {"id": "lab:method/gan", "type": "Method", "label": {"ko": "GAN", "en": "Generative adversarial network"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#tcOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["crime", "genai", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "생성자와 판별자가 겨루며 학습하는 구조"}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:topic/audio-signal", "type": "Topic", "label": {"ko": "소리 신호의 수치화", "en": "Digitizing audio"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/attention-mechanism", "type": "Topic", "label": {"ko": "어텐션 메커니즘", "en": "Attention mechanism"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/rule-vs-learning", "type": "Topic", "label": {"ko": "규칙 기반 vs 학습 기반", "en": "Rule-based vs learned systems"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/autoencoder", "type": "Topic", "label": {"ko": "오토인코더", "en": "Autoencoder"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/deepfake-crime", "type": "Topic", "label": {"ko": "딥페이크 범죄", "en": "Deepfake crime"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["crime"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}], "edges": [{"s": "lab:concept/spectrogram", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/attention", "p": "lab:broader", "o": "lab:topic/attention-mechanism", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/rule-based", "p": "lab:broader", "o": "lab:topic/rule-vs-learning", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#g2pOut", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:method/encoder", "p": "lab:broader", "o": "lab:topic/autoencoder", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:method/gan", "p": "lab:broader", "o": "lab:topic/deepfake-crime", "anchor": "#tcOut", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#s7", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"6회차 · 규칙으로 말하기 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/spectrogram"},{"@id":"lab:concept/token"},{"@id":"lab:concept/attention"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/rule-based"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/spectrogram","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"스펙트로그램","@language":"ko"},{"@value":"Spectrogram","@language":"en"}],"skos:definition":[{"@value":"소리를 시간×높낮이로 펼친 그림","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/attention","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"어텐션","@language":"ko"},{"@value":"attention","@language":"en"}],"skos:definition":[{"@value":"질의와 키의 맞음 정도로 가중치를 정해 값들을 가중 평균하는 계산.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/attention-mechanism"}],"skos:broader":[{"@id":"lab:topic/attention-mechanism"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/rule-based","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반","@language":"ko"},{"@value":"Rule-based system","@language":"en"}],"skos:definition":[{"@value":"사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/rule-vs-learning"}],"skos:broader":[{"@id":"lab:topic/rule-vs-learning"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#g2pOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:method/encoder","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"인코더","@language":"ko"},{"@value":"Encoder","@language":"en"}],"skos:definition":[{"@value":"입력 64칸을 병목 값으로 줄이는 쪽. 이 편은 64-128-32-k 구조다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/autoencoder"}],"skos:broader":[{"@id":"lab:topic/autoencoder"}]},{"@id":"lab:method/gan","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GAN","@language":"ko"},{"@value":"Generative adversarial network","@language":"en"}],"skos:definition":[{"@value":"생성자와 판별자가 겨루며 학습하는 구조","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#tcOut","lab:broader":[{"@id":"lab:topic/deepfake-crime"}],"skos:broader":[{"@id":"lab:topic/deepfake-crime"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}]},{"@id":"lab:topic/audio-signal","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"소리 신호의 수치화","@language":"ko"},{"@value":"Digitizing audio","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/attention-mechanism","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"어텐션 메커니즘","@language":"ko"},{"@value":"Attention mechanism","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/rule-vs-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반 vs 학습 기반","@language":"ko"},{"@value":"Rule-based vs learned systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/autoencoder","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"오토인코더","@language":"ko"},{"@value":"Autoencoder","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/deepfake-crime","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"딥페이크 범죄","@language":"ko"},{"@value":"Deepfake crime","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "6-seriya · Qoidalar bilan gapirish — tovushni eshitadigan mashina, tovush yasaydigan mashina", "number": "07", "series": "Ovozni eshituvchi mashina, ovoz yaratuvchi mashina — nutq × sun'iy intellekt", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/spectrogram", "lab:concept/token", "lab:concept/attention", "lab:concept/mean", "lab:concept/rule-based"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/06_rule_based_speech/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 6회차 · 규칙으로 말하기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "6회차 · 규칙으로 말하기 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 6회차 · 규칙으로 말하기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · M-Robo kompaniyasi rahbari</p>
+  <p>Bu sahifadagi barcha tovushlar kod orqali yasalgan (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep06.py">tools/make_audio_ep06.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_tts.py">tools/voice_tts.py</a>, CC0). Odam yozuvi ishlatilmagan.</p>
+  <p>Manbalar: Fant, G. (1960). <i>Acoustic Theory of Speech Production</i>. Mouton. · Klatt, D. H. (1980). Software for a cascade/parallel formant synthesizer. <i>JASA</i>, 67(3), 971–995. · Griffin, D. &amp; Lim, J. (1984). Signal Estimation from Modified Short-Time Fourier Transform. <i>IEEE Trans. ASSP</i>, 32(2), 236–243. · Wang, Y. va boshq. (2017). Tacotron: Towards End-to-End Speech Synthesis. <i>Interspeech</i>. · Koreya milliy tili instituti «Standart talaffuz qoidalari».</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="../../assets/js/voice-tts.js"></script>
+<script src="../../assets/js/voice-en.js"></script>
+<script src="../../assets/js/voice-mouth.js"></script>
+<script src="ep06.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

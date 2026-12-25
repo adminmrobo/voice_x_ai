@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8回目 · ノイズから声へ — 音を聴く機械、音を作る機械</title>
+<meta name="description" content="拡散モデル（DDPM・DiffWave）を逆に回し、純粋なノイズからハル・シア・モアの母音の周期を取り戻し、ステップ数と丸暗記の問題を実験します。最後に3キャラクターの最終的な声を確定し、検査します。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="8回目 · ノイズから声へ">
+<meta property="og:description" content="ノイズから声を取り戻す拡散モデル、そしてハル・シア・モアの最終的な声。">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep08.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
+.reveal{background:linear-gradient(135deg,#f3fbfa,#fbf5ff);border:2px solid var(--line);border-radius:18px;padding:22px 22px 18px;margin:8px 0 28px}
+.reveal h2{margin-top:0}
+.vc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.vc{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.vc .top{display:flex;gap:10px;align-items:center}
+.vc img{width:64px;height:64px;object-fit:contain;border-radius:12px;background:#f4f6f9}
+.vc .nm{font-size:20px;font-weight:700}
+.vc .md{font-size:13px;color:var(--muted)}
+.vc .big{font-size:16px;padding:10px 12px;font-weight:700}
+.emo{display:flex;flex-wrap:wrap;gap:6px}
+.emo button{font-size:13px;padding:5px 9px}
+.vc .lg{font-size:12px;font-weight:700;color:var(--muted);margin-top:4px;letter-spacing:.04em}
+.trio{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.trio button{font-size:17px;padding:12px 16px;font-weight:700}
+#sayText{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+@media(max-width:1100px){.vc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.vc-grid{grid-template-columns:1fr}}
+.say-wrap{display:grid;grid-template-columns:1fr minmax(220px,300px);gap:14px;align-items:start}
+@media(max-width:760px){.say-wrap{grid-template-columns:1fr}}
+#fvText{width:100%;max-width:620px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="8回目 · ノイズから声へ — 音を聴く機械、音を作る機械">
+<meta name="dc.title" content="8回目 · ノイズから声へ — 音を聴く機械、音を作る機械">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="音を聞く機械、音を作る機械 — 音声 × 人工知能">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">音を聴く機械、音を作る機械</a> · 8回目 · <a href="../07_neural_speech/index.html">← 7回目</a></div>
+  <h1>ノイズから声へ</h1>
+  <p class="sub">5回目では、声にノイズを少しずつ混ぜて、最後に「シーッ」という音だけが残る前半の過程を見ました。今日はその過程を逆に回します。ノイズから一歩ずつノイズを取り除くと、ハル・シア・モアの声が現れるでしょうか？そして、このシリーズの最後の仕事として、3キャラクターの最終的な声を確定し、検査します。</p>
+  <p class="by">文 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a>）· (株)M-Robo 代表 · v0.1（2026-12-19）· 基準論文：Ho ほか DDPM (2020)、Kong ほか DiffWave (2021)、Song ほか DDIM (2021)、Carlini ほか (2023)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep08.webp" width="1600" height="900" alt="ノイズの雲が晴れ、声のリボンがハル・シア・モアへとつながり、作画先生が指揮する舞台">
+</header>
+
+
+<section class="reveal" id="reveal" aria-label="4人の声の公開">
+  <h2>声の公開 — ハル・シア・モア・作画先生</h2>
+  <p style="margin-top:0">0回目の正弦波一つから始まった声が、ここまで来ました。モアは基準映像（研究室が直接作ったキャラクター映像、実在の人物ではありません）の声から測った高さと響きに合わせ、ハルはそれより年上のトーン、シアは3人の中で一番大人びたトーンにしました。作画先生は大人の先生の声で、4人目として加えました。言葉は英語と韓国語の2種類で、混ぜません。まずは聴いてみてください。</p>
+  <div class="trio">
+    <button type="button" class="pl" data-src="../../audio/v7/trio_hello_en.wav">▶ 4人のあいさつ（English）</button>
+    <button type="button" class="pl" data-src="../../audio/v7/trio_hello_ko.wav">▶ 4人のあいさつ（한국어）</button>
+  </div>
+  <div class="vc-grid">
+    <div class="vc" style="border-color:#0f8f84">
+      <div class="top"><img src="../../assets/chars/asst_smile.webp" alt="ハル"><div><div class="nm" style="color:#0f8f84">ハル</div><div class="md">助手 · モアより年上のトーン · 277Hz</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/haru_hello_en.wav">▶ "Hello! I'm Haru."</button>
+      <div class="emo" data-who="haru" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/haru_hello_ko.wav">▶ 「こんにちは、ハルです。」</button>
+      <div class="emo" data-who="haru" data-lang="ko"></div>
+    </div>
+    <div class="vc" style="border-color:#d6336c">
+      <div class="top"><img src="../../assets/chars/sia_smile.webp" alt="シア"><div><div class="nm" style="color:#d6336c">シア</div><div class="md">インターン · 一番大人びたトーン · 233Hz</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/sia_hello_en.wav">▶ "Hello. I'm Sia."</button>
+      <div class="emo" data-who="sia" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/sia_hello_ko.wav">▶ 「こんにちは。シアです。」</button>
+      <div class="emo" data-who="sia" data-lang="ko"></div>
+    </div>
+    <div class="vc" style="border-color:#5f3dc4">
+      <div class="top"><img src="../../assets/chars/moa_smile.webp" alt="モア"><div><div class="nm" style="color:#5f3dc4">モア</div><div class="md">インターン · 基準映像のトーン · 329Hz</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/moa_hello_en.wav">▶ "Hello... I'm Moa."</button>
+      <div class="emo" data-who="moa" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/moa_hello_ko.wav">▶ 「こんにちは、モアです。」</button>
+      <div class="emo" data-who="moa" data-lang="ko"></div>
+    </div>
+    <div class="vc" style="border-color:#495057">
+      <div class="top"><img src="../../assets/chars/teacher_smile.webp" alt="作画先生"><div><div class="nm" style="color:#495057">作画先生</div><div class="md">大人の先生 · 一番低く落ち着いたトーン · 200Hz</div></div></div>
+      <div class="lg">English</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/teacher_hello_en.wav">▶ "Hello. I'm the drawing teacher."</button>
+      <div class="emo" data-who="teacher" data-lang="en"></div>
+      <div class="lg">한국어</div>
+      <button type="button" class="pl big" data-src="../../audio/v7/teacher_hello_ko.wav">▶ 「こんにちは。作画先生です。」</button>
+      <div class="emo" data-who="teacher" data-lang="ko"></div>
+    </div>
+  </div>
+    <h3 style="margin-bottom:6px">直接話させる — 口の動きと一緒に</h3>
+  <div class="say-wrap">
+    <div>
+  <input id="sayText" type="text" value="Hello! Let's make some sounds together." aria-label="3キャラクターに言わせる文">
+  <div class="ctl"><span>話す</span><button data-sl="en" class="on">English</button><button data-sl="ko">한국어</button></div>
+  <div class="ctl"><span>誰が</span><button data-sw="haru" class="on">ハル</button><button data-sw="sia">シア</button><button data-sw="moa">モア</button><button data-sw="teacher">作画先生</button>
+    <span>感情</span><button data-se="기본" class="on">基本</button><button data-se="기쁨">喜び</button><button data-se="놀람">驚き</button><button data-se="슬픔">悲しみ</button><button data-se="화남">怒り</button><button data-se="속삭임">ささやき</button>
+    <button id="sayGo" style="font-weight:700">▶ 話す</button></div>
+  <p class="note" style="margin:10px 0 0">英語はCMU発音辞書（カーネギーメロン大学、自由利用許諾）で単語を音声記号に変え、英語の母音・子音の単位と強勢・イントネーションの規則で話します。辞書は初めて話すときに一度ダウンロードします（約3MB）。人の録音で学んだモデルではなくルールによる合成なので、はっきりした機械的な話し方です。感情6種は決めておいた仮案で、感情ごとに測った値ではありません。iPhoneで音が小さい、または鳴らない場合は、サイレントスイッチと音量を確認してください。</p>
+    </div>
+    <div><div id="sayMouth"></div><p class="note" style="margin:4px 0 0">話している間、舌・唇・顎が動き、今の音の発音記号が下に表示されます（6回目「発音記号と舌」と同じ図です）。</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="box key">
+    <h3>初めての方へ — このページを3行で</h3>
+    <ol class="three">
+      <li><b>何を:</b> ノイズに混ざった「ノイズそのもの」を当てるように学ばせた小さなニューラルネットワークで、純粋なノイズから3キャラクターの母音の波形を一歩ずつ取り戻します。そのあと3キャラクターの最終的な声を決め、検査表を作ります。</li>
+      <li><b>なぜ大切か:</b> 最近の絵や音のAIの多くが、この「ノイズを取り除く」仕組み（拡散モデル）の上にあります。原理を知ると、なぜ遅いのか、なぜ学習材料をそのまま吐き出すおそれがあるのかを判断できます。</li>
+      <li><b>実際には:</b>私たちの拡散モデルは原理の実験用です。最終的な声は6回目のルール合成器に「人らしさのつまみ」を加えて確定しました。その理由も数字で示します。</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">コードや数式を知らなくても大丈夫です。事前に学習したモデルがページと一緒にダウンロードされるので、ボタンを押すとすぐにノイズから音が作られます。</p>
+    <details><summary>このページに出てくる英語の略語の説明</summary>
+      <p style="margin:0">DDPM（ノイズ除去拡散確率モデル）· DDIM（ステップを飛ばす拡散モデルの生成法）· SNR（信号対雑音比）· DTW（動的時間伸縮、2回目）· MFCC（メル周波数ケプストラム係数、1回目）· TTS（文字を音声に）</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>聴く回と話す回に分けて見る <span class="badge">話す側の回（シリーズの締めくくり）</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>聴き取り — 音を聞いて理解する</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> 検査表（高さ、単語の聞き取り、声だけを聴いて誰かを当てる）で結果を聴き、判定します。</p></div></div>
+    <div class="side speak"><h4>発話 — 音を作って話す</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> ノイズから音の周期を取り戻す拡散モデルを経て、ハル・シア・モアの最終的な声を確定します。</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> 最初の回の聴く道具が、最後の回の声を採点します。</p></div>
+</section>
+
+<section id="why">
+  <h2>なぜノイズから出発するのか</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>7回目のGANは競い合いだったので学習が揺れ、自己回帰ネットワークはサンプルを一つずつ作るので遅かったですね。拡散モデルは別の道を行きます。「ノイズを少しずつ取り除く方法」だけを学び、それを何度も繰り返すのです。</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="シア"><p><b>シア</b>ノイズを取り除くのは分かりますが、取り除いたあとに、なぜ声が現れるのでしょうか？</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>良い質問です。ネットワークが「声の方へ」取り除くように学習したからです。今日は、その学びが何を覚えていて何を作り出すのかまで見ます。最初は難しく感じるかもしれないので、各ステップで止まりながら見ても大丈夫です。</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>大きな流れ — 今日積み上げる順番</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① ノイズを混ぜるスケジュールを見直す → ② ノイズを当てるネットワーク → ③ 一歩ずつ逆に → ④ 誰の何の母音か、条件を付ける → ⑤ ステップ数を減らす → ⑥ 丸暗記の問題 → ⑦ 最終的な声を確定 → ⑧ 検査表</p>
+    <p style="margin-bottom:0">5回目の<b>正規分布の乱数と拡散の前半の過程</b>、7回目の<b>ニューラルの学習・声の空間・話者類似度</b>、2回目の<b>DTW</b>、6回目の<b>ルールTTS</b>が今日の土台です。</p>
+  </div>
+  <nav class="toc box soft" aria-label="段階の目次">
+    <b>今日の段階</b>
+    <ol>
+      <li><a href="#s1">ノイズを混ぜるスケジュール — 前半の過程を見直す</a></li>
+      <li><a href="#s2">ノイズを当てるニューラルネットワーク</a></li>
+      <li><a href="#s3">一歩ずつ逆に</a></li>
+      <li><a href="#s4">誰の何の母音？ — 条件を付ける</a></li>
+      <li><a href="#s5">ステップ数を減らす</a></li>
+      <li><a href="#s6">丸暗記の問題</a></li>
+      <li><a href="#s7">最終的な声 — 人らしさのつまみ</a></li>
+      <li><a href="#s8">検査表 — 高さ・聞き取り・似ているか</a></li>
+    </ol>
+    <a href="#voice">→ 3キャラクターの最終的な声</a> · <a href="#links">→ ahnboat.xyzでさらに読む</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">ステップ1</span><span class="badge">方法：拡散の前半の過程（DDPM）</span><span class="badge">5回目のステップ8と関連</span>
+  <h2>ノイズを混ぜるスケジュール — 前半の過程を見直す</h2>
+  <p>博士が尋ねます。「逆に回すには、まず前にどのように混ぜたかを正確に知っておく必要がありますね？」拡散モデルの前半の過程は、決まったスケジュール（β）どおりにノイズを混ぜます。今日使う材料は文ではなく<b>母音の一周期</b>です。ハル・シア・モアがア・エ・イ・オ・ウを出すとき、声帯が一度開いて閉じる間の波形を48点に合わせたものです。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこのスケジュールを使うのか</h4>
+      <p>問題：逆に回すときは、純粋なノイズから出発します。ところが、前半の過程の最後の一歩にまだ元の信号が多く残っていると、出発点（純粋なノイズ）と前半の過程の終わりが食い違います。</p>
+      <p>解決：DiffWaveの基本スケジュール（β終端0.05）は、50ステップ後にも元の信号が√ᾱ = 0.53だけ残ります。DiffWaveにはメルスペクトログラムという強い条件があるので、それでも大丈夫です。私たちのおもちゃは条件が「キャラクター・母音のラベル」だけで弱いため、β終端を0.2に上げて、最後に0.07だけ残るようにしました。</p>
+      <p><b>簡単に言うと:</b> 道をたどって戻るには、出発点が本当に地図の終わりと同じ場所である必要があります。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">25ステップ後に、元の音はどれだけ残っていますか？</p></div>
+      <p class="note" style="margin:0">学校の数学で見ると：積の累積（数列）、ピタゴラスの定理</p>
+      <div class="eq">x_t = √ᾱ_t × x₀ + √(1 − ᾱ_t) × ε, &nbsp; ᾱ_t = (1 − β₁)(1 − β₂)…(1 − β_t)</div>
+      <table>
+        <tr><td>x₀, x_t</td><td>元の周期、tステップ混ぜた周期。</td></tr>
+        <tr><td>ε（イプシロン）</td><td>平均0、標準偏差1の正規分布のノイズ（5回目のBox-Muller）。</td></tr>
+        <tr><td>β_t（ベータ）</td><td>t番目のステップで混ぜるノイズの割合。0.0001から0.2まで均等に増やす。</td></tr>
+        <tr><td>ᾱ_t（アルファバー）</td><td>tステップの間に元の信号が生き残った割合（1 − βの累積積）。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b> このページのスケジュールでは ᾱ₂₅ = 0.281 → 元の割合 √0.281 = <b>0.53</b>、ノイズの割合 √0.719 = 0.85。二つの割合の二乗を足すと 0.281 + 0.719 = 1 なので、音の強さはそのままです。</p>
+        <p>SNR = 10 log₁₀(0.281 ÷ 0.719) ≈ <b>−4.1dB</b>。DiffWaveの基本スケジュールは同じ25ステップで ᾱ = 0.733、SNR +4.4dBです。50ステップの終わりは、このページでは −23.3dB、DiffWaveでは −4.1dBです。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">二乗して足すと1になるように割合を分けているのですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>紙にインクを一滴ずつ落として、文字が見えなくなるまで広げていく過程です。一滴の量（β）と回数を前もって決めておきます。</div>
+    <div><b>音の作業では</b>スケジュールはモデルの品質を大きく左右します。スケジュールの終わりに信号が多く残りすぎると生成が一方に偏り、ノイズになるのが早すぎると前のステップが無駄になります。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>ステップ t を動かして、二つのスケジュールを比べてみてください。「混ぜた音を聴く」で耳でも確かめられます。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>DiffWaveも50ステップ、私たちも50ステップ！ステップ数が同じなら、終わりも同じですよね！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>t = 50でスケジュールを変えてみてよ。灰色の曲線の終わりがどこにあるか見て。</p></div>
+  </div>
+  <div class="panel">
+    <h4>混ぜた周期（左）と元の信号が残る割合（右）</h4>
+    <canvas id="fwCv" width="900" height="300" aria-label="拡散の前半の過程の混ぜた周期とスケジュール曲線"></canvas>
+    <div class="slid"><span>ステップ t</span><input type="range" id="fwT" min="0" max="50" step="1" value="25" aria-label="ステップ t"><b id="fwTo">25</b></div>
+    <div class="ctl"><span>キャラクター</span><button data-fwc="0">ハル</button><button data-fwc="1" class="on">シア</button><button data-fwc="2">モア</button><span>スケジュール</span><button data-fws="ours" class="on">このページ（β終端 0.2）</button><button data-fws="dw">DiffWave基本（0.05）</button><button id="fwPlay">混ぜた音を聴く</button></div>
+    <div class="out" id="fwOut"></div>
+  </div>
+  <p><b>解説。</b>このページのスケジュールでは、t = 25あたりで元の信号と雑音の強さが同じくらいになり（SNR −4dB）、t = 50では元の分が0.07しか残らず、耳にはほとんど「シー」という音です。DiffWaveの基本スケジュールは50ステップの終わりでもSNR −4dBなので、母音が聞こえます。ステップ数が同じでも、スケジュールによって終わりはまったく違います。5回目の段階8で見た数字（t = 25で+4dB）は、DiffWaveの基本スケジュールの値です。</p>
+  <p class="limit">このステップの限界：前半の過程は計算すればよいので簡単な方です。逆に進むには「混ざったものの中のどれがノイズか」を知る必要があり、それをニューラルネットワークが学習しなければなりません。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>beta = np.linspace(1e-4, 0.2, 50); abar = np.cumprod(1 - beta)
+xt = np.sqrt(abar[t-1]) * x0 + np.sqrt(1 - abar[t-1]) * np.random.randn(48)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">確認問題。ᾱ_tが0に近づくと、x_tは？</div>
+    <div class="opts"><button>元の周期とほぼ同じ</button><button>ほぼ純粋なノイズ</button><button>音が0になる</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>元の成分 √ᾱ が 0 に近づき、ノイズの成分が 1 に近づきます。強さはそのままです。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">ステップ 2</span><span class="badge">方法：ノイズを当てる学習（DDPM の目標）</span><span class="badge">7 回目のステップ 4 と関連</span>
+  <h2>ノイズを当てるニューラルネットワーク</h2>
+  <p>博士が尋ねます。「混ざった周期を見せて元の周期を当てさせますか、それとも混ざったノイズを当てさせますか？」DDPM（2020）は<b>ノイズの側</b>を当てさせました。学習はシンプルです。材料を一つ選び、ステップ t を適当に選び、ノイズ ε を混ぜてニューラルネットワークに見せ、ネットワークが当てたノイズ ε̂ と本当の ε の差を小さくします。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの方法を使うのか</h4>
+      <p>問題：7 回目の GAN は二つのネットワークが争うため学習が揺れ、損失の数字だけではうまく学べているか分かりにくいものでした。</p>
+      <p>解決策：ノイズを当てる学習は、正解（混ぜたノイズ）が常にはっきりした、ふつうの回帰問題です。損失が下がれば実際にうまく学べています。さらに、すべてのステップ t を一つのネットワークが担当するので、ネットワークに「今が何ステップ目か」も一緒に教えます。</p>
+      <p><b>簡単に言うと：</b>染みのついた写真を見て「染みだけを描き出す」練習をするようなものです。染みが分かれば、引き算すればいいだけです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">損失はどう計算するんですか？</p></div>
+      <p class="note" style="margin:0">学校の数学で言えば：誤差の二乗平均（分散）</p>
+      <div class="eq">損失 = (ε − ε̂(x_t, t, 条件))² の平均</div>
+      <table>
+        <tr><td>ε</td><td>実際に混ぜたノイズ 48 点。</td></tr>
+        <tr><td>ε̂（イプシロン・ハット）</td><td>ネットワークが当てたノイズ。入力は混ざった周期 48 点 + 条件 8 マス + ステップ 8 マス = 64 マス。</td></tr>
+        <tr><td>条件</td><td>キャラクター 3 マス + 母音 5 マス（該当マスだけ 1）。ステップ 4 で詳しく。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b>二点だけ見ると：ε = (0.5, −1.0)、ε̂ = (0.3, −0.6) → 差 (0.2, −0.4) → 二乗 0.04, 0.16 → 平均 <b>0.10</b>。</p>
+        <p>何も分からず、いつも 0 と答えると、損失はノイズの分散である <b>1</b> になります。事前に学習したモデルの最後の損失は 0.085 です。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">1 からどれだけ下がるかが実力ですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>スマートフォンのカメラの「夜景モード」やノイズ除去機能も、似た回帰学習で作られたものが多いです。</div>
+    <div><b>音の作業では</b>拡散モデルの学習損失はステップ t ごとに大きさが違います（t が小さいとノイズが少なく、当てにくくなります）。そのため損失の数字は同じ設定同士でだけ比べます。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>材料 360 個で小さなニューラルネットワーク（隠れ層 64 マス）を自分で 40 回学習させてみてください。灰色の曲線は材料 3,282 個で 250 回事前に学習したモデル（隠れ層 256 マス）です。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>損失 0.2 なら 80% 当てたんですよね！もうすぐです！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>右で二つのモデルがノイズから作った周期を材料の平均と重ねて見て。損失の差が形にどう現れるか。</p></div>
+  </div>
+  <div class="panel">
+    <h4>損失曲線（左）と、各モデルがノイズから作ったシアの「ア」の周期（右）</h4>
+    <canvas id="trCv" width="900" height="300" aria-label="ノイズを当てる学習の損失曲線"></canvas>
+    <div class="ctl"><button id="trRun">直接学習（材料 360 個 × 40 回、1 秒前後）</button></div>
+    <div class="out" id="trOut"></div>
+  </div>
+  <p><b>解説。</b>自分で学習した小さなモデルは 1 秒前後で損失が 1 付近から 0.25 前後まで下がります。それでも作った周期は材料の平均とかなり違います（距離約 0.9）。事前に学習したモデルは損失 0.085 で、材料の平均にずっと近い周期を作ります（距離約 0.5。材料ひとつひとつも息の音のせいで平均と 0.2〜0.3 ほど違います）。損失 0.2 は「80% 当てた」ではなく「ノイズの分散 1 のうち 0.2 だけ当てられなかった」という意味です。その残りの誤差が 50 ステップで積み重なると、形が崩れます。</p>
+  <p class="limit">このステップの限界：ノイズを当てる方法は学びましたが、まだ純粋なノイズから何を作るかは示していません。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>t = rng.integers(1, 51, B); eps = rng.standard_normal((B, 48))
+xt = np.sqrt(abar[t-1])[:, None] * x0 + np.sqrt(1 - abar[t-1])[:, None] * eps
+loss = np.mean((net(xt, cond, t) - eps) ** 2)        # tools/diffusion_toy.py train()</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">確認クイズ。このニューラルネットワークが当てるものは？</div>
+    <div class="opts"><button>混ざったノイズ</button><button>キャラクター名</button><button>次のサンプル一つ</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>混ざった周期からノイズ ε を当てます。次のサンプルを当てるのは 7 回目の自己回帰方式です。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">ステップ 3</span><span class="badge">方法：逆過程サンプリング（DDPM）</span>
+  <h2>一歩ずつ逆に</h2>
+  <p>博士が尋ねます。「ノイズを当てられるなら、純粋なノイズから一度に引いてしまえば終わりではないですか？」一度に引くと、ぼやけた平均の形しか出てきません。そこで当てたノイズの<b>一部だけ</b>を引き、ごく小さな新しいノイズを少しだけ足し直し、次のステップでまた当てます。これを 50 回繰り返します。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの方法を使うのか</h4>
+      <p>문제: t = 50에서 잡음은 원래 신호보다 열네 배쯤 큽니다. 이때 신경망이 맞힌 잡음은 "그럴 법한 것들의 평균"이라 한 번에 빼면 특징 없는 평균 주기가 나옵니다.</p>
+      <p>解決策：少しだけ引いて見直すと、次のステップでは信号が少しはっきりするので、ネットワークはより具体的に当てられます。途中で足す小さなノイズが毎回違う道をたどらせるので、同じ条件でも少しずつ違う周期が出てきます。</p>
+      <p><b>簡単に言うと：</b>霧のかかった道を一気に走らず、数歩進んでは周りを見直すのを繰り返すことです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">一歩でどれだけ引くんですか？</p></div>
+      <p class="note" style="margin:0">学校の数学で言えば：一次式の計算、漸化式</p>
+      <div class="eq">x_{t−1} = (x_t − β_t ÷ √(1 − ᾱ_t) × ε̂) ÷ √(1 − β_t) + σ_t × z</div>
+      <table>
+        <tr><td>ε̂</td><td>ネットワークが今当てたノイズ。</td></tr>
+        <tr><td>β_t ÷ √(1 − ᾱ_t)</td><td>今回の一歩で引く割合。</td></tr>
+        <tr><td>σ_t × z</td><td>新しく足す小さなノイズ（z は正規分布の乱数）。最後の一歩では足さない。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b>t = 50（β = 0.2、ᾱ = 0.0046）、ある点の x = 1.0、当てた ε̂ = 0.9 なら：引く割合 0.2 ÷ √0.9954 = 0.200 → 1.0 − 0.200 × 0.9 = 0.820 → ÷ √0.8 = <b>0.916</b>。</p>
+        <p>ここに σ₅₀ ≈ 0.447 に乱数を掛けたものを足します。最初の数歩は新しいノイズも大きいので、道筋が大きく分かれます。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">引いて、少し混ぜて、また当てる。それを 50 回やるわけですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>彫刻家が石の塊から少しずつ削り、そのたびに見直すのに似ています。一度に全部削ると失敗します。</div>
+    <div><b>音の作業では</b>DiffWave はこの 50 ステップを、サンプル数が数万個ある波形全体に一度に適用します。サンプルを一つずつ作る WaveNet より速いですが、ネットワークを 50 回回すので GAN ボコーダーよりは遅いです。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>キャラクターと母音を選び、「ノイズから開始」を押してください。50 ステップの間、下の欄に 10 ステップごとの形が残ります。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>ノイズは毎回違うから、結果もめちゃくちゃで毎回違うんでしょう！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>3 回押してみて。最後の形が毎回同じか、それとも「同じ母音の別の周期」のように少しずつ違うか。</p></div>
+  </div>
+  <div class="panel">
+    <h4>ノイズから周期へ — 50 ステップの進行</h4>
+    <canvas id="rvCv" width="900" height="330" aria-label="逆過程でノイズから周期を取り戻すアニメーション"></canvas>
+    <div class="ctl"><span>キャラクター</span><button data-rvc="0">ハル</button><button data-rvc="1" class="on">シア</button><button data-rvc="2">モア</button><span>母音</span><button data-rvv="0" class="on">ア</button><button data-rvv="1">エ</button><button data-rvv="2">イ</button><button data-rvv="3">オ</button><button data-rvv="4">ウ</button></div>
+    <div class="ctl"><button id="rvRun">ノイズから開始</button><button id="rvPlay">今の形で聞く</button></div>
+    <div class="out" id="rvOut"></div>
+  </div>
+  <p><b>解説。</b>最初の 20 ステップほどはノイズのように見えますが、t が 20 を下回ると突然、周期の大きな形が現れ、最後の 10 ステップで細かな波（高い倍音）が整えられます。何度か押すと最後の形は毎回少しずつ違いますが、どれも同じ母音の周期です。実際の声でも周期はひとつずつ少しずつ違うので、この違いは欠点ではなく長所です。</p>
+  <p class="limit">このステップの限界：母音一つの周期は 48 点だけです。実際の DiffWave は、メルスペクトログラムを条件として、文全体の波形（数万点）を一度に作ります。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>for t in range(50, 0, -1):
+    e = net(x, cond, t)
+    x = (x - beta[t-1] / np.sqrt(1 - abar[t-1]) * e) / np.sqrt(1 - beta[t-1])
+    if t > 1: x += sigma[t-1] * rng.standard_normal(48)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">確認クイズ。逆向きに進む一歩ごとに小さなノイズを足し直すのはなぜ？</div>
+    <div class="opts"><button>音を大きくするため</button><button>計算を速くするため</button><button>毎回違う道をたどって、違う結果を得るため</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>新しいノイズのおかげで、同じ条件でも複数の周期が出てきます。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">ステップ 4</span><span class="badge">方法：条件付き生成</span><span class="badge">3 回目のワンホットと関連</span>
+  <h2>誰のどの母音？ — 条件を付ける</h2>
+  <p>博士が尋ねます。「ノイズから『モアの い』を取り出したいなら、ニューラルネットワークに何を教えればいいでしょう？」ニューラルネットワークの入力に<b>条件</b>を付けます。DiffWave はメルスペクトログラムを、私たちはキャラクター 3 マスと母音 5 マスの名札を付けました。同じノイズから出発しても、名札が違えば違う周期が出ます。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの方法を使うのか</h4>
+      <p>問題：条件がないと、ネットワークは材料全体（3 キャラクター × 5 母音）の中からもっともらしいものを適当に作ります。欲しい声を選べません。</p>
+      <p>解決策：学習のとき材料ごとに名札も一緒に見せると、ネットワークは「この名札のときのノイズの取り除き方」を学びます。生成のときは名札を変えるだけです。</p>
+      <p><b>簡単に言うと：</b>霧の中を歩くときに「モアの家の方へ」と行き先を伝えるようなものです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">名札は数字でどう入るんですか？</p></div>
+      <p class="note" style="margin:0">学校の数学で言えば：順序対（ベクトル）、一次式</p>
+      <div class="eq">条件 = (ハル、シア、モア | ア、エ、イ、オ、ウ) のうち該当マスだけ 1</div>
+      <table>
+        <tr><td>モア・イ</td><td>(0, 0, 1 | 0, 0, 1, 0, 0)</td></tr>
+        <tr><td>入力マス数</td><td>周期 48 + 条件 8 + ステップ 8 = 64</td></tr>
+        <tr><td>重みの数</td><td>64 × 256 + 256 + 256 × 48 + 48</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b>重みの数 = 16,384 + 256 + 12,288 + 48 = <b>28,976 個</b>。7 回目の自己回帰ニューラルネットワークより大きいですが、DiffWave（約 250 万個）の 1% ほどです。</p>
+        <p>条件マスの 1 は、最初の層でそのマスに付いた重み 256 個を隠れ層に足す役割を担います。名札ごとに出発点を少しずつ動かすわけです。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">3 回目で母音の正解を 1 で表したのと同じ方式ですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>画像生成 AI に「猫」と文字で書くのが条件です。文字が数字のベクトルに変わり、同じ方法で入ってきます。</div>
+    <div><b>音の作業では</b>条件が強いほど（メルスペクトログラムのように情報が多いほど）、少ないステップと小さなモデルでも、望みの音が出ます。名札のような弱い条件では、結果がよりばらつきます。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>キャラクターと母音を変えながら 8 個ずつ作ってみてください。右は倍音の強さ（1 回目のスペクトル）です。そして、ノイズから取り戻した周期で「ア」を聞いてみてください。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>名札を付けたのだから、100% 望みのキャラクターが出ますね！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>シアとモアで何度か試してみて。母音の数字とキャラクターの数字が同じくらい良いか。</p></div>
+  </div>
+  <div class="panel">
+    <h4>要求した条件で作った周期 8 個（左）と倍音の強さ（右）</h4>
+    <canvas id="cdCv" width="900" height="300" aria-label="条件付き生成の結果と倍音の比較"></canvas>
+    <div class="ctl"><span>キャラクター</span><button data-cdc="0" class="on">ハル</button><button data-cdc="1">シア</button><button data-cdc="2">モア</button><span>母音</span><button data-cdv="0" class="on">ア</button><button data-cdv="1">エ</button><button data-cdv="2">イ</button><button data-cdv="3">オ</button><button data-cdv="4">ウ</button></div>
+    <div class="ctl"><button id="cdRun">8 個作る</button><button id="cdPlay">ノイズから取り戻した周期で聞く</button><button id="cdRule">ルール合成器で同じ母音を聞く</button></div>
+    <div class="out" id="cdOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI 判定コーナー —「名札を付けたから望みの声が出る」と聞いたとき</h4>
+    <p style="margin:0">事前に検査した 300 個で、母音は 98% 当たりましたが、キャラクターは 80% しか当たりませんでした。問うべきことは「モデルが見分けるための手がかりが残っていたか？」です。私たちは周期を 48 点に伸縮させており（高さの情報が消えた）、強さも揃えました（大きさの情報が消えた）。残る手がかりはフォルマントの倍率と明るさだけですが、シア（1.00）とモア（0.95）はフォルマントの倍率が近いです。結果の数字を見ると、「モデルが学べなかった」より先に「材料を作るときに手がかりを消した」を疑うべきです。</p>
+  </div>
+  <p><b>解説。</b>母音はほぼいつも当たります。母音はフォルマント（口の形）が大きく違うので、周期の形もはっきり違うからです。キャラクターではハルが最もよく当たり、シアとモアは時々入れ替わります。聞いてみると、取り戻した周期で作った「ア」はルール合成器の「ア」に似ていますが、少し粗く聞こえます。周期を一つずつ別々に作ってつなげたので、周期間の形の違いが実際より大きいのです。</p>
+  <p class="limit">このステップの限界：高さ（周期の長さ）は私たちが決めて伸ばしました。高さまで学ばせるには、周期ではなく波形全体を扱う必要があります。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>c = np.zeros(8); c[char_id] = 1; c[3 + vowel_id] = 1
+inp = np.concatenate([xt, c, temb(t)])               # 48 + 8 + 8 = 64 マス</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">確認クイズ。私たちのモデルがキャラクターより母音をよく当てる主な理由は？</div>
+    <div class="opts"><button>母音のマスが多いから</button><button>母音ごとに周期の形の違いが大きく、キャラクターの手がかり（高さ・大きさ）は材料を揃える際に消えてしまったから</button><button>学習が足りなかったから</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>48 点に伸縮させ、強さを揃えたことで、キャラクターを見分ける手がかりが減りました。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">ステップ 5</span><span class="badge">方法：ステップの飛ばし（DDIM）</span>
+  <h2>ステップ数を減らす</h2>
+  <p>博士が尋ねます。「音の断片一つを出すのにニューラルネットワークを 50 回回す必要があるなら、リアルタイムの会話には遅すぎませんか？」DDIM（2021）は、同じニューラルネットワークをそのまま使い、<b>ステップを飛ばす</b>計算方法を示しました。当てたノイズで「元の周期はこうだったはず」を先に推定し、そこから数ステップ下へ直接降ります。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの方法を使うのか</h4>
+      <p>問題：ステップ 3 の方式はステップごとに新しいノイズを足すので、ステップを飛ばすと計算が合いません。</p>
+      <p>解決策：新しいノイズを足さない決定的な更新を使えば、50 ステップの計画の上から 10 ステップ、5 ステップだけ選んで降りられます。学習をやり直す必要はありません。DiffWave の論文も、速い生成のために 6 ステップの計画を併せて示しています。</p>
+      <p><b>簡単に言うと：</b>階段を一段ずつ降りるのではなく、下の階がどのあたりか見当をつけて、数段ずつ飛び降りるようなものです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">どうやって一度に複数ステップ降りるんですか？</p></div>
+      <p class="note" style="margin:0">学校の数学で言えば：一次方程式を解く（ステップ 1 の式を x₀ について解く）</p>
+      <div class="eq">x̂₀ = (x_t − √(1 − ᾱ_t) × ε̂) ÷ √ᾱ_t, &nbsp; x_s = √ᾱ_s × x̂₀ + √(1 − ᾱ_s) × ε̂</div>
+      <table>
+        <tr><td>x̂₀</td><td>今当てたノイズで逆算した「元の周期」の推定。</td></tr>
+        <tr><td>s</td><td>次に踏むステップ（t より小さい）。5 ステップなら 50 → 38 → 26 → 13 → 1。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b>t = 50（ᾱ = 0.0046）、x = 1.0、ε̂ = 0.9 なら：x̂₀ = (1.0 − 0.998 × 0.9) ÷ 0.068 ≈ <b>1.50</b>。</p>
+        <p>s = 38（ᾱ = 0.048）へ直接行くと x = 0.22 × 1.50 + 0.976 × 0.9 ≈ <b>1.21</b>。ニューラルネットワークを 1 回使って 12 ステップ降りました。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">ステップ 1 の式を逆に解いて使うわけですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>画像生成サービスの「高速モード」は、たいてい、ステップ数を減らしたものです。速い代わりに、細部が少し粗くなります。</div>
+    <div><b>音の作業では</b>ステップ数は速度と品質を引き換えにするつまみです。どこまでステップを減らしてよいかは、モデルと計画ごとに実際に測ってみる必要があります。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>ステップ数を変えながら、3 キャラクター × 5 母音をそれぞれ 4 個ずつ、計 60 個作ってみましょう。要求と合う割合と時間を比べます。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>2 ステップなら 25 倍速いから、2 ステップが最高ですね！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>2 ステップも押してみて。棒グラフだけでなく、オレンジの点（材料までの距離）も見て。</p></div>
+  </div>
+  <div class="panel">
+    <h4>ステップ数による一致率と材料までの距離</h4>
+    <canvas id="stCv" width="900" height="300" aria-label="ステップ数と生成品質の比較棒グラフ"></canvas>
+    <div class="ctl"><button data-st="50">50 ステップ（標準）</button><button data-st="25">25 ステップ</button><button data-st="10">10歩</button><button data-st="5">5 ステップ</button><button data-st="2">2 ステップ</button></div>
+    <div class="out" id="stOut"></div>
+  </div>
+  <p><b>解説。</b>事前に検査した 300 個で見ると、50 ステップは 82%、10 ステップと 5 ステップは 77% 前後で、少し落ちるだけです。ニューラルネットワークを 5 回だけ回すので 10 倍速いです。しかし 2 ステップでは 45% と大きく落ち、材料までの距離も 1.8 に跳ね上がり、周期の形がまったく崩れます。減らしてよい範囲には限界があり、その限界は測ってみないと分かりません。</p>
+  <p class="limit">このステップの限界：ステップを減らすより良い方法（学習された計画、蒸留など）もありますが、ここでは最も単純な飛ばし方だけを見ました。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>x0 = (x - np.sqrt(1 - abar[t-1]) * e) / np.sqrt(abar[t-1])
+x = np.sqrt(abar[s-1]) * x0 + np.sqrt(1 - abar[s-1]) * e      # sample(..., steps=5)</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">確認クイズ。ステップを飛ばすとき、ニューラルネットワークは？</div>
+    <div class="opts"><button>再学習せず、そのまま使う</button><button>ステップ数ごとに新しく学習する</button><button>必要ない</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>同じノイズを当てるニューラルネットワークを使い、更新の計算だけを変えます。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">ステップ 6</span><span class="badge">方法：最近傍距離で暗記を点検</span><span class="badge">著作権・個人情報と関連</span>
+  <h2>丸暗記してしまう問題</h2>
+  <p>博士が尋ねます。「ノイズ当てを<b>完璧に</b>学んだモデルがあったら、何を作るでしょう？」驚くことに、材料をそのままコピーしてしまいます。材料が有限なら、完璧なノイズ当ては「一番近い材料の方へ取り除く」になるからです。実際、大きな画像拡散モデルで学習画像をほぼそのまま取り出した研究（Carlini ら 2023）もあります。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの点検をするのか</h4>
+      <p>問題：人の声の録音で学習したモデルが、その人の声をそのまま再現してしまったら、著作権・肖像権・個人情報の問題になります。損失が低いことが良いことだけとは限りません。</p>
+      <p>解決策：作った結果ごとに、学習材料の中で一番近いものまでの距離を測り、材料同士の距離と比べます。材料同士より明らかに近ければ、コピーを疑います。私たちの材料はすべてコードで作った音なので心配ありませんが、点検の方法は同じです。</p>
+      <p><b>簡単に言うと：</b>生徒の答案を教科書の文と一文ずつ突き合わせる、剽窃チェックのようなものです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">完璧なモデルはなぜコピーをするんですか？</p></div>
+      <p class="note" style="margin:0">学校の数学で言えば：指数関数、重み付き平均</p>
+      <div class="eq">x̂₀ = Σ 重みᵢ × 材料ᵢ、&nbsp; 重みᵢ ∝ exp(−(x_t − √ᾱ × 材料ᵢ)² ÷ (2(1 − ᾱ)))</div>
+      <table>
+        <tr><td>重みᵢ</td><td>今の x_t が材料 i から来た可能性。近いほど大きい。</td></tr>
+        <tr><td>x̂₀</td><td>完璧なモデルの「元の周期」の推定 = 材料たちの重み付き平均。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b>材料が 1 と −1 の二つ、ᾱ = 0.5、x_t = 0.5 なら：距離の二乗 (0.5 − 0.707)² = 0.043、(0.5 + 0.707)² = 1.457 → exp(−0.043) = 0.958、exp(−1.457) = 0.233 → 重み <b>0.80 : 0.20</b> → x̂₀ = 0.61。</p>
+        <p>t が小さくなるほど 1 − ᾱ が小さくなり、指数の中が大きくなって、重みが近い材料一つに集中します。最後には材料一つがそのまま残ります。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">完璧なほど新しいものが作れないんですね。不思議です。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>試験範囲の問題だけを丸ごと暗記した生徒は、その問題は完璧に解けますが、新しい問題は解けません。生成モデルでは「覚えたものをそのまま出すこと」が危険になります。</div>
+    <div><b>音の作業では</b>声のモデルを公開する前に、生成物と学習録音の類似度を点検し、学習材料の出所と同意を記録しておくのが基本です。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>材料を完璧に暗記したモデル（計算で作った理想的なノイズ当て）と私たちのニューラルネットワークを比べてみましょう。棒が左端の 0 に集まればコピーです。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>完璧なモデルが当然最高ですよね！材料との距離 0 なら完璧な品質です！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>距離 0 は品質？それともコピー？私たちのニューラルネットワークがオレンジの線（材料同士の距離）のどちら側にあるか見て。</p></div>
+  </div>
+  <div class="panel">
+    <h4>作った周期と、一番近い材料までの距離</h4>
+    <canvas id="mmCv" width="900" height="330" aria-label="暗記の点検 距離の棒グラフ"></canvas>
+    <div class="ctl"><button data-mm="i15">完璧に暗記したモデル · 材料 15 個</button><button data-mm="i360">完璧に暗記したモデル · 材料 360 個</button><button data-mm="net">私たちのニューラルネットワーク</button></div>
+    <div class="out" id="mmOut"></div>
+  </div>
+  <p><b>解説。</b>完璧に暗記したモデルは、材料が 15 個でも 360 個でも、距離 0 付近に集まります。30 個すべてが材料の中のどれかのコピーです。私たちのニューラルネットワークは平均 0.2 ほどで、材料同士の距離（0.08）より遠いです。コピーはしていませんが、材料より少し不正確な新しい周期を作るということです。生成モデルが「新しいもの」を作る力は、完璧でないことから生まれる、というのがこの実験の結論です。材料がとても少なくモデルがとても大きいと、ニューラルネットワークも暗記しやすくなります。</p>
+  <p class="limit">このステップの限界：距離一つでコピーをすべて捉えられるわけではありません。少し遅れたコピーや、大きさだけが違うコピーは、この距離では遠く見えることがあります。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>w = softmax(-((xt - np.sqrt(ab) * Xs) ** 2).sum(1) / (2 * (1 - ab)))
+x0_hat = w @ Xs                                       # tools/diffusion_toy.py ideal_eps()
+nn = np.sqrt(((gen[:, None] - Xs[None]) ** 2).mean(2)).min(1)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">確認クイズ。生成物と学習材料の距離が材料同士の距離よりずっと小さいなら？</div>
+    <div class="opts"><button>品質がとても良いという確実な証拠だ</button><button>モデルが小さいという意味だ</button><button>材料をコピーした可能性を疑うべきだ</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>新しく作ったものなら、材料同士くらいには離れているのが自然です。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">ステップ 7</span><span class="badge">設定：voice_design.json v5</span><span class="badge">5・6・7 回目と関連</span>
+  <h2>最終的な声 — 人らしさのつまみ</h2>
+  <p>博士が言います。「さあ、決めるときです。ハル・シア・モアの最終的な声を何で作りますか？」ステップ 4〜6 で見たように、私たちの拡散モデルは学んだ材料（ルール声）を超えられず、母音一つの周期しか扱えません。そこで最終的な声は、<b>6 回目のルール TTS + 7 回目の声の空間の座標</b>に、6 回目の終わりで「機械っぽい」と言われた点を直す<b>人らしさのつまみ三つ</b>を加えて確定しました。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの方法を使うのか</h4>
+      <p>問題：ルール声では声帯が毎回まったく同じ間隔、同じ強さで震え、機械のように聞こえます。実際の声帯は周期ごとに長さと強さが少しずつ揺れ、高さもゆっくり揺れています。</p>
+      <p>解決策：5 回目の正規分布の乱数で、① 周期の長さの揺れ（ジッター）、② 周期の強さの揺れ（シマー）、③ ゆっくりした高さの揺れ（0.2 秒幅で滑らかにした雑音）を入れます。ステップ 3 で言った「周期ごとに少しずつ違うのが長所」を、つまみに移したものです。値は、音声分析ツール Praat が病的な声の基準として挙げる値より小さく抑えました。</p>
+      <p><b>簡単に言うと：</b>メトロノームのリズムに、人の手の細かな震えを加えるようなものです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">ジッター 0.6% はどれくらい揺れるんですか？</p></div>
+      <p class="note" style="margin:0">学校の数学で言えば：正規分布、標準偏差、平均</p>
+      <div class="eq">局所ジッター = |T₁ − T₂| の平均 ÷ T の平均 ≈ 1.13 × σ</div>
+      <table>
+        <tr><td>T₁, T₂</td><td>隣り合う二つの周期の長さ。</td></tr>
+        <tr><td>σ（シグマ）</td><td>周期の長さを揺らす正規分布の乱数の標準偏差（割合）。ハルは 0.006。</td></tr>
+        <tr><td>1.13</td><td>独立な二つの正規分布の値の差の絶対値の平均 = σ × √2 × √(2/π) ≈ 1.128σ。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみる</b>ハル（250Hz）の一周期は 4ms。σ = 0.006 なら周期ごとに約 0.024ms 揺れ、局所ジッターは 1.128 × 0.6% ≈ <b>0.68%</b>。Praat の基準 1.04% より小さいです。</p>
+        <p>シマーも同じ式：ハル 2.8% → 3.16%、シア 2.2% → 2.48%、モア 3.2% → <b>3.61%</b>。基準 3.81% より小さいです。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">ほんの少し揺れるだけなのに、耳はそれに気づくんですね。</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>耳鼻科の音声検査では、ジッターとシマーを測ります。値が大きすぎると、声がかすれて聞こえたりしわがれて聞こえたりします。</div>
+    <div><b>音の作業では</b>以前のルール合成器も、自然さのためにこのような揺れを入れていました。大きく入れすぎると年老いた声や病気の声のように聞こえるので、正常な範囲内でキャラクターに合わせて調整します。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>文章を書いてキャラクターを選び、v4（つまみなし）と v5（最終）を交互に聞いてみてください。グラフは高さの帯です。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>揺れを入れると正確さが落ちて損ですよね！まっすぐなのが一番！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>モアで長い文を聞いてみて。語尾の母音が長く伸びるとき、違いが一番よく聞こえるよ。</p></div>
+  </div>
+  <div class="panel">
+    <h4>v4 と v5（最終）の高さの帯</h4>
+    <canvas id="fvCv" width="900" height="260" aria-label="最終的な声の高さの帯の比較"></canvas>
+    <input id="fvText" type="text" value="오늘부터 이 목소리로 여러분을 만나요. 반가워요!" aria-label="話す文">
+    <div class="ctl"><span>キャラクター</span><button data-fv="haru" class="on">ハル</button><button data-fv="sia">シア</button><button data-fv="moa">モア</button><button id="fvMake">作り直す</button><button id="fvA">v4 を聞く</button><button id="fvB">v5（最終）を聞く</button></div>
+    <div class="out" id="fvOut"></div>
+  </div>
+  <p><b>解説。</b>高さの帯で、v5 は v4 の上下にゆっくり揺れています（遅い揺れ）。周期ごとの揺れ（ジッター・シマー）は細かすぎてグラフには見えませんが、長く伸ばした母音で声が「ピー」と平らになりすぎず、聞こえ方が変わります。つまみの値はキャラクターの雰囲気に合わせました。シアは最も少なく（はっきり）、ハルは高さの揺れを最も大きく（元気）、モアは強さの揺れを少し多く（やわらかさ・はにかみ）しました。</p>
+  <p class="limit">このステップの限界：人らしさのつまみを入れても、ルール合成器の音質そのものが人の録音の水準になるわけではありません。その先は、同意を得た録音や、この声で作った大量の合成材料で大きなニューラル TTS を学習させる次の段階の仕事です。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>v = load_voices()["haru"]            # voices/voice_design.json v5（jitter, shimmer, drift を含む）
+y, info = speak("今日からこの声で皆さんに会います。", v, sr=22050)   # tools/voice_tts.py</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">確認クイズ。ジッター（jitter）は何の揺れか？</div>
+    <div class="opts"><button>音の強さ</button><button>隣り合う周期の長さ</button><button>文の速さ</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>ジッターは周期の長さ、シマーは周期の強さの揺れです。</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">ステップ 8</span><span class="badge">方法：検査表（高さの分布・DTW の単語聞き取り・話者類似度）</span><span class="badge">2・7 回目と関連</span>
+  <h2>検査表 — 高さ・聞き取り・似ているか</h2>
+  <p>博士が尋ねます。「声を『完成』と呼ぶには、何を確かめればいいでしょう？」私たちは三つを数字で確かめます。① 三人の高さが互いに重ならず、設計どおりか。② 他のキャラクターの声を見本にしても、単語を聞き取れるほど発音がはっきりしているか。③ 三人が互いに区別できるか。さらに、数字では確かめられないこと、実在の人物に似ているかどうかも、正直に書いておきます。</p>
+  <div class="pair">
+    <div class="why">
+      <h4>なぜこの検査をするのか</h4>
+      <p>問題：作った本人の耳は自分の結果に甘くなります。「よく聞こえる」という感覚だけでは、他人に出せません。</p>
+      <p>解決策：このシリーズで学んだ道具で検査します。高さは 1 回目の自己相関、聞き取りは 2 回目の MFCC + DTW、区別は 7 回目の話者類似度です。4 回目の Whisper 採点も良い方法ですが、ページの中で動かすには重すぎるので、ノートブックに方法だけを書きました。</p>
+      <p><b>簡単に言うと:</b> 新製品を出す前に、出荷検査表の項目ごとに判子を押すことです。</p>
+    </div>
+    <div class="mathq">
+      <h4>数式が苦手な助手が代わりに質問します</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">箱ひげ図の箱は何を表していますか？</p></div>
+      <p class="note" style="margin:0">学校の数学でいうと：四分位数、百分位数</p>
+      <div class="eq">箱 = 第1四分位数（25%）～第3四分位数（75%）、中の線 = 中央値（50%）</div>
+      <table>
+        <tr><td>中央値</td><td>高さの値を並べたときのちょうど真ん中。</td></tr>
+        <tr><td>箱の幅</td><td>真ん中の半分の値が入っている範囲。高低の幅のつまみが大きいほど広くなります。</td></tr>
+      </table>
+      <div class="calc"><p><b>数字で一度やってみると</b> 高さの値が 200, 210, 220, 230, 240 なら、中央値は <b>220</b>。25%の位置（1番目と2番目の間の位置1）は 210、75%の位置は 230 → 箱の幅は 20Hz。</p>
+        <p>リポジトリの検査表（1文ずつ5つ）: ハル 239～267Hz（幅28）、シア 225～235Hz（幅10）、モア 195～205Hz（幅10）。3つの箱は重なりません。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">私の箱がいちばん広いですね。高低の幅のつまみ 0.25 のままです！</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>日常でいえば</b>ナビや案内放送の声も、単語の聞き取りスコアや、いろいろな機器での聞き取り評価を経て採用されます。</div>
+    <div><b>音声の仕事では</b>数字の検査と並んで、人による聞き取り評価（MOS）を行うのが定石です。このシリーズは聞き取り評価をしていないので、自然さのスコアは主張しません。</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>「検査を回す」を押すと、このページの中で文9つと単語30個を v5 で合成して検査します。</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>単語30個を全部当てたら、人も100%聞き取れるということですよね！</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>お手本が何か見てごらん。同じ合成器が言った同じ単語と比べたものだよ。人の耳はまた別の問題だね。</p></div>
+  </div>
+  <div class="panel">
+    <h4>最終声の検査表</h4>
+    <canvas id="ckCv" width="900" height="300" aria-label="最終声の高さの分布と単語の聞き取り結果"></canvas>
+    <div class="ctl"><button id="ckRun">検査を回す（数秒）</button></div>
+    <div class="out" id="ckOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI判定コーナー —「この声は実在の人物のどれとも似ていません」と聞いたとき</h4>
+    <p style="margin:0">聞くべきこと：「誰と比べたのか？」似ていないことを証明するには比べる録音が必要ですが、世界中の全員と比べることはできません。このシリーズは他人の録音を使わないという原則から、実在の人物とは比べていません。代わりにできることをしました。① 声を作る過程全体（つまみの値とコード）をリポジトリに記録しました。② 人の録音を学習材料に使っていません。③ 参考動画は雰囲気を言葉で決めるためだけに使い、音は分析していません。「似ていない」ではなく「どの声からも持ってきていない」が正直な表現です。</p>
+  </div>
+  <p><b>解説。</b>3人の高さの箱は重ならず、設計値（250・230・200Hz）の近くにあります。単語の聞き取りはリポジトリの検査で30個すべて当てました。話者の類似度は同じキャラクター同士が平均 0.74、違うキャラクター同士が平均 −0.37 とはっきり分かれます。ただし短い文が混じった15発話では、いちばん低い同じキャラクターの値（0.20）がいちばん高い違うキャラクターの値（0.36）より低く、端が重なりました。7回目のように文が長いほどよく分かれます。単語の聞き取りが満点なのは「同じ合成器同士で発音が一貫している」という意味で、人が100%聞き取れるという意味ではありません。</p>
+  <p class="limit">この段階の限界：人による聞き取り評価（MOS）や、Whisper のような大きな認識器での採点はしていません。ノートに方法を書いてあるので、パソコンで直接動かして確かめられます。</p>
+  <details><summary>教材のPythonコードで見ると（知らなくても大丈夫です）</summary>
+    <pre><code>f0 = f0_track(y)                                   # tools/voice_check.py
+word, d = recognize(mfcc_seq(test), templates)      # 他の2キャラクターのお手本と DTW
+json.load(open("voices/final_check.json"))          # リポジトリの検査表</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">確認の質問。実在の人物との似ていなさについて、このシリーズが言える最も正直な言葉は？</div>
+    <div class="opts"><button>どの人物とも似ていない</button><button>類似度0.1なので安全だ</button><button>どの声の録音も使わず、作る過程をすべて記録した</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>比べていないことは主張せず、実際にやったことを記録で示します。</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>3キャラクターの最終声</h2>
+  <p>ステップ7・8で確定した v5 の声を、ハルの動画測定値で一度（<b>v6</b>）、さらに新しい基準動画の声で一度（<b>v7</b>）調整しました（<a href="../../voices/v7_reference.json">v7_reference.json</a>）。動画の音はリポジトリに入れず、数字だけ移しました。値は <a href="../../voices/voice_design.json">voice_design.json</a> にあり、ブラウザでは <code>VK.speak("文", VK.VOICES7.haru)</code>（韓国語）・<code>VK.speakEn("Hello", VK.VOICES7.haru)</code>（英語）、Python では <code>speak("文", load_voices()["haru"])</code>・<code>speak_en("Hello", load_voices()["haru"])</code> で同じ声を作れます（<a href="../../voices/README.md">使い方</a>）。音と値はすべて CC0 です。</p>
+  <div class="scroll"><table class="t">
+    <tr><th>キャラクター</th><th>トーン</th><th>高さ・幅</th><th>体格・明るさ</th><th>息の量</th><th>速さ・語尾</th><th>モアとの関係</th></tr>
+    <tr><td style="color:#5f3dc4"><b>モア</b></td><td>いちばん近い（基準動画）</td><td>329Hz · 0.78</td><td>1.49 · 0.00</td><td>0.055</td><td>0.88 · ぼかし</td><td>動画測定の基準（中央値 372Hz）</td></tr>
+    <tr><td style="color:#0f8f84"><b>ハル</b></td><td>年上のトーン</td><td>277Hz · 0.45</td><td>1.39 · 0.30</td><td>0.08</td><td>1.12 · はっきり下げ</td><td>高さ −3半音、体格 ×0.93</td></tr>
+    <tr><td style="color:#d6336c"><b>シア</b></td><td>3人の中でいちばん大人っぽい</td><td>233Hz · 0.40</td><td>1.29 · 0.55</td><td>0.06</td><td>1.00 · はっきり下げ</td><td>高さ −6半音、体格 ×0.87</td></tr>
+    <tr><td style="color:#495057"><b>作画先生</b></td><td>大人の先生</td><td>200Hz · 0.30</td><td>1.18 · 0.75</td><td>0.07</td><td>0.95 · はっきり下げ</td><td>高さ −8.6半音、体格 ×0.79</td></tr>
+  </table></div>
+  <p class="note">v7 検査（韓国語の文5つずつ）: 高さの中央値 モア 348 · ハル 281 · シア 235 · 作画先生 203Hz、単語の聞き取り 韓国語 40/40 · 英語 40/40、声だけ聞いて誰かを当てる 20個中 18個。下の v5・v6 の音はその当時の記録です。</p>
+<div class="clips">
+    <div class="clip" data-src="../../audio/v7/trio_hello_ko.wav" data-label="v7 네 사람의 인사(하루 → 시아 → 모아 → 작화선생 → 하루)"></div>
+    <div class="clip" data-src="../../audio/v7/moa_emotions_ko.wav" data-label="v7 모아의 감정 6가지(기본 → 기쁨 → 놀람 → 슬픔 → 화남 → 속삭임)"></div>
+    <div class="clip" data-src="../../audio/v7/haru_v6_vs_v7.wav" data-label="하루 v6 → v7(같은 문장)"></div>
+    <div class="clip" data-src="../../audio/v7/sia_v6_vs_v7.wav" data-label="시아 v6 → v7"></div>
+    <div class="clip" data-src="../../audio/v7/moa_v6_vs_v7.wav" data-label="모아 v6 → v7"></div>
+    <div class="clip" data-src="../../audio/v6/trio_hello.wav" data-label="v6 세 사람의 인사(하루 영상 기준 당시)"></div>
+    <div class="clip" data-src="../../audio/ep08/trio_hello.wav" data-label="v5 세 사람의 인사(단계 7·8 당시)"></div>
+    <div class="clip" data-src="../../audio/ep08/haru_final.wav" data-label="v5 하루: 안녕하세요! 저는 연구실 조수 하루예요."></div>
+    <div class="clip" data-src="../../audio/ep08/sia_final.wav" data-label="v5 시아: 안녕하세요. 저는 인턴 시아입니다."></div>
+    <div class="clip" data-src="../../audio/ep08/moa_final.wav" data-label="v5 모아: 안녕하세요… 저는 인턴 모아예요."></div>
+    <div class="clip" data-src="../../audio/ep08/haru_v4_vs_v5.wav" data-label="하루 v4 → v5(같은 문장, 사람다움 손잡이 전후)"></div>
+    <div class="clip" data-src="../../audio/ep08/sia_v4_vs_v5.wav" data-label="시아 v4 → v5"></div>
+    <div class="clip" data-src="../../audio/ep08/moa_v4_vs_v5.wav" data-label="모아 v4 → v5"></div>
+    <div class="clip" data-src="../../audio/ep08/sia_reverse.wav" data-label="잡음에서 시아의 '아'로: t = 50, 40, 30, 20, 10, 0"></div>
+    <div class="clip" data-src="../../audio/ep08/haru_diff_aa.wav" data-label="확산 모델이 잡음에서 되찾은 하루의 '아'"></div>
+    <div class="clip" data-src="../../audio/ep08/sia_diff_aa.wav" data-label="확산 모델이 잡음에서 되찾은 시아의 '아'"></div>
+    <div class="clip" data-src="../../audio/ep08/moa_diff_aa.wav" data-label="확산 모델이 잡음에서 되찾은 모아의 '아'"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p><b>ハル</b>0回目では正弦波ひとつだった私の声が、ここまで来ました！</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="シア"><p><b>シア</b>数字をいくつか決めて作られた声なので、誰が作っても同じように再現できるのが気に入っています。</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="モア"><p><b>モア</b>まだ人らしくはないけど… 私の声だという感じはします。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="博士"><p><b>博士</b>設定が決まれば、つまみをいくつか変えて合わせ直せます。そしてこの声で文を大量に合成すれば、著作権の心配がない学習材料になります。より大きなニューラル TTS へ向かう出発点です。</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>ahnboat.xyzでさらに読む</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>今日の段階</th><th>続けて読む解説</th><th>ほかに何が見られるか</th></tr>
+    <tr><td>ステップ 1～5</td><td><a href="https://adminmrobo.github.io/character_x_ai_generate/">生成編・描く手</a></td><td>絵を作る拡散モデルと同じ原理</td></tr>
+    <tr><td>ステップ2</td><td><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/">ニューラルネットは間違えながら学ぶ</a></td><td>損失と勾配降下法</td></tr>
+    <tr><td>ステップ 6・8</td><td><a href="https://adminmrobo.github.io/ai_crime_lab/ch03.html">本物らしい偽物の世界 — ディープフェイクの脅威</a></td><td>合成音声が悪用されるときと、それを防ぐ方法</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>まとめ — シリーズを終えて</h2>
+  <div class="box soft">
+    <p style="margin-top:0">今日の問いは <b>「ノイズから声を取り戻せるか、そして最終的な声を何で決めるか？」</b>でした。</p>
+    <ol>
+      <li>ノイズを混ぜることと取り除くこと: 日程 → ノイズ当て → 一歩ずつ逆向き（ステップ 1～3）</li>
+      <li>欲しいものを取り出すことと速さ: 条件付け → 一歩飛ばし（ステップ 4・5）</li>
+      <li>新しさとコピーの境界: 暗記の点検（ステップ 6）</li>
+      <li>最終の声と検査表: 人らしさのつまみ、高さ・聞き取り・見分け（ステップ 7・8）</li>
+    </ol>
+    <p>シリーズ全体で見ると、0回目で音を数字として読む方法を学び、1～4回目で機械が音を聞き取る方法（ルール → DTW・HMM → ニューラルネット → Whisper）を、5～8回目でそれを逆向きに回して音を作る方法（ノイズ → ルール TTS → ニューラル → 拡散）を順に積み上げました。聞く機械と作る機械は同じ数学を前後に使う、というのがこのシリーズの一行要約です。</p>
+    <p style="margin-bottom:0">ハル・シア・モアの声は、人の録音なしで、数字をいくつかとコードだけで作りました。キャラクター設定（年齢、性格）が決まれば、voice_design.json のつまみを変えて合わせ直せます。</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p><b>ハル</b>ノイズを取り除くと声が出てくる。5回目で混ぜるだけだったものが、今日すべてつながりました！</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="アバボット"><p><b>アバボット</b>完璧なモデルがコピーしかしないなんて… 完璧が必ずしも良いわけではないのですね。</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="ショウジョウバエ"><p><b>ショウジョウバエ</b>検査表に「やらなかったこと」も書いたのが一番大事だよ。数字より、それが信頼をくれる。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="博士"><p><b>博士</b>今日は内容が多かったなら、段階3だけもう一度回してみてください。「少し取り除いて、もう一度見る」、この一文が拡散モデルのすべてです。九回をご一緒いただき、ありがとうございました。</p></div>
+  </div>
+  <p><a href="../../index.html">← シリーズ目次へ</a> · <a href="../07_neural_speech/index.html">← 7回目</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/08_diffusion_voices.ipynb">8回目 実習ノート</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__08_diffusion_voices__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "ja": "雑音"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "loss"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "ja": "平均"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/diffusion", "type": "Concept", "label": {"ko": "확산 모델", "en": "Diffusion model"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#sayMouth", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터"}}, {"id": "lab:concept/normal-distribution", "type": "Concept", "label": {"ko": "정규분포", "en": "normal distribution"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다."}}, {"id": "lab:concept/connected", "type": "Concept", "label": {"ko": "연결", "en": "connected space"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#cdOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:method/loss-curve", "type": "Method", "label": {"ko": "손실 곡선", "en": "Training/Validation loss curve"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "학습을 언제 멈춰야 하나? 가로는 반복 횟수(에폭)입니다."}}, {"id": "lab:method/gan", "type": "Method", "label": {"ko": "GAN", "en": "Generative adversarial network"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["crime", "genai", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "생성자와 판별자가 겨루며 학습하는 구조"}}, {"id": "lab:concept/spectrogram", "type": "Term", "label": {"ko": "스펙트로그램", "en": "Spectrogram"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "소리를 시간×높낮이로 펼친 그림"}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/diffusion", "type": "Topic", "label": {"ko": "확산 모델", "en": "Diffusion models"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/continuous-distributions", "type": "Topic", "label": {"ko": "연속분포", "en": "Continuous distributions"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/early-stopping", "type": "Topic", "label": {"ko": "조기 종료", "en": "Early stopping"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/deepfake-crime", "type": "Topic", "label": {"ko": "딥페이크 범죄", "en": "Deepfake crime"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["crime"], "match": []}, {"id": "lab:topic/audio-signal", "type": "Topic", "label": {"ko": "소리 신호의 수치화", "en": "Digitizing audio"}, "page": "episodes__08_diffusion_voices__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/diffusion", "p": "lab:broader", "o": "lab:topic/diffusion", "anchor": "#sayMouth", "confidence": "medium"}, {"s": "lab:concept/normal-distribution", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/connected", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#cdOut", "confidence": "medium"}, {"s": "lab:method/loss-curve", "p": "lab:broader", "o": "lab:topic/early-stopping", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:method/gan", "p": "lab:broader", "o": "lab:topic/deepfake-crime", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/spectrogram", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#s1", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/09","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"8회차 · 노이즈에서 목소리로 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/loss"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/diffusion"},{"@id":"lab:concept/normal-distribution"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"loss","@language":"en"}],"skos:definition":[{"@value":"그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/diffusion","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion model","@language":"en"}],"skos:definition":[{"@value":"섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#sayMouth","lab:broader":[{"@id":"lab:topic/diffusion"}],"skos:broader":[{"@id":"lab:topic/diffusion"}]},{"@id":"lab:concept/normal-distribution","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정규분포","@language":"ko"},{"@value":"normal distribution","@language":"en"}],"skos:definition":[{"@value":"종 모양 분포. 비율 추정에서 모집단이 이 모양일 필요는 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:concept/connected","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연결","@language":"ko"},{"@value":"connected space","@language":"en"}],"skos:definition":[{"@value":"서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#cdOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:method/loss-curve","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"손실 곡선","@language":"ko"},{"@value":"Training/Validation loss curve","@language":"en"}],"skos:definition":[{"@value":"학습을 언제 멈춰야 하나? 가로는 반복 횟수(에폭)입니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/early-stopping"}],"skos:broader":[{"@id":"lab:topic/early-stopping"}]},{"@id":"lab:method/gan","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GAN","@language":"ko"},{"@value":"Generative adversarial network","@language":"en"}],"skos:definition":[{"@value":"생성자와 판별자가 겨루며 학습하는 구조","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/deepfake-crime"}],"skos:broader":[{"@id":"lab:topic/deepfake-crime"}]},{"@id":"lab:concept/spectrogram","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"스펙트로그램","@language":"ko"},{"@value":"Spectrogram","@language":"en"}],"skos:definition":[{"@value":"소리를 시간×높낮이로 펼친 그림","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion models","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/continuous-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"연속분포","@language":"ko"},{"@value":"Continuous distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/early-stopping","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"조기 종료","@language":"ko"},{"@value":"Early stopping","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/deepfake-crime","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"딥페이크 범죄","@language":"ko"},{"@value":"Deepfake crime","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"},{"@id":"lab:topic/audio-signal","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"소리 신호의 수치화","@language":"ko"},{"@value":"Digitizing audio","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_voices__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "8回目 · ノイズから声へ — 音を聴く機械、音を作る機械", "number": "09", "series": "音を聞く機械、音を作る機械 — 音声 × 人工知能", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/loss", "lab:concept/mean", "lab:concept/diffusion", "lab:concept/normal-distribution"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/08_diffusion_voices/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 8회차 · 노이즈에서 목소리로 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "8회차 · 노이즈에서 목소리로 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 8회차 · 노이즈에서 목소리로 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["ja"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>文 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a>） · 株式会社M-Robo 代表</p>
+  <p>このページの音はすべてコードで作りました（<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep08.py">tools/make_audio_ep08.py</a>、<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/diffusion_toy.py">tools/diffusion_toy.py</a>、<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_tts.py">tools/voice_tts.py</a>、CC0）。拡散モデルの学習材料もコードで作った音だけで、人の録音は使っていません。</p>
+  <p>参考: Sohl-Dickstein, J. ほか (2015). Deep Unsupervised Learning using Nonequilibrium Thermodynamics. <i>ICML</i>. · Ho, J., Jain, A. &amp; Abbeel, P. (2020). Denoising Diffusion Probabilistic Models. <i>NeurIPS</i>. · Kong, Z., Ping, W., Huang, J., Zhao, K. &amp; Catanzaro, B. (2021). DiffWave: A Versatile Diffusion Model for Audio Synthesis. <i>ICLR</i>. · Song, J., Meng, C. &amp; Ermon, S. (2021). Denoising Diffusion Implicit Models. <i>ICLR</i>. · Carlini, N. ほか (2023). Extracting Training Data from Diffusion Models. <i>USENIX Security</i>. · Boersma, P. &amp; Weenink, D. Praat: doing phonetics by computer（Voice report のジッター・シマー基準）。</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="../../assets/js/voice-ml.js"></script>
+<script src="../../assets/js/voice-tts.js"></script>
+<script src="../../assets/js/voice-en.js"></script>
+<script src="../../assets/js/voice-mouth.js"></script>
+<script src="ep08.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

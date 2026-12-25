@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Episode 6 · Speaking by rules — the machine that hears sound, the machine that makes sound</title>
+<meta name="description" content="We add Korean pronunciation rules and prosody rules to the source-filter model so Haru, Sia, and Moa speak sentences. We also experiment directly with Griffin-Lim, which recovers sound from only a spectrogram, and the idea of Tacotron, which learns spectrograms from text.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Episode 6 · Speaking by rules">
+<meta property="og:description" content="Text → phonemes → duration and pitch → sound. A Korean speaking machine built from rules alone, plus Griffin-Lim and Tacotron.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep06.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.txtin{width:100%;max-width:520px;font-size:17px;padding:8px 10px;border:1px solid #dfe4ea;border-radius:8px;font-family:inherit}
+#moText{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.mo-wrap{display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:16px;align-items:start}
+.mo-face{margin:8px 0 0;max-width:200px}
+.mo-face img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.mo-face figcaption{font-size:12px;color:var(--muted)}
+.mo-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.mo-row > span:first-child{font-size:13px;color:var(--muted);width:78px;flex:none}
+.mo-row button{font-size:15px;padding:5px 10px;min-width:44px}
+.mo-row button small{display:block;font-size:11px;color:var(--muted)}
+.mo-strip{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;font-family:"Times New Roman",serif;font-size:18px}
+.mo-strip span{padding:2px 6px;border-radius:6px;background:var(--soft)}
+.mo-strip span.on{background:#f08ca0;color:#fff}
+@media(max-width:760px){.mo-wrap{grid-template-columns:1fr}}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Episode 6 · Speaking by rules — the machine that hears sound, the machine that makes sound">
+<meta name="dc.title" content="Episode 6 · Speaking by rules — the machine that hears sound, the machine that makes sound">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Machines that hear sound, machines that make sound — speech × AI">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">The machine that hears sound, the machine that makes sound</a> · Episode 6 · <a href="../05_noise/index.html">← Episode 5</a></div>
+  <h1>Speaking by rules</h1>
+  <p class="sub">We assemble the materials gathered through episode 5 (pulses, noise, formant filters). Adding Korean pronunciation rules and pitch rules, Haru, Sia, and Moa speak sentences without a single recording. Then we look at the first idea of the path where machines learn those rules instead of people writing them (Tacotron).</p>
+  <p class="by">Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">author profile</a>) · CEO, M-Robo Inc. · v0.1 (2026-12-19) · Reference papers: Fant (1960), Klatt (1980), Griffin &amp; Lim (1984), Wang et al. Tacotron (2017)</p>
+  <img class="hero-img" src="../../assets/img/cover_ep06.webp" width="1600" height="900" alt="Haru who moves the tongue of a vocal tract cross-section model with keys, the artist sketching mouth shapes, and X1·X2·X3 beside it">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>For first-time readers — this page in three lines</h3>
+    <ol class="three">
+      <li><b>What:</b> we convert letters into sound symbols (pronunciation rules), set the length and pitch of each sound (prosody rules), and make sound with a source-filter synthesizer. Type a Korean sentence in the input box and the three characters read it right away.</li>
+      <li><b>Why it matters:</b> when you open up today's neural TTS, it goes through the same three stages (text → sound symbols and durations → sound). Building one with rules shows what the neural network is learning instead.</li>
+      <li><b>In practice:</b> a rule-based synthesizer is light and predictable but sounds mechanical. Human-ness comes from subtle changes that are hard to write as rules. That limit is why we move to episode 7 (neural networks).</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">You don't need to know code or formulas. Every sound is made on the spot by this page. No human recordings are used.</p>
+    <details><summary>Glossary of the English abbreviations on this page</summary>
+      <p style="margin:0">TTS (technology that reads text aloud) · G2P (letters to sound symbols) · VOT (time from burst to vocal-fold vibration) · F0 (voice pitch) · F1·F2 (first and second formants) · STFT (short-segment Fourier transform) · SC (spectral convergence error) · seq2seq (neural network that turns one sequence into another)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Listening vs. speaking <span class="badge">Speaking-side episode</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Listening — hearing sound and understanding it</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> The vowel map (F1·F2) is the criterion the listener uses to tell vowels apart. Close vowels are easily confused.</p></div></div>
+    <div class="side speak"><h4>Speaking — making sound and talking</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> Moving the tongue, lips, and jaw makes formants, and Korean pronunciation rules let it speak a sentence. In "Pronunciation symbols and the tongue" below, you can see the mouth movement directly.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> When the tongue moves, the formants move, and when the formants move, it sounds like a different vowel.</p></div>
+</section>
+
+<section id="why">
+  <h2>Why build it with rules first?</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> So far, the three characters have only said the words "Haru", "Sia", and "Moa". Today, let's have the system read any sentence.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b> Why not just use a neural network? Today's TTS systems are all neural networks, right?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Neural networks need training material (dozens of hours of human recordings), and it's hard to see what they learned. If we first follow what people in the 1980s wrote down as rules, we can see exactly what the neural network is learning instead. It's fine to take this slowly.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>The big picture — the order we build today</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① Separate the source and the filter → ② The positions of the seven Korean vowels → ③ Plosive sounds and VOT → ④ Letters to phonetic symbols (pronunciation rules) → ⑤ Duration and pitch (prosody) → ⑥ Putting it all together to speak a sentence → ⑦ Recovering the sound from the spectrogram alone (Griffin-Lim) → ⑧ Learning instead of rules (Tacotron)</p>
+    <p style="margin-bottom:0">Part 1's <b>formants and spectrogram</b>, Part 2's <b>word synthesizer</b>, Part 3's <b>alignment (CTC)</b>, Part 4's <b>attention</b>, and Part 5's <b>breath, ㅅ, and ㅎ</b> all come together here.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Step contents">
+    <b>Today's steps</b>
+    <ol>
+      <li><a href="#s1">Separating the source and the filter</a></li>
+      <li><a href="#s2">A map of the seven Korean vowels</a></li>
+      <li><a href="#s3">Plosive sounds and VOT</a></li>
+      <li><a href="#s4">Letters to phonetic symbols</a></li>
+      <li style="list-style:none"><a href="#mouth">More: phonetic symbols and the tongue — what happens inside the mouth</a></li>
+      <li><a href="#s5">Duration and pitch — prosody</a></li>
+      <li><a href="#s6">Putting it all together to speak a sentence</a></li>
+      <li><a href="#s7">Griffin-Lim — recovering sound from a magnitude-only spectrogram</a></li>
+      <li><a href="#s8">Tacotron — learning instead of rules</a></li>
+    </ol>
+    <a href="#voice">→ Today's voices</a> · <a href="#links">→ Read more at ahnboat.xyz</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Step 1</span><span class="badge">Method: source-filter model</span><span class="badge">Links to Episode 1, step 7</span>
+  <h2>Separating the source and the filter</h2>
+  <p>The Doctor asks: "You can say the same 'ah' high or low. Where are pitch and vowel set separately?" Fant (1960) viewed the voice as the product of a <b>source</b> (the pulses the vocal folds make, which set pitch) and a <b>filter</b> (the shape of the mouth and throat, which sets the vowel). The fact that the two can be run separately is the starting point of rule-based synthesis.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why use this model?</h4>
+      <p>Problem: we cannot record the sound of every pitch × every vowel one by one.</p>
+      <p>Solution: set pitch as the pulse spacing and the vowel as four formants, multiply them. Two knobs produce almost any vowel sound.</p>
+      <p><b>In simple terms:</b> it's like blowing the same whistle tone (source) into different hand-shaped bottles (filters) and getting different sounds.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How do harmonics and formants combine?</p></div>
+      <p class="note" style="margin:0">In school math terms: multiples and multiplication of functions</p>
+      <div class="eq">Spectrum of the sound = source (harmonics f0, 2f0, 3f0 …) × filter (formant peaks F1–F4)</div>
+      <table>
+        <tr><td>f0</td><td>Voice pitch. Harmonics appear only at integer multiples of f0.</td></tr>
+        <tr><td>F1, F2</td><td>Peaks made by the shape of the mouth. They set the vowel.</td></tr>
+        <tr><td>×</td><td>The filter peaks shape the harmonics, emphasizing some and cutting others.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> If Haru's pitch f0 = 250 Hz, the harmonics are 250, 500, <b>750</b>, 1,000, 1,250 … Hz. The F1 of "ah" = 800 Hz sits between the third harmonic (750) and the fourth (1,000), so the third harmonic remains loudest.</p>
+        <p>For Moa (f0 = 200 Hz), the fourth harmonic lands exactly on 800 Hz and stays loudest.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Even when the pitch changes, the peak positions stay put, so it still sounds like the same "ah".</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> When a male and a female singer sing the same song, the lyrics (vowels) sound the same. Only the pitch (source) differs, while the mouth shape (filter) stays the same.</div>
+    <div><b>In sound work</b> When changing the voice pitch (pitch shift), if you also shift the filter, you get a "chipmunk voice". Only the source should be shifted for a natural result.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Move the pitch knob and the vowel buttons separately. How do the bars (harmonics) and the curve (filter) move?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> When you raise the pitch, the formants go up too! The sound got higher, after all!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly Researcher</b> Move the pitch from 100 to 400 and check whether the orange curve moves.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Harmonics (bars, source) and formant filter (curve) — x-axis: frequency 0–5 kHz, y-axis: dB</h4>
+    <canvas id="sfCv" width="900" height="300" aria-label="Spectrum of harmonics and formant filter"></canvas>
+    <div class="ctl"><span>Vowel</span><button data-sv="a" class="on">ah</button><button data-sv="e">eh</button><button data-sv="i">ee</button><button data-sv="o">oh</button><button data-sv="u">oo</button><button data-sv="eo">uh</button><button data-sv="eu">eu</button></div>
+    <div class="slid"><span>Pitch f0</span><input type="range" id="sfF0" min="100" max="400" step="10" value="250" aria-label="Voice pitch"><b id="sfF0o">250Hz</b></div>
+    <div class="ctl"><button id="sfPlay">Listen</button></div>
+    <div class="out" id="sfOut"></div>
+  </div>
+  <p><b>Explanation.</b> Raising the pitch only spreads the bars apart; the orange curve (filter) stays the same, so the vowel is preserved. But when f0 reaches about 400 Hz, the bars become sparse and there aren't enough bars to "draw" the peak shape. This is why vowels become harder to tell apart in very high voices.</p>
+  <p class="limit">Limits of this step: it only stretched a single vowel out. Real speech changes vowels dozens of times, and Korean has seven vowels (counting standard monophthongs, with ㅐ and ㅔ merged).</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>harmonics = f0 * np.arange(1, 5000 // f0)            # source: harmonic positions
+gain = np.prod([resonance(harmonics, F, B) for F, B in formants], axis=0)   # filter</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Quick check. If you double only the voice pitch (f0), what happens to formant F1?</div>
+    <div class="opts"><button>Twice as large</button><button>It stays the same</button><button>It halves</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Pitch is set by the source, formants by the filter. The two move independently.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Step 2</span><span class="badge">Method: vowel chart (F1–F2 map)</span>
+  <h2>A map of the seven Korean vowels</h2>
+  <p>The Doctor asks: "Many foreign learners confuse 'o' and 'u'. Why does that happen, numerically?" Vowels are almost fully defined by two numbers: F1 (how open the mouth is) and F2 (whether the tongue is front or back). Placing them on horizontal and vertical axes gives a map of the inside of the mouth.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why use this map</h4>
+      <p>Problem: the synthesizer needs four formant numbers for each vowel, and we have no sense of which values are good.</p>
+      <p>Solution: put F1 on the vertical axis (larger downward) and F2 on the horizontal axis (larger to the left). This produces a shape similar to the actual tongue position inside the mouth. Nearby vowels are easy to confuse.</p>
+      <p><b>In simple terms:</b> it's like giving each vowel its own address on a map of the inside of the mouth.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How do we measure how close vowels are to each other?</p></div>
+      <p class="note" style="margin:0">In school math terms: coordinate plane, distance between two points</p>
+      <div class="eq">Distance = √((F1 difference)² + (F2 difference)²)</div>
+      <table>
+        <tr><td>F1</td><td>Grows as you open the mouth wider ("ah" is the largest).</td></tr>
+        <tr><td>F2</td><td>Grows as the tongue moves forward ("ee" is the largest).</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> "eh" (500, 1,900) and "ee" (300, 2,300): √(200² + 400²) = √200,000 ≈ <b>447 Hz</b>.</p>
+        <p>"oh" (450, 800) and "oo" (320, 800): √(130² + 0²) = <b>130 Hz</b>. They sit very close on the map, so they are easy to confuse.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">That's the Pythagorean distance from Episode 0!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> In today's Seoul speech, many people don't distinguish "개" and "게" by sound. That's because the home addresses of ㅐ and ㅔ have become almost the same. This page also treats the two as one.</div>
+    <div><b>In sound work</b> When making character voices, people stretch or shrink all the formants slightly (scaling) to suggest body size. Haru's 1.08× and Moa's 0.95× are those values.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Tap the dots on the map to hear each vowel. When you change the character, the whole map shifts a little.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Moa's formants are scaled by 0.95, so Moa's "ee" will sound like Haru's "eh"!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly Researcher</b> Scaling moves every point by the same ratio. Check on the map whether the order changes.</p></div>
+  </div>
+  <div class="panel">
+    <h4>F1–F2 vowel map (x-axis: F2, larger on the left · y-axis: F1, larger at the bottom) — tap a dot to hear it</h4>
+    <canvas id="vmCv" width="900" height="360" aria-label="Korean vowel F1 F2 map"></canvas>
+    <div class="ctl"><button data-vmw="haru" class="on">Haru</button><button data-vmw="sia">Sia</button><button data-vmw="moa">Moa</button><button id="vmAll">Play the seven vowels in order</button></div>
+    <div class="out" id="vmOut"></div>
+  </div>
+  <p><b>Explanation.</b> When you change the character, the seven dots shift together, but their order and shape stay the same. That's why Moa's "ee" also sounds like "ee". The closest pair is "oh–oo" (130 Hz), followed by "oh–uh" (250 Hz) and "ah–uh" (283 Hz). For the synthesizer to tell "oh" and "oo" apart clearly, you need to widen the F1 gap or make the lip shape (F2·F3) more different.</p>
+  <p class="limit">Limits of this step: vowels are only the body of the sound. What distinguishes "ga", "da", and "ba" is the very short moment before the vowel.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>VOWELS = {"a": (800, 1200), "e": (500, 1900), "i": (300, 2300), "o": (450, 800), "u": (320, 800), "eo": (600, 1000), "eu": (350, 1300)}
+dist = lambda p, q: np.hypot(VOWELS[p][0] - VOWELS[q][0], VOWELS[p][1] - VOWELS[q][1])</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Quick check. For the vowel where you open your mouth the widest, what is F1 like?</div>
+    <div class="opts"><button>It's the largest</button><button>It's the smallest</button><button>F1 has nothing to do with it</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>The more you open your mouth, the larger F1 becomes. The F1 of "ah" (800 Hz) is the largest.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Step 3</span><span class="badge">Method: closure · burst · VOT</span>
+  <h2>Plosive sounds and VOT</h2>
+  <p>The Doctor asks: "'ga', 'ka', and 'kka' have the same mouth shape, so why do they sound different?" All three <b>block</b> the air with the back of the tongue (silence) and then <b>release</b> it (a short noise). What differs is the time from the release until the vocal folds start to vibrate: <b>VOT</b>. In between, a breath flows, like the "h" sound from Episode 5.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why make it this way</h4>
+      <p>Problem: the Part 2 synthesizer could only produce vowels, nasals, ㅅ, and ㅎ, so it couldn't say words with "ㄱ, ㄷ, ㅂ."</p>
+      <p>Solution: build the plosive sounds from three pieces. ① closure (silence, 30–70ms) ② burst (a short noise of around 10ms, near 2kHz for ㄱ, 4kHz for ㄷ, 1kHz for ㅂ) ③ breath (VOT). Tense, lax, and aspirated sounds are told apart by the length of ③.</p>
+      <p><b>In simple terms:</b> like covering the opening of a balloon with your hand (closure), then releasing it with a "pop" (burst), and how long air leaks out (VOT) decides the character of the sound.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How many samples is 70 ms?</p></div>
+      <p class="note" style="margin:0">In school math terms: unit conversion, proportion</p>
+      <div class="eq">Number of samples = time (s) × sampling rate (samples per second)</div>
+      <table>
+        <tr><td>Tense ㄲ</td><td>VOT about 10 ms (value on this page)</td></tr>
+        <tr><td>Lax ㄱ</td><td>VOT about 30 ms (at the start of a word), shorter between vowels</td></tr>
+        <tr><td>Aspirated ㅋ</td><td>VOT about 70 ms</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> At 16 kHz, an aspirated VOT of 70 ms = 0.07 × 16,000 = <b>1,120 samples</b>. A tense 10 ms is <b>160 samples</b>.</p>
+        <p>Within one 25 ms analysis window (400 samples) from Episode 1, the tense VOT fits neatly inside, while the aspirated VOT spans three windows.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So a 0.06-second difference separates "ka" from "ga"!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> Hold your hand in front of your mouth and say "ka" and "kka". You feel a strong puff only on "ka". That puff is the breath flowing during VOT.</div>
+    <div><b>In sound work</b> Actual measurements vary with speaker, style, and position. Research suggests that in current Seoul speech, lax and aspirated sounds are distinguished not only by VOT but also by the pitch of the following vowel (lower after lax sounds). This page simplified things by varying only VOT.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Move the VOT knob from 0 to 100 ms and find the point where it changes from "kka → ga → ka". You can also see the three parts in the waveform.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> The louder the burst noise, the more it sounds like "카"! Aspirated means push it hard!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly Researcher</b> Keep the burst loudness the same and listen to see whether changing only VOT changes the sound.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Waveform of "ㄱ+아" — closure (gray) · release (orange) · breath VOT (blue) · vowel (green)</h4>
+    <canvas id="vtCv" width="900" height="240" aria-label="Waveform and three parts of a plosive"></canvas>
+    <div class="slid"><span>VOT</span><input type="range" id="vtV" min="0" max="100" step="5" value="30" aria-label="VOT (ms)"><b id="vtVo">30ms</b></div>
+    <div class="ctl"><button data-vt="10">kka (10 ms)</button><button data-vt="30">ga (30 ms)</button><button data-vt="70">ka (70 ms)</button><span>Burst location</span><button data-vb="bk" class="on">ㄱ 2kHz</button><button data-vb="bt">ㄷ 4kHz</button><button data-vb="bp">ㅂ 1kHz</button><button id="vtPlay">Listen</button></div>
+    <div class="out" id="vtOut"></div>
+  </div>
+  <p><b>Explanation.</b> At 0–15 ms VOT it sounds firm like "kka", at 25–45 ms like "ga", and beyond 60 ms like a breathy "ka". Moving the burst location to 4 kHz makes it sound more like "tta · da · ta" at the same VOT; moving it to 1 kHz makes it sound more like "ppa · ba · pa". The burst lasts only about 10 ms, yet it is an important clue to the consonant's place. The way the formants bend as they move into the next vowel gives the same kind of information (this page's synthesizer handles that part simply).</p>
+  <p class="limit">Limits of this step: all the sound pieces are ready. But reading "국물" as "guk-mul" exactly as written sounds awkward. In Korean, letters and sounds often differ.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>units = [("_", 0.05), ("bk", 0.01), ("h", vot), ("a", 0.3)]   # closure · burst · breath · vowel
+y = synth_units(units, keys, voice)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Quick check. What is the biggest difference that separates "ga" and "ka"?</div>
+    <div class="opts"><button>The formants of the vowel</button><button>How loud the silence (closure) is</button><button>The time from the burst until the vocal folds begin to vibrate</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>VOT (the time from the burst until vocal fold vibration) is much longer for aspirated sounds.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Step 4</span><span class="badge">Method: G2P (letters → phonetic symbols) · Korean standard pronunciation rules</span>
+  <h2>Letters to phonetic symbols</h2>
+  <p>The Doctor asks: "How would you write '국물' as it sounds?" "궁물." Each Hangul letter has an initial, a medial, and a final sound, and sounds change when they meet neighboring letters. The synthesizer must receive the <b>changed sounds</b>, not the letters. This job is called G2P.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this step is needed</h4>
+      <p>문제: 합성기의 재료(음소)는 소리 단위인데, 입력은 글자입니다. 글자 그대로 읽으면 "음악을"이 "음-악-을"로 뚝뚝 끊깁니다.</p>
+      <p>Solution: ① split each letter into initial, medial, and final sounds (Unicode arithmetic) ② apply the standard pronunciation rules in order (liaison, nasalization, lateralization, aspiration, tensification) ③ convert the results into synthesis units.</p>
+      <p><b>In simple terms:</b> it's an arrangement that transcribes a score (letters) into how it's actually played (sound).</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How does a computer split "한" into ㅎ, ㅏ, ㄴ?</p></div>
+      <p class="note" style="margin:0">In school math terms: quotient and remainder of division</p>
+      <div class="eq">Number = character code − 44,032 · initial = quotient of number ÷ 588 · medial = quotient of (remainder ÷ 28) · final = remainder of number ÷ 28</div>
+      <table>
+        <tr><td>44,032</td><td>"가"의 유니코드 번호(16진수 AC00).</td></tr>
+        <tr><td>588</td><td>21 (number of medial vowels) × 28 (number of final sounds, including none).</td></tr>
+        <tr><td>19 × 21 × 28</td><td>= 11,172. The total number of modern Hangul syllables.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> code of "한" = 54,620 → 54,620 − 44,032 = <b>10,588</b>.</p>
+        <p>10,588 ÷ 588 = quotient <b>18</b> (ㅎ, the 19th of 19), remainder 4 → 4 ÷ 28 = quotient <b>0</b> (ㅏ), final = remainder of 10,588 ÷ 28 = <b>4</b> (ㄴ). So ㅎ + ㅏ + ㄴ.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Since Hangul is numbered according to its combination rules, two divisions are enough.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> It's exactly the reverse of a dictation test where you hear "궁물" but have to write "국물." G2P sees "국물" and reads it as "궁물."</div>
+    <div><b>소리 작업에서는</b> 실제 한국어 TTS의 G2P는 수백 개의 규칙과 예외 사전(외래어, 숫자 읽기 "3시 → 세 시")을 갖습니다. 이 페이지는 규칙 여섯 개만 넣었습니다.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Press the example buttons to see which rule applies where. You can also type your own sentence.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> With six rules, all Korean pronunciation is covered!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>초파리</b>"맛있다", "3시", "AI"를 넣어 봐. 결과가 사람이 읽는 것과 같아?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Letters → initial, medial, final sounds → rules → synthesis units</h4>
+    <input class="txtin" id="g2pIn" value="음악을 좋아해요" aria-label="Korean sentence input">
+    <div class="ctl"><button id="g2pGo">Split</button><button data-gx="국물이 신라면">국물이 신라면</button><button data-gx="학교에 갔다">학교에 갔다</button><button data-gx="축하해요!">축하해요!</button><button data-gx="맛있다 3시 AI">맛있다 3시 AI</button><button id="g2pPlay">Listen in Sia's voice</button></div>
+    <div class="out" id="g2pOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>AI judgment corner — when you get the answer "pronunciation conversion is complete"</h4>
+    <p style="margin:0">"맛있다"는 표준 발음으로 [마딛따]와 [마싣따]가 둘 다 인정되는데, 이 규칙표는 [마싣따] 하나만 냅니다. 규칙표가 고른 답이 "유일한 정답"은 아닙니다. "3시"의 숫자와 "AI"의 로마자는 아예 읽지 못하고 건너뜁니다. 물어볼 것: "숫자·외래어·약어는 어떻게 읽나?", "규칙끼리 부딪칠 때 어느 것이 먼저인가?", "사전에 없는 말에서 어떻게 되나?" 출력 소리가 매끄러워도, 읽은 내용이 틀릴 수 있습니다.</p>
+  </div>
+  <p><b>풀이.</b> "국물이"는 비음화(국→궁)와 연음(물이→무리)이, "신라면"은 유음화(신라→실라)가 적용됩니다. "학교"는 끝소리 ㄱ 뒤에서 ㄱ이 된소리(꾜)가 되고, "축하"는 ㄱ과 ㅎ이 합쳐 거센소리(추카)가 됩니다. 규칙은 이웃한 두 글자만 보고 차례대로 적용합니다. 띄어쓰기 너머로는 적용하지 않습니다(실제 발음에서는 이어 읽으면 넘어가기도 합니다).</p>
+  <p class="limit">Limits of this step: we decided what to say, but not how long or at what pitch to say each sound. The same string of sounds can be a statement or a question depending on prosody.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>c = ord(ch) - 0xAC00
+L, V, T = c // 588, (c % 588) // 28, c % 28      # 첫소리 · 가운데소리 · 끝소리 번호
+syl, rules = g2p("국물이 신라면")                  # tools/voice_tts.py</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Check question. Which rule reads "신라" as [실라]?</div>
+    <div class="opts"><button>Liaison</button><button>Lateralization</button><button>Nasalization</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>When ㄴ and ㄹ meet and sound as ㄹㄹ, that is lateralization.</template>
+  </div>
+</section>
+
+<!-- ===== 발음 기호와 혀 ===== -->
+<section class="step" id="mouth">
+  <span class="badge tag">More</span><span class="badge">Speech: phonetic symbols ↔ mouth movements (articulation)</span>
+  <h2>Phonetic symbols and the tongue — what happens inside the mouth</h2>
+  <img class="part-img" src="../../assets/img/mouth_cutaway.webp" width="1200" height="675" alt="The Doctor points at the tongue in the inside-of-mouth cross-section model, X2 traces the airflow from the vocal folds to the lips, and Haru copies the tongue position" loading="lazy">
+  <p>The Doctor asks: "When you see the symbols [i] and [u], where should the tongue be?" Phonetic symbols are just labels for sounds. Behind each label is the <b>shape inside the mouth</b> made by the tongue, lips, jaw, and soft palate. When the shape changes, the resonating chamber (the vocal tract) changes, and so do the formants (F1 and F2).</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why we look inside the mouth</h4>
+      <p>Problem: the vowel map in Step 2 shows only numbers (F1 and F2). It's hard to feel how "raise your tongue" connects to F1.</p>
+      <p>Solution: when you tap a symbol, a side-cut picture of the inside of the mouth moves into that sound's shape. The tongue height and front/back position in the picture are computed directly from the formant numbers the synthesizer uses. So the picture and the sound move with the same numbers.</p>
+      <p><b>In simple terms:</b> it's like listening to the sound while watching the fingers (tongue and lips) that cover the holes of a flute.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How do you go backwards from formant numbers to tongue position?</p></div>
+      <p class="note" style="margin:0">In school math terms: linear function, clipping values to between 0 and 1</p>
+      <div class="eq">Tongue height = (820 − F1) ÷ 520 · tongue front = (F2 − 750) ÷ 1,650 (both clipped to 0–1)</div>
+      <table>
+        <tr><td>F1</td><td>The first formant. It grows as you open the mouth wide and lower the tongue.</td></tr>
+        <tr><td>F2</td><td>The second formant. It grows as the tongue moves forward.</td></tr>
+        <tr><td>820, 520</td><td>These values place "ah" (F1 about 800) near 0 and "ee" (F1 about 300) near 1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> "ee" (F1 300, F2 2,300): height = (820 − 300) ÷ 520 = <b>1.0</b>, front = (2,300 − 750) ÷ 1,650 ≈ <b>0.94</b> → tongue high and front.</p>
+        <p>"oo" (F1 320, F2 800): height ≈ <b>0.96</b>, front = 50 ÷ 1,650 ≈ <b>0.03</b> → tongue high and back, with rounded lips.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Reading the vowel map backwards gives you a picture of the inside of the mouth!</p></div>
+    </div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/x2_think.webp" alt="X2"><p><b>X2</b> From the speech side, raising the tongue and pushing it forward is exactly what makes "ee". Tap the symbols to check the picture and the sound together.</p></div>
+    <div class="line"><img src="../../assets/chars/x1_think.webp" alt="X1"><p><b>X1</b> From the listening side, the same movement comes in as a sound with small F1 and large F2. That's the upper-left dot on the Step 2 map.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Now that there's a picture, it matches the real tongue shape exactly!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly Researcher</b> Are you sure it's exactly the same? People have different mouth sizes, and this picture is a simple model drawn with a few numbers. Trust only the "which direction it moves", and compare the exact shapes with MRI data.</p></div>
+    <div class="line"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p><b>X3</b> So the chain symbol → mouth shape → formants → sound is speech, and reading it backwards is listening.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Tap a phonetic symbol and the inside of the mouth moves into that sound's shape while the sound plays</h4>
+    <div class="mo-wrap">
+      <div><div id="moBox" class="mo-box"></div>
+        <figure class="mo-face" id="moFace"><img src="../../assets/img/mouth_a.webp" width="600" height="600" alt="Haru's mouth shape while pronouncing the vowel ah" loading="lazy"><figcaption>Haru's mouth shape (front view) — ah, eh, ee, oh, oo</figcaption></figure></div>
+      <div class="mo-keys">
+        <div class="mo-row"><span>Korean vowels</span><span id="moV"></span></div>
+        <div class="mo-row"><span>Korean consonants</span><span id="moC"></span></div>
+        <div class="mo-row"><span>English</span><span id="moE"></span></div>
+        <p class="note" style="margin:6px 0 0">The voice in this panel is the current value (v7, including the artwork teacher) confirmed in Episode 8. Numbers like Haru's 1.08× and Moa's 0.95× in the steps above are the values from Episode 6. How to read the picture: the lips are on the left and the throat is on the right. The pink mass is the tongue, the grey line at the top is the palate, the pink tongue shape at the upper right is the soft palate (when it lowers, air escapes through the nose), the green wave at the bottom is the vocal folds (vibrating when voiced), and the blue dotted line is the breath path.</p>
+      </div>
+    </div>
+    <h4 style="margin-top:14px">Watch the inside of the mouth while speaking a sentence</h4>
+    <input id="moText" type="text" value="안녕하세요, 하루예요." aria-label="Sentence whose mouth movements to watch">
+    <div class="ctl"><span>Speech</span><button data-ml="ko" class="on">한국어</button><button data-ml="en">English</button>
+      <span>Who</span><button data-mw="haru" class="on">Haru</button><button data-mw="sia">Sia</button><button data-mw="moa">Moa</button><button data-mw="teacher">Artwork teacher</button>
+      <button id="moGo">▶ Watch while speaking</button><button id="moSlow">Watch while speaking slowly</button></div>
+    <div class="mo-strip" id="moStrip" aria-live="off"></div>
+  </div>
+  <p><b>Solution.</b> Vowels are distinguished by the height and front-back position of the tongue mass and by lip rounding. For "이," the tongue is high and front; for "우," high and back, with rounded lips. For "아," the jaw drops and the tongue is at its lowest. Consonants are distinguished by <b>where the airflow is blocked</b> (both lips for ㅂ·ㅁ, tongue tip and gum ridge for ㄷ·ㄴ·ㅅ, back of the tongue and soft palate for ㄱ·ㅇ) and by <b>whether air goes out through the nose</b> (for ㅁ·ㄴ·ㅇ the soft palate lowers). If you have it say a sentence slowly, you can see the tongue sliding on to the next position without stopping. That sliding is step 3's brief moment (VOT) and the formant transition.</p>
+  <p class="limit">Limits of this picture: the side shape of the tongue (the air leaking out the sides in ㄹ), the tongue root, and the exact movements of the vocal folds aren't drawn. Mouth size differs from person to person, so it differs from a real MRI cross-section. The picture is a simplified model that shows "which way it moves."</p>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Check question. How are ㅁ, ㄴ, and ㅇ different from other consonants?</div>
+    <div class="opts"><button>The tongue isn't used at all</button><button>The soft palate lowers and air leaves through the nose</button><button>The vocal folds don't vibrate</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>ㅁ, ㄴ, and ㅇ are nasals. With the mouth blocked somewhere, the soft palate lowers and lets air out through the nose. The vocal folds vibrate.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">Step 5</span><span class="badge">Method: duration rules · intonation rules (prosody)</span>
+  <h2>Duration and pitch — prosody</h2>
+  <p>박사가 묻습니다. "'하루가 왔어요.'와 '하루가 왔어요?'는 소리 기호가 똑같습니다. 무엇이 다를까요?" 끝의 높낮이입니다. 소리마다의 <b>길이</b>와 <b>높낮이</b>, 쉬는 자리를 묶어 <b>운율</b>이라고 합니다. 규칙 합성기에서 사람다움의 절반은 운율에서 나옵니다.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why use this rule?</h4>
+      <p>Problem: if every sound has the same length and pitch, it sounds like a robot reading aloud. The type of sentence (statement or question) doesn't come across either.</p>
+      <p>Solution: this page's rules have four parts. ① Vowels default to 110 ms, 1.15× before a space, and 1.6× at the end of a sentence ② Within each spaced chunk, the first syllable is low and the second rises ③ The whole sentence gradually lowers ④ If the sentence ends in ".", the end drops to 0.8×; if it ends in "?", the end rises to 1.3×.</p>
+      <p><b>In simple terms:</b> it's like composing: putting different melodies and rhythms to the same lyrics.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">If the end is raised to 1.3×, how many Hz is that?</p></div>
+      <p class="note" style="margin:0">In school math terms: ratios, linear interpolation (joining two points with a straight line)</p>
+      <div class="eq">Pitch(t) = base pitch × ratio(t), where the ratio is set by points for each syllable and joined by straight lines</div>
+      <table>
+        <tr><td>Base pitch</td><td>The character's f0 (Haru 250 Hz).</td></tr>
+        <tr><td>Ratio</td><td>Values set for each syllable. Between them, lines join smoothly.</td></tr>
+        <tr><td>Pitch range</td><td>Each character widens (Haru) or narrows (Sia) the variation of the ratio.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> Base 250 Hz (before range adjustment): statement end 0.8× = <b>200 Hz</b>, question end 1.3× = <b>325 Hz</b>. The difference is 125 Hz, about 8.4 semitones (12 × log₂(325/200)).</p>
+        <p>The final vowel lasts 110 ms × 1.6 = <b>176 ms</b>. Haru speaks 1.12× faster, so 176 ÷ 1.12 ≈ 157 ms.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">A single question mark changes the pitch by more than half an octave!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> In writing, "Yeah." and "Yeah?" differ by one character, but spoken, they can mean opposite things. Prosody acts as the punctuation.</div>
+    <div><b>In sound work</b> When navigation voice guidance sounds awkward, the cause is usually not the pronunciation but the prosody (where it pauses and where it puts stress).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Alternate between the statement and question versions, and the "pitch off" setting. The top shows the length of each sound unit, and the bottom shows the pitch curve.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> As long as the sound symbols match, the words all add up! Pitch is just decoration!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> Listen to the question with "pitch off". Does it sound like a question to you?</p></div>
+  </div>
+  <div class="panel">
+    <h4>"Haru has arrived" — the length of each sound unit (top) and the pitch curve (bottom)</h4>
+    <canvas id="prCv" width="900" height="320" aria-label="Prosody: length bars and pitch curve"></canvas>
+    <div class="ctl"><button data-pe="." class="on">Statement (.)</button><button data-pe="?">Question (?)</button><button data-pe="!">Exclamation (!)</button><button id="prFlat">Pitch off: off</button><button id="prPlay">Listen in Haru's voice</button></div>
+    <div class="out" id="prOut"></div>
+  </div>
+  <p><b>Explanation.</b> Even with identical sound symbols and lengths, changing only the final pitch turns it into a question. With pitch turned off, the pronunciation stays the same, but you can no longer tell whether it's a statement or a question, and it sounds like a flat machine voice. In the bars, the vowels (green) take up most of the time, while the closures and bursts (grey and orange) are very short. Even so, without those short pieces the consonants disappear.</p>
+  <p class="limit">Limit of this step: a pitch shape built from four rules applies the same template to every sentence. People change prosody depending on what they want to stress, their emotions, and the surrounding context. Writing all of that down as rules is extremely hard.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>keys, total = prosody(syl, units)                 # [(time, multiplier), ...]
+f0 = voice["f0_hz"] * np.interp(t, *zip(*keys))    # connect the points with straight lines</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Check question. If the end is raised to 1.3× from a base pitch of 200 Hz, what is it?</div>
+    <div class="opts"><button>260Hz</button><button>230Hz</button><button>300Hz</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>200 × 1.3 = 260 Hz.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">Step 6</span><span class="badge">Method: rule-based TTS (Klatt 1980 family)</span>
+  <h2>Speak the whole sentence together</h2>
+  <p>The Doctor asks: "Now that we have all the parts, shall we try any sentence?" Chain these in order: text → sound symbols (step 4) → length and pitch (step 5) → source-filter synthesis (steps 1–3, breath from episode 5), and you get a <b>rule-based TTS</b>. Klatt's (1980) formant synthesizer is the representative of this family.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why connect them this way</h4>
+      <p>Problem: if you join separately made pieces at each step, you hear a "click" at the boundaries, and the formants jump in steps.</p>
+      <p>Fix: smooth the formant targets over 12.5 ms windows (so the mouth shape doesn't jump instantly), and also change loudness and nasal mixing gradually over a few ms. This "filling in the gaps" processing imitates how speech blends together (articulatory coupling).</p>
+      <p><b>Put simply:</b> instead of flipping through many photos, you draw the in-between frames and make an animation.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How do you calculate the smooth connection?</p></div>
+      <p class="note" style="margin:0">In school-math terms: the average, the moving average</p>
+      <div class="eq">smoothed value(n) = the average of the target values w points before and after</div>
+      <table>
+        <tr><td>target value</td><td>the formant (step pattern) set for each sound unit.</td></tr>
+        <tr><td>w</td><td>the averaging width. At 16 kHz, 12.5 ms = 200 samples.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> At the boundary where F2 changes from "a" (1,200 Hz) to "i" (2,300 Hz), averaging half on each side, the value right on the boundary is (1,200 + 2,300) ÷ 2 = <b>1,750 Hz</b>.</p>
+        <p>6.25 ms past the boundary, "i" makes up 3/4 of it, so 1,200 × 0.25 + 2,300 × 0.75 = <b>2,025 Hz</b>. The step turns into a slope.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So this is the moving average from episode 1, applied to mouth shape.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> automated phone announcements of the 1980s–90s, and the voice device that Dr. Stephen Hawking used for a long time, were rule-based formant synthesizers. They were clear, but clearly different from a human voice.</div>
+    <div><b>In sound work</b> rule-based synthesizers are still used for very small devices and for very fast reading (high-speed playback in screen readers for people with visual impairments). They stay clear even when fast and use almost no memory.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Type a sentence into the box, choose a character, and listen. The spectrogram marks where each syllable falls.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> At this level it's a human voice! Now the TTS is complete!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> Imagine listening to this for two minutes straight. What bothers you the most?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Speaking by rule — the spectrogram of the typed sentence and the syllable positions</h4>
+    <input class="txtin" id="sayIn" value="안녕하세요. 오늘은 규칙으로 말해 볼게요." aria-label="Sentence to read">
+    <div class="ctl"><button data-sw="haru" class="on">Haru</button><button data-sw="sia">Sia</button><button data-sw="moa">Moa</button><button id="sayGo">Speak</button><button data-sx="모아야, 같이 노래할래?">e.g., Shall we sing?</button><button data-sx="잡음에서 목소리를 만들어요.">e.g., In the noise…</button></div>
+    <canvas id="sayCv" width="900" height="260" aria-label="Spectrogram of the synthesized sentence"></canvas>
+    <div class="out" id="sayOut"></div>
+  </div>
+  <p><b>Explanation.</b> You can mostly understand what is said, but it quickly becomes clear that it's a "machine voice". What bothers you most is usually ① all vowels having the same length and loudness, so the rhythm is uniform; ② the harmonics being so regular that it hums; ③ the transitions between consonants and vowels being simple. Human voices have pulse shape, formant bandwidth, and breathiness that shift slightly from syllable to syllable. Writing all of that down one rule at a time would take far too many rules.</p>
+  <p class="limit">Limit of this step: the sound quality of a rule synthesizer can never exceed the quality of the rules a person wrote. That is why from the 1990s on, the method of joining recorded human fragments (concatenative synthesis) took over, and from the late 2010s, neural methods that learn directly from recordings became mainstream.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>from voice_tts import speak, load_voices
+y, info = speak("Hello. Today let's speak by rule.", load_voices()["sia"], sr=22050)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Check question. What is the main reason the rule synthesizer sounds like a machine?</div>
+    <div class="opts"><button>The sampling rate is too low</button><button>The Korean rules are wrong</button><button>The subtle changes in a human voice can't all be written down as rules</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>The subtle changes per syllable — pulse shape, bandwidth, breath — create human-ness, but they are hard to write down as rules.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">Step 7</span><span class="badge">Method: Griffin-Lim (1984) phase recovery</span>
+  <h2>Griffin-Lim — recovering sound from a spectrogram that keeps only magnitude</h2>
+  <p>The Doctor asks: "Can you bring the sound back from just a spectrogram image?" A spectrogram keeps only the <b>magnitude</b> at each frequency and discards the <b>phase</b> (when each component starts), which is needed to rebuild the waveform. Griffin and Lim (1984) proposed estimating the phase by repeated computation.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why this method is needed</h4>
+      <p>Problem: neural TTS (step 8) usually produces a spectrogram rather than a waveform. To hear it, you have to convert it back to a waveform, but the phase information is missing.</p>
+      <p>Fix: ① make a waveform with arbitrary phases, ② compute the waveform's spectrogram again and take only its phase, ③ swap in the original magnitudes. Repeating this gets closer and closer to a waveform with the right magnitudes. It has been proven that the error never increases with each pass.</p>
+      <p><b>Put simply:</b> when you know the color (magnitude) of puzzle pieces but not their direction (phase), you keep fitting them together, correcting only the direction where they don't match.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How do you measure numerically how well it was recovered?</p></div>
+      <p class="note" style="margin:0">In school-math terms: vector magnitude, ratios</p>
+      <div class="eq">SC = ‖ original magnitude − recovered magnitude ‖ ÷ ‖ original magnitude ‖</div>
+      <table>
+        <tr><td>‖ ‖</td><td>Square every entry, add them up, and take the square root (the Pythagorean length).</td></tr>
+        <tr><td>SC</td><td>Spectral convergence error. 0 means the magnitudes are exactly the same.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> Original magnitude (3, 4), recovered magnitude (2, 4) → the difference is (1, 0) with length 1, and the original length is √(9 + 16) = 5 → SC = 1 ÷ 5 = <b>0.2</b>.</p>
+        <p>That means a 20% error. This value decreases with each repetition.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So you're measuring the error with a vector length, starting at pass 0.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> it's like a score with notes (pitch and dynamics) but no exact millisecond for when each instrument draws its bow. The players still play something plausible that fits together.</div>
+    <div><b>In sound work</b> the early Tacotron (2017) converted its generated spectrogram into sound with 50 repetitions of Griffin-Lim. The distinctive "metallic" ring remained, which is why it was later replaced by a neural vocoder (episode 7).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> From a spectrogram of the magnitude of Sia saying "Sia", I discarded the phase. Listen to 0, 10, and 100 repetitions.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> If the magnitudes match, it sounds the same to the ear! The ear can't hear phase!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> First listen to 0 repetitions (random phase). Is it really the same as the original?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Griffin-Lim: SC by number of repetitions (top) and the waveform of the recovered sound (bottom)</h4>
+    <canvas id="glCv" width="900" height="300" aria-label="Griffin-Lim convergence curve and waveform"></canvas>
+    <div class="ctl"><button id="glRun">100 repetitions</button><button data-gl="orig">Original sound</button><button data-gl="0">0 repetitions (random phase)</button><button data-gl="10">10 merges</button><button data-gl="100">100</button></div>
+    <div class="out" id="glOut"></div>
+  </div>
+  <p><b>Explanation.</b> At 0 repetitions, the sound has the same magnitudes but still hisses with noise. The ear does hear phase quite a bit. As you repeat, SC drops quickly and then slowly. By around 10 repetitions the speech comes alive, and at 100 it's close to the original, though a slight ring remains. The error never grows, but it doesn't reach 0, because it settles on one of many plausible phases.</p>
+  <p class="limit">Limit of this step: a way to make sound from a spectrogram now exists. The remaining problem is making the spectrogram from text. Could we have it learn from recordings instead of using rules?</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>S = np.abs(librosa.stft(y, n_fft=512, hop_length=128))
+y_hat = librosa.griffinlim(S, n_iter=100, hop_length=128)</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Check question. What information is discarded from a spectrogram (magnitude)?</div>
+    <div class="opts"><button>Frequency</button><button>Phase</button><button>Time</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>A spectrogram keeps only magnitude and discards phase. Griffin-Lim estimates that phase by repeated computation.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">Step 8</span><span class="badge">Method: Tacotron (2017) · attention alignment</span><span class="badge">Connects to episode 4, step 4</span>
+  <h2>Tacotron — learning instead of rules</h2>
+  <p>The Doctor asks: "Can we skip writing the rules of steps 4–6 by hand and just give the machine pairs of text and recordings to learn from?" Tacotron (2017) is a neural network that takes a row of text and outputs a row of spectrogram. It uses the same <b>encoder–attention–decoder</b> structure as Whisper in episode 4, with the direction reversed. The attention learns by itself "which character am I reading right now", and this replaces the duration rules of step 5.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Why use this model?</h4>
+      <p>Problem: a rule synthesizer is only as natural as the rules a person wrote (step 6), and prosody rules are especially hard to write (step 5).</p>
+      <p>Fix: have it learn the whole text → spectrogram mapping at once. Pronunciation rules, duration, and pitch are learned together from recordings. The original paper trained on about 24.6 hours of English recordings and received a human rating (MOS) of 3.82.</p>
+      <p><b>Put simply:</b> instead of memorizing a grammar book, you play it lots of recordings of someone reading aloud and have it follow along.</p>
+    </div>
+    <div class="mathq">
+      <h4>Haru, the assistant who struggles with math formulas, asks on the reader's behalf</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">For a 2-second utterance, how many decoder steps are there?</p></div>
+      <p class="note" style="margin:0">In school-math terms: division, unit conversion</p>
+      <div class="eq">decoder steps = (sound length ÷ frame hop) ÷ r</div>
+      <table>
+        <tr><td>frame hop</td><td>12.5 ms (the spectrogram hop in Tacotron).</td></tr>
+        <tr><td>r</td><td>the number of frames produced per step. The original paper uses r = 2.</td></tr>
+      </table>
+      <div class="calc"><p><b>Try it with numbers</b> 2 seconds ÷ 0.0125 seconds = <b>160 pieces</b> → with r = 2, 160 ÷ 2 = <b>80 steps</b>.</p>
+        <p>With 20 letters, it lingers an average of 4 steps (8 pieces, 100ms) per letter. In the attention picture, this becomes the slope of the diagonal.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So increasing r reduces the number of steps and makes it faster.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>In everyday terms</b> it's like tracing words with your finger as you read a book aloud. Your finger (attention) has to move in one line, one word after another. If it skips or goes back, the reading falls apart.</div>
+    <div><b>In sound work</b> the famous failure of Tacotron-style models is "skipping words" and "repeating the same phrase". It happens when the attention leaves the diagonal. Later models (such as FastSpeech) reduced the problem by predicting durations separately, as in episode 3.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Compare a normal alignment with a broken one. The picture is the "correct alignment" made from this page's synthesizer durations, and the two broken cases imitate the failures Tacotron actually shows.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Since the neural net learns on its own, it's definitely better than rules!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> Listen to the skip. The sound itself is smooth, but something is missing.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Attention alignment plot (vertical: characters, later at the bottom · horizontal: spectrogram frames, 12.5 ms)</h4>
+    <canvas id="tcCv" width="900" height="300" aria-label="Attention alignment matrix"></canvas>
+    <div class="ctl"><button data-tc="ok" class="on">Normal</button><button data-tc="skip">Skipping</button><button data-tc="rep">Repetition</button><button id="tcPlay">Listen in Moa's voice</button></div>
+    <div class="out" id="tcOut"></div>
+  </div>
+  <p><b>Explanation.</b> A normal alignment is an unbroken staircase (diagonal) from top left to bottom right. In the skipping case the band jumps down several cells at once, and the corresponding words ("Sia and") drop out of the sound. In the repeating case the band goes back up and says the same words twice. In both cases each individual sound is smooth, so it's hard to notice unless you know the original text. A check that transcribes the output with Whisper from episode 4 and compares it with the original (WER) is used to catch these failures.</p>
+  <p class="limit">Limit of this step: Tacotron learns only up to the spectrogram and leaves the conversion to sound to Griffin-Lim (step 7). To remove that "metallic" ring, the neural network must also learn the part that turns a spectrogram into a waveform. That is WaveNet and HiFi-GAN in episode 7.</p>
+  <details><summary>In the Python code from the course (you don't need to know it)</summary>
+    <pre><code>A = attention_weights                     # [decoder step, character] matrix
+monotonic = np.all(np.diff(A.argmax(axis=1)) &gt;= 0)    # no going back?
+skips = np.diff(A.argmax(axis=1)).max() &gt; 1             # jumps two or more cells at once?</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Check question. In the attention alignment plot, if the band goes back up, what happens to the sound?</div>
+    <div class="opts"><button>The same phrase is repeated</button><button>The speech gets faster</button><button>The pitch gets higher</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Because it re-reads characters already read, the same words are repeated.</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>The voices of the three characters — their first self-introductions</h2>
+  <p>The three characters say their first sentences. Adding <b>speaking rate</b> and <b>sentence ending</b> to the breath values from episode 5, I saved them as <a href="../../voices/voice_design.json">voice_design.json</a> v4. The values match the draft mood (Haru: bright and lively; Sia: calm and clear; Moa: soft and shy).</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Character</th><th>pitch f0</th><th>Pitch range</th><th>speaking rate</th><th>sentence ending</th><th>self-introduction sentence</th></tr>
+    <tr><td style="color:#0f8f84"><b>Haru</b></td><td>250Hz</td><td>wide (0.25)</td><td>1.12×</td><td>falls clearly</td><td>Hello! I'm Haru. Let's have a great time today!</td></tr>
+    <tr><td style="color:#d6336c"><b>Sia</b></td><td>230Hz</td><td>narrow (0.10)</td><td>1.0×</td><td>falls firmly</td><td>Hello. I'm Sia. Let me explain step by step.</td></tr>
+    <tr><td style="color:#5f3dc4"><b>Moa</b></td><td>200Hz</td><td>slight (0.12)</td><td>0.88×</td><td>falls less, sounds soft</td><td>Hello… I'm Moa. Nice to meet you.</td></tr>
+  </table></div>
+  <div class="panel">
+    <h4>Make and listen in the browser</h4>
+    <div class="ctl"><button data-iv="haru">Haru's self-introduction</button><button data-iv="sia">Sia's self-introduction</button><button data-iv="moa">Moa's self-introduction</button></div>
+    <canvas id="ivCv" width="900" height="200" aria-label="Self-introduction pitch curve"></canvas>
+    <div class="out" id="ivOut">Press a button to play the sound generated on the spot, and draw its pitch curve.</div>
+  </div>
+  <div class="clips">
+    <div class="clip" data-src="../../audio/ep06/haru_intro.wav" data-label="하루 자기소개 (파이썬으로 만든 파일)"></div>
+    <div class="clip" data-src="../../audio/ep06/sia_intro.wav" data-label="시아 자기소개 (파이썬으로 만든 파일)"></div>
+    <div class="clip" data-src="../../audio/ep06/moa_intro.wav" data-label="모아 자기소개 (파이썬으로 만든 파일)"></div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b> I finally said a sentence! It sounds a bit robotic, but it's my voice.</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b> The pronunciation is clear, but the rhythm is too uniform. People don't talk like that.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b> I blur the endings, so it sounds a little shy. Still, I wish it were softer.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> The rule-based voices we made today become the <b>material</b> that neural nets will learn from in episodes 7 and 8. Since we learn from these sounds instead of human recordings, there are no copyright concerns. However, I'll also point out that a neural net has a hard time doing better than its material.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>Read more on ahnboat.xyz</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Today's steps</th><th>Commentary to read next</th><th>What else you can look at</th></tr>
+    <tr><td>Step 4</td><td><a href="https://adminmrobo.github.io/nlp20_five_floor_map/">20 ways to turn words into numbers</a></td><td>Several ways to turn letters into symbols a machine can handle</td></tr>
+    <tr><td>Step 4</td><td><a href="https://adminmrobo.github.io/data_to_numbers_lab/">All data becomes numbers</a></td><td>Character codes and numbering</td></tr>
+    <tr><td>Step 8</td><td><a href="https://adminmrobo.github.io/inference_engineering_study/week_02_article_01/">Chapter 2 paper · Transformer</a></td><td>What does attention look at to decide its weights?</td></tr>
+    <tr><td>Step 8</td><td><a href="https://adminmrobo.github.io/ai-nlp-data-analysis/">Natural language analysis lab</a></td><td>How a model turns a line into a line — an overview of the flow</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Summary — the bridge to the next episode</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Today's question was <b>"Can we make a machine speak Korean sentences using rules alone?"</b></p>
+    <ol>
+      <li>Materials: source-filter, seven vowels, plosive sounds (steps 1–3)</li>
+      <li>Rules: text → sound symbols, length and pitch (steps 4 and 5)</li>
+      <li>Assembly: speak sentences with rule-based TTS (step 6)</li>
+      <li>Bridge: recover sound from magnitude alone (Griffin-Lim), learn instead of writing rules (Tacotron) (steps 7 and 8)</li>
+    </ol>
+    <p style="margin-bottom:0">In episode 7, "Speaking with neural networks", we look at WaveNet, which generates the sound one sample at a time, and HiFi-GAN, which converts a spectrogram into a waveform in one go. We then train a small neural network ourselves using the rule-based voices we made today as material, and treat the voices of the three characters as points in a "voice space".</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b> I only have to remember four steps: text → sound symbols → length and pitch → sound!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b> You said "a complete human voice"… but I couldn't stand listening for two minutes.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Fruit Fly"><p><b>Fruit Fly</b> Sounding smooth and reading correctly are different problems. Check each one separately.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Doctor"><p><b>Doctor</b> If the rules seemed like a lot, press a few of the example buttons in step 4 again. Once you see one rule change one sound, the rest is just repetition of that.</p></div>
+  </div>
+  <p><a href="../../index.html">← Series index</a> · <a href="../05_noise/index.html">← Episode 5</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/06_rule_based_speech.ipynb">Episode 6 practice notebook</a> · <a href="../07_neural_speech/index.html">Episode 7 →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__06_rule_based_speech__index", "nodes": [{"id": "lab:concept/spectrogram", "type": "Term", "label": {"ko": "스펙트로그램", "en": "Spectrogram"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "소리를 시간×높낮이로 펼친 그림"}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/attention", "type": "Concept", "label": {"ko": "어텐션", "en": "attention"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "llm", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "질의와 키의 맞음 정도로 가중치를 정해 값들을 가중 평균하는 계산.", "en": "A computation that sets weights by how well queries and keys match, then takes a weighted average of the values with those weights."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/rule-based", "type": "Concept", "label": {"ko": "규칙 기반", "en": "Rule-based system"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "neuro"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#g2pOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:method/encoder", "type": "Method", "label": {"ko": "인코더", "en": "Encoder"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "art", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "입력 64칸을 병목 값으로 줄이는 쪽. 이 편은 64-128-32-k 구조다."}}, {"id": "lab:method/gan", "type": "Method", "label": {"ko": "GAN", "en": "Generative adversarial network"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#tcOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["crime", "genai", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "생성자와 판별자가 겨루며 학습하는 구조"}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#s7", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:topic/audio-signal", "type": "Topic", "label": {"ko": "소리 신호의 수치화", "en": "Digitizing audio"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/attention-mechanism", "type": "Topic", "label": {"ko": "어텐션 메커니즘", "en": "Attention mechanism"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/rule-vs-learning", "type": "Topic", "label": {"ko": "규칙 기반 vs 학습 기반", "en": "Rule-based vs learned systems"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/autoencoder", "type": "Topic", "label": {"ko": "오토인코더", "en": "Autoencoder"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/deepfake-crime", "type": "Topic", "label": {"ko": "딥페이크 범죄", "en": "Deepfake crime"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["crime"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "episodes__06_rule_based_speech__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}], "edges": [{"s": "lab:concept/spectrogram", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/attention", "p": "lab:broader", "o": "lab:topic/attention-mechanism", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/rule-based", "p": "lab:broader", "o": "lab:topic/rule-vs-learning", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#g2pOut", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:method/encoder", "p": "lab:broader", "o": "lab:topic/autoencoder", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:method/gan", "p": "lab:broader", "o": "lab:topic/deepfake-crime", "anchor": "#tcOut", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#s7", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"6회차 · 규칙으로 말하기 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:concept/spectrogram"},{"@id":"lab:concept/token"},{"@id":"lab:concept/attention"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/rule-based"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/spectrogram","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"스펙트로그램","@language":"ko"},{"@value":"Spectrogram","@language":"en"}],"skos:definition":[{"@value":"소리를 시간×높낮이로 펼친 그림","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/audio-signal"}],"skos:broader":[{"@id":"lab:topic/audio-signal"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/attention","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"어텐션","@language":"ko"},{"@value":"attention","@language":"en"}],"skos:definition":[{"@value":"질의와 키의 맞음 정도로 가중치를 정해 값들을 가중 평균하는 계산.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/attention-mechanism"}],"skos:broader":[{"@id":"lab:topic/attention-mechanism"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/rule-based","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반","@language":"ko"},{"@value":"Rule-based system","@language":"en"}],"skos:definition":[{"@value":"사람(또는 진화)이 미리 규칙을 써 두는 방식. 설명은 쉽지만 환경이 바뀌면 직접 고쳐야 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/rule-vs-learning"}],"skos:broader":[{"@id":"lab:topic/rule-vs-learning"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#g2pOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:method/encoder","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"인코더","@language":"ko"},{"@value":"Encoder","@language":"en"}],"skos:definition":[{"@value":"입력 64칸을 병목 값으로 줄이는 쪽. 이 편은 64-128-32-k 구조다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/autoencoder"}],"skos:broader":[{"@id":"lab:topic/autoencoder"}]},{"@id":"lab:method/gan","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GAN","@language":"ko"},{"@value":"Generative adversarial network","@language":"en"}],"skos:definition":[{"@value":"생성자와 판별자가 겨루며 학습하는 구조","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#tcOut","lab:broader":[{"@id":"lab:topic/deepfake-crime"}],"skos:broader":[{"@id":"lab:topic/deepfake-crime"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#s7","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}]},{"@id":"lab:topic/audio-signal","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"소리 신호의 수치화","@language":"ko"},{"@value":"Digitizing audio","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/attention-mechanism","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"어텐션 메커니즘","@language":"ko"},{"@value":"Attention mechanism","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/rule-vs-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"규칙 기반 vs 학습 기반","@language":"ko"},{"@value":"Rule-based vs learned systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/autoencoder","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"오토인코더","@language":"ko"},{"@value":"Autoencoder","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/deepfake-crime","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"딥페이크 범죄","@language":"ko"},{"@value":"Deepfake crime","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_speech__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Episode 6 · Speaking by rules — the machine that hears sound, the machine that makes sound", "number": "07", "series": "Machines that hear sound, machines that make sound — speech × AI", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/spectrogram", "lab:concept/token", "lab:concept/attention", "lab:concept/mean", "lab:concept/rule-based"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/06_rule_based_speech/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 6회차 · 규칙으로 말하기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "6회차 · 규칙으로 말하기 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 6회차 · 규칙으로 말하기 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["en"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">about the author</a>) · CEO, M-Robo Inc.</p>
+  <p>All the sounds on this page were generated with code (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep06.py">tools/make_audio_ep06.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_tts.py">tools/voice_tts.py</a>, CC0). No human recordings were used.</p>
+  <p>References: Fant, G. (1960). <i>Acoustic Theory of Speech Production</i>. Mouton. · Klatt, D. H. (1980). Software for a cascade/parallel formant synthesizer. <i>JASA</i>, 67(3), 971–995. · Griffin, D. &amp; Lim, J. (1984). Signal Estimation from Modified Short-Time Fourier Transform. <i>IEEE Trans. ASSP</i>, 32(2), 236–243. · Wang, Y. et al. (2017). Tacotron: Towards End-to-End Speech Synthesis. <i>Interspeech</i>. · National Institute of the Korean Language, "Standard Pronunciation Rules".</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="../../assets/js/voice-tts.js"></script>
+<script src="../../assets/js/voice-en.js"></script>
+<script src="../../assets/js/voice-mouth.js"></script>
+<script src="ep06.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

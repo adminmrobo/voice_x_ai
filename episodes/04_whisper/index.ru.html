@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "voice_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Выпуск 4 · Машина, которая понимает любой звук — машина, которая слышит звук, и машина, которая создаёт звук</title>
+<meta name="description" content="Метод, которым Whisper (2022) учился на 680 000 часах приблизительных субтитров. 30-секундная лог-мел, энкодер-декодер и внимание, токены BPE на байтах, поиск лучом, показатели ошибок по словам и символам, правила отсеивания галлюцинаций — всё можно двигать прямо на странице.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Выпуск 4 · Машина, которая понимает любой звук">
+<meta property="og:description" content="Небольшими экспериментами проверяем устройство Whisper и его оценку, готовим оценщика для проверки голоса в 8-м выпуске.">
+<meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep04.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/voice.css">
+<style>
+.tok{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.tok span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:3px 8px;border-radius:6px;background:var(--soft);border:1px solid var(--line)}
+.tok span.sp{background:#e7f5ff;border-color:#a5d8ff;color:#1864ab}
+.tok span.ts{background:#fff4e6;border-color:#ffd8a8;color:#d9480f}
+.tok span.tx{background:#e6fcf5;border-color:#96f2d7;color:#087f5b}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+input.txt,textarea.txt{font-size:15px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:100%;max-width:520px;font-family:inherit}
+.slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:560px}
+.ops span{display:inline-block;padding:2px 6px;margin:2px;border-radius:5px;font-size:15px}
+.ops .eq{background:#e6fcf5}.ops .S{background:#fff3bf}.ops .D{background:#ffe3e3;text-decoration:line-through}.ops .I{background:#e7f5ff}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Выпуск 4 · Машина, которая понимает любой звук — машина, которая слышит звук, и машина, которая создаёт звук">
+<meta name="dc.title" content="Выпуск 4 · Машина, которая понимает любой звук — машина, которая слышит звук, и машина, которая создаёт звук">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Машина, которая слушает звук, и машина, которая создаёт звук — голос × ИИ">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Машина, которая слышит звук, и машина, которая создаёт звук</a> · Выпуск 4 · <a href="../03_learning_to_listen/index.html">← 3-й выпуск</a></div>
+  <h1>Машина, которая понимает любой звук</h1>
+  <p class="sub">Нейросеть из 3-го выпуска сломалась перед шумом, которого не видела. Whisper решает эту слабость через «очень много и очень разных звуков». Разберём его устройство и оценку по шагам небольшими экспериментами.</p>
+  <p class="by">Текст · Ан Сансун (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">об авторе</a>) · генеральный директор M-Robo · v0.1 (2026-12-19) · основная статья: Radford и др. (2022) Whisper</p>
+  <img class="hero-img" src="../../assets/img/cover_ep04.webp" width="1600" height="900" alt="Большая машина-ухо и архив звуковых лент, курьеры X1, X2, X3, переносящие ленты">
+</header>
+
+<section>
+  <div class="box key">
+    <h3>Для тех, кто здесь впервые — эта страница в трёх строках</h3>
+    <ol class="three">
+      <li><b>Что:</b> как обучили распознаватель речи Whisper от OpenAI (680 000 часов), как он читает звук (30-секундная лог-мел, внимание) и как пишет буквы (токены, поиск лучом).</li>
+      <li><b>Почему важно:</b> Whisper без отдельной настройки работает на многих языках, с шумом и разными манерами речи, и стал первой открытой моделью такого рода. В 8-м выпуске мы используем его как оценщика, способного ли наш голос «быть понятым».</li>
+      <li><b>На практике:</b> очень сильно, но бывают <b>галлюцинации</b> — модель дописывает текст в паузах или музыке. Заодно учимся фильтровать такие результаты.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">Код и формулы знать не обязательно. Сам Whisper на этой странице не запускается (модель весит сотни МБ до 3 ГБ). Вместо этого мы создаём маленькие версии каждой его детали и двигаем их; код запуска настоящего Whisper лежит в ноутбуке практики.</p>
+    <details><summary>Расшифровка английских сокращений на этой странице</summary>
+      <p style="margin:0">ASR (автоматическое распознавание речи) · BPE (кодирование парами байтов: часто встречающиеся куски становятся одним токеном) · WER (ошибка по словам) · CER (ошибка по символам) · VAD (поиск участков речи) · Transformer (нейросеть на основе внимания) · log-mel (логарифмическая мел-спектрограмма)</p>
+    </details>
+  </div>
+</section>
+
+<section id="lp">
+  <h2>Слушание и речь <span class="badge">Выпуски о слушании</span></h2>
+  <div class="lp">
+    <div class="side listen"><h4>Слушание — слышим звук и распознаём его</h4>
+      <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Большая модель (Whisper) читает 30-секундную лог-мел и записывает текст. Оценивается по ошибке по словам (WER).</p></div></div>
+    <div class="side speak"><h4>Речь — создаём звук и говорим</h4>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> Созданный голос проверяем диктовкой. Если машина понимает, человеку тоже легче разобрать голос.</p></div></div>
+  </div>
+  <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> Оценка диктовки — это и есть оценка говорения.</p></div>
+</section>
+
+<section id="why">
+  <h2>Почему смотрим на Whisper</h2>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>В этапе 7 3-го выпуска наш распознаватель при шуме 10 дБ угадал 0 из 27. Причина — он никогда не учился шуму.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_smile.webp" alt="Моа"><p><b>Моа</b>Тогда давайте дать ему все звуки мира?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Именно это и сделал Whisper. Вопрос только в том, кто проверит «все звуки» на правильность субтитров; Whisper взял уже существующие в интернете субтитры. Многие из них неточны, но объём перекрывает этот недостаток.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>Большая картина — порядок сегодняшних шагов</h2>
+  <div class="box soft">
+    <p style="margin-top:0">① объём и разнообразие данных → ② чтение 30-секундной лог-мел целиком → ③ энкодер-декодер и служебные токены (задача записывается буквами) → ④ внимание: какую часть звука смотрит каждая буква → ⑤ токены: сколько кусков в одном корейском слоге → ⑥ поиск лучом: ошибки при выборе каждой буквы → ⑦ оценка: ошибки по словам и символам → ⑧ правила отсеивания галлюцинаций</p>
+    <p style="margin-bottom:0">Из 1-го выпуска вернётся <b>лог-мел</b>, из 2-го — <b>Viterbi (самый правдоподобный из путей)</b>, из 3-го — <b>softmax и расстояние редактирования</b>. Новые детали — только внимание и токены.</p>
+  </div>
+  <nav class="toc box soft" aria-label="Оглавление шагов">
+    <b>Шаги сегодня</b>
+    <ol>
+      <li><a href="#s1">680 000 часов — объём закрывает недостатки эталонных субтитров</a></li>
+      <li><a href="#s2">30-секундная лог-мел целиком</a></li>
+      <li><a href="#s3">Задача в виде токенов</a></li>
+      <li><a href="#s4">Внимание — на какую часть звука смотрит каждая буква</a></li>
+      <li><a href="#s5">Токены — сколько кусков в одном корейском слоге?</a></li>
+      <li><a href="#s6">Жадный поиск и поиск лучом</a></li>
+      <li><a href="#s7">Оценка — ошибки по словам и символам</a></li>
+      <li><a href="#s8">Правила отсеивания галлюцинаций</a></li>
+    </ol>
+    <a href="#voice">→ Голоса сегодня</a> · <a href="#links">→ Читать дальше на ahnboat.xyz</a>
+  </nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Этап 1</span><span class="badge">Метод: слабое обучение с учителем (weak supervision)</span>
+  <h2>680 000 часов — объём закрывает недостатки эталонных субтитров</h2>
+  <p>Доктор спрашивает: «1000 часов тщательно расшифрованной речи или 680 000 часов субтитров из интернета. Какой вариант даст распознаватель, лучше справляющийся с незнакомыми звуками?» Статья Whisper выбрала второй вариант и показала, что модель, обученная так, хорошо работает на других наборах данных без дополнительной донастройки.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: тщательно расшифрованная речь дорога, её редко больше нескольких тысяч часов, и она склоняется к чистой читке.</p>
+      <p>Ограничение прошлого метода: как видели в 3-м выпуске, модель, обученная на узком наборе данных, ломается за его пределами.</p>
+      <p>Решение: собрать очень много слегка неточных или приблизительных субтитров («слабые ответы»). Вредное, например машинные субтитры с ошибками, отсеивается правилами.</p>
+      <p><b>Проще говоря:</b> человек, который выучил один учебник наизусть, хуже понимает непривычный говор, чем тот, кто посмотрел десятки тысяч часов передач с субтитрами.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Насколько длинные 680 000 часов?</p></div>
+      <p class="note" style="margin:0">Школьная математика: перевод единиц, логарифмическая шкала</p>
+      <div class="eq">лет = часы / (24 × 365)</div>
+      <table>
+        <tr><td>680 000 часов</td><td>Весь обучающий набор Whisper.</td></tr>
+        <tr><td>117 000 часов</td><td>Из них транскрипции 96 языков, кроме английского.</td></tr>
+        <tr><td>125 000 часов</td><td>Звуки других языков → перевод в английские буквы (перевод).</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем на числах.</b> 24 × 365 = 8 760 часов в году. 680 000 / 8 760 ≈ <b>77,6 года</b>.</p>
+        <p>Даже без перерыва слушать придётся больше 77 лет. Это примерно в <b>708 раз</b> больше часто используемого набора английской читки (LibriSpeech, 960 часов): 680 000 / 960 ≈ 708.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Столько за жизнь не прослушать. Если нарисовать столбцы, другие данные будут почти незаметны.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту это похоже</b> на обучение проверки орфографии не на одном словаре, а на миллиардах строк текста из интернета. Ошибок среди них много, но при большом объёме правильное побеждает.</div>
+    <div><b>На практике с аудио</b> та же идея используется и в генеративных моделях 7-го и 8-го выпусков. Только мы не берём чужие записи из-за авторских прав, поэтому объём нужно наполнять звуками, созданными кодом, и открытыми материалами (CC0).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Нарисуем размеры трёх наборов данных столбцами. Попробуйте переключить обычную и логарифмическую шкалу.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Обычная шкала честнее! Логарифмическая — обман!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>На обычной шкале столбцы маленьких наборов вообще видны? Посмотри обе и реши, какая шкала подходит для сравнения чего.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Размер данных для распознавания речи (часы)</h4>
+    <canvas id="scaleCv" width="900" height="300" aria-label="Столбчатая диаграмма размеров наборов данных"></canvas>
+    <div class="ctl"><button data-scale="lin" class="on">Обычная шкала</button><button data-scale="log">Логарифмическая шкала</button></div>
+    <div class="out" id="scaleOut"></div>
+  </div>
+  <p><b>Разбор.</b> На обычной шкале виден только столбец Whisper, остальные прижаты к полу. Чтобы сравнивать «во сколько раз больше», логарифмическая шкала честнее. Одно деление означает 10 раз, поэтому разрыв между TIMIT (около 5 часов) и Whisper больше пяти делений, то есть более чем в 100 000 раз, виден сразу. Но запомните одну цифру: из этих 680 000 часов русскому языку принадлежит лишь часть. Для разных языков объём разный, и точность тоже.</p>
+  <p class="limit">Ограничение этого этапа: даже много данных не поможет, если способ чтения звука тот же. Как именно уложить 680 000 часов в модель, станет следующей задачей.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>hours = {"TIMIT": 5.4, "LibriSpeech": 960, "Whisper": 680_000}
+plt.bar(hours.keys(), hours.values()); plt.yscale("log")</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Вопрос для проверки. На логарифмической шкале, если подняться на одно деление вверх, значение…?</div>
+    <div class="opts"><button>увеличится на 1</button><button>увеличится в 10 раз</button><button>Удвоится</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>На логарифмической шкале с основанием 10 одно деление — это 10 раз. Та же идея, что децибелы из 0-го выпуска.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Этап 2</span><span class="badge">Вход: 30 секунд · 80 мел-каналов лог-мел</span><span class="badge">Связь с этапом 7 выпуска 1</span>
+  <h2>30-секундная лог-мел целиком</h2>
+  <p>Доктор спрашивает: «Длина записи бывает 3 секунды, бывает 3 часа. В каком виде подавать её нейросети?» Whisper приводит звук к 16 кГц и режет по <b>30 секунд</b>. Короткие дополняются нулями. Затем строит такую же лог-мел (окно 25 мс, шаг 10 мс, 80 мел-каналов), как в выпуске 1.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему так делается</h4>
+      <p>Проблема: если длины разные, трудно считать пакетом (пакетная обработка).</p>
+      <p>Решение: все входы приводятся к одному размеру (80 × 3 000) — одной картинке. Длинная запись читается несколькими проходами окна в 30 секунд.</p>
+      <p><b>Проще говоря:</b> альбом с фотографиями разного размера вставляют в рамки одинакового размера. Вокруг маленьких фото оставляют поля (0).</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Сколько клеток в одной картинке?</p></div>
+      <p class="note" style="margin:0">По школьной математике: деление и умножение</p>
+      <div class="eq">Число кадров = 30 с / 10 мс, &nbsp; число клеток = мел-клеток × число кадров</div>
+      <table>
+        <tr><td>3,000</td><td>30 / 0,01 = 3 000 кадров.</td></tr>
+        <tr><td>80</td><td>Число мел-клеток (начиная с large-v3 — 128).</td></tr>
+        <tr><td>1,500</td><td>Свёртка перед энкодером идёт с шагом 2 и вдвое уменьшает число кадров.</td></tr>
+      </table>
+      <div class="calc"><p><b>Попробуем на числах</b> 80 × 3 000 = <b>240 000 ячеек</b>. Если запись длится 3 секунды, звук занимает только первые 300 фрагментов, а остальные 2 700 фрагментов (90%) — это заполнение тишиной.</p>
+        <p>Энкодер читает 3 000 фрагментов, сжимая их до 1 500. Один фрагмент соответствует 20 мс, поэтому и звуковые токены идут с шагом 20 мс.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Для короткой записи рамка почти пустая. Вычисления жалко, но форма всегда одна и та же.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту:</b> запись совещания режут на карточки по 30 секунд, каждую записывают по отдельности, а слово на границе карточек дописывают на следующей.</div>
+    <div><b>В звуковой работе:</b> на 8-м этапе, когда проверяем свой голос, фрагмент не должен превышать 30 секунд, а тишина по краям не должна быть слишком длинной. Длинная тишина вызывает галлюцинации (этап 8).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Давайте сделаем из звука, где Хару, Сия и Моа по очереди называют свои имена (чуть больше 2 секунд), вид, как у Whisper.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Это картинка на 30 секунд, значит звук заполнит её весь!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Нажми кнопку «Рамка 30 с» и измерь ширину, которую занимает звук.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Лог-мел (80 клеток) звука, где три имени произносятся подряд</h4>
+    <canvas id="melCv" width="900" height="260" aria-label="Лог-мел спектрограмма и заполнение до 30 с"></canvas>
+    <div class="ctl"><button data-pad="0" class="on">Только длина звука</button><button data-pad="1">Вставить в рамку 30 с</button><button id="melPlay">Слушать</button></div>
+    <div class="out" id="melOut"></div>
+  </div>
+  <p><b>Разбор.</b> Если вставить в рамку 30 секунд, звук — лишь узкая полоска у левого края, всё остальное — заполнение. Whisper «читает» и это поле. На практике Whisper приводит значения лог-мел к диапазону примерно −1…1, но на этой картинке показан только цвет.</p>
+  <p class="limit">Ограничение этапа: картинка вставлена, теперь нейросети нужно сказать, что делать (распознать речь? перевести? в какую секунду?).</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>import whisper
+audio = whisper.pad_or_trim(whisper.load_audio("haru.wav"))   # 16kHz, 30 с
+mel = whisper.log_mel_spectrogram(audio)                        # (80, 3000)</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Проверочный вопрос. Если запись в 6 секунд вставить в рамку 30 секунд, сколько процентов займёт поле (заполненные кадры)?</div>
+    <div class="opts"><button>20%</button><button>50%</button><button>80%</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>(30 − 6) / 30 = 0,8, то есть 80% — поле.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Этап 3</span><span class="badge">Структура: энкодер-декодер · специальные токены</span>
+  <h2>Задание передаём токенами</h2>
+  <p>Доктор спрашивает: «Распознавание, перевод, определение языка, отметки времени. Нужно ли делать отдельную модель на каждую задачу?» Whisper решает все эти задачи одной моделью. <b>Энкодер</b> читает лог-мел картинку один раз, а <b>декодер</b> пишет фрагменты текста (токены) по одному. Задачу сообщают несколькими <b>специальными токенами</b> в начале.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Зачем такая структура</h4>
+      <p>Проблема: CTC на 3-м этапе выдаёт символы по кадрам, так что символы идут строго в порядке звука. Перевод, где порядок меняется, так не сделать.</p>
+      <p>Решение: декодер смотрит на «уже написанные токены» и «весь звук, который прочитал энкодер», и выбирает следующий токен. Тип задачи тоже передаётся токеном, поэтому одна и та же модель делает разные задачи по указанию.</p>
+      <p><b>Проще говоря:</b> стенографисту, который выслушал всю запись, передают записку «по-корейски, записывай дословно, без времени», и он пишет именно так.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Как записать «пишется по одному» формулой?</p></div>
+      <p class="note" style="margin:0">По школьной математике: правило умножения условных вероятностей</p>
+      <div class="eq">P(y₁, y₂, …, y<sub>n</sub> | звук) = Π<sub>i</sub> P(y<sub>i</sub> | y₁…y<sub>i−1</sub>, звук)</div>
+      <table>
+        <tr><td>y<sub>i</sub></td><td>i-й токен (фрагмент текста, включая специальные токены).</td></tr>
+        <tr><td>y₁…y<sub>i−1</sub></td><td>Уже написанные токены. По ним выбирается следующий.</td></tr>
+        <tr><td>Временные токены</td><td>Токены, которые обозначают время с шагом 20 мс: 0,00 с, 0,02 с, …</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем</b> Пусть «Хару» пишется двумя токенами «Ха», «ру», P(Ха | звук) = 0,9, P(ру | Ха, звук) = 0,8.</p>
+        <p>P(Хару | звук) = 0,9 × 0,8 = <b>0,72</b>. Если умножить ещё на P(конец | Хару, звук) = 0,95, получится 0,684.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Условная вероятность из этапа 0 превратилась в запись предложения.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту:</b> тому же переводчику можно дать записку «только записывай», «переведи на английский» или «отметь, в какой минуте что было сказано».</div>
+    <div><b>В звуковой работе:</b> на проверке этапа 8 язык фиксируют как корейский (языковой токен) и включают временные токены, чтобы проверить, совпадает ли место сказанного с реальной позицией в звуке.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Меняйте задачу и смотрите, какую строку токенов пишет декодер. Синие в начале — указания, зелёные — содержание, оранжевые — время.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>И перевод, и распознавание — это один и тот же звук, так что и строки токенов будут одинаковыми!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Нажми «только язык» и посмотри, сколько токенов декодер напишет, прежде чем остановиться.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Строка токенов декодера — звук: Хару, Сия и Моа по очереди называют себя (строки токенов — пример в формате Whisper)</h4>
+    <div class="scroll"><svg id="encSvg" viewBox="0 0 900 165" width="100%" style="min-width:640px" role="img" aria-label="Схема энкодер-декодер"></svg></div>
+    <div class="ctl"><button data-task="tr" class="on">Распознавание</button><button data-task="ts">Распознавание + время</button><button data-task="en">Перевод на английский</button><button data-task="lid">Только определение языка</button></div>
+    <div class="tok" id="tokRow"></div>
+    <div class="out" id="tokOut"></div>
+  </div>
+  <p><b>Разбор.</b> Для одного звука при разных начальных указаниях строки токенов различаются. «Только определение языка» пишет после указания один языковой токен и останавливается. Вероятность первого выбранного языкового токена и есть результат определения языка. Строки токенов на схеме вписаны вручную по формату Whisper; это не реальный вывод модели.</p>
+  <p class="limit">Ограничение этапа: мы пока не знаем, на какую часть звука смотрит декодер, выбирая следующий токен. Эта связь — внимание.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>model = whisper.load_model("small")
+result = model.transcribe("haru.wav", language="ko", task="transcribe", word_timestamps=True)
+print(result["text"])</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Проверочный вопрос. Как сказать Whisper «переведи на английский»?</div>
+    <div class="opts"><button>Перед декодером ставят специальный токен</button><button>Отдельная модель только для английского</button><button>Звук переводится в английское произношение</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Задачу задают специальными токенами вида &lt;|translate|&gt;. Модель одна.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Этап 4</span><span class="badge">Метод: внимание (cross-attention)</span>
+  <h2>Внимание — на какую часть звука смотреть для каждой буквы</h2>
+  <p>Доктор спрашивает: «Если декодеру пора писать «ㄹ», нужно ли одинаково смотреть на все 1 500 фрагментов звука?» Внимание сравнивает текущее состояние декодера (вопрос) с сводкой каждого фрагмента звука (ключ) и <b>даёт больший вес похожим фрагментам</b>. Веса получаются через софтмакс, и их сумма равна 1.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: декодер пишет по одному токену, и с этим токеном связана лишь часть звука.</p>
+      <p>Ограничение прошлого метода: на 2-м этапе DTW и HMM выбирали выравнивание один раз и жёстко. Если ошибка — назад не вернуться.</p>
+      <p>Решение: выравнивание описывают мягко, весом «на какой кадр смотреть и насколько сильно». Веса подбираются обучением и исправляются постепенно.</p>
+      <p><b>Проще говоря:</b> стенографист, пишущий сейчас очередную букву, снова вслушивается в соответствующий кусок записи. Остальные куски звучат для него глуше.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Как «похожесть» превратить в числа?</p></div>
+      <p class="note" style="margin:0">По школьной математике: скалярное произведение векторов, экспонента</p>
+      <div class="eq">вес<sub>t</sub> = e<sup>s<sub>t</sub></sup> / Σ<sub>u</sub> e<sup>s<sub>u</sub></sup>, &nbsp; s<sub>t</sub> = (запрос · ключ<sub>t</sub>) / √d</div>
+      <table>
+        <tr><td>запрос · ключ</td><td>Скалярное произведение двух векторов. Чем ближе направления, тем оно больше.</td></tr>
+        <tr><td>√d</td><td>Делитель √d (d — длина вектора), чтобы произведение не росло слишком сильно. На этой странице его меняем ручкой «резкость».</td></tr>
+        <tr><td>Вес</td><td>Для каждого кадра от 0 до 1, все вместе дают 1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем</b> Пусть у трёх кадров оценки s = (2, 0, −1). Тогда e² = 7,389, e⁰ = 1, e⁻¹ = 0,368, сумма 8,757.</p>
+        <p>Веса = (<b>0,844</b>, <b>0,114</b>, <b>0,042</b>). Если уменьшить все оценки вдвое (резкость ↓), веса расползутся до (0,629, 0,231, 0,140).</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Значит, софтмакс с 3-го этапа здесь используется, чтобы решить, «на что смотреть».</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту:</b> когда в протоколе совещания нужно записать пункт про «бюджет», перематываешь запись к тому месту, где говорили о бюджете.</div>
+    <div><b>В звуковой работе:</b> на 7-м этапе Tacotron тоже внимание определяет, какой кусок звука создавать для каждой буквы. Если карта внимания ровно идёт по диагонали, обучение прошло хорошо.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Здесь вместо обученного Whisper мы берём для каждого фонемы средний MFCC как запрос и сравниваем с кадрами звука «Хару». Двигайте ручку резкости.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Чем резче, тем лучше! Ведь достаточно смотреть на один кадр!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Поставь резкость на максимум и проверь, действительно ли строка «р» смотрит только на место «р», или куда-то ещё.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Карта весов внимания — по горизонтали: кадры звука «Хару», по вертикали: фонемы, которые пишутся; чем светлее, тем больше вес (если смотреть на все кадры одинаково — тёмно-синий)</h4>
+    <canvas id="attCv" width="900" height="330" aria-label="Тепловая карта весов внимания по фонемам"></canvas>
+    <div class="slid"><span>Резкость (вместо 1/√d)</span><input type="range" id="attT" min="0.1" max="3" step="0.1" value="1" aria-label="Резкость внимания"><b id="attTo">1.0</b></div>
+    <div class="out" id="attOut"></div>
+  </div>
+  <p><b>Разбор.</b> Если резкость низкая, вес растекается по всей записи и непонятно, «на что смотрим». При повышении в каждой строке вес собирается в одном месте, и в среднем проявляется диагональ: х → а → р → у. В этом примере все четыре фонемы сильнее всего смотрят на своё место, но долгие «а» и «у» похожи на много кадров, поэтому вес делится и максимум меньше. Важно, что модель находит место, даже когда голос запроса (Моа) отличается от голоса ключа (Хару). Whisper сам обучает запрос и ключ для сравнения, и несколько «голов» (head) смотрят с разных точек зрения. Здесь же всё сделано без обучения, через средний MFCC.</p>
+  <p class="limit">Ограничение этапа: мы пока не знаем, что такое «токен» у декодера и как делится корейский текст.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>scores = Q @ K.T / np.sqrt(d)        # (число токенов, число кадров)
+weights = softmax(scores, axis=1)    # сумма по строке = 1
+context = weights @ V                # «услышанное» для каждого токена</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Проверочный вопрос. Если сложить всю строку весов внимания (один токен), сколько получится?</div>
+    <div class="opts"><button>Число кадров</button><button>1</button><button>Сумме оценок</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Так как веса получены софтмаксом, сумма по строке равна 1.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 5 ===== -->
+<section class="step" id="s5">
+  <span class="badge tag">Этап 5</span><span class="badge">Метод: байтовые токены BPE</span>
+  <h2>Токен — сколько фрагментов в одной корейской букве?</h2>
+  <p>Доктор спрашивает: «Декодер выбирает токены — это буквы или слова?» Whisper использует <b>байтовый BPE</b>, как и GPT-2. Все символы переводятся в байты компьютера (UTF-8), а затем часто встречающиеся пары байтов многократно склеиваются, пока не получится словарь токенов.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: словарь из слов не знает новых слов (имён, неологизмов). Посимвольный вариант делает последовательности слишком длинными.</p>
+      <p>Решение: начав с байтов, можно записать любой символ, а частые сочетания сокращаются до одного токена, так что последовательность становится короче.</p>
+      <p>Цена: один корейский слог в UTF-8 — это <b>3 байта</b>. Если в обучающих данных мало корейского, склеивания получаются реже, и одно и то же содержание занимает больше токенов, чем на английском.</p>
+      <p><b>Проще говоря:</b> частые слова заносят в быстрый набор, а редкие печатают по буквам.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Насколько сокращается число токенов за одно склеивание?</p></div>
+      <p class="note" style="margin:0">По школьной математике: подсчёт пар</p>
+      <div class="eq">Число токенов после склейки = до склейки − (сколько раз встретилась эта пара)</div>
+      <table>
+        <tr><td>пары</td><td>Два соседних токена.</td></tr>
+        <tr><td>Правило склеивания</td><td>Самая частая пара записывается как новый токен.</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем</b> «Хару-хару» — 4 слога × 3 байта = <b>12 токенов</b> в начале.</p>
+        <p>3 байта «ха» встречаются 2 раза, 3 байта «ру» — 2 раза. Склеивая пары байтов так, чтобы «ха» и «ру» стали по одному токену, получаем 4 токена; если склеить «Хару» в один токен, будет <b>2 токена</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Если моё имя часто встречается, то появится токен, созданный именно для моего имени!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту:</b> за SMS берут плату по количеству символов, а одна корейская буква стоит как три английские. Поэтому пользование моделью ощущается по-разному для разных языков.</div>
+    <div><b>В звуковой работе:</b> синтезатор на 6–7 этапах делает наоборот — получает буквы на вход. Для корейского синтеза слоги часто раскладывают на чертые (начало, гласная, конец) или фонетические символы.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Давайте сами поучимся на байтовом BPE на примере предложения ниже. Сколько токенов остаётся после каждой склейки?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>В начале одна буква — один токен! Байты — это просто внутренности компьютера!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>При нуле склеиваний сравни число токенов с числом букв. А потом сравни с английским предложением.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Учим маленький байтовый BPE</h4>
+    <textarea id="bpeIn" class="txt" rows="3" aria-label="Предложение для обучения BPE">Хару Сия Моа Хару говорит с Сией и Моа. Хару-хару создаёт звук. Сия слушает звук, а Моа создаёт звук.</textarea>
+    <div class="ctl"><button id="bpeStep">Одно склеивание</button><button id="bpe10">10 раз</button><button id="bpeReset">Сначала</button><button id="bpeEn">В английском предложении</button></div>
+    <canvas id="bpeCv" width="900" height="200" aria-label="Число токенов в зависимости от числа склеиваний"></canvas>
+    <div class="tok" id="bpeTok"></div>
+    <div class="out" id="bpeOut"></div>
+  </div>
+  <p><b>Разбор.</b> При нуле склеиваний корейское предложение занимает примерно 2,5 токена на букву (корейская буква — 3 байта, пробел — 1 байт). Первые склейки собирают три байта одного корейского слога в один, и только потом появляются частые куски вроде «Хару», «звук». Английское предложение сразу идёт по одному байту на букву, поэтому токенов становится меньше быстрее. Многоязычный словарь Whisper содержит около 50 тысяч токенов, и корейские куски занимают в нём лишь часть.</p>
+  <p class="limit">Ограничение этапа: даже с готовым словарём, если декодер каждый раз берёт самый вероятный токен, предложение целиком может получиться ошибочным.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>tok = whisper.tokenizer.get_tokenizer(multilingual=True)
+ids = tok.encode("Хару Сия Моа"); print(len(ids), [tok.decode([i]) for i in ids])</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Проверочный вопрос. В байтовом BPE без единой склейки, сколько токенов в слове «Моа»?</div>
+    <div class="opts"><button>1</button><button>2</button><button>6</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Два корейских слога × 3 байта = 6 токенов.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 6 ===== -->
+<section class="step" id="s6">
+  <span class="badge tag">Этап 6</span><span class="badge">Метод: beam search (поиск лучом)</span><span class="badge">Сравнение с Viterbi из этапа 2</span>
+  <h2>Жадный поиск и поиск лучом — ошибки при выборе по одной букве</h2>
+  <p>Доктор спрашивает: «Первый токен — «а» с 0,5, «ха» с 0,4. Правильно ли выбрать «а»?» <b>Жадное декодирование</b> каждый раз берёт самый вероятный токен и может ошибиться уже на первом шаге. <b>Поиск лучом</b> ведёт несколько вариантов предложения одновременно (ширина луча) и в конце выбирает наиболее вероятное целое. Whisper использует ширину луча 5.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему этот метод</h4>
+      <p>Проблема: вероятность предложения — это произведение вероятностей токенов (этап 3). Немного более вероятный токен спереди может привести к очень маловероятному токену сзади.</p>
+      <p>Ограничение прошлого метода: на 2-м этапе Viterbi мог перебрать все пути по таблице, потому что состояний было мало. Токенов же 50 тысяч, и все варианты предложений не перебрать.</p>
+      <p>Решение: на каждом шаге оставляют только несколько лучших вариантов. Чем шире луч, тем меньше риск потерять хорошее предложение, но вычислений больше.</p>
+      <p><b>Проще говоря:</b> в развилке дороги не идём только по первой, кажущейся ближе, а одновременно ведём несколько перспективных путей.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Покажи числами, когда жадный поиск ошибается.</p></div>
+      <p class="note" style="margin:0">По школьной математике: произведение вероятностей, дерево</p>
+      <div class="eq">Оценка предложения = Π вероятность токенов &nbsp; (на практике суммируют логарифмы)</div>
+      <table>
+        <tr><td>Жадный поиск</td><td>На каждом шаге идём только по максимуму.</td></tr>
+        <tr><td>Ширина луча B</td><td>На каждом шаге оставляем B лучших предложений по оценке.</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем</b> Первый токен: «а» 0,5, «ха» 0,4, «га» 0,1. После «а»: «р» 0,4, «ру» 0,35, «ро» 0,25. После «ха»: «ру» 0,9, «ро» 0,1.</p>
+        <p>Жадно: а → р = 0,5 × 0,4 = <b>0,20</b> («ар»). Ширина луча 2: сохраняем а (0,5) и ха (0,4) → «Хару» = 0,4 × 0,9 = <b>0,36</b>, самый высокий — выбираем «Хару».</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Из-за разницы 0,1 в первом символе моё имя чуть не стало «ар»!</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту:</b> автодополнение на клавиатуре, которое по первой букве навязывает не то слово — это и есть жадное декодирование.</div>
+    <div><b>В звуковой работе:</b> если распознавание кажется странным, первое, что проверяют, — попробовать другую ширину луча или температуру. Whisper тоже при неудаче повышает температуру и пробует снова (этап 8).</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Меняйте ширину луча на 1 (жадный), 2, 3 и смотрите в дереве, какие ветви остаются.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Ширины 1 достаточно! Если на каждом шаге выбирать лучшее, то и в целом получится лучшее!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Запиши рядом итоговые оценки предложений при ширине луча 1 и 2.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Дерево токенов — жирные линии: ветви, оставшиеся в луче; красная рамка: итоговый выбор</h4>
+    <div class="scroll"><svg id="beamSvg" viewBox="0 0 900 300" width="100%" style="min-width:640px" role="img" aria-label="Дерево поиска лучом"></svg></div>
+    <div class="ctl"><span>Ширина луча</span><button data-beam="1" class="on">1 (жадный)</button><button data-beam="2">2</button><button data-beam="3">3</button></div>
+    <div class="out" id="beamOut"></div>
+  </div>
+  <p><b>Разбор.</b> Ширина луча 1 останавливается на «ар» (0,20). Начиная с ширины 2, «ха» на первом шаге не отбрасывается, поэтому на следующем шаге «Хару» (0,36) побеждает все варианты. Однако расширение луча не всегда улучшает результат: в длинных предложениях широкий луч начинает выбирать короткие и безопасные варианты, поэтому оценку нормируют на длину.</p>
+  <p class="limit">Ограничение этапа: правильно ли выбрано предложение, видно только при сравнении с эталоном. Нужен способ сравнения.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>result = model.transcribe("haru.wav", language="ko", beam_size=5, best_of=5,
+                          temperature=(0.0, 0.2, 0.4, 0.6, 0.8, 1.0))</code></pre>
+  </details>
+  <div class="quiz" data-answer="0">
+    <div class="qq">Проверочный вопрос. Если ширину луча сделать 1, с чем это совпадёт?</div>
+    <div class="opts"><button>Жадное декодирование</button><button>Viterbi</button><button>Случайный выбор</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Оставляя только один вариант, мы каждый раз берём максимум — это совпадает с жадным декодированием.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 7 ===== -->
+<section class="step" id="s7">
+  <span class="badge tag">Этап 7</span><span class="badge">Оценка: WER · CER</span><span class="badge">Связь с этапом 7 из 3-го</span>
+  <h2>Оценка — ошибка по словам и по буквам</h2>
+  <p>Доктор спрашивает: «Эталон — «Хару Сия Моа», а записано «Хару Сия Моа» без пробелов. Сколько процентов ошибки?» Тот же подсчёт, что и в 3-м этапе (замена, удаление, вставка), но по словам — <b>WER</b>, по буквам — <b>CER</b>. Для корейского, где пробелы пишутся непостоянно, важно смотреть на CER тоже.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Зачем смотреть на два показателя</h4>
+      <p>Проблема: в английском границы слов чёткие, а в корейском расстановка пробелов различается, и частицы прилипают к словам. Одна ошибка с пробелом превращает два слова в целиком неверные.</p>
+      <p>Решение: CER (без пробелов) показывает ошибку по содержанию, а WER показывает и пробелы.</p>
+      <p><b>Проще говоря:</b> на диктанте отдельно оценивают ошибки в пробелах и ошибки в буквах.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Насколько меняется результат из-за одного пробела?</p></div>
+      <p class="note" style="margin:0">Школьная математика: доля</p>
+      <div class="eq">Ошибка = (S + D + I) / N</div>
+      <table>
+        <tr><td>S, D, I</td><td>Число замен, удалений и вставок (считается наименьшее число правок).</td></tr>
+        <tr><td>N</td><td>Число слов (или букв) в эталоне.</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем</b> Эталон «Хару Сия Моа» (3 слова), распознавание «Хару Сиямоа» (2 слова).</p>
+        <p>WER: «Сия» → «Сиямоа» замена 1, «Моа» удалить 1 → 2 / 3 ≈ <b>66,7%</b>. CER (без пробелов): «ХаруСиямоа» = «ХаруСиямоа» → <b>0%</b>.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Содержание совпало полностью, а по WER две трети ошибки. Для корейского сначала смотреть надо на CER.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту:</b> «точность 95%» в сервисе автоматических протоколов совещаний может значить очень разное в зависимости от того, по словам или по буквам это считалось.</div>
+    <div><b>В звуковой работе:</b> на 8-м этапе «CER распознавания нашего голоса Whisper» используется как один показатель качества голоса. Чем разборчивее голос, тем ниже CER.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Меняйте эталон и распознавание, сравнивайте обе ошибки.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Ошибка не может быть больше 100%! Ведь это проценты!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Добавь в распознавание много слов, которых нет в эталоне. Вставки тоже считаются ошибками.</p></div>
+  </div>
+  <div class="panel">
+    <h4>Калькулятор WER · CER</h4>
+    <p style="margin:0 0 6px">Эталон: <input id="werRef" class="txt" value="하루 시아 모아" aria-label="Эталонный текст"></p>
+    <p style="margin:0 0 6px">Распознавание: <input id="werHyp" class="txt" value="하루 시아모아" aria-label="Результат распознавания"></p>
+    <div class="ctl"><button data-wex="하루 시아모아">Отличается только пробелами</button><button data-wex="하로 시아 모아">Одна буква неверна</button><button data-wex="하루 시아 모아 시청해 주셔서 감사합니다 감사합니다">Добавлены лишние слова</button></div>
+    <div class="out" id="werOut"></div>
+  </div>
+  <p><b>Разбор.</b> Если отличаются только пробелы, CER равен 0%, а WER сильно растёт. Если добавить лишние слова, вставок может стать больше числа слов эталона, и WER превысит 100%. Ошибка — это «сколько правок нужно относительно эталона», и сверху она ничем не ограничена. В последнем примере фраза «Спасибо за просмотр» — тип текста, о котором сообщалось: Whisper записывает его на участках тишины. Скорее всего, модель выучила такие концовки из видео с субтитрами.</p>
+  <p class="limit">Ограничение этапа: ошибку можно измерить, только когда есть эталон. В реальной работе без эталона нужно отдельно решать, можно ли верить результату.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>import jiwer
+print(jiwer.wer("Хару Сия Моа", "Хару Сиямоа"))            # 0.667
+print(jiwer.cer("ХаруСиямоа", "ХаруСиямоа"))              # 0.0</code></pre>
+  </details>
+  <div class="quiz" data-answer="1">
+    <div class="qq">Проверочный вопрос. В эталоне 2 слова, распознавание — 5 слов (2 верных + 3 лишних). Чему равен WER?</div>
+    <div class="opts"><button>60%</button><button>150%</button><button>Не может быть больше 100%</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>3 вставки / 2 слова эталона = 150%. Ошибка может превышать 100%.</template>
+  </div>
+</section>
+
+<!-- ===== 단계 8 ===== -->
+<section class="step" id="s8">
+  <span class="badge tag">Этап 8</span><span class="badge">Проверка: степень сжатия · средняя логарифмическая вероятность · вероятность тишины</span>
+  <h2>Правило отсева галлюцинаций</h2>
+  <p>Доктор спрашивает: «Если эталона нет, как понять, что распознавание странное?» Код Whisper проверяет результат тремя числами. ① Повторяется ли текст (<b>степень сжатия gzip</b> больше 2,4), ② <b>средняя логарифмическая вероятность</b> токенов ниже −1, ③ вероятность, что это тишина, выше 0,6. Если что-то из этого видно, повторно генерируют с более высокой температурой или отмечают участок как тишину.</p>
+  <div class="pair">
+    <div class="why">
+      <h4>Почему выбран этот метод</h4>
+      <p>Проблема: декодер всегда что-то пишет. Когда звука нет или его нельзя разобрать, он может придумать правдоподобный текст из выученного или застрять в повторяющейся петле.</p>
+      <p>Решение: повторы хорошо сжимаются. Одинаковый текст сжимается очень сильно. Уверенность модели показывает средняя логарифмическая вероятность.</p>
+      <p><b>Проще говоря:</b> если записанный текст — «спасибо спасибо спасибо…», то даже не слушая запись понятно, что здесь что-то не так.</p>
+    </div>
+    <div class="mathq">
+      <h4>Ассистент, который не любит формулы, спрашивает за нас</h4>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Хару"><p style="margin:0">Как измеряется степень сжатия?</p></div>
+      <p class="note" style="margin:0">По школьной математике: отношение и среднее логарифмов</p>
+      <div class="eq">Степень сжатия = байты текста / байты после сжатия, &nbsp; средняя логарифмическая вероятность = (Σ ln p<sub>i</sub>) / n</div>
+      <table>
+        <tr><td>2.4</td><td>Порог степени сжатия, которым пользуется Whisper. Если выше — подозрение на повтор.</td></tr>
+        <tr><td>−1</td><td>Порог средней логарифмической вероятности. Значит, геометрическая средняя вероятности токенов меньше e<sup>−1</sup> ≈ 0,37.</td></tr>
+        <tr><td>0.6</td><td>Порог вероятности тишины. Участок помечается как тишина, только если средняя логарифмическая вероятность тоже ниже −1.</td></tr>
+      </table>
+      <div class="calc"><p><b>Посчитаем</b> Текст 120 байт сжимается до 30 байт: 120 / 30 = <b>4,0</b> &gt; 2,4 → пробуем снова.</p>
+        <p>Вероятности токенов 0,5, 0,4, 0,2: (ln 0,5 + ln 0,4 + ln 0,2) / 3 = (−0,693 − 0,916 − 1,609) / 3 ≈ <b>−1,07</b> &lt; −1 → модель не уверена.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Повторы определяют через сжатие — и тут пригодилась тема сжатия без потерь из 1-го этапа.</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div><b>В быту:</b> если отчёт нового сотрудника повторяет одно и то же предложение или состоит из «наверное», его отправляют переписать до того, как читать содержание.</div>
+    <div><b>В звуковой работе:</b> на 8-м этапе три эти числа записывают вместе с CER. Если средняя логарифмическая вероятность низкая из-за того, что голос «не чёткий», это тоже сигнал качества.</div>
+  </div>
+  <div class="talk">
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Доктор"><p><b>Доктор</b>Меняйте текст распознавания и ручки средней логарифмической вероятности и вероятности тишины, смотрите, как меняется решение Whisper.</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Если степень сжатия низкая, можно всегда верить!</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Дрозофила"><p><b>Дрозофила</b>Если в участке тишины записано одно связное предложение без повторов, отловит ли его степень сжатия?</p></div>
+  </div>
+  <div class="panel">
+    <h4>Инструмент проверки результата в стиле Whisper</h4>
+    <p style="margin:0 0 6px">Текст транскрипции: <textarea id="halTxt" class="txt" rows="2" aria-label="Текст транскрипции">Хару, Сия и Моа создавали звуки в лаборатории.</textarea></p>
+    <div class="ctl"><button data-hal="하루와 시아와 모아가 연구실에서 소리를 만들었습니다.">Обычное предложение</button><button data-hal="감사합니다 감사합니다 감사합니다 감사합니다 감사합니다 감사합니다 감사합니다 감사합니다">Повтор</button><button data-hal="시청해 주셔서 감사합니다.">Правдоподобное одно предложение</button></div>
+    <div class="slid">
+      <span>Средняя логарифмическая вероятность</span><input type="range" id="halLp" min="-3" max="0" step="0.05" value="-0.3" aria-label="Средняя логарифмическая вероятность"><b id="halLpo">−0.30</b>
+      <span>Вероятность тишины</span><input type="range" id="halNs" min="0" max="1" step="0.05" value="0.1" aria-label="Вероятность тишины"><b id="halNso">0.10</b>
+    </div>
+    <canvas id="halCv" width="900" height="150" aria-label="Три показателя проверки и базовые линии"></canvas>
+    <div class="out" id="halOut"></div>
+  </div>
+  <div class="ai-judge">
+    <h4>Реплика ИИ-судьи — «Результат транскрипции чистый, ему можно доверять»</h4>
+    <p style="margin:0">Предложение «Спасибо за просмотр.» имеет низкое сжатие, и если модель уверена, средняя логарифмическая вероятность тоже высока. Оно проходит все три правила. Значит, прохождение правил означает лишь «нет повтора и неуверенности», а не «правильно». Что стоит спросить: «В это время действительно была речь?» (проверить VAD из 1-й серии), «Совпадают ли визуальные токены с положением звука?», «Даст ли тот же фрагмент тот же текст при другой настройке?»</p>
+  </div>
+  <p><b>Разбор.</b> Текст с повторами сильно превышает сжатие 2.4 и сразу отмечается. Если средняя логарифмическая вероятность опускается ниже −1, это переходит в «повторить с повышенной температурой». Если вероятность тишины выше 0.6 и средняя логарифмическая вероятность ниже −1, фрагмент полностью очищается. Если вероятность тишины высока, но модель уверена (логарифмическая вероятность выше −1), текст сохраняется. Поэтому галлюцинацию правдоподобного предложения этими правилами не поймать. В 8-й серии мы добавим проверку VAD.</p>
+  <p class="limit">Ограничение этапа: эта проверка смотрит только на внешний вид выхода Whisper. То, «звучит ли наш голос как человеческий» и «похож ли он на чей-то голос», будем смотреть в 8-й серии другим способом.</p>
+  <details><summary>Тот же смысл в коде Python (можно пропустить)</summary>
+    <pre><code>import zlib
+text = "Спасибо " * 8
+ratio = len(text.encode()) / len(zlib.compress(text.encode()))
+needs_retry = ratio > 2.4 or avg_logprob < -1.0
+is_silence = no_speech_prob > 0.6 and avg_logprob < -1.0</code></pre>
+  </details>
+  <div class="quiz" data-answer="2">
+    <div class="qq">Контрольный вопрос. Результат со сжатием 1.3, средней логарифмической вероятностью −0.2 и вероятностью тишины 0.9 — что делать?</div>
+    <div class="opts"><button>Обработать как тишину</button><button>Повторить</button><button>Оставить текст</button></div>
+    <div class="fb" aria-live="polite"></div>
+    <template>Тишина обрабатывается только при вероятности тишины &gt; 0.6 и средней логарифмической вероятности &lt; −1. Здесь модель уверенно написала текст, поэтому текст сохраняется. Поэтому его нужно отдельно проверять через VAD.</template>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>Голос сцены — подготовка судьи Whisper</h2>
+  <p>В 8-й серии Whisper будет транскрибировать готовые голоса Хару, Сии и Моа, а их оценим числами, которые мы выучили сегодня. Сегодня мы выбираем критерии оценки и прогоняем без Whisper возможную <b>предварительную проверку</b> (речевые отрезки, длина тишины до и после, максимальная громкость, обрезание) на трёх звуках имён из 2-й серии.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Критерий оценки</th><th>Инструмент</th><th>Порог прохождения (предварительный)</th><th>Причина</th></tr>
+    <tr><td>Разборчивость</td><td>Whisper CER</td><td>Не более 10% на предложение</td><td>Косвенный показатель того, понятен ли голос человеку</td></tr>
+    <tr><td>Повторы и неуверенность</td><td>Сжатие · средняя логарифмическая вероятность</td><td>Не выше 2.4 · не ниже −1</td><td>Те же пороги, что в 8-й серии у Whisper</td></tr>
+    <tr><td>Галлюцинация в тишине</td><td>VAD + визуальные токены</td><td>Ноль слов в отрезках без речи</td><td>Реплика ИИ-судьи из 8-й серии</td></tr>
+    <tr><td>Форма входа</td><td>Предварительная проверка</td><td>Тишина до и после не более 0.5 с, обрезание 0</td><td>Длинная тишина — причина галлюцинаций (этап 2)</td></tr>
+  </table></div>
+  <div class="panel">
+    <h4>Предварительная проверка — 9 звуков имён из 2-й серии</h4>
+    <div class="ctl"><button id="preRun">Запустить предварительную проверку</button></div>
+    <div class="out" id="preOut">По кнопке загружаются 9 звуков из audio/ep02 и проверяются.</div>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p><b>Хару</b>Если мой голос для Whisper звучит как «Хару» — значит, я сдал!</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Сия"><p><b>Сия</b>Если судья строгий, это значит, что он понимает нас и при небольшой нечёткости голоса. А может, он слишком снисходительный.</p></div>
+    <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Моа"><p><b>Моа</b>Тогда нужно проверять не только CER, а и другими тестами.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>Верно. В 8-й серии возьмём также классификатор звуков из 3-й серии и коробчатую диаграмму F0 из 2-й. Whisper открыт под лицензией MIT для кода и весов модели, поэтому его можно использовать как судью.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>Читать дальше на ahnboat.xyz</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Шаги сегодня</th><th>Статьи, которые стоит прочесть дальше</th><th>Что ещё можно посмотреть</th></tr>
+    <tr><td>Этапы 3–4</td><td><a href="https://adminmrobo.github.io/inference_engineering_study/week_02_article_01/">Статья 2-й главы · Трансформер</a></td><td>Оригинальная статья о внимании и энкодере-декодере</td></tr>
+    <tr><td>Этапы 3–4</td><td><a href="https://adminmrobo.github.io/neural_network_atlas/">Атлас архитектур нейронных сетей</a></td><td>Чем трансформер отличается от других нейронных сетей</td></tr>
+    <tr><td>Шаг 5</td><td><a href="https://adminmrobo.github.io/LLM_summary_note/">Конспект по анализу естественного языка на один день</a></td><td>Токены и языковые модели</td></tr>
+    <tr><td>Этапы 7–8</td><td><a href="https://adminmrobo.github.io/LLM_evaluation/">Что на самом деле измеряют баллы ИИ</a></td><td>Что спросить, прежде чем верить одному баллу</td></tr>
+  </table></div>
+</section>
+
+<section id="wrap">
+  <h2>Итог — мост к следующему выпуску</h2>
+  <div class="box soft">
+    <p style="margin-top:0">Вопрос сегодняшней серии: <b>«Как создать машину, понимающую любые звуки?»</b></p>
+    <ol>
+      <li>Объём и разнообразие: слабо размеченные субтитры, 680 тысяч часов (этап 1)</li>
+      <li>Чтение: один кадр лог-мел на 30 с, энкодер-декодер, токены-инструкции, внимание (этапы 2–4)</li>
+      <li>Письмо: байтовые BPE-токены, лучевой поиск (этапы 5–6)</li>
+      <li>Доверие: WER и CER, сжатие, логарифмическая вероятность, вероятность тишины, а также галлюцинации, которые остаются (этапы 7–8)</li>
+    </ol>
+    <p style="margin-bottom:0">Первый акт (понимание речи) на этом заканчивается. Начиная с 5-й серии мы переворачиваем стрелку и <b>создаём звук</b>. Первый материал неожиданно — шум. То, что в серии 1–3 было помехой, становится дыханием голоса, шипением «с», а в 8-й серии — отправной точкой диффузионной модели.</p>
+  </div>
+  <div class="talk">
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p><b>Хару</b>Whisper и имя моё, и английский перевод, и время знает одна модель!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="АбаБот"><p><b>АбаБот</b>Даже чистое одно предложение может быть выдумано… Я слишком доверял чистоте.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Дрозофила"><p><b>Дрозофила</b>Рядом с транскрипцией всегда ставь вопрос «А в это время звук был?»</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Доктор"><p><b>Доктор</b>Если внимание показалось непонятным, запомните одну строку: «усреднение с весами из softmax». Синтезатор в 7-й серии тоже использует эти детали.</p></div>
+  </div>
+  <p><a href="../../index.html">← К оглавлению серии</a> · <a href="../03_learning_to_listen/index.html">← 3-я серия</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/04_whisper.ipynb">Ноутбук практики 4-й серии</a> · <a href="../05_noise/index.html">5-я серия →</a></p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__04_whisper__index", "nodes": [{"id": "lab:term/token", "type": "Term", "label": {"ko": "토큰", "en": "token"}, "page": "episodes__04_whisper__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "분석의 최소 단위로 나눈 조각. 단어·형태소·글자·부분 단어 등."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__04_whisper__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "ru": "среднее"}, "page": "episodes__04_whisper__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/attention", "type": "Concept", "label": {"ko": "어텐션", "en": "attention", "ru": "внимание"}, "page": "episodes__04_whisper__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "llm", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "질의와 키의 맞음 정도로 가중치를 정해 값들을 가중 평균하는 계산.", "ru": "Вычисление, в котором веса задаются степенью соответствия запроса и ключа, а значения усредняются с этими весами."}}, {"id": "lab:concept/genai-strategy-01-how-genai-works/9", "type": "Concept", "label": {"ko": "환각", "en": "Hallucination"}, "page": "episodes__04_whisper__index", "anchor": "#s8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["llm", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그럴듯하지만 사실이 아닌 생성"}}, {"id": "lab:method/encoder", "type": "Method", "label": {"ko": "인코더", "en": "Encoder"}, "page": "episodes__04_whisper__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "art", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "입력 64칸을 병목 값으로 줄이는 쪽. 이 편은 64-128-32-k 구조다."}}, {"id": "lab:concept/log-scale", "type": "Concept", "label": {"ko": "로그 눈금", "en": "Logarithmic scale", "ru": "Логарифмическая шкала"}, "page": "episodes__04_whisper__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "10배마다 같은 간격인 축. 같은 비율의 변화가 직선으로 보인다."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "ru": "шум"}, "page": "episodes__04_whisper__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__04_whisper__index", "anchor": "#halOut", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/softmax", "type": "Concept", "label": {"ko": "소프트맥스", "en": "Softmax", "ru": "софтмакс"}, "page": "episodes__04_whisper__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "점수 여러 개를 합이 1인 확률로"}}, {"id": "lab:term/temperature", "type": "Term", "label": {"ko": "온도", "en": "Temperature"}, "page": "episodes__04_whisper__index", "anchor": "#s6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "biz", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "점수를 나누어 고르기를 날카롭게 또는 고르게 하는 챗봇 설정값."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "episodes__04_whisper__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:concept/connected", "type": "Concept", "label": {"ko": "연결", "en": "connected space"}, "page": "episodes__04_whisper__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간."}}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/attention-mechanism", "type": "Topic", "label": {"ko": "어텐션 메커니즘", "en": "Attention mechanism"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/hallucination", "type": "Topic", "label": {"ko": "환각", "en": "Hallucination"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["llm"], "match": []}, {"id": "lab:topic/autoencoder", "type": "Topic", "label": {"ko": "오토인코더", "en": "Autoencoder"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/chart-selection", "type": "Topic", "label": {"ko": "차트 고르기", "en": "Choosing charts"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/activation-function", "type": "Topic", "label": {"ko": "활성화 함수", "en": "Activation function"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/autoregressive-generation", "type": "Topic", "label": {"ko": "자기회귀 생성", "en": "Autoregressive generation", "ru": "Авторегрессионная генерация"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "episodes__04_whisper__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:term/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:concept/attention", "p": "lab:broader", "o": "lab:topic/attention-mechanism", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/genai-strategy-01-how-genai-works/9", "p": "lab:broader", "o": "lab:topic/hallucination", "anchor": "#s8", "confidence": "medium"}, {"s": "lab:method/encoder", "p": "lab:broader", "o": "lab:topic/autoencoder", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/log-scale", "p": "lab:broader", "o": "lab:topic/chart-selection", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#halOut", "confidence": "medium"}, {"s": "lab:concept/softmax", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#map", "confidence": "medium"}, {"s": "lab:term/temperature", "p": "lab:broader", "o": "lab:topic/autoregressive-generation", "anchor": "#s6", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/connected", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/softmax", "p": "lab:partOf", "o": "lab:topic/attention-mechanism", "anchor": "#map", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"4회차 · 어떤 소리도 알아듣는 기계 — 소리를 듣는 기계, 소리를 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능","schema:about":[{"@id":"lab:term/token"},{"@id":"lab:concept/token"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/attention"},{"@id":"lab:concept/genai-strategy-01-how-genai-works/9"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:term/token","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"토큰","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"분석의 최소 단위로 나눈 조각. 단어·형태소·글자·부분 단어 등.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/attention","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"어텐션","@language":"ko"},{"@value":"attention","@language":"en"}],"skos:definition":[{"@value":"질의와 키의 맞음 정도로 가중치를 정해 값들을 가중 평균하는 계산.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/attention-mechanism"}],"skos:broader":[{"@id":"lab:topic/attention-mechanism"}]},{"@id":"lab:concept/genai-strategy-01-how-genai-works/9","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"환각","@language":"ko"},{"@value":"Hallucination","@language":"en"}],"skos:definition":[{"@value":"그럴듯하지만 사실이 아닌 생성","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s8","lab:broader":[{"@id":"lab:topic/hallucination"}],"skos:broader":[{"@id":"lab:topic/hallucination"}]},{"@id":"lab:method/encoder","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"인코더","@language":"ko"},{"@value":"Encoder","@language":"en"}],"skos:definition":[{"@value":"입력 64칸을 병목 값으로 줄이는 쪽. 이 편은 64-128-32-k 구조다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/autoencoder"}],"skos:broader":[{"@id":"lab:topic/autoencoder"}]},{"@id":"lab:concept/log-scale","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"로그 눈금","@language":"ko"},{"@value":"Logarithmic scale","@language":"en"}],"skos:definition":[{"@value":"10배마다 같은 간격인 축. 같은 비율의 변화가 직선으로 보인다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/chart-selection"}],"skos:broader":[{"@id":"lab:topic/chart-selection"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#halOut","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/softmax","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"소프트맥스","@language":"ko"},{"@value":"Softmax","@language":"en"}],"skos:definition":[{"@value":"점수 여러 개를 합이 1인 확률로","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}],"lab:partOf":[{"@id":"lab:topic/attention-mechanism"}]},{"@id":"lab:term/temperature","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"온도","@language":"ko"},{"@value":"Temperature","@language":"en"}],"skos:definition":[{"@value":"점수를 나누어 고르기를 날카롭게 또는 고르게 하는 챗봇 설정값.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s6","lab:broader":[{"@id":"lab:topic/autoregressive-generation"}],"skos:broader":[{"@id":"lab:topic/autoregressive-generation"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}]},{"@id":"lab:concept/connected","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연결","@language":"ko"},{"@value":"connected space","@language":"en"}],"skos:definition":[{"@value":"서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__04_whisper__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/attention-mechanism","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"어텐션 메커니즘","@language":"ko"},{"@value":"Attention mechanism","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/hallucination","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"환각","@language":"ko"},{"@value":"Hallucination","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/autoencoder","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"오토인코더","@language":"ko"},{"@value":"Autoencoder","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/chart-selection","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"차트 고르기","@language":"ko"},{"@value":"Choosing charts","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/activation-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"활성화 함수","@language":"ko"},{"@value":"Activation function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/autoregressive-generation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"자기회귀 생성","@language":"ko"},{"@value":"Autoregressive generation","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__04_whisper__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Выпуск 4 · Машина, которая понимает любой звук — машина, которая слышит звук, и машина, которая создаёт звук", "number": "05", "series": "Машина, которая слушает звук, и машина, которая создаёт звук — голос × ИИ", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:term/token", "lab:concept/token", "lab:concept/mean", "lab:concept/attention", "lab:concept/genai-strategy-01-how-genai-works/9"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/voice_x_ai/episodes/04_whisper/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 4회차 · 어떤 소리도 알아듣는 기계 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "title_ko": "4회차 · 어떤 소리도 알아듣는 기계 — 소리를 듣는 기계, 소리를 만드는 기계", "series_ko": "소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능", "suggestedCitation_ko": "안상선 (2026). 4회차 · 어떤 소리도 알아듣는 기계 — 소리를 듣는 기계, 소리를 만드는 기계. 소리를 듣는 기계, 소리를 만드는 기계 — 음성 × 인공지능, v1.1.", "language": ["ru"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Автор · Ан Сангсун (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">об авторе</a>) · генеральный директор M-Robo</p>
+  <p>Все звуки на этой странице созданы кодом (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>, CC0). Модель Whisper здесь не запускается, а строки токенов из этапа 3 и вероятности из этапа 6 — учебные примеры. Код запуска настоящего Whisper (лицензия MIT) находится в ноутбуке практики.</p>
+  <p>Литература: Radford, A., Kim, J. W., Xu, T., Brockman, G., McLeavey, C. &amp; Sutskever, I. (2022). Robust Speech Recognition via Large-Scale Weak Supervision. arXiv:2212.04356. · Sennrich, R., Haddow, B. &amp; Birch, A. (2016). Neural Machine Translation of Rare Words with Subword Units. <i>ACL</i>. · Panayotov, V. et al. (2015). LibriSpeech. <i>ICASSP</i>.</p>
+</footer>
+</div>
+<script src="../../assets/js/voice-kit.js"></script>
+<script src="../../assets/js/voice-ml.js"></script>
+<script src="ep04.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
