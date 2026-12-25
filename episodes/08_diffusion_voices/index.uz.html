@@ -71,6 +71,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media(max-width:760px){.say-wrap{grid-template-columns:1fr}}
 #fvText{width:100%;max-width:620px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="8-qism · Shovqindan ovozgacha — tovushni eshitadigan mashina, tovush yasaydigan mashina">
 <meta name="dc.title" content="8-qism · Shovqindan ovozgacha — tovushni eshitadigan mashina, tovush yasaydigan mashina">
@@ -219,7 +220,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="why">
       <h4>Nega aynan shu jadval</h4>
       <p>Muammo: teskari aylantirishda sof shovqindan boshlanamiz. Lekin oldinga jarayonning oxirgi qadamida asl signal ko'p qolsa, boshlang'ich nuqta (sof shovqin) va oldinga jarayon oxiri bir-biriga mos kelmaydi.</p>
-      <p>Yechim: DiffWave standart jadvalida (β oxiri 0.05) 50 qadamdan keyin ham asl signal √ᾱ = 0.53 ulushda qoladi. DiffWave mel-spektrogramma shaklidagi kuchli shart bilan ishlagani uchun bu yetarli. Bizning o‘yinchoqda shart faqat «personaj va unli yorlig‘i» bo‘lgani uchun u zaif; shuning uchun β oxirini 0.2 ga oshirib, oxirida faqat 0.07 qoldirdik.</p>
+      <p>Yechim: DiffWave’ning standart jadvali (β oxiri 0.05) 50 qadamdan keyin ham asl signaldan √ᾱ = 0.53 qismini qoldiradi. DiffWave’da mel spektrogramma degan kuchli shart bor, shuning uchun bu muammo emas. Bizning oʻyinchoq modelimizda shart faqat „qahramon·unli nomi“ boʻlgani uchun kuchsiz, shu sababli β oxirini 0.2 ga oshirib, oxirida faqat 0.07 qolishiga erishdik.</p>
       <p><b>Oddiy qilib aytsak:</b> yo'lni qaytib bosib o'tish uchun boshlang'ich nuqta haqiqatan ham xaritaning oxiri bilan bir joy bo'lishi kerak.</p>
     </div>
     <div class="mathq">
@@ -254,7 +255,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="ctl"><span>Qahramon</span><button data-fwc="0">Haru</button><button data-fwc="1" class="on">Sia</button><button data-fwc="2">Moa</button><span>Jadval</span><button data-fws="ours" class="on">Bu sahifa (β oxiri 0.2)</button><button data-fws="dw">DiffWave standart (0.05)</button><button id="fwPlay">Aralash ovozni eshitish</button></div>
     <div class="out" id="fwOut"></div>
   </div>
-  <p><b>Yechim.</b> Ushbu sahifadagi jadvalda t = 25 atrofida asl signal va shovqin kuchi tenglashadi (SNR −4dB), t = 50 da esa asl ulush faqat 0.07 qoladi va quloqqa deyarli «shivirlash» bo‘ladi. DiffWave standart jadvali 50 qadam oxirida ham SNR −4dB da bo‘lib, unli eshitiladi. Qadamlar soni bir xil bo‘lsa ham, jadvalga qarab oxir butunlay boshqacha bo‘ladi. 5-bobning 8-bosqichida ko‘rgan raqam (t = 25 da +4dB) DiffWave standart jadvalining qiymati edi.</p>
+  <p><b>Yechim.</b> Bu sahifadagi jadvalda t = 25 atrofida asl signal va shovqin kuchi tenglashadi (SNR −4 dB), t = 50 da asl ulush faqat 0.07 qoladi va quloqqa deyarli „shshsh“ eshitiladi. DiffWave’ning standart jadvali 50 qadam oxirida ham SNR −4 dB, shuning uchun unli tovush eshitiladi. Qadamlar soni bir xil boʻlsa ham, jadvalga qarab oxiri butunlay boshqacha. 5-dars 8-bosqichda koʻrgan raqam (t = 25 da +4 dB) DiffWave’ning standart jadvali qiymati.</p>
   <p class="limit">Bu bosqichning chegarasi: oldinga jarayon hisoblash oson tomon. Teskari yo'l esa "aralashganda qaysi qismi shovqin"ni bilishni talab qiladi va buni neyron tarmoq o'rganishi kerak.</p>
   <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
     <pre><code>beta = np.linspace(1e-4, 0.2, 50); abar = np.cumprod(1 - beta)
@@ -738,7 +739,7 @@ json.load(open("voices/final_check.json"))          # saqlash joyidagi tekshiruv
     <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Shovqinni tozalasak ovoz chiqar ekan. 5-qismda faqat aralashtirgan edik, bugun hammasi bog'landi!</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b>Mukammal model faqat nusxa ko'chirarmish… Mukammallik doim yaxshi emas ekan-da.</p></div>
     <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Tekshiruv varag'ida "qilinmagan ishlar"ni ham yozgani eng muhimi. Raqamdan ko'ra shu ishonch beradi.</p></div>
-    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Doktor"><p><b>Doktor</b> Bugun mazmun ko‘p bo‘ldi deb hisoblasangiz, faqat 3-bosqichni qayta ko‘rib chiqing. «Ortiqcha narsani olib tashlab, yana qarab chiqish» — diffuziya modelining butun mohiyati shu bir gapda. To‘qqiz darsda birga bo‘lganingiz uchun rahmat.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Doktor"><p><b>Doktor</b>Bugungi mavzu koʻp boʻlgan boʻlsa, faqat 3-bosqichni qayta ishlatib koʻring. „Biroz tozalab, yana qarash“ — diffuziya modelining hammasi shu bir gap. Toʻqqiz dars davomida birga boʻlganingiz uchun rahmat.</p></div>
   </div>
   <p><a href="../../index.html">← seriya mundarijasiga</a> · <a href="../07_neural_speech/index.html">← 7-qism</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/08_diffusion_voices.ipynb">8-qism amaliy daftari</a></p>
 </section>

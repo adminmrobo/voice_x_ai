@@ -66,6 +66,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .mo-strip span.on{background:#f08ca0;color:#fff}
 @media(max-width:760px){.mo-wrap{grid-template-columns:1fr}}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Episode 6 · Speaking by rules — the machine that hears sound, the machine that makes sound">
 <meta name="dc.title" content="Episode 6 · Speaking by rules — the machine that hears sound, the machine that makes sound">
@@ -324,7 +325,7 @@ y = synth_units(units, keys, voice)</code></pre>
   <div class="pair">
     <div class="why">
       <h4>Why this step is needed</h4>
-      <p>문제: 합성기의 재료(음소)는 소리 단위인데, 입력은 글자입니다. 글자 그대로 읽으면 "음악을"이 "음-악-을"로 뚝뚝 끊깁니다.</p>
+      <p>Problem: the synthesizer's materials (phonemes) are sound units, but the input is letters. Read letter by letter, "음악을" comes out choppy as "eum-ak-eul."</p>
       <p>Solution: ① split each letter into initial, medial, and final sounds (Unicode arithmetic) ② apply the standard pronunciation rules in order (liaison, nasalization, lateralization, aspiration, tensification) ③ convert the results into synthesis units.</p>
       <p><b>In simple terms:</b> it's an arrangement that transcribes a score (letters) into how it's actually played (sound).</p>
     </div>
@@ -350,7 +351,7 @@ y = synth_units(units, keys, voice)</code></pre>
   <div class="talk">
     <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doctor"><p><b>Doctor</b> Press the example buttons to see which rule applies where. You can also type your own sentence.</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> With six rules, all Korean pronunciation is covered!</p></div>
-    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>초파리</b>"맛있다", "3시", "AI"를 넣어 봐. 결과가 사람이 읽는 것과 같아?</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly"><p><b>Fruit Fly Researcher:</b> Try "맛있다", "3시", "AI". Does the result match how a person reads them?</p></div>
   </div>
   <div class="panel">
     <h4>Letters → initial, medial, final sounds → rules → synthesis units</h4>
@@ -360,13 +361,13 @@ y = synth_units(units, keys, voice)</code></pre>
   </div>
   <div class="ai-judge">
     <h4>AI judgment corner — when you get the answer "pronunciation conversion is complete"</h4>
-    <p style="margin:0">"맛있다"는 표준 발음으로 [마딛따]와 [마싣따]가 둘 다 인정되는데, 이 규칙표는 [마싣따] 하나만 냅니다. 규칙표가 고른 답이 "유일한 정답"은 아닙니다. "3시"의 숫자와 "AI"의 로마자는 아예 읽지 못하고 건너뜁니다. 물어볼 것: "숫자·외래어·약어는 어떻게 읽나?", "규칙끼리 부딪칠 때 어느 것이 먼저인가?", "사전에 없는 말에서 어떻게 되나?" 출력 소리가 매끄러워도, 읽은 내용이 틀릴 수 있습니다.</p>
+    <p style="margin:0">Standard pronunciation accepts both [마딛따] and [마싣따] for "맛있다", but this rule table outputs only [마싣따]. The answer the rule table picks is not "the only correct answer." The number in "3시" and the Latin letters in "AI" are skipped entirely, unread. Things to ask: "How are numbers, loanwords, and abbreviations read?", "Which rule goes first when rules collide?", "What happens with words not in the dictionary?" Even if the output sounds smooth, what it read can be wrong.</p>
   </div>
-  <p><b>풀이.</b> "국물이"는 비음화(국→궁)와 연음(물이→무리)이, "신라면"은 유음화(신라→실라)가 적용됩니다. "학교"는 끝소리 ㄱ 뒤에서 ㄱ이 된소리(꾜)가 되고, "축하"는 ㄱ과 ㅎ이 합쳐 거센소리(추카)가 됩니다. 규칙은 이웃한 두 글자만 보고 차례대로 적용합니다. 띄어쓰기 너머로는 적용하지 않습니다(실제 발음에서는 이어 읽으면 넘어가기도 합니다).</p>
+  <p><b>Solution.</b> In "국물이", nasalization (국→궁) and liaison (물이→무리) apply; in "신라면", lateralization (신라→실라) applies. In "학교", the ㄱ after a final ㄱ becomes a tense sound (꾜), and in "축하", ㄱ and ㅎ merge into an aspirated sound (추카). The rules look only at two neighboring letters and apply in order. They do not apply across spaces (in actual speech, they sometimes carry over when words are read together).</p>
   <p class="limit">Limits of this step: we decided what to say, but not how long or at what pitch to say each sound. The same string of sounds can be a statement or a question depending on prosody.</p>
   <details><summary>In the Python code from the course (you don't need to know it)</summary>
     <pre><code>c = ord(ch) - 0xAC00
-L, V, T = c // 588, (c % 588) // 28, c % 28      # 첫소리 · 가운데소리 · 끝소리 번호
+L, V, T = c // 588, (c % 588) // 28, c % 28      # initial · medial · final consonant index
 syl, rules = g2p("국물이 신라면")                  # tools/voice_tts.py</code></pre>
   </details>
   <div class="quiz" data-answer="1">

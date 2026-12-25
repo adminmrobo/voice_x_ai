@@ -57,6 +57,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 input.mono{font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:220px}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Bài 3 · Nghe bằng dữ liệu — Cỗ máy nghe âm thanh, cỗ máy tạo âm thanh">
 <meta name="dc.title" content="Bài 3 · Nghe bằng dữ liệu — Cỗ máy nghe âm thanh, cỗ máy tạo âm thanh">
@@ -274,7 +275,7 @@ p = np.exp(z) / np.exp(z).sum(1, keepdims=True)   # softmax</code></pre>
         <tr><td>0,01 giây</td><td>Khoảng dịch khung là 10ms.</td></tr>
         <tr><td>Bảng âm vị</td><td>Với mỗi lát, xác suất của 9 ô: ô trống và 8 âm vị (ㅎ·a·ㄹ·u·ㅅ·i·ㅁ·o).</td></tr>
       </table>
-      <div class="calc"><p><b>Thử tính bằng số</b> Ghi âm 1 giờ = 3.600 giây → 3.600 / 0,01 = <b>360.000 mảnh</b>.</p>
+      <div class="calc"><p><b>Thử tính bằng số</b> Bản ghi 1 giờ = 3,600 giây → 3,600 / 0.01 = <b>360,000 lát</b>.</p>
         <p>Gắn đáp án cho mỗi khung dù chỉ 1 giây cũng mất 100 giờ. Whisper ở Bài 4 đã học 680.000 giờ.</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Bằng tay là bất khả thi. Phải chỉ cho chuỗi chữ rồi để máy tự khớp.</p></div>
     </div>
@@ -296,14 +297,14 @@ p = np.exp(z) / np.exp(z).sum(1, keepdims=True)   # softmax</code></pre>
   <p><b>Giải thích.</b> Trước khi học, mạng nơ-ron chia đều xác suất ở gần như mọi lát. Cần có đáp án để đẩy bảng này về phía "ㅎ·a·ㄹ·u", nhưng ta chỉ có <b>thứ tự chữ</b> mà không có vị trí. Quy tắc ô trống ở bước sau sẽ lấp khoảng trống này.</p>
   <p class="limit">Giới hạn của bước này: Mới xác định được vấn đề, chưa có lời giải.</p>
   <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
-    <pre><code>X = stack(mfcc(y), 3)      # 84 số ghép từ 3 mảnh trước và sau
-logp = net(X)              # bảng log-xác suất (số mảnh, 9)</code></pre>
+    <pre><code>X = stack(mfcc(y), 3)      # 84 số ghép từ 3 lát trước và sau
+logp = net(X)              # bảng log xác suất (số lát, 9)</code></pre>
   </details>
   <div class="quiz" data-answer="1">
     <div class="qq">Câu hỏi kiểm tra. Ghi âm 10 phút có bao nhiêu khung 10ms?</div>
     <div class="opts"><button>6,000</button><button>60,000</button><button>600,000</button></div>
     <div class="fb" aria-live="polite"></div>
-    <template>600 giây / 0,01 giây = 60.000 mảnh.</template>
+    <template>600 giây / 0.01 giây = 60,000 lát.</template>
   </div>
 </section>
 
@@ -347,11 +348,11 @@ logp = net(X)              # bảng log-xác suất (số mảnh, 9)</code></pre
   <div class="panel">
     <h4>Máy gấp chuỗi và đếm đường đúng (gạch dưới _ = ô trống)</h4>
     <p style="margin:0 0 6px">Nhập chuỗi khung: <input id="ctcIn" class="mono" value="hh_aaa_ruu" aria-label="Nhập chuỗi khung"> → Kết quả gấp: <b id="ctcCol" class="mono"></b></p>
-    <div class="ctl"><span>Đáp án · số khung</span><button data-lab="a,3" class="on">"a" · 3 mảnh</button><button data-lab="ha,4">"ha" · 4 mảnh</button><button data-lab="aa,4">"aa" · 4 mảnh</button><button data-lab="ha,5">"ha" · 5 mảnh</button></div>
+    <div class="ctl"><span>Đáp án · số khung</span><button data-lab="a,3" class="on">"a" · 3 lát</button><button data-lab="ha,4">"ha" · 4 lát</button><button data-lab="aa,4">"aa" · 4 lát</button><button data-lab="ha,5">"ha" · 5 lát</button></div>
     <div class="paths" id="ctcPaths"></div>
     <div class="out" id="ctcOut"></div>
   </div>
-  <p><b>Giải thích.</b> "aa" chỉ còn lại hai chữ a sau khi gộp khi giữa có ít nhất một ô trống, nên số cách đặt "aa" vào 4 mảnh ít hơn "ha". Mỗi khi thêm một mảnh, số cách hợp lệ tăng rất nhanh, nên thay vì đếm từng đường đi, hãy điền bảng và tính như Forward ở vòng 2.</p>
+  <p><b>Giải thích.</b> "aa" phải có ít nhất một ô trống ở giữa thì sau khi gấp lại mới còn hai chữ a. Vì vậy số đường đưa "aa" vào 4 lát ít hơn "ha". Mỗi khi thêm một lát, số đường đúng tăng rất nhanh, nên thay vì đếm từng đường ta phải điền bảng để tính, như Forward ở buổi 2.</p>
   <p class="limit">Giới hạn của bước này: Đã xác định đường đúng là gì, nhưng vẫn chưa có "sai bao nhiêu" (mất mát) để dạy mạng nơ-ron.</p>
   <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
     <pre><code>import itertools
@@ -407,9 +408,9 @@ ok = [p for p in itertools.product('_a', repeat=3) if collapse(p) == 'a']   # 6 
   <div class="panel">
     <h4>Máy tính CTC 3 khung — đáp án "a"</h4>
     <div class="slid">
-      <span>p(a) của khung 1</span><input type="range" id="pA1" min="0" max="1" step="0.05" value="0.6" aria-label="Xác suất a của khung 1"><b id="pA1o">0,60</b>
-      <span>p(a) của mảnh 2</span><input type="range" id="pA2" min="0" max="1" step="0.05" value="0.6" aria-label="Xác suất a của khung 2"><b id="pA2o">0,60</b>
-      <span>p(a) của mảnh 3</span><input type="range" id="pA3" min="0" max="1" step="0.05" value="0.2" aria-label="Xác suất a của khung 3"><b id="pA3o">0.20</b>
+      <span>p(a) của khung 1</span><input type="range" id="pA1" min="0" max="1" step="0.05" value="0.6" aria-label="Xác suất a của khung 1"><b id="pA1o">0.60</b>
+      <span>p(a) của lát 2</span><input type="range" id="pA2" min="0" max="1" step="0.05" value="0.6" aria-label="Xác suất a của khung 2"><b id="pA2o">0.60</b>
+      <span>p(a) của lát 3</span><input type="range" id="pA3" min="0" max="1" step="0.05" value="0.2" aria-label="Xác suất a của khung 3"><b id="pA3o">0.20</b>
     </div>
     <canvas id="ctc3Cv" width="900" height="250" aria-label="Thanh xác suất của 6 đường đúng và tổng"></canvas>
     <div class="out" id="ctc3Out"></div>
@@ -446,7 +447,7 @@ loss = F.ctc_loss(log_probs, targets, input_lengths, target_lengths, blank=0)</c
       <p class="note" style="margin:0">Theo toán phổ thông: nhân và cộng</p>
       <div class="eq">Đầu vào 84 → ẩn 48 → đầu ra 9 (ô trống + 8 âm vị)</div>
       <table>
-        <tr><td>84</td><td>12 hệ số MFCC × 7 mảnh (3 trước, hiện tại, 3 sau).</td></tr>
+        <tr><td>84</td><td>12 MFCC × 7 lát gồm 3 lát trước và sau.</td></tr>
         <tr><td>trọng số</td><td>84 × 48 + 48 (độ lệch) + 48 × 9 + 9 (độ lệch).</td></tr>
         <tr><td>Một vòng</td><td>Là xem hết 240 ví dụ một lần.</td></tr>
       </table>
@@ -493,7 +494,7 @@ loss = F.ctc_loss(log_probs, targets, input_lengths, target_lengths, blank=0)</c
 <section class="step" id="s7">
   <span class="badge tag">Bước 7</span><span class="badge">Kiểm tra: điều kiện chưa học</span>
   <h2>Trước những gì không có trong dữ liệu</h2>
-  <p>Tiến sĩ hỏi: "DTW dựa trên luật đúng 18/27 câu ở mức nhiễu 10dB. Mạng nơ-ron vừa học sẽ đúng bao nhiêu?" Và thêm một câu nữa: nếu bỏ hết các trường hợp <b>nguyên âm đứng ngay sau nguyên âm</b> ("이→아" của Sia, "오→아" của Moa) trong mẫu học rồi dạy lại thì sẽ ra sao?</p>
+  <p>Tiến sĩ hỏi: "DTW dựa trên quy tắc đoán đúng 18 trên 27 ở nhiễu 10dB. Mạng nơ-ron vừa học sẽ đoán đúng bao nhiêu?" Và thêm một câu nữa: nếu bỏ khỏi ví dụ học <b>các trường hợp nguyên âm đi liền nguyên âm</b> ("i→a" của Sia, "o→a" của Moa) rồi dạy lại thì sao?</p>
   <div class="pair">
     <div class="why">
       <h4>Vì sao phải kiểm tra việc này</h4>
@@ -507,7 +508,7 @@ loss = F.ctc_loss(log_probs, targets, input_lengths, target_lengths, blank=0)</c
       <p class="note" style="margin:0">Theo toán học trường học: tỉ lệ</p>
       <div class="eq">Tỉ lệ lỗi âm vị = (thay + xóa + thêm) / số âm vị đúng</div>
       <table>
-        <tr><td>Thay</td><td>ㄹ được viết thành ㅁ.</td></tr>
+        <tr><td>Thay</td><td>Viết ㄹ thành ㅁ.</td></tr>
         <tr><td>Xóa</td><td>bỏ sót âm vị phải có.</td></tr>
         <tr><td>Thêm</td><td>ghi thêm âm vị không có.</td></tr>
       </table>
@@ -533,7 +534,7 @@ loss = F.ctc_loss(log_probs, targets, input_lengths, target_lengths, blank=0)</c
   </div>
   <div class="ai-judge">
     <h4>Góc phán đoán AI — khi nghe "bộ nhận dạng học sâu tốt hơn luật"</h4>
-    <p style="margin:0">Với tiếng sạch, mạng hôm nay ngang bằng hoặc hơn DTW lần 2; nhưng nếu lúc học không có nhiễu, nó có thể kém DTW xa ở nhiễu 10dB. Hãy hỏi: "Học bằng dữ liệu gì?", "Tiếng thử có nằm trong phạm vi đó không?", "Bạn đã tự xem các ví dụ sai chưa?". Trong thí nghiệm bỏ nguyên âm→nguyên âm, điểm tổng có thể trông tương đương, nhưng xuất hiện lỗi mới như viết "시아" thành "si". Mạng bỏ hẳn âm "아" cuối mà vẫn cho đầu ra rất tự tin. Tự tin không có nghĩa là đúng.</p>
+    <p style="margin:0">Với âm thanh sạch, mạng nơ-ron học hôm nay ngang hoặc hơn DTW ở buổi 2, nhưng nếu lúc học không có nhiễu thì ở nhiễu 10dB có thể kém DTW rất nhiều. Hãy hỏi: "nó học bằng dữ liệu nào?", "âm thanh kiểm tra có nằm trong phạm vi đó không?", "mình đã tự nghe các ví dụ sai chưa?". Trong thí nghiệm bỏ nguyên âm→nguyên âm, dù điểm tổng thể có vẻ tương tự, lỗi mới vẫn xuất hiện như viết "Sia" thành "si". Nó bỏ sót cả chữ "a" cuối, và mạng nơ-ron vẫn cho đầu ra đầy tự tin. Tự tin không có nghĩa là đúng.</p>
   </div>
   <p><b>Giải thích.</b> Trong bài thử nhiễu, mạng sai phần lớn vì chưa từng thấy mảnh nhiễu. DTW lần 2 thắng không phải vì nó thông minh hơn, mà vì cách so với mẫu ít bị nhiễu làm lệch hơn. Thí nghiệm bỏ nguyên âm→nguyên âm cho thấy một <b>lỗ hổng nhỏ</b> trong dữ liệu không hiện ra qua một con số, mà thành lỗi cụ thể ở những từ cụ thể. Đó là lý do phải xem từng câu sai. Whisper ở vòng 4 giải bài toán này bằng "680 nghìn giờ âm thanh đa dạng".</p>
   <p class="limit">Giới hạn của bước này: học lại với mẫu có nhiễu sẽ cải thiện, nhưng mạng nhỏ này (4.521 tham số) khó đạt được mức như với âm thanh sạch. Phải tăng cả kích thước mô hình lẫn lượng dữ liệu.</p>
@@ -615,7 +616,7 @@ loss = F.binary_cross_entropy(clip_p, labels)</code></pre>
 
 <section id="voice">
   <h2>Giọng nói hôm nay — căn chỉnh "하루" bằng CTC</h2>
-  <p>Ở bước 6, mạng vừa học sẽ được dùng để <b>căn chỉnh cưỡng bức</b> các câu "하루", "시아", "모아" của ba nhân vật. Cho nó biết chuỗi chữ đúng, rồi chọn đường có khả năng nhất trong bảng bước 5 (Viterbi của vòng 2), ta sẽ biết mỗi âm vị chiếm bao nhiêu khung. Đường này là điểm xuất phát để bộ tổng hợp vòng 6 quyết định mỗi âm vị kéo dài bao lâu.</p>
+  <p>Với mạng nơ-ron đã học ở bước 6, ta <b>căn chỉnh cưỡng bức</b> "Haru"·"Sia"·"Moa" do ba nhân vật nói. Cho biết chuỗi chữ đúng, rồi chọn từ bảng ở bước 5 một đường hợp lý nhất (Viterbi ở buổi 2) thì biết mỗi âm vị chiếm bao nhiêu lát. Độ dài này là điểm xuất phát để bộ tổng hợp ở buổi 6 quyết định "mỗi âm vị phát ra dài bao lâu".</p>
   <div class="panel">
     <h4>Căn chỉnh cưỡng bức — dải màu trên sóng: đoạn âm vị (khung trống gắn vào âm vị trước)</h4>
     <div class="ctl"><span>Người nói</span><button data-aw="haru" class="on">Haru</button><button data-aw="sia">Sia</button><button data-aw="moa">Moa</button><button id="alignGo">Căn chỉnh ba cái tên</button></div>
@@ -623,12 +624,12 @@ loss = F.binary_cross_entropy(clip_p, labels)</code></pre>
     <div class="out" id="alignOut">Hãy học trước ở bước 6.</div>
   </div>
   <div class="talk">
-    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Hạ</b>"ㄹ" trong tên tôi rất ngắn. Vì đó là âm bật lưỡi một lần.</p></div>
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Chữ "ㄹ" trong tên tôi ngắn quá nhỉ. Vì đó là âm búng lưỡi một lần.</p></div>
     <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>"ㅅ" thì dài. Vì tiếng gió kéo dài một lúc.</p></div>
     <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b>Nếu dùng độ dài này ngược lại, ở bài 6 có thể định nhịp giọng của tôi.</p></div>
     <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Đúng vậy. Nhưng hiện tại độ dài đúng là giá trị chúng ta đưa vào bộ tổng hợp, nên đây cũng là bài kiểm tra xem căn chỉnh tái tạo được bao nhiêu giá trị đó. Hãy so với "độ dài đã đưa vào" trong bảng.</p></div>
   </div>
-  <p class="note">Căn chỉnh CTC không được học để khớp ranh giới chính xác mà chỉ để khớp thứ tự chữ, nên ranh giới có thể lệch hàng chục ms (đặc biệt ở "이→아" khi các nguyên âm liền nhau). Vì vậy khi chuẩn bị dữ liệu tổng hợp thực tế, người ta thường kết hợp căn chỉnh CTC và HMM, hoặc dùng mô hình học riêng việc căn chỉnh.</p>
+  <p class="note">Căn chỉnh CTC được học để khớp thứ tự chữ chứ không phải để khớp chính xác ranh giới, nên ranh giới có thể trễ hoặc sớm hàng chục ms (đặc biệt ở "i→a" khi các nguyên âm nối tiếp). Vì vậy khi chuẩn bị dữ liệu tổng hợp thực tế, người ta dùng cả căn chỉnh CTC và HMM, hoặc dùng mô hình học riêng việc căn chỉnh.</p>
 </section>
 
 <section id="links">

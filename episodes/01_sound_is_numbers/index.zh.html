@@ -48,6 +48,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep01.webp">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="../../assets/css/voice.css">
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="第 1 回 · 声音即数字 — 听声音的机器，制造声音的机器">
 <meta name="dc.title" content="第 1 回 · 声音即数字 — 听声音的机器，制造声音的机器">
@@ -137,7 +138,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="why">
       <h4>为什么用这个方法</h4>
       <p>问题：送入模型之前，必须先确认录音是否正确录下。</p>
-      <p>解法：把波形放大，区分两种纹路。元音会重复出现相同的形状；“ㅅ”之类的辅音是没有纹路的噪声。</p>
+      <p>解法：把波形大幅放大，区分两种纹理。元音是同一个形状不断重复，‘ㅅ’这样的辅音则是没有纹理的噪声。</p>
       <p><b>简单来说：</b>就像看心电图判断心跳是否规律。</p>
     </div>
     <div class="mathq">
@@ -161,7 +162,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
   <div class="clips"><div class="clip" data-src="../../audio/ep01/saa_22k.wav" data-label="코드로 만든 '사아' (22.05kHz)"></div></div>
   <div class="talk">
-    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>放大“ㅅ”段和“아”段，它们有什么不同呢？</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>放大‘ㅅ’段和‘아’段，有什么不同呢？</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>两个都弯弯曲曲，所以一样！</p></div>
     <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>只截取 20ms 并排放好，看看有没有重复的形状。</p></div>
   </div>
@@ -169,14 +170,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <h4>波形放大镜</h4>
     <canvas id="wvCv" width="900" height="330" aria-label="“萨啊”整段波形与放大的 20ms 区间"></canvas>
     <div class="ctl">
-      <button data-zoom="s">“ㅅ”段 20ms</button>
+      <button data-zoom="s">‘ㅅ’段 20ms</button>
       <button data-zoom="a" class="on">'啊' 段 20ms</button>
       <button data-zoom="sil">静音段 20ms</button>
       <button id="wvPlay">整体播放</button>
     </div>
     <div class="out" id="wvOut"></div>
   </div>
-  <p><b>解析。</b>“아”大约每4.5ms重复出现同样的形状，这是220Hz声音中声带振动的一次。“ㅅ”是没有重复的噪声，上下抖动得密得多（高频）。静音几乎为0。用一句话总结就是 <b>“有重复纹路的是有音高的声音，没有的是风声”</b>。</p>
+  <p><b>解答。</b>‘아’大约每4.5ms重复同一个形状，这是220Hz声音的声带振动一次的时间。‘ㅅ’是没有重复的噪声，上下抖动得密得多（高频）。静音几乎是0。整理成一句解读就是：<b>“有重复纹理就是有音高的声音，没有就是风声”</b>。</p>
   <p class="limit">这一步的局限：用眼睛能读到的只有这些。数字太多，也看不出混入了几种频率。</p>
   <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
     <pre><code>y, sr = librosa.load("saa.wav", sr=None)   # 数字个数与采样频率
@@ -220,7 +221,7 @@ plt.plot(y[8000:8320])                     # 放大 20ms</code></pre>
   </div>
   <div class="daily">
     <div><b>用日常来比喻</b>电话声音发闷，是因为旧电话网以 8kHz 测量，4kHz 以上就没有了。</div>
-    <div><b>在声音处理中</b>，语音识别用16kHz（最高8kHz），合成用22.05~24kHz（最高11~12kHz）。“ㅅ”“ㅊ”这种尖锐的声音位于高频，所以合成时采样得更密。</div>
+    <div><b>在声音处理中</b>，语音识别采用16kHz（可到8kHz），合成采用22.05~24kHz（可到11~12kHz）。‘ㅅ’‘ㅊ’的尖锐声音在高频处，所以合成要采样得更密。</div>
   </div>
   <h3>先听一听</h3>
   <div class="clips">
@@ -249,7 +250,7 @@ plt.plot(y[8000:8320])                     # 放大 20ms</code></pre>
   </div>
   <div class="ai-judge">
     <h4>AI 判断角落——“8kHz 就足够了”</h4>
-    <p style="margin:0">即使语音识别模型的说明书写着“8kHz录音也可以”，如果把那段录音输入到16kHz模型中，4~8kHz的格子就会是空白的图像。“ㅅ”“ㅆ”之类的误识别可能会增加。在相信结果之前，请先确认 <b>“模型训练时的采样率与我的录音是否相同？”</b></p>
+    <p style="margin:0">即使语音识别模型的说明书上写着“8kHz录音也可以”，把那段录音输入16kHz的模型，输入的图里4~8kHz这几格也是空的。混淆‘ㅅ’‘ㅆ’的错误可能会增多。相信结果之前，先确认<b>“模型学习时的采样频率和我的录音一致吗？”</b>。</p>
   </div>
   <p><b>解析。</b>5,000Hz 以 8kHz 测量时，点会落在 3,000Hz 正弦波之上。仅凭这些点无法分辨原声到底是什么。所以不滤波直接降采样的扫频在中途会折返下降。将位数降到 4 时，阶梯变粗，会产生“沙沙”的噪声。</p>
   <p class="limit">这一步的局限：即使速率统一，每个录音的音量、偏移与前后静音仍各不相同。</p>
@@ -313,7 +314,7 @@ y = librosa.to_mono(y_stereo)                            # 立体声转单声道
     </div>
     <div class="out" id="clnOut"></div>
   </div>
-  <p><b>解析。</b>去掉偏移后，波形会回到中间；调整幅度后，高度就与其他录音一致。如果静音阈值设得太高（偏向−10dB），连“ㅅ”都会被切掉。削波无法通过处理复原，所以红色标记很多的文件，答案就是 <b>从数据中剔除</b>。</p>
+  <p><b>解答。</b>去掉偏移后，波形会回到中间；调整大小后，就和其他录音一样高。如果把静音阈值设得太高（偏向−10dB），连‘ㅅ’也会被切掉。削波无法靠整理恢复，所以红色标记很多的文件，答案是<b>从数据中剔除</b>。</p>
   <p class="limit">这一步的局限：规格已统一，但人声的低音强、高音弱，图形仍会偏向一侧。</p>
   <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
     <pre><code>y = y - y.mean()                          # 去除偏移
@@ -391,7 +392,7 @@ clipped = np.mean(np.abs(y) > 0.999)      # 削波比例</code></pre>
 <section class="step" id="s5">
   <span class="badge tag">步骤 5</span><span class="badge">设置：25ms 片段，每次移动 10ms</span>
   <h2>分帧与窗函数——短切并修整边缘</h2>
-  <p>博士问：“如果把‘사아’整体做傅里叶变换，‘ㅅ’和‘아’会混在同一张图里。该怎么办？”语音在约20~30ms内几乎不变。因此要 <b>切成25ms的小段</b>，逐段单独观察。</p>
+  <p>博士问道：“把‘사아’整个做傅里叶变换，‘ㅅ’和‘아’会混在同一张图里。怎么办呢？”语音在约20~30ms内几乎不变。所以<b>切成25ms的片段</b>，逐片段分别观察。</p>
   <div class="pair">
     <div class="why">
       <h4>为什么用这个方法</h4>
@@ -409,7 +410,7 @@ clipped = np.mean(np.abs(y) > 0.999)      # 削波比例</code></pre>
         <tr><td>N</td><td>片段长度（格）。16kHz 下 25ms = 400 格。</td></tr>
         <tr><td>w[n]</td><td>汉宁窗。n = 0 时为 0，中间为 1。</td></tr>
       </table>
-      <div class="calc"><p><b>用数字试算一次。</b>16kHz 1秒 = 16,000个样本，帧长400，帧移160，则 1 + ⌊(16,000 − 400) / 160⌋ = 1 + 97 = <b>98帧</b>。</p>
+      <div class="calc"><p><b>用数字试一次</b> 16kHz的1秒 = 16,000格，片段400格，每次移动160格，则1 + ⌊(16,000 − 400) / 160⌋ = 1 + 97 = <b>98个片段</b>。</p>
         <p>窗在 n = 0 时为 0.5 − 0.5 × cos 0 = <b>0</b>，在中间 n ≈ 200 时为 0.5 − 0.5 × cos π = <b>1</b>。</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">1 秒变成 98 张照片，每张照片的边缘都被柔化了。</p></div>
     </div>
@@ -546,7 +547,7 @@ S_db = librosa.amplitude_to_db(S)</code></pre>
   <div class="talk">
     <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>如果不取对数直接画，会是什么样子？</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>对数只是改变数字，图像还是一样！</p></div>
-    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>你按一下“关闭对数”试试。“ㅅ”还在吗？</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>按一下“关闭对数”。‘ㅅ’还在吗？</p></div>
   </div>
   <div class="panel">
     <h4>上：梅尔三角滤波器 · 下：波形 / 频谱图 / 对数梅尔频谱图三段对比</h4>
@@ -557,7 +558,7 @@ S_db = librosa.amplitude_to_db(S)</code></pre>
     </div>
     <div class="out" id="melOut"></div>
   </div>
-  <p><b>解析。</b>滤波器在低音处窄而密，越到高音越宽。关闭对数后，“아”的低音峰值仍然明亮，而“ㅅ”几乎消失。对数的作用是让微小的声音也能显示在同一张图里。257个点减少到80个点，但“사아”的形状仍然能清楚辨认。</p>
+  <p><b>解答。</b>滤波器在低音处窄而密，越往高音越宽。关掉对数后，只有‘아’的低音峰是亮的，‘ㅅ’几乎消失。对数相当于让“小声音也能在同一张图里看到”。257格缩成80格后，‘사아’的形状依然可以辨认。</p>
   <p class="limit">这一步的局限：对传统模型（HMM）而言 80 格仍然太多，而且相邻格子彼此相似。需要更精简的摘要数字。</p>
   <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
     <pre><code>M = librosa.feature.melspectrogram(y=y, sr=16000, n_fft=512, hop_length=160, n_mels=80)
@@ -595,7 +596,7 @@ logM = librosa.power_to_db(M)</code></pre>
       </table>
       <div class="calc"><p><b>用数字试一下</b> 在 [1, −1, −1, 1, 1] 中，相邻对有 4 对，符号变化的对是 (1,−1) 和 (−1,1)，共 <b>2 对</b>。ZCR = 2/4 = <b>0.5</b>。</p>
         <p>如果「啊」的重复纹路是 72.7 格，则 F0 = 16,000 / 72.7 ≈ <b>220Hz</b>。</p></div>
-      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">“ㅅ”的振动很密，因此过零率高，“아”有基频F0。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">‘ㅅ’抖得密，所以ZCR高；‘아’则有F0吧。</p></div>
     </div>
   </div>
   <div class="daily">
@@ -603,7 +604,7 @@ logM = librosa.power_to_db(M)</code></pre>
     <div><b>在语音工作中</b> 第 2 回的 DTW·HMM 使用 MFCC，第 6 回的音色设计表使用 F0 和共振峰。深度学习会自己学习这些摘要（第 3 回）。</div>
   </div>
   <div class="talk">
-    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>在F0图中，“ㅅ”段对应多少Hz？</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>在F0图上，‘ㅅ’段是多少Hz呢？</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>出现数字就说明有音高！大概 6,000Hz 左右吧！</p></div>
     <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>第 0 回说过，没有重复就没有音高。把自相关峰的标准提高看看。</p></div>
   </div>
@@ -615,7 +616,7 @@ logM = librosa.power_to_db(M)</code></pre>
     </div>
     <div class="out" id="featOut"></div>
   </div>
-  <p><b>解答。</b>“ㅅ”能量中等但过零率非常高，没有重复，因此没有F0。“아”过零率低，F0约在220Hz处缓慢下降。若把浊音判定标准放得太低，“ㅅ”上也会标出错误的F0。<b>F0只有在“存在重复”时才是可信的数字</b>。</p>
+  <p><b>解答。</b>‘ㅅ’的能量居中，但过零率非常高，没有重复，所以没有F0。‘아’的过零率低，F0从约220Hz缓慢下降。如果把浊音的判定标准降得太低，‘ㅅ’上也会标出莫名其妙的F0。<b>F0是“只有存在重复时才可信”的数字</b>。</p>
   <p class="limit">本步骤的局限：人工选择的数字无法包含人没注意到的信息。噪声和语调变化时容易波动。因此我们会在第 9 步中有意地扰动训练数据。</p>
   <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
     <pre><code>mfcc = librosa.feature.mfcc(y=y, sr=16000, n_mfcc=13)
@@ -624,7 +625,7 @@ f0, voiced, _ = librosa.pyin(y, fmin=80, fmax=400, sr=16000)</code></pre>
   </details>
   <div class="quiz" data-answer="0">
     <div class="qq">确认问题。过零率高且没有 F0 的帧，最可能是什么声音？</div>
-    <div class="opts"><button>像“ㅅ”那样的气流声（清音）</button><button>像「아」那样的元音</button><button>完全的静音</button></div>
+    <div class="opts"><button>像‘ㅅ’这样的风声（清音）</button><button>像「아」那样的元音</button><button>完全的静音</button></div>
     <div class="fb" aria-live="polite"></div>
     <template>快速震颤但没有重复的声音，是清擦音。静音时能量几乎为 0。</template>
   </div>
@@ -681,7 +682,7 @@ f0, voiced, _ = librosa.pyin(y, fmin=80, fmax=400, sr=16000)</code></pre>
     <h4>AI 判断角 —「准确率 99%」是在哪里测的？</h4>
     <p style="margin:0">如果只用安静录音测试，没有增强训练的模型也会显示很高的准确率。在与实际使用场景（地铁、会议室、电话）相似的噪声测试集上重新测量之前，请先问一句：<b>"这 99% 是在什么条件下测的？"</b></p>
   </div>
-  <p><b>解答。</b>即使在0dB下，“아”的谐波条纹仍能从噪声上方显现，因为能量集中在少数几条线上。相反，“ㅅ”是分散的声音，很容易先被噪声掩盖。改变语速（这里简单地重新测量）时，时长和音高也会一起变化。保持音高只改变语速的方法将在第6回介绍。</p>
+  <p><b>解答。</b>即使在0dB，‘아’的谐波线也会浮现在噪声之上，因为力量集中在几条线上。反过来，‘ㅅ’是铺得很开的声音，所以先被噪声淹没。改变速度（这里简单地重新采样）时，长度改变的同时音高也会变。保持音高只改变速度的方法会在第6讲介绍。</p>
   <p class="limit">本回的局限：我们学会了把声音变成数字，但还没有根据这些数字判断「说的是什么」。第 2 回我们用 MFCC 加上 DTW·HMM 做出第一个识别器。</p>
   <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
     <pre><code>noise = rng.standard_normal(len(y)) * np.sqrt(np.mean(y**2) / 10**(snr/10))

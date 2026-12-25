@@ -52,6 +52,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="第7课 · 用神经网络说话 — 会听声音的机器，会制造声音的机器">
 <meta name="dc.title" content="第7课 · 用神经网络说话 — 会听声音的机器，会制造声音的机器">
@@ -436,7 +437,7 @@ g_loss = bce(D(G(z)), 1); g_opt.step()       # 朝骗过判别器的方向</code
         <tr><td>8 × 8 × 2 × 2</td><td>HiFi-GAN V1 的四级扩展（转置卷积）。</td></tr>
         <tr><td>2, 3, 5, 7, 11</td><td>MPD 的周期。因互质，重叠间隔较少。</td></tr>
       </table>
-      <div class="calc"><p><b>用数字试一试</b> 在 22,050Hz 下，梅尔帧间隔 256 个采样点 → 每秒 22,050 ÷ 256 ≈ <b>86 帧</b>。生成器把每一帧展开成 256 个采样点。</p>
+      <div class="calc"><p><b>用数字试一次</b> 在22,050Hz下，梅尔片段间隔256个采样 → 每秒22,050 ÷ 256 ≈ <b>86个片段</b>。生成器把一个片段展开成256个采样。</p>
         <p>同时使用周期 2 和 4 时，周期为 2 的判别器其实已经能看到 4 格间隔的结构。2 和 3 的最小公倍数是 6，重叠较少。</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">原来选择质数是有理由的啊。</p></div>
     </div>
@@ -641,7 +642,7 @@ sim = emb_a @ emb_b / (np.linalg.norm(emb_a) * np.linalg.norm(emb_b))</code></pr
     <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p><b>小春</b>逐个样本预测，真假对抗。神经网络声音的两大支柱呢！</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="算盘宝"><p><b>算盘宝</b>损失降下来了，但声音并没有和原来一模一样……</p></div>
     <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="果蝇"><p><b>果蝇研究员</b>训练分数只说明“对学过的材料模仿得有多像”。好不好听，还得另外听听看。</p></div>
-    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="博士"><p><b>博士</b>今天内容比较多的话，只需重新运行步骤4即可。“先看前面，猜下一个，再把猜对的放回去”，这一句话就是其余内容的出发点。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="博士"><p><b>博士</b>如果今天内容太多，只重新运行步骤4就好。“看前面，猜下一个，把猜中的再放回去”，这一句话就是其余一切的起点。</p></div>
   </div>
   <p><a href="../../index.html">← 返回系列目录</a> · <a href="../06_rule_based_speech/index.html">← 第6回</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/07_neural_speech.ipynb">第7回实验笔记本</a> · <a href="../08_diffusion_voices/index.html">第8回 →</a></p>
 </section>

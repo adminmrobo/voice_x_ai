@@ -59,6 +59,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .obs button{min-width:46px}
 table.alpha td,table.alpha th{text-align:center;font-variant-numeric:tabular-nums}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Bài 2 · Nghe bằng quy tắc người viết — máy nghe âm, máy tạo âm">
 <meta name="dc.title" content="Bài 2 · Nghe bằng quy tắc người viết — máy nghe âm, máy tạo âm">
@@ -177,7 +178,7 @@ table.alpha td,table.alpha th{text-align:center;font-variant-numeric:tabular-num
   <div class="talk">
     <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Nếu kéo đều đoạn ngắn rồi ghép thì sao?</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Kéo đều thì khớp hoàn hảo! Cùng một câu mà!</p></div>
-    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Nhìn chỗ 'ㄹ' trong hình này đi. Nó có thật sự nằm đúng ở vị trí của vạch đều đã kéo giãn không?</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Nhìn vị trí 'ㄹ' trong hình dưới. Nó có thật sự nằm đúng chỗ so với đường chia đều không?</p></div>
   </div>
   <div class="panel">
     <h4>Dải MFCC của "Haru" nhanh (trên) và "Haru" chậm (dưới) — đường xám chấm: cặp kéo đều, đường cam: cặp căn theo âm thanh (DTW bước 3)</h4>
@@ -401,7 +402,7 @@ answer = min(scores, key=scores.get)</code></pre>
     <div class="why">
       <h4>Vì sao dùng cách này</h4>
       <p>Vấn đề: bản mẫu của bước 4 dựa vào một đoạn ghi âm nên bắt chước cả thói quen ngẫu nhiên của đoạn đó.</p>
-      <p>Giải pháp: Từ nhiều bản ghi âm, học bằng xác suất rằng "trong trạng thái ㅏ thường xuất hiện MFCC như thế này" và "sau ㅏ thì ㄹ xuất hiện". Chỉ cần ba bộ số. ① Xác suất trạng thái ban đầu π ② Xác suất chuyển giữa các trạng thái A (chuyển tiếp) ③ Xác suất trạng thái phát ra đặc trưng B (phát xạ).</p>
+      <p>Cách giải: học từ nhiều bản ghi, dưới dạng xác suất, rằng "ở trạng thái ㅏ thì hay có MFCC thế này" và "sau ㅏ thì đến ㄹ". Chỉ cần ba bộ số: ① xác suất trạng thái đầu π ② xác suất chuyển giữa các trạng thái A (chuyển) ③ xác suất trạng thái phát ra đặc trưng B (phát xạ).</p>
       <p><b>Nói dễ hiểu:</b> trong căn phòng không nhìn ra ngoài, chỉ thấy cây dù của người bước vào (quan sát) để đoán thời tiết bên ngoài (trạng thái ẩn).</p>
     </div>
     <div class="mathq">
@@ -430,11 +431,11 @@ answer = min(scores, key=scores.get)</code></pre>
     <p class="note" style="margin:8px 0 0">Trên: mỗi trạng thái có vòng quay về chính nó (ở lại), nên hấp thụ chênh lệch tốc độ. Đó là cách chuyển "kéo dài" của DTW thành xác suất. Các số chỉ là ví dụ minh họa.</p>
   </div>
   <div class="talk">
-    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Nếu xác suất ở lại trạng thái "ㅏ" là 0.8, thì trung bình "ㅏ" kéo dài bao nhiêu khung?</p></div>
-    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> 0.8 nên là 0.8 khung! Lời giải chính xác: 1/(1−0.8)=5 khung.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nếu xác suất ở lại trạng thái "ㅏ" là 0.8 thì trung bình trạng thái "ㅏ" kéo dài mấy lát?</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>0.8 thì là 0.8 lát chứ gì!</p></div>
     <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Ở bước 9 Chủ đề 0 ta đã tính rồi. 1 / (1 − 0.8).</p></div>
   </div>
-  <p><b>Lời giải.</b> Với xác suất ở lại 0.8, trung bình trạng thái kéo dài 1 / 0.2 = 5 khung (50ms). Độ dài trạng thái không cố định mà co giãn theo xác suất, nên dù tốc độ khác nhau, cùng một mô hình vẫn giải thích được.</p>
+  <p><b>Giải thích.</b> Với xác suất ở lại 0.8, trung bình trạng thái đó kéo dài 1 / 0.2 = 5 lát (50ms). Độ dài trạng thái không cố định mà co giãn theo xác suất, nên cùng một mô hình vẫn giải thích được dù tốc độ nói khác nhau.</p>
   <p class="limit">Giới hạn của bước này: ta đã vẽ được mô hình, nhưng để tính xác suất một tín hiệu quan sát được sinh từ mô hình này phải cộng qua mọi dãy trạng thái có thể. Số dãy bùng nổ theo số đoạn.</p>
   <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
     <pre><code>pi = np.array([0.4, 0.6])                  # V, C
@@ -611,7 +612,7 @@ for t in range(1, T):
     <div class="ctl"><button id="bwStep">Học thêm một lần</button><button id="bwAuto">Học 10 lần</button><button id="bwReset">Bằng số ban đầu</button></div>
     <div class="out" id="bwOut"></div>
   </div>
-  <p><b>Lời giải.</b> Ban đầu trung bình của hai trạng thái gần như bằng nhau nên khó phân biệt, nhưng lặp vài lần thì một trạng thái tách về 'ㅅ' có tỉ lệ qua 0 cao, trạng thái kia về nguyên âm có tỉ lệ thấp. Log-likelihood tăng sau mỗi lần lặp rồi dừng. Tuy nhiên Baum-Welch có thể dừng ở <b>đỉnh gần nhất</b>, nên việc đưa giá trị khởi tạo tốt cũng là kỹ năng.</p>
+  <p><b>Giải thích.</b> Lúc đầu trung bình của hai trạng thái gần như bằng nhau nên khó phân biệt, nhưng sau vài lần lặp thì một trạng thái nghiêng về 'ㅅ' có tỉ lệ qua điểm cao, trạng thái kia nghiêng về nguyên âm có tỉ lệ thấp. Log likelihood tăng sau mỗi lần lặp rồi dừng. Tuy nhiên Baum-Welch có thể dừng ở <b>đỉnh gần nhất</b>, nên cho giá trị khởi đầu tốt cũng là một kỹ năng.</p>
   <p class="limit">Giới hạn của bước này: cấu trúc mô hình (số trạng thái, dạng phân bố phát xạ) và đặc trưng (MFCC) vẫn do con người chọn. Phần học chỉ là các con số bên trong.</p>
   <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
     <pre><code>from hmmlearn import hmm
@@ -634,7 +635,7 @@ m = hmm.GaussianHMM(n_components=2, n_iter=20).fit(zcr.reshape(-1, 1))</code></p
     <div class="why">
       <h4>Vì sao phải kiểm tra việc này</h4>
       <p>Vấn đề: bản mẫu và MFCC được tạo từ âm thanh sạch.</p>
-      <p>Xác nhận: Tiếng ồn làm đầy các ô mel tần số cao đều đặn, làm đổi hình dạng MFCC. Những âm trải rộng như 'ㅅ' bị che lấp trước. Kết quả đó được đo bằng tỉ lệ nhận dạng đúng.</p>
+      <p>Kiểm tra: nhiễu lấp đều các ô mel ở phía âm cao, làm đổi hình dạng MFCC. Những âm trải rộng như 'ㅅ' bị lấn át trước. Ta đo kết quả bằng tỉ lệ nhận dạng.</p>
       <p><b>Nói dễ hiểu:</b> như học sinh chỉ luyện chính tả trong lớp yên tĩnh rồi làm bài kiểm tra ở quán ăn ồn ào.</p>
     </div>
     <div class="mathq">
@@ -669,7 +670,7 @@ m = hmm.GaussianHMM(n_components=2, n_iter=20).fit(zcr.reshape(-1, 1))</code></p
     <h4>Góc phán đoán AI — khi nghe thông báo "nhận dạng 100%"</h4>
     <p style="margin:0">Cùng một bộ nhận dạng, tiếng sạch đạt 100% nhưng với nhiễu 10dB thì xuống dưới 70%. Khi xem con số tỉ lệ nhận dạng, hãy hỏi: <b>"Âm thanh thử có giống nơi thật sự sử dụng không?"</b>, <b>"Tốt hơn ngẫu nhiên (33%) bao nhiêu?"</b>, <b>"Người làm bản mẫu có nằm trong bài thử không?"</b>. Trong thử nghiệm này, giọng Haru cũng cùng người với bản mẫu nên có lợi.</p>
   </div>
-  <p><b>Lời giải.</b> Khi tiếng ồn tăng, lỗi "시아" thành tên khác xảy ra trước tiên. 'ㅅ' là âm rộng giống tiếng ồn nên bị che lấp đầu tiên. Bộ nhận dạng dựa trên luật bị ràng buộc bởi đặc trưng do người chọn (MFCC) và cấu trúc do người định (mẫu, số trạng thái), nên khi tiếng ồn, ngữ điệu, người nói đổi thì dễ vỡ. <b>Đây chính là lý do giới hạn này dẫn đến học sâu ở vòng 3</b>.</p>
+  <p><b>Giải thích.</b> Nhiễu càng mạnh thì "Sia" càng dễ bị nhận nhầm thành tên khác trước tiên, vì 'ㅅ' là âm rộng giống nhiễu nên bị che lấp sớm nhất. Bộ nhận dạng dựa trên quy tắc bị trói buộc vào đặc trưng do con người chọn (MFCC) và cấu trúc do con người định (mẫu, số trạng thái), nên dễ hỏng khi nhiễu, ngữ điệu hay người nói thay đổi. <b>Đây là lý do ta chuyển sang học sâu ở buổi 3</b>.</p>
   <p class="limit">Giới hạn của chủ đề này: bộ nhận dạng hôm nay chỉ biết ba từ. Chép câu, tiếng ồn đa dạng và nhiều người nói sẽ được xử lý ở chủ đề 3 và 4.</p>
   <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
     <pre><code>for snr in [40, 20, 10, 5, 0]:

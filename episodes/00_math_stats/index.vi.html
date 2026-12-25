@@ -48,6 +48,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep00.webp">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="../../assets/css/voice.css">
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Bài 0 · Toán và thống kê để đọc âm thanh — máy nghe âm thanh, máy tạo âm thanh">
 <meta name="dc.title" content="Bài 0 · Toán và thống kê để đọc âm thanh — máy nghe âm thanh, máy tạo âm thanh">
@@ -523,7 +524,7 @@ z = (x - x.mean()) / x.std()       # căn chỉnh thang đo (chuẩn hóa)</code
   </div>
   <div class="ai-judge">
     <h4>Góc phán đoán AI — "90%" từ đâu ra</h4>
-    <p style="margin:0">AbaBot đã đổi "xác suất có mẫu nhiễu khi là /s/" thành "xác suất là /s/ khi có mẫu nhiễu". Khi xem xác suất do AI đưa ra, hãy luôn hỏi <b>"đây là xác suất khi điều kiện nào?"</b> và <b>"vốn dĩ nó phổ biến đến mức nào?"</b>. Âm 'ㅎ', tiếng thở và tiếng gió cũng tạo ra mẫu nhiễu.</p>
+    <p style="margin:0">AbaBot đã nói ngược "xác suất là mẫu nhiễu khi gặp ㅅ" thành "xác suất là ㅅ khi gặp mẫu nhiễu". Khi xem xác suất do AI đưa ra, hãy luôn hỏi <b>"đó là xác suất trong điều kiện nào?"</b> và <b>"vốn dĩ nó phổ biến đến mức nào?"</b>. 'ㅎ', tiếng thở và tiếng gió cũng tạo ra mẫu nhiễu.</p>
   </div>
   <p><b>Giải.</b> Trong 270 mẩu có mẫu nhiễu, chỉ có 90 mẩu là /s/, tức khoảng 33%. Nếu nâng tỷ lệ ban đầu lên 0.3 thì nhảy lên khoảng 66%. Cùng một bằng chứng nhưng <b>xác suất tiên nghiệm</b> thay đổi kết luận rất nhiều.</p>
   <p class="limit">Giới hạn của bước này: trong âm thanh thật, "dạng nhiễu" không phải có/không mà là số liên tục. Để xử lý xác suất của giá trị liên tục cần phân phối (bước 7).</p>
@@ -542,7 +543,7 @@ z = (x - x.mean()) / x.std()       # căn chỉnh thang đo (chuẩn hóa)</code
 <section class="step" id="s7">
   <span class="badge tag">Bước 7</span><span class="badge">Phương pháp: rút số ngẫu nhiên</span><span class="badge">Dùng ở: Hồi 2</span>
   <h2>Phân phối đều và chuẩn, kỳ vọng và phương sai — nguyên liệu của tiếng nhiễu</h2>
-  <p>Tiến sĩ hỏi: "Để tạo ra tiếng 'xì—' bằng máy tính, cần gì?" Đáp án là <b>số ngẫu nhiên (số ngẫu nhiên tùy ý)</b>. Khi phát số ngẫu nhiên thành âm thanh, ta được nhiễu trắng, và đó chính là nguyên liệu của tiếng thở, tiếng thì thầm và âm 'ㅅ'.</p>
+  <p>Tiến sĩ hỏi: "Muốn tạo ra tiếng 'xì—' bằng máy tính thì cần gì?" Đáp án là <b>những con số rút ngẫu nhiên (số ngẫu nhiên)</b>. Phát số ngẫu nhiên thành âm thanh sẽ thành nhiễu trắng, là nguyên liệu của tiếng thở, tiếng thì thầm và âm 'ㅅ'.</p>
   <div class="pair">
     <div class="why">
       <h4>Vì sao dùng cách này</h4>

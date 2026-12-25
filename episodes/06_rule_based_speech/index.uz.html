@@ -66,6 +66,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .mo-strip span.on{background:#f08ca0;color:#fff}
 @media(max-width:760px){.mo-wrap{grid-template-columns:1fr}}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="6-seriya · Qoidalar bilan gapirish — tovushni eshitadigan mashina, tovush yasaydigan mashina">
 <meta name="dc.title" content="6-seriya · Qoidalar bilan gapirish — tovushni eshitadigan mashina, tovush yasaydigan mashina">
@@ -334,12 +335,12 @@ y = synth_units(units, keys, voice)</code></pre>
       <p class="note" style="margin:0">Maktab matematikasi bilan: bo'linmaning butun qismi va qoldiq</p>
       <div class="eq">Raqam = harf kodi − 44 032 · Bosh tovush = raqam ÷ 588 ning butun qismi · O'rta = (qoldiq ÷ 28) ning butun qismi · Oxirgi tovush = raqam ÷ 28 ning qoldig'i</div>
       <table>
-        <tr><td>44,032</td><td>"가" ning Unicode raqami (16-lik AC00).</td></tr>
+        <tr><td>44,032</td><td>„가“ ning yunikod raqami (16 lik sanoq tizimida AC00).</td></tr>
         <tr><td>588</td><td>21 (o'rta tovushlar soni) × 28 (oxirgi tovushlar soni, yo'qi bilan).</td></tr>
         <tr><td>19 × 21 × 28</td><td>= 11 172. Zamonaviy koreys harflarining umumiy soni.</td></tr>
       </table>
-      <div class="calc"><p><b>Raqam bilan bir marta sinab koʻring</b> "한" kodi = 54,620 → 54,620 − 44,032 = <b>10,588</b>.</p>
-        <p>10,588 ÷ 588 = bo‘lindi <b>18</b> (ㅎ, 19 ta undoshdan 19-chisi), qoldiq 4 → 4 ÷ 28 = bo‘lindi <b>0</b> (ㅏ), oxirgi undosh = 10,588 ÷ 28 ning qoldig‘i = <b>4</b> (ㄴ). Demak: ㅎ + ㅏ + ㄴ.</p></div>
+      <div class="calc"><p><b>Raqamlar bilan bir sinab koʻring</b> „한“ ning kodi = 54 620 → 54 620 − 44 032 = <b>10 588</b>.</p>
+        <p>10 588 ÷ 588 = boʻlinma <b>18</b> (ㅎ, 19 tadan 19-chisi), qoldiq 4 → 4 ÷ 28 = boʻlinma <b>0</b> (ㅏ), oxirgi tovush = 10 588 ÷ 28 ning qoldigʻi = <b>4</b> (ㄴ). Demak ㅎ + ㅏ + ㄴ.</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Koreys harflari birikma qoidasi bo'yicha raqamlangan ekan, ikki marta bo'lish yetarli.</p></div>
     </div>
   </div>
@@ -629,8 +630,8 @@ y_hat = librosa.griffinlim(S, n_iter=100, hop_length=128)</code></pre>
         <tr><td>Bo'lak oralig'i</td><td>12,5 ms (Tacotron spektrogrammasi oralig'i).</td></tr>
         <tr><td>r</td><td>Bir qadamda chiqariladigan bo'laklar soni. Asl maqolada r = 2.</td></tr>
       </table>
-      <div class="calc"><p><b>Raqamlar bilan bir marta hisoblab koʻring</b> 2 soniya ÷ 0.0125 soniya = <b>160 boʻlak</b> → r = 2 boʻlsa, 160 ÷ 2 = <b>80 qadam</b>.</p>
-        <p>Agar matnda 20 ta harf boʻlsa, har bir harf oʻrtacha 4 qadam (8 boʻlak, 100 ms) davom etadi. Attention rasmida bu diagonalning ogʻmasi boʻladi.</p></div>
+      <div class="calc"><p><b>Raqamlar bilan bir sinab koʻring</b> 2 soniya ÷ 0.0125 soniya = <b>160 boʻlak</b> → r = 2 boʻlsa, 160 ÷ 2 = <b>80 qadam</b>.</p>
+        <p>Harf 20 ta boʻlsa, har bir harfda oʻrtacha 4 qadam (8 boʻlak, 100 ms) turiladi. Attention rasmida bu diagonalning qiyaligi boʻladi.</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">r ni oshirsak, qadamlar kamayadi va tezlashadi-da.</p></div>
     </div>
   </div>

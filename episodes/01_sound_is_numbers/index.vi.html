@@ -48,6 +48,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep01.webp">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="../../assets/css/voice.css">
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Hồi 1 · Âm thanh là số — máy nghe âm thanh, máy tạo âm thanh">
 <meta name="dc.title" content="Hồi 1 · Âm thanh là số — máy nghe âm thanh, máy tạo âm thanh">
@@ -137,7 +138,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="why">
       <h4>Vì sao dùng cách này</h4>
       <p>Vấn đề: trước khi đưa vào mô hình, cần biết bản ghi âm có ổn không.</p>
-      <p>Giải pháp: phóng to dạng sóng để phân biệt hai loại hoa văn. Nguyên âm lặp đi lặp lại cùng một hình, còn phụ âm như 'ㅅ' là tiếng ồn không có hoa văn.</p>
+      <p>Cách giải: phóng to dạng sóng để phân biệt hai loại mẫu. Nguyên âm lặp lại cùng một hình dạng, còn phụ âm như 'ㅅ' là nhiễu không có mẫu.</p>
       <p><b>Nói đơn giản:</b> giống như xem điện tâm đồ để biết nhịp tim có đều hay không.</p>
     </div>
     <div class="mathq">
@@ -161,7 +162,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
   <div class="clips"><div class="clip" data-src="../../audio/ep01/saa_22k.wav" data-label="코드로 만든 '사아' (22.05kHz)"></div></div>
   <div class="talk">
-    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Khi phóng to đoạn 'ㅅ' và đoạn 'a', chúng khác nhau thế nào?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nếu phóng to đoạn 'ㅅ' và đoạn 'a' thì chúng khác nhau thế nào?</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Cả hai đều ngoằn ngoèo nên giống nhau thôi!</p></div>
     <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Cắt đúng 20 ms rồi xếp cạnh nhau. Xem có hình dạng lặp lại không.</p></div>
   </div>
@@ -176,7 +177,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
     <div class="out" id="wvOut"></div>
   </div>
-  <p><b>Lời giải.</b> 'a' lặp lại cùng một hình dạng khoảng mỗi 4,5 ms. Đó là một lần rung dây thanh của giọng 220 Hz. 'ㅅ' là tạp âm không lặp lại, dao động lên xuống dày đặc hơn nhiều (tần số cao). Phần im lặng gần bằng 0. Tóm lại thành câu diễn giải: <b>"Có hoa văn lặp lại thì là âm có cao độ, không có thì là tiếng gió"</b>.</p>
+  <p><b>Giải thích.</b> 'a' lặp lại cùng một hình dạng khoảng mỗi 4.5ms. Đó là một lần rung dây thanh của giọng 220Hz. 'ㅅ' là nhiễu không lặp lại và dao động lên xuống dày hơn nhiều (tần số cao). Khoảng lặng gần như bằng 0. Tóm lại thành một câu: <b>"có mẫu lặp thì là âm có cao độ, không có thì là tiếng gió"</b>.</p>
   <p class="limit">Giới hạn của bước này: chỉ đọc được bằng mắt đến đây. Có quá nhiều con số, và cũng không thấy được có bao nhiêu tần số trộn lẫn.</p>
   <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
     <pre><code>y, sr = librosa.load("saa.wav", sr=None)   # dòng số và tần số lấy mẫu
@@ -220,7 +221,7 @@ plt.plot(y[8000:8320])                     # phóng to 20 ms</code></pre>
   </div>
   <div class="daily">
     <div><b>Trong đời thường</b> giọng nói qua điện thoại nghe bị nghèn nghẹt vì mạng điện thoại cũ lấy mẫu ở 8 kHz nên không có phần trên 4 kHz.</div>
-    <div><b>Khi làm việc với âm thanh</b>, nhận dạng giọng nói dùng 16kHz (đến 8kHz), còn tổng hợp dùng 22,05~24kHz (đến 11~12kHz). Âm sắc của 'ㅅ'·'ㅊ' nằm ở vùng cao, nên tổng hợp lấy mẫu dày hơn.</div>
+    <div><b>Trong công việc âm thanh</b>, nhận dạng giọng nói dùng 16kHz (đến 8kHz), còn tổng hợp dùng 22.05~24kHz (đến 11~12kHz). Âm sắc của 'ㅅ' và 'ㅊ' nằm ở vùng cao nên tổng hợp phải lấy mẫu dày hơn.</div>
   </div>
   <h3>Nghe trước</h3>
   <div class="clips">
@@ -249,7 +250,7 @@ plt.plot(y[8000:8320])                     # phóng to 20 ms</code></pre>
   </div>
   <div class="ai-judge">
     <h4>Góc phán đoán AI — "8 kHz là đủ"</h4>
-    <p style="margin:0">Dù hướng dẫn của mô hình nhận dạng giọng nói ghi "ghi âm 8kHz cũng được", nếu đưa bản ghi đó vào mô hình 16kHz thì phần 4~8kHz sẽ là một hình trống rỗng. Lỗi nhầm 'ㅅ'·'ㅆ' có thể tăng. Trước khi tin kết quả, hãy kiểm tra trước <b>"tần số lấy mẫu mà mô hình đã học có giống với bản ghi của bạn không?"</b>.</p>
+    <p style="margin:0">Dù tài liệu của mô hình nhận dạng giọng nói ghi "hỗ trợ cả bản ghi 8kHz", nếu đưa bản ghi đó vào mô hình 16kHz thì sẽ có một bức hình trống rỗng ở dải 4~8kHz. Lỗi nhầm 'ㅅ' với 'ㅆ' có thể tăng lên. Trước khi tin kết quả, hãy kiểm tra trước: <b>"tần số lấy mẫu mà mô hình đã học có trùng với bản ghi của mình không?"</b></p>
   </div>
   <p><b>Lời giải.</b> Đo 5.000 Hz ở 8 kHz thì các điểm nằm trên sóng sin 3.000 Hz. Chỉ nhìn các điểm thì không phân biệt được âm gốc là gì. Vì vậy quét không lọc sẽ gãy xuống ở giữa. Giảm bit xuống 4 làm bậc thang thô, sinh ra tạp âm "rè rè".</p>
   <p class="limit">Giới hạn của bước này: dù đã đưa về cùng tốc độ, mỗi bản ghi vẫn có độ lớn, lệch DC và khoảng lặng đầu cuối khác nhau.</p>
@@ -313,7 +314,7 @@ y = librosa.to_mono(y_stereo)                            # stereo thành mono</c
     </div>
     <div class="out" id="clnOut"></div>
   </div>
-  <p><b>Giải thích.</b> Khi bỏ độ lệch, dạng sóng nằm giữa; khi chỉnh biên độ, nó có cùng độ cao với các bản ghi khác. Nếu đặt ngưỡng im lặng quá cao (phía −10dB), 'ㅅ' cũng bị cắt mất. Cắt xén (clipping) không thể khôi phục bằng chỉnh sửa, nên với tệp có nhiều dấu đỏ, cách đúng là <b>loại khỏi dữ liệu</b>.</p>
+  <p><b>Giải thích.</b> Bỏ độ lệch thì dạng sóng về giữa, chỉnh biên độ thì cao bằng các bản ghi khác. Nếu đặt ngưỡng lặng quá cao (về phía −10dB) thì cả 'ㅅ' cũng bị cắt mất. Hiện tượng clipping không thể khôi phục bằng việc chỉnh sửa, nên với tệp có nhiều dấu đỏ thì đáp án là <b>loại nó khỏi dữ liệu</b>.</p>
   <p class="limit">Giới hạn của bước này: đã đồng bộ, nhưng giọng người có âm thấp mạnh và âm cao yếu nên hình ảnh bị lệch về một phía.</p>
   <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
     <pre><code>y = y - y.mean()                          # trừ lệch
@@ -391,7 +392,7 @@ clipped = np.mean(np.abs(y) > 0.999)      # tỉ lệ cắt xén</code></pre>
 <section class="step" id="s5">
   <span class="badge tag">Bước 5</span><span class="badge">Cài đặt: khung 25 ms, dịch 10 ms</span>
   <h2>Framing và hàm cửa sổ — cắt ngắn và làm mượt mép</h2>
-  <p>Tiến sĩ hỏi: "Nếu biến đổi Fourier cả 'sa-a' một lần thì 'ㅅ' và 'a' trộn vào một hình. Ta nên làm thế nào?" Âm thanh giọng nói hầu như không đổi trong khoảng 20~30 ms. Vì vậy ta <b>cắt thành khung 25 ms</b> và xem từng khung riêng.</p>
+  <p>Tiến sĩ hỏi: "Nếu biến đổi Fourier cả đoạn 'sa a' thì 'ㅅ' và 'a' trộn lẫn trong cùng một hình. Làm sao đây?" Tiếng nói gần như không đổi trong khoảng 20~30ms. Vì vậy ta <b>cắt thành các lát 25ms</b> và xem riêng từng lát.</p>
   <div class="pair">
     <div class="why">
       <h4>Vì sao dùng cách này</h4>
@@ -409,7 +410,7 @@ clipped = np.mean(np.abs(y) > 0.999)      # tỉ lệ cắt xén</code></pre>
         <tr><td>N</td><td>Độ dài khung (ô). Với 16 kHz, 25 ms = 400 ô.</td></tr>
         <tr><td>w[n]</td><td>Cửa sổ Hann. Bằng 0 tại n = 0, bằng 1 ở giữa.</td></tr>
       </table>
-      <div class="calc"><p><b>Thử tính bằng số</b> 16kHz 1 giây = 16.000 mẫu, đoạn 400 mẫu, bước nhảy 160 mẫu thì 1 + ⌊(16.000 − 400) / 160⌋ = 1 + 97 = <b>98 đoạn</b>.</p>
+      <div class="calc"><p><b>Thử tính bằng số</b> 16kHz trong 1 giây = 16,000 ô, lát 400 ô, bước dịch 160 ô thì 1 + ⌊(16,000 − 400) / 160⌋ = 1 + 97 = <b>98 lát</b>.</p>
         <p>Cửa sổ tại n = 0 là 0,5 − 0,5 × cos 0 = <b>0</b>, ở giữa n ≈ 200 là 0,5 − 0,5 × cos π = <b>1</b>.</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">1 giây thành 98 ảnh, mỗi ảnh có viền được làm mờ.</p></div>
     </div>
@@ -546,7 +547,7 @@ S_db = librosa.amplitude_to_db(S)</code></pre>
   <div class="talk">
     <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Nếu vẽ mà không lấy log thì sẽ trông thế nào?</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Log chỉ đổi số thôi nên hình vẫn y vậy!</p></div>
-    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b> Thử bấm 'tắt log' đi. 'ㅅ' còn không?</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Bấm 'tắt log' đi. 'ㅅ' còn lại không?</p></div>
   </div>
   <div class="panel">
     <h4>Trên: bộ lọc tam giác Mel · Dưới: so sánh 3 tầng sóng / spectrogram / log-mel spectrogram</h4>
@@ -557,7 +558,7 @@ S_db = librosa.amplitude_to_db(S)</code></pre>
     </div>
     <div class="out" id="melOut"></div>
   </div>
-  <p><b>Lời giải.</b> Bộ lọc hẹp và dày ở âm trầm, rộng dần lên âm cao. Khi tắt log, đỉnh âm trầm của 'a' sáng còn 'ㅅ' gần như biến mất. Log giúp âm nhỏ cũng hiện trên cùng một hình. 257 ô đã giảm còn 80 mà vẫn nhận ra hình dạng 'sa-a'.</p>
+  <p><b>Giải thích.</b> Bộ lọc hẹp và dày ở âm trầm, càng lên âm cao càng rộng. Khi tắt log, chỉ có đỉnh âm trầm của 'a' sáng, còn 'ㅅ' gần như biến mất. Có thể nói log giúp "âm nhỏ cũng hiện trong cùng một hình". Dù 257 ô đã giảm còn 80 ô, ta vẫn nhận ra hình dạng của 'sa a'.</p>
   <p class="limit">Giới hạn của bước này: 80 ô vẫn nhiều với mô hình cổ điển (HMM), và các ô kề nhau giống nhau. Cần một số tóm tắt hơn nữa.</p>
   <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
     <pre><code>M = librosa.feature.melspectrogram(y=y, sr=16000, n_fft=512, hop_length=160, n_mels=80)
@@ -595,7 +596,7 @@ logM = librosa.power_to_db(M)</code></pre>
       </table>
       <div class="calc"><p><b>Thử tính bằng số</b> Trong [1, −1, −1, 1, 1], có 4 cặp kề nhau, và <b>2 cặp</b> đổi dấu là (1,−1) và (−1,1). ZCR = 2/4 = <b>0.5</b>.</p>
         <p>Nếu vân lặp của 'a' cách nhau 72.7 ô thì F0 = 16,000 / 72.7 ≈ <b>220Hz</b>.</p></div>
-      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">'ㅅ' có ZCR cao vì rung dày đặc, còn 'a' có F0.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">'ㅅ' rung dày nên ZCR cao, còn 'a' thì có F0 nhỉ.</p></div>
     </div>
   </div>
   <div class="daily">
@@ -603,7 +604,7 @@ logM = librosa.power_to_db(M)</code></pre>
     <div><b>Trong công việc giọng nói</b> DTW·HMM ở bài 2 dùng MFCC, còn bảng thiết kế âm sắc ở bài 6 dùng F0 và formant. Học sâu tự học bản tóm tắt này (bài 3).</div>
   </div>
   <div class="talk">
-    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Trên đồ thị F0, đoạn 'ㅅ' ở khoảng bao nhiêu Hz?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Trên đồ thị F0, đoạn 'ㅅ' là bao nhiêu Hz?</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Có số tức là có cao độ! Chắc khoảng 6,000Hz!</p></div>
     <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Bài 0 đã nói: không lặp thì không có cao độ. Thử nâng ngưỡng đỉnh tự tương quan lên.</p></div>
   </div>
@@ -615,7 +616,7 @@ logM = librosa.power_to_db(M)</code></pre>
     </div>
     <div class="out" id="featOut"></div>
   </div>
-  <p><b>Giải.</b> 'ㅅ' có năng lượng vừa phải nhưng tỷ lệ qua零 (ZCR) rất cao, và không lặp lại nên không có F0. 'a' có ZCR thấp và F0 khoảng 220Hz đi xuống từ từ. Nếu hạ ngưỡng âm hữu thanh quá thấp, 'ㅅ' cũng sẽ bị gán một F0 vô nghĩa. <b>F0 chỉ đáng tin khi có sự lặp lại</b>.</p>
+  <p><b>Giải thích.</b> 'ㅅ' có năng lượng ở mức trung bình nhưng tỉ lệ qua điểm không rất cao, và không có F0 vì không lặp lại. 'a' có tỉ lệ qua điểm thấp và F0 giảm chậm từ khoảng 220Hz. Nếu hạ tiêu chuẩn âm hữu thanh quá thấp thì ngay cả 'ㅅ' cũng bị gán một F0 sai. <b>F0 là con số chỉ đáng tin "khi có lặp lại"</b>.</p>
   <p class="limit">Giới hạn của bước này: các con số do người chọn không chứa thông tin người ta bỏ sót. Nhiễu hay ngữ điệu thay đổi là dễ làm chúng dao động. Vì vậy ta chủ động làm nhiễu dữ liệu học (bài 9).</p>
   <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
     <pre><code>mfcc = librosa.feature.mfcc(y=y, sr=16000, n_mfcc=13)
@@ -624,7 +625,7 @@ f0, voiced, _ = librosa.pyin(y, fmin=80, fmax=400, sr=16000)</code></pre>
   </details>
   <div class="quiz" data-answer="0">
     <div class="qq">Câu hỏi kiểm tra. Khung có ZCR cao và không có F0 thường là âm gì?</div>
-    <div class="opts"><button>Âm vô thanh như tiếng gió 'ㅅ'</button><button>Nguyên âm như 'a'</button><button>Im lặng hoàn toàn</button></div>
+    <div class="opts"><button>Tiếng gió (âm vô thanh) như 'ㅅ'</button><button>Nguyên âm như 'a'</button><button>Im lặng hoàn toàn</button></div>
     <div class="fb" aria-live="polite"></div>
     <template>Âm rung dày nhưng không lặp, tức ma sát vô thanh. Im lặng thì năng lượng gần 0.</template>
   </div>
@@ -681,7 +682,7 @@ f0, voiced, _ = librosa.pyin(y, fmin=80, fmax=400, sr=16000)</code></pre>
     <h4>Góc phán đoán AI — "Độ chính xác 99%" đo ở đâu?</h4>
     <p style="margin:0">Nếu chỉ thử trên bản ghi yên tĩnh, mô hình không tăng cường vẫn cho độ chính xác cao. Trước khi đo lại trên dữ liệu thử có nhiễu giống nơi thực sự dùng (tàu điện, phòng họp, điện thoại), hãy hỏi trước: <b>"99% này đo trong điều kiện nào?"</b>.</p>
   </div>
-  <p><b>Giải.</b> Ở 0dB, các vạch hài âm của 'a' vẫn lộ ra trên nền nhiễu, vì năng lượng tập trung vào vài vạch. Ngược lại, 'ㅅ' trải rộng nên bị nhiễu che trước. Khi đổi tốc độ (ở đây chỉ đo lại đơn giản), độ dài thay đổi kèm theo cao độ. Cách đổi tốc độ mà giữ nguyên cao độ sẽ được trình bày ở bài 6.</p>
+  <p><b>Giải thích.</b> Ngay cả ở 0dB, các vạch hài của 'a' vẫn nổi lên trên nhiễu, vì năng lượng tập trung ở vài vạch. Ngược lại 'ㅅ' là âm trải rộng nên bị nhiễu lấn át trước. Khi đổi tốc độ (ở đây là lấy mẫu lại đơn giản) thì cao độ thay đổi cùng với độ dài. Cách chỉ đổi tốc độ mà giữ nguyên cao độ sẽ học ở buổi 6.</p>
   <p class="limit">Giới hạn của bài này: đã biết cách đổi âm thành số, nhưng chưa biết dùng các số đó để quyết định "nói gì". Bài 2 sẽ làm nhận dạng đầu tiên bằng MFCC và DTW·HMM.</p>
   <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
     <pre><code>noise = rng.standard_normal(len(y)) * np.sqrt(np.mean(y**2) / 10**(snr/10))

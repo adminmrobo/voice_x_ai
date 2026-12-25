@@ -48,6 +48,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep01.webp">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="../../assets/css/voice.css">
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Выпуск 1 · Звук — это числа: машина, которая слушает, и машина, которая создаёт звук">
 <meta name="dc.title" content="Выпуск 1 · Звук — это числа: машина, которая слушает, и машина, которая создаёт звук">
@@ -409,7 +410,7 @@ clipped = np.mean(np.abs(y) > 0.999)      # доля клиппинга</code></
         <tr><td>N</td><td>Длина кадра (в клетках). При 16 кГц 25 мс = 400 клеток.</td></tr>
         <tr><td>w[n]</td><td>Окно Ханна. При n = 0 равно 0, в центре 1.</td></tr>
       </table>
-      <div class="calc"><p><b>Пробуем с цифрами.</b> 1 секунда при 16 кГц = 16 000 отсчётов, окно 400 отсчётов, шаг 160 отсчётов: 1 + ⌊(16 000 − 400) / 160⌋ = 1 + 97 = <b>98 кадров</b>.</p>
+      <div class="calc"><p><b>Прикинем на числах.</b> 1 секунда при 16 кГц = 16 000 отсчётов, кусочек 400 отсчётов, сдвиг 160 отсчётов: 1 + ⌊(16 000 − 400) / 160⌋ = 1 + 97 = <b>98 кусочков</b>.</p>
         <p>Окно при n = 0 равно 0,5 − 0,5 × cos 0 = <b>0</b>, а при n ≈ 200 в центре 0,5 − 0,5 × cos π = <b>1</b>.</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Одна секунда превращается в 98 снимков, и каждый снимок размывается по краям.</p></div>
     </div>

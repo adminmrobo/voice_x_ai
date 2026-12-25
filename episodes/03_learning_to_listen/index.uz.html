@@ -57,6 +57,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 input.mono{font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:220px}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="3-bosqich · Ma'lumot orqali eshitish — eshitadigan mashina, ovoz yaratadigan mashina">
 <meta name="dc.title" content="3-bosqich · Ma'lumot orqali eshitish — eshitadigan mashina, ovoz yaratadigan mashina">
@@ -274,7 +275,7 @@ p = np.exp(z) / np.exp(z).sum(1, keepdims=True)   # softmax</code></pre>
         <tr><td>0,01 soniya</td><td>Bo'lak siljish oralig'i 10 ms.</td></tr>
         <tr><td>Fonema jadvali</td><td>Har bo'lakda bo'sh belgi va 8 fonema (h·a·r·u·s·i·m·o), jami 9 ta katakcha ehtimoli.</td></tr>
       </table>
-      <div class="calc"><p><b>Bir marta raqamlar bilan tekshirib koʻring</b> 1 soat yozuv = 3 600 soniya → 3 600 / 0,01 = <b>360 000 kadr</b>.</p>
+      <div class="calc"><p><b>Raqamlar bilan bir sinab koʻring</b> 1 soatlik yozuv = 3 600 soniya → 3 600 / 0.01 = <b>360 000 boʻlak</b>.</p>
         <p>Har bo'lakka 1 soniyadan sarflab javob qo'ysak ham 100 soat ketadi. 4-bosqichdagi Whisper 680 ming soat o'rgangan.</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Qo'lda imkonsiz ekan. Faqat harf qatorini berib, o'zi moslashtirsin kerak.</p></div>
     </div>
@@ -296,14 +297,14 @@ p = np.exp(z) / np.exp(z).sum(1, keepdims=True)   # softmax</code></pre>
   <p><b>Izoh.</b> O'rgatishdan oldingi neyron tarmoq deyarli barcha bo'laklarda ehtimollikni teng taqsimlaydi. Bu jadvalni "h·a·r·u" tomon siljitadigan javob kerak, bizda esa <b>harflar ketma-ketligi</b> bor, o'rni yo'q. Keyingi bosqichdagi bo'sh belgi qoidasi shu bo'shliqni to'ldiradi.</p>
   <p class="limit">Bu bosqichning chegarasi: muammoni tekshirdik, hali yechim yo'q.</p>
   <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
-    <pre><code>X = stack(mfcc(y), 3)      # oldingi va keyingi 3 ta kadrni ulab, 84 ta raqam
-logp = net(X)              # (kadr soni, 9) log-ehtimollik jadvali</code></pre>
+    <pre><code>X = stack(mfcc(y), 3)      # oldingi va keyingi 3 boʻlakni ulab hosil qilingan 84 ta raqam
+logp = net(X)              # (boʻlaklar soni, 9) logarifmik ehtimollik jadvali</code></pre>
   </details>
   <div class="quiz" data-answer="1">
     <div class="qq">Tekshiruv savoli. 10 daqiqalik yozuvda 10 ms bo'lak necha ta?</div>
     <div class="opts"><button>6,000</button><button>60,000</button><button>600,000</button></div>
     <div class="fb" aria-live="polite"></div>
-    <template>600 soniya / 0,01 soniya = 60 000 kadr.</template>
+    <template>600 soniya / 0.01 soniya = 60 000 boʻlak.</template>
   </div>
 </section>
 
@@ -347,11 +348,11 @@ logp = net(X)              # (kadr soni, 9) log-ehtimollik jadvali</code></pre>
   <div class="panel">
     <h4>Yig'ish hisoblagichi va to'g'ri yo'llarni sanash (pastki chiziq _ = bo'sh belgi)</h4>
     <p style="margin:0 0 6px">Bo'laklar qatorini kiriting: <input id="ctcIn" class="mono" value="hh_aaa_ruu" aria-label="Bo'laklar qatorini kiriting"> → Yig'ilgan natija: <b id="ctcCol" class="mono"></b></p>
-    <div class="ctl"><span>Javob · bo'laklar soni</span><button data-lab="a,3" class="on">"a" · 3 kadr</button><button data-lab="ha,4">"ha" · 4 kadr</button><button data-lab="aa,4">"aa" · 4 kadr</button><button data-lab="ha,5">"ha" · 5 kadr</button></div>
+    <div class="ctl"><span>Javob · bo'laklar soni</span><button data-lab="a,3" class="on">"a" · 3 boʻlak</button><button data-lab="ha,4">"ha" · 4 boʻlak</button><button data-lab="aa,4">"aa" · 4 boʻlak</button><button data-lab="ha,5">"ha" · 5 boʻlak</button></div>
     <div class="paths" id="ctcPaths"></div>
     <div class="out" id="ctcOut"></div>
   </div>
-  <p><b>Izoh.</b> "aa" ni 4 kadrga joylashtirish uchun oʻrtada kamida bitta boʻsh joy boʻlishi kerak, aks holda qisqartirilgandan keyin ikkita a qolmaydi. Shuning uchun "aa" uchun yoʻllar soni "ha" ga nisbatan kamroq. Kadr soni bittaga oshganda mos yoʻllar tez koʻpayadi, shuning uchun yoʻllarni birma-bir sanash oʻrniga, 2-bosqichdagi Forward kabi jadvalni toʻldirib hisoblash kerak.</p>
+  <p><b>Yechim.</b> „aa“ ning oʻrtasida kamida bitta boʻsh katak boʻlsagina, buklangandan keyin ham ikkita a qoladi. Shuning uchun „aa“ ni 4 boʻlakka joylashtirish yoʻllari „ha“ dagidan kam. Har bir boʻlak qoʻshilganda mos yoʻllar tez koʻpayadi, shuning uchun yoʻllarni birma-bir sanash oʻrniga 2-darsdagi Forward kabi jadval toʻldirib hisoblash kerak.</p>
   <p class="limit">Bu bosqichning chegarasi: to'g'ri yo'llar nimaligini belgiladik, lekin neyron tarmoqni o'rgatish uchun "qancha xato" (yo'qotish) hali yo'q.</p>
   <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
     <pre><code>import itertools
@@ -407,9 +408,9 @@ ok = [p for p in itertools.product('_a', repeat=3) if collapse(p) == 'a']   # 6 
   <div class="panel">
     <h4>3 bo'lakli CTC hisoblagichi — to'g'ri javob "a"</h4>
     <div class="slid">
-      <span>1-bo'lakning p(a)</span><input type="range" id="pA1" min="0" max="1" step="0.05" value="0.6" aria-label="1-bo'lakning a ehtimoli"><b id="pA1o">0,60</b>
-      <span>2-kadrdagi p(a)</span><input type="range" id="pA2" min="0" max="1" step="0.05" value="0.6" aria-label="2-bo'lakning a ehtimoli"><b id="pA2o">0,60</b>
-      <span>3-kadrdagi p(a)</span><input type="range" id="pA3" min="0" max="1" step="0.05" value="0.2" aria-label="3-bo'lakning a ehtimoli"><b id="pA3o">0.20</b>
+      <span>1-bo'lakning p(a)</span><input type="range" id="pA1" min="0" max="1" step="0.05" value="0.6" aria-label="1-bo'lakning a ehtimoli"><b id="pA1o">0.60</b>
+      <span>2-boʻlakning p(a)</span><input type="range" id="pA2" min="0" max="1" step="0.05" value="0.6" aria-label="2-bo'lakning a ehtimoli"><b id="pA2o">0.60</b>
+      <span>3-boʻlakning p(a)</span><input type="range" id="pA3" min="0" max="1" step="0.05" value="0.2" aria-label="3-bo'lakning a ehtimoli"><b id="pA3o">0.20</b>
     </div>
     <canvas id="ctc3Cv" width="900" height="250" aria-label="6 ta to'g'ri yo'l ehtimolining ustunlari va yig'indi"></canvas>
     <div class="out" id="ctc3Out"></div>
@@ -446,7 +447,7 @@ loss = F.ctc_loss(log_probs, targets, input_lengths, target_lengths, blank=0)</c
       <p class="note" style="margin:0">Maktab matematikasi: ko'paytirish va qo'shish</p>
       <div class="eq">Kirish 84 → yashirin 48 → chiqish 9 (bo'sh belgi + 8 fonema)</div>
       <table>
-        <tr><td>84</td><td>12 ta MFCC × oldingi va keyingi 3 kadrgacha = 7 kadr.</td></tr>
+        <tr><td>84</td><td>12 ta MFCC × oldingi va keyingi 3 boʻlakkacha, jami 7 boʻlak.</td></tr>
         <tr><td>Og'irliklar</td><td>84 × 48 + 48 (siljish) + 48 × 9 + 9 (siljish).</td></tr>
         <tr><td>Bir aylanish</td><td>240 ta misolning har birini bir marta ko'rish.</td></tr>
       </table>
@@ -507,7 +508,7 @@ loss = F.ctc_loss(log_probs, targets, input_lengths, target_lengths, blank=0)</c
       <p class="note" style="margin:0">Maktab matematikasi bo'yicha: nisbat</p>
       <div class="eq">Fonema xato darajasi = (almashtirish + o'chirish + qo'shish) / to'g'ri fonemalar soni</div>
       <table>
-        <tr><td>Almashtirish</td><td>ㄹ ni m bilan yozilgan.</td></tr>
+        <tr><td>Almashtirish</td><td>„l“ ni „m“ deb yozilgan.</td></tr>
         <tr><td>O'chirish</td><td>Bo'lishi kerak bo'lgan fonema tushib qolgan.</td></tr>
         <tr><td>Qo'shish</td><td>Yo'q fonema ortiqcha yozilgan.</td></tr>
       </table>

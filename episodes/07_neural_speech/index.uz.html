@@ -52,6 +52,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="7-qism · Neyron tarmoq bilan gapirish — tovushni eshitadigan mashina, tovushni yasaydigan mashina">
 <meta name="dc.title" content="7-qism · Neyron tarmoq bilan gapirish — tovushni eshitadigan mashina, tovushni yasaydigan mashina">
@@ -436,7 +437,7 @@ g_loss = bce(D(G(z)), 1); g_opt.step()       # diskriminatorni aldashga qaratilg
         <tr><td>8 × 8 × 2 × 2</td><td>HiFi-GAN V1 ning to‘rt bosqichli kengaytirishi (transpozitsiyalangan konvolyutsiya).</td></tr>
         <tr><td>2, 3, 5, 7, 11</td><td>MPD davri. O‘zaro tub bo‘lgani uchun ustma-ust tushadigan oraliqlar kam.</td></tr>
       </table>
-      <div class="calc"><p><b>Raqamlar bilan sinab koʻring</b> 22,050Hz da mel boʻlagi oraligʻi 256 namuna → 1 soniyada 22,050 ÷ 256 ≈ <b>86 boʻlak</b>. Generator har bir boʻlakni 256 ta namunaga yoyadi.</p>
+      <div class="calc"><p><b>Raqamlar bilan bir sinab koʻring</b> 22 050 Hz da mel boʻlaklari oraligʻi 256 namuna → 1 soniyada 22 050 ÷ 256 ≈ <b>86 boʻlak</b>. Generator bitta boʻlakni 256 ta namunaga yoyadi.</p>
         <p>Davr 2 va 4 ni birga ishlatsak, 4 kataklik oraliqni 2 kataklik diskriminator ham allaqachon ko‘radi. 2 va 3 esa eng kichik umumiy karrali 6 bo‘lgani uchun ustma-ust tushish kam bo‘ladi.</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Demak, tub sonlar tanlangani bejiz emas ekan.</p></div>
     </div>
@@ -641,7 +642,7 @@ sim = emb_a @ emb_b / (np.linalg.norm(emb_a) * np.linalg.norm(emb_b))</code></pr
     <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b> namunani bir-bir topish va sun'iy ovoz bilan real ovozni bellashtirish — neyron ovozning ikki ustuni ekan-da!</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b> yo'qotish pasaysa ham ovoz asl nusxaga aynan o'xshamadi…</p></div>
     <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Pashsha"><p><b>Meva pashshasi</b> o'quv ballari "o'rgangan materialga qanchalik ergashgan"ni bildiradi. Yoqimli eshitilishini alohida tinglab ko'rish kerak.</p></div>
-    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Doktor"><p><b>Doktor</b>Bugun mazmun ko‘p bo‘lsa, faqat 4-bosqichni qayta ishga tushiring. «Oldinga qarang, keyingisini taxmin qiling, topganingizni yana kiriting» — shu bir gap qolganlarining boshlanish nuqtasi.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Doktor"><p><b>Doktor</b>Bugungi mavzu koʻp boʻlgan boʻlsa, faqat 4-bosqichni qayta ishlatib koʻring. „Oldinga qarab keyingisini topish va topilganini yana kiritish“ — qolganining boshlanishi shu bir gap.</p></div>
   </div>
   <p><a href="../../index.html">← Seriya mundarijasiga</a> · <a href="../06_rule_based_speech/index.html">← 6-qism</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/07_neural_speech.ipynb">7-qism amaliy daftari</a> · <a href="../08_diffusion_voices/index.html">8-qism →</a></p>
 </section>

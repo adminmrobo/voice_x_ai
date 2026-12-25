@@ -52,6 +52,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Bài 7 · Nói bằng mạng nơ-ron — máy nghe âm thanh, máy tạo âm thanh">
 <meta name="dc.title" content="Bài 7 · Nói bằng mạng nơ-ron — máy nghe âm thanh, máy tạo âm thanh">
@@ -436,7 +437,7 @@ g_loss = bce(D(G(z)), 1); g_opt.step()       # về phía đánh lừa bộ phâ
         <tr><td>8 × 8 × 2 × 2</td><td>Bốn bước phóng của HiFi-GAN V1 (tích chập chuyển vị).</td></tr>
         <tr><td>2, 3, 5, 7, 11</td><td>Chu kỳ của MPD. Vì nguyên tố cùng nhau nên các khoảng chồng lên ít.</td></tr>
       </table>
-      <div class="calc"><p><b>Thử tính bằng số</b> Ở 22.050Hz, mỗi khung mel cách nhau 256 mẫu → mỗi giây có 22.050 ÷ 256 ≈ <b>86 khung</b>. Bộ sinh trải mỗi khung thành 256 mẫu.</p>
+      <div class="calc"><p><b>Thử tính bằng số</b> Ở 22,050Hz, khoảng cách lát mel 256 mẫu → mỗi giây 22,050 ÷ 256 ≈ <b>86 lát</b>. Bộ sinh trải một lát thành 256 mẫu.</p>
         <p>Khi dùng chu kỳ 2 và 4, bộ phân biệt chu kỳ 2 cũng đã thấy khoảng cách 4. Với 2 và 3, bội chung nhỏ nhất là 6 nên ít chồng lấn.</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Thì ra chọn số nguyên tố là có lý do.</p></div>
     </div>
@@ -641,7 +642,7 @@ sim = emb_a @ emb_b / (np.linalg.norm(emb_a) * np.linalg.norm(emb_b))</code></pr
     <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Đoán từng mẫu, và đối kháng giữa thật và giả. Đó là hai trụ cột của giọng nơron nhỉ!</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b>Hàm mất mát đi xuống nhưng âm thanh không giống hệt bản gốc…</p></div>
     <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Điểm học tập chỉ cho biết đã bắt chước được bao nhiêu nguyên liệu đã học. Có nghe hay không thì phải tự nghe.</p></div>
-    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Nếu hôm nay có nhiều nội dung, bạn chỉ cần chạy lại bước 4. "Nhìn về phía trước, đoán cái tiếp theo, rồi đưa cái đã đoán đúng trở lại" — một câu này là điểm xuất phát của mọi thứ còn lại.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nếu hôm nay nội dung nhiều, hãy chỉ chạy lại bước 4. "Nhìn phía trước để đoán cái kế tiếp, rồi đưa lại cái đã đoán vào", một câu này là điểm xuất phát của phần còn lại.</p></div>
   </div>
   <p><a href="../../index.html">← Về mục lục loạt bài</a> · <a href="../06_rule_based_speech/index.html">← Tập 6</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/07_neural_speech.ipynb">Sổ tay thực hành tập 7</a> · <a href="../08_diffusion_voices/index.html">Tập 8 →</a></p>
 </section>

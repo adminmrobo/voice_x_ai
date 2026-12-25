@@ -41,7 +41,7 @@ function mount(){if(document.getElementById('i18nSel'))return;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第5回 · 噪声是声音的原材料 — 听声音的机器，制造声音的机器</title>
-<meta name="description" content="必须去掉的噪声变成了声音的材料。你可以亲自听、亲自操作：计算机随机数、Box-Muller与Ziggurat生成的正态随机数、用Kasdin滤波器生成的有颜色噪声、呼吸声与“ㅅ”音，直到扩散模型的第一步。">
+<meta name="description" content="该消除的噪声，变成了声音的材料。电脑随机数、用Box-Muller和Ziggurat生成的正态随机数、用Kasdin滤波器生成的有色噪声、呼吸声和ㅅ音，直到扩散模型的第一步，都亲自听、亲手调。">
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <meta property="og:title" content="第5回 · 噪声是声音的原材料">
 <meta property="og:description" content="用 Box-Muller·Ziggurat·Kasdin 生成噪声，并为 Haru·Sia·Moa 确定呼吸的颜色。">
@@ -52,6 +52,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="第5回 · 噪声是声音的原材料 — 听声音的机器，制造声音的机器">
 <meta name="dc.title" content="第5回 · 噪声是声音的原材料 — 听声音的机器，制造声音的机器">
@@ -69,7 +70,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <header class="top">
   <div class="crumb"><a href="../../index.html">听声音的机器，制造声音的机器</a> · 第5回 · <a href="../04_whisper/index.html">← 第4回</a></div>
   <h1>噪声是声音的原材料</h1>
-  <p class="sub">在第一幕，噪声是妨碍识别的敌人。从第二幕开始，箭头反过来，用来制造声音。它的第一种材料就是噪声：呼吸声、“ㅅ”的风声，以及第8回扩散模型的起点，都是噪声。</p>
+  <p class="sub">在第1幕中，噪声是妨碍识别的敌人。从第2幕起，把箭头反过来制造声音。它的第一个材料就是噪声。呼吸声、“ㅅ”的风声、第8讲扩散模型的起点，全都是噪声。</p>
   <p class="by">文：安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a>）· (株)M-Robo CEO · v0.1(2026-12-19) · 参考论文：Box &amp; Muller (1958)、Marsaglia &amp; Tsang (2000)、Kasdin (1995)</p>
   <img class="hero-img" src="../../assets/img/cover_ep05.webp" width="1600" height="900" alt="手持白色、粉色、棕色噪声瓶的 X1·X2·X3，以及发出呼吸声的 Moa">
 </header>
@@ -79,7 +80,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <h3>写给初次来访的你——三行看懂本页</h3>
     <ol class="three">
       <li><b>做什么：</b>亲耳亲眼看计算机如何生成随机数、两种把均匀随机数变成钟形（正态分布）随机数的方法，以及给噪声加上“颜色”的方法。</li>
-      <li><b>为什么重要：</b>声音中的呼吸声以及“ㅅ·ㅎ”之类的音，都是通过打磨噪声得到的。第8回的扩散模型干脆从纯噪声出发来生成声音。</li>
+      <li><b>为什么重要：</b>声音里的呼吸声和“ㅅ·ㅎ”这样的音，都是把噪声修整后制成的。第8讲的扩散模型干脆从纯噪声出发来生成声音。</li>
       <li><b>实际上：</b>如果噪声的“形状”（分布）和“颜色”（各频率的强度）选错，声音会变得粗糙或浑浊。今天我们要为 Haru、Sia、Moa 确定呼吸的颜色。</li>
     </ol>
     <p class="note" style="margin:12px 0 0">不需要懂代码或公式。所有噪声都由本页当场生成并播放给你听。第一次请把声音调小。</p>
@@ -95,7 +96,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="side listen"><h4>听懂——听声音并理解</h4>
       <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> 确认在噪声中听清会变得多难（信噪比）。</p></div></div>
     <div class="side speak"><h4>发声——制作声音并说出来</h4>
-      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> 噪声作为<b>材料</b>使用。它是呼吸声、ㅅ、ㅎ的基础，也是第8回扩散模型的起点。</p></div></div>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b>把噪声当作<b>材料</b>。它是呼吸声、ㅅ、ㅎ的基础，也是第8讲扩散模型的起点。</p></div></div>
   </div>
   <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> 在听的时候想去掉的噪声，在说的时候却是不可或缺的材料。</p></div>
 </section>
@@ -112,7 +113,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section id="map">
   <h2>大图 — 今天要搭建的顺序</h2>
   <div class="box soft">
-    <p style="margin-top:0">① 计算机的均匀随机数 → ② Box-Muller：把均匀随机数变成钟形分布 → ③ Ziggurat：更快 → ④ 噪声的颜色（白、粉、棕）→ ⑤ 用Kasdin滤波器上色 → ⑥ 呼吸声 = 打磨过的噪声 → ⑦ “ㅅ”“ㅎ” = 打磨过的噪声 → ⑧ 给声音逐步加入噪声（扩散的第一步）</p>
+    <p style="margin-top:0">① 电脑的均匀随机数 → ② Box-Muller：把均匀随机数变成钟形 → ③ Ziggurat：更快 → ④ 噪声的颜色（白色·粉红·布朗） → ⑤ 用Kasdin滤波器上色 → ⑥ 呼吸声 = 修整过的噪声 → ⑦ “ㅅ”·“ㅎ” = 修整过的噪声 → ⑧ 给声音一点点加入噪声（扩散的第一步）</p>
     <p style="margin-bottom:0">第0回的 <b>Box-Muller·正态分布</b>（第7步）和<b>分贝·傅里叶</b>（第2·3步）支撑着整个这一回。第1回数据增强（第9步）中用过的白噪声，在这里成了材料。</p>
   </div>
   <nav class="toc box soft" aria-label="步骤目录">
@@ -124,7 +125,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <li><a href="#s4">噪声的颜色</a></li>
       <li><a href="#s5">Kasdin 滤波器 — 加上想要的颜色</a></li>
       <li><a href="#s6">呼吸是修整过的噪声</a></li>
-      <li><a href="#s7">“ㅅ”和“ㅎ”也是打磨过的噪声</a></li>
+      <li><a href="#s7">“ㅅ”和“ㅎ”也是修整过的噪声</a></li>
       <li><a href="#s8">给声音加一点噪声 — 扩散的第一步</a></li>
     </ol>
     <a href="#voice">→ 今天的声音</a> · <a href="#links">→ 在 ahnboat.xyz 继续阅读</a>
@@ -465,7 +466,7 @@ colored = np.convolve(rng.standard_normal(n), h)[:n]</code></pre>
     <div class="out" id="brOut"></div>
   </div>
   <p><b>解析。</b>增加气息，横向谐波线之间会被噪声填满，HNR 下降。气息为 0 时清晰但像机器音；在 0.05~0.3 之间（HNR 约 10~25dB）最接近人声。接近 1 时 HNR 降至约 0dB，变成沙哑的声音。增大气息颜色 α 会减少高频的“嘶”声，使其变得柔和。耳语按钮关闭脉冲，只让气息通过共振峰。即使音高（F0）消失，仍能听出“啊”，这证明决定元音的是共振峰。</p>
-  <p class="limit">本阶段的局限：虽然处理了元音中混入的气声，但有些辅音（“ㅅ”“ㅎ”）的主角就是噪声。</p>
+  <p class="limit">这一步的局限：处理了混入元音的气息，但辅音中也有以噪声为主角的声音（“ㅅ”、“ㅎ”）。</p>
   <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
     <pre><code>exc = pulses + breath * kasdin_noise(len(pulses), alpha)   # 脉冲 + 有颜色的气息
 y = formant_filter(exc, F=(800, 1200, 2500, 3500))</code></pre>
@@ -481,13 +482,13 @@ y = formant_filter(exc, F=(800, 1200, 2500, 3500))</code></pre>
 <!-- ===== 단계 7 ===== -->
 <section class="step" id="s7">
   <span class="badge tag">第7步</span><span class="badge">方法：带通噪声</span>
-  <h2>“ㅅ”和“ㅎ”也要调整噪声</h2>
-  <p>博士提问：“‘사’里的‘ㅅ’和‘하’里的‘ㅎ’都是气流声，为什么听起来不一样呢？”“ㅅ”是气流从舌尖与齿龈之间的窄缝中挤出而成，所以能量集中在<b>很高的频段</b>（约4～8kHz）。“ㅎ”是喉部出来的气流<b>穿过后面元音的口型</b>，因此形成与元音相同共振峰的噪声。</p>
+  <h2>“ㅅ”和“ㅎ”也是修整过的噪声</h2>
+  <p>博士问道：“‘사’的‘ㅅ’和‘하’的‘ㅎ’都是风声，为什么听起来不一样呢？”“ㅅ”是舌尖和牙龈之间的窄缝发出的风声，所以力量集中在<b>非常高的频带</b>（约4~8kHz）。“ㅎ”是从喉咙出来的气息<b>原样经过后面元音的口型</b>，成为带有与元音相同共振峰的噪声。</p>
   <div class="pair">
     <div class="why">
       <h4>为什么要这样做</h4>
-      <p>问题：同样是白噪声，保留哪个频段，就会变成“ㅅ”“ㅆ”“ㅎ”“ㅍ”的气流声。</p>
-      <p>解法：对白噪声施加带通滤波器，确定中心频率和带宽。“ㅎ”不用频带，而是使用后面元音的共振峰滤波器（第2轮合成器里已经这样做了）。</p>
+      <p>问题：同样是白噪声，保留哪个频带，就会成为“ㅅ”、“ㅆ”、“ㅎ”、“ㅍ”的风声。</p>
+      <p>解法：对白噪声施加带通滤波器，决定中心频率和宽度。“ㅎ”不用频带，而用后面元音的共振峰滤波器（第2讲的合成器里已经这样做了）。</p>
       <p><b>简单说：</b>同样的风，从窄缝吹出是“嘶”声，张大嘴呼出则是“哈”声。</p>
     </div>
     <div class="mathq">
@@ -500,19 +501,19 @@ y = formant_filter(exc, F=(800, 1200, 2500, 3500))</code></pre>
         <tr><td>带宽</td><td>能量降到一半（−3dB）的两点之间的间隔。</td></tr>
         <tr><td>Q</td><td>越大则带越窄、越尖锐（接近口哨声）。</td></tr>
       </table>
-      <div class="calc"><p><b>用数字试一遍</b>：中心5,500Hz，带宽2,500Hz → Q = 5500 / 2500 = <b>2.2</b>。这是本系列的“ㅅ”设置。</p>
+      <div class="calc"><p><b>用数字试一次</b> 中心5,500Hz，宽度2,500Hz → Q = 5500 / 2500 = <b>2.2</b>。这是本系列“ㅅ”的设置。</p>
         <p>若把带宽减至 250Hz，则 Q = 22。噪声几乎集中在一个音高上，听起来像“呜”的口哨。</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">Q 大的话，噪声也会有音高呢。</p></div>
     </div>
   </div>
   <div class="daily">
-    <div><b>用日常来比喻</b>：用电话听“사”和“파”会混淆，是因为电话会切掉3.4kHz以上的部分，“ㅅ”的高频带随之消失。</div>
-    <div><b>在声音制作中</b>，第1轮使用16kHz（奈奎斯特频率8kHz）的原因之一，就是为了保留这个“ㅅ”频带。</div>
+    <div><b>用日常来比喻</b> 在电话里把“사”和“파”听混，是因为电话机切掉了3.4kHz以上，“ㅅ”的高频带消失了。</div>
+    <div><b>在声音处理中</b>，第1讲使用16kHz（奈奎斯特频率8kHz）的原因之一，就是为了保留这个“ㅅ”频带。</div>
   </div>
   <div class="talk">
-    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>：移动中心频率和带宽，找出“ㅅ”变成“ㅎ”或口哨声的临界点。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>移动中心频率和宽度，找出“ㅅ”变成“ㅎ”或口哨的那个点。</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>只要确定中心频率就行！带宽无所谓！</p></div>
-    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>：把中心放在5,500Hz，只缩小带宽。还能听成“ㅅ”吗？</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>把中心放在5,500Hz，只缩小宽度。还听起来像“ㅅ”吗？</p></div>
   </div>
   <div class="panel">
     <h4>带通噪声的频谱与“ㅅ+아”</h4>
@@ -524,17 +525,17 @@ y = formant_filter(exc, F=(800, 1200, 2500, 3500))</code></pre>
     <div class="ctl"><button id="frPlay">只听噪声</button><button id="frSa">听噪声 + “아”</button><button id="frHa">对比：“하”（气流穿过“아”的共振峰）</button></div>
     <div class="out" id="frOut"></div>
   </div>
-  <p><b>解说。</b>中心频率在4kHz以上且带宽较宽时听起来像“ㅅ”。降到2kHz以下会变得模糊，接近“ㅎ”或“ㅍ”；带宽非常窄（Q很大）时会产生音高，听起来像口哨。“하”对比按钮是让同样的噪声通过“아”的共振峰，因此在气流声中已经能听出“아”的音色。</p>
+  <p><b>解答。</b>把中心频率放在4kHz以上并加宽宽度，听起来像“ㅅ”。降到2kHz以下就会偏向“ㅎ”或“ㅍ”而变模糊，宽度压得很窄（Q很大）就会产生音高，变成口哨。“하”对比按钮是把同样的噪声通过“아”的共振峰，所以在风声里就已经能听出“아”的音色。</p>
   <p class="limit">这一步的局限：到目前为止，我们把噪声加工后作为声音的一部分。第8回则反过来，从纯噪声开始，还原整个声音。</p>
   <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
     <pre><code>s = resonator(rng.standard_normal(n), freq=5500, bw=2500, sr=16000)   # 'ㅅ'
-h = formant_filter(rng.standard_normal(n), F=(800, 1200, 2500, 3500))  # 'ㅎ' (后面的元音 '아')</code></pre>
+h = formant_filter(rng.standard_normal(n), F=(800, 1200, 2500, 3500))  # 'ㅎ' (后接元音 '아')</code></pre>
   </details>
   <div class="quiz" data-answer="2">
     <div class="qq">确认问题。电话（切掉 3.4kHz 以上）中最难听清的声音是哪个？</div>
     <div class="opts"><button>“아”</button><button>“ㅁ”</button><button>“ㅅ”</button></div>
     <div class="fb" aria-live="polite"></div>
-    <template>“ㅅ”的能量集中在4kHz以上，所以会被切掉。</template>
+    <template>“ㅅ”的力量集中在4kHz以上，会被切掉。</template>
   </div>
 </section>
 
@@ -641,7 +642,7 @@ x_t = np.sqrt(alpha_bar[t]) * x0 + np.sqrt(1 - alpha_bar[t]) * rng.standard_norm
     <ol>
       <li>生成：伪随机数 → 用 Box-Muller·Ziggurat 得到高斯噪声（第1~3步）</li>
       <li>上色：1/f<sup>α</sup>、Kasdin 滤波器（第4、5步）</li>
-      <li>写作：气声、“ㅅ”·“ㅎ”（第6·7阶段）</li>
+      <li>写入：呼吸声、“ㅅ”·“ㅎ”（步骤6·7）</li>
       <li>预览：通过噪声融解声音的扩散前向过程（第8步）</li>
     </ol>
     <p style="margin-bottom:0">在第6回“按规则说话”中，我们将脉冲、噪声与共振峰滤波器组合起来，让哈鲁、西娅、茉雅说出<b>句子</b>。还将看 Griffin-Lim 如何仅凭声谱图还原声音，以及 Tacotron 如何从文字生成声谱图的思路。</p>

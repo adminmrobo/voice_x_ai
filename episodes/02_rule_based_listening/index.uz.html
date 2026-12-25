@@ -59,6 +59,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .obs button{min-width:46px}
 table.alpha td,table.alpha th{text-align:center;font-variant-numeric:tabular-nums}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="2-bob · Odam yasagan qoidalar bilan tinglash — tovushni eshitadigan mashina, tovushni yasaydigan mashina">
 <meta name="dc.title" content="2-bob · Odam yasagan qoidalar bilan tinglash — tovushni eshitadigan mashina, tovushni yasaydigan mashina">
@@ -177,7 +178,7 @@ table.alpha td,table.alpha th{text-align:center;font-variant-numeric:tabular-num
   <div class="talk">
     <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>Qisqaroq qatorni bir tekis choʻzib, ustma-ust qoʻysak-chi?</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Bir tekis choʻzsak, mukammal mos keladi! Bu bir xil soʻz-ku!</p></div>
-    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Pastdagi rasmda 'ㄹ' joyiga qarang. Teng cho‘zilgan chiziq bilan haqiqatan ham bir joyda turibdimi?</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Quyidagi rasmda „l“ oʻrniga qara. U bir tekis choʻzilgan chiziq bilan rostdan ham bir joydami?</p></div>
   </div>
   <div class="panel">
     <h4>Tez "Haru" (yuqorida) va sekin "Haru" (pastda) MFCC qatorlari — kulrang nuqtali chiziq: bir tekis choʻzilgan juft, to'q sariq chiziq: tovushga qarab topilgan juft (3-qadamdagi DTW)</h4>
@@ -431,10 +432,10 @@ answer = min(scores, key=scores.get)</code></pre>
   </div>
   <div class="talk">
     <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b> "a" holatida turib qolish ehtimoli 0,8 bo‘lsa, o‘rtacha necha bo‘lak "a" bo‘ladi?</p></div>
-    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> 0.8 bo‘lgani uchun 0.8 bo‘lak!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>0.8 boʻlgani uchun 0.8 boʻlak!</p></div>
     <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b> 0-davrning 9-bosqichida topgan-ku. 1 / (1 − 0,8).</p></div>
   </div>
-  <p><b>Yechim.</b> Qolish ehtimoli 0.8 bo‘lsa, o‘rtacha 1 / 0.2 = 5 bo‘lak (50 ms) shu holatda turadi. Holat uzunligi aniq belgilanmagan, ehtimollik bilan cho‘ziladi yoki qisqaradi, shuning uchun tezliklar turlicha bo‘lsa ham bir xil model tushuntira oladi.</p>
+  <p><b>Yechim.</b> Qolish ehtimoli 0.8 boʻlsa, oʻrtacha 1 / 0.2 = 5 boʻlak (50 ms) shu holatda boʻlinadi. Holat uzunligi qat’iy belgilanmagan, ehtimolga qarab choʻziladi yoki qisqaradi, shuning uchun tezlik farq qilsa ham bir xil model tushuntira oladi.</p>
   <p class="limit">Bu bosqichning chegarasi: modelni chizdik, lekin kuzatilgan tovush shu modeldan chiqqan ehtimolini hisoblash uchun barcha mumkin holat yo‘llarini qo‘shish kerak. Yo‘llar bo‘lak soniga qarab portlab o‘sadi.</p>
   <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
     <pre><code>pi = np.array([0.4, 0.6])                  # V, C
@@ -758,7 +759,7 @@ m = hmm.GaussianHMM(n_components=2, n_iter=20).fit(zcr.reshape(-1, 1))</code></p
 <footer>
   <p>Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · M-Robo kompaniyasi rahbari</p>
   <p>Bu sahifadagi barcha tovushlar kod bilan yaratilgan (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep02.py">tools/make_audio_ep02.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>, CC0). Tajriba paneli xuddi shu usul bilan sahifa ichida 16 kHz so‘zlarni qayta yaratib tahlil qiladi. Odam yozuvlari ishlatilmagan.</p>
-  <p>Manba: Rabiner, L. R. (1989). A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition. <i>Proceedings of the IEEE</i>, 77(2), 257–286. · Sakoe, H. &amp; Chiba, S. (1978). Dynamic programming algorithm optimization for spoken word recognition. <i>IEEE Trans. ASSP</i>, 26(1), 43–49.</p>
+  <p>참고: Rabiner, L. R. (1989). A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition. <i>Proceedings of the IEEE</i>, 77(2), 257–286. · Sakoe, H. &amp; Chiba, S. (1978). Dynamic programming algorithm optimization for spoken word recognition. <i>IEEE Trans. ASSP</i>, 26(1), 43–49.</p>
 </footer>
 </div>
 <script src="../../assets/js/voice-kit.js"></script>

@@ -66,6 +66,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .mo-strip span.on{background:#f08ca0;color:#fff}
 @media(max-width:760px){.mo-wrap{grid-template-columns:1fr}}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Lượt 6 · Nói theo quy tắc — máy nghe âm thanh, máy tạo âm thanh">
 <meta name="dc.title" content="Lượt 6 · Nói theo quy tắc — máy nghe âm thanh, máy tạo âm thanh">
@@ -127,7 +128,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <h2>Bức tranh lớn — thứ tự hôm nay</h2>
   <div class="box soft">
     <p style="margin-top:0">① Tách nguồn và bộ lọc → ② Bảy vị trí nguyên âm tiếng Hàn → ③ Tiếng bật và VOT → ④ Chữ thành ký hiệu âm (quy tắc phát âm) → ⑤ Độ dài và cao độ (ngữ điệu) → ⑥ Ghép tất cả thành câu nói → ⑦ Lấy lại tiếng chỉ từ phổ (Griffin-Lim) → ⑧ Học thay cho quy tắc (Tacotron)</p>
-    <p style="margin-bottom:0">Trên đây, <b>formant và spectrogram</b> của bài 1, <b>bộ tổng hợp từ</b> của bài 2, <b>căn chỉnh (CTC)</b> của bài 3, <b>cơ chế chú ý</b> của bài 4, và <b>hơi thở, ㅅ, ㅎ</b> của bài 5 đều gặp nhau ở đây.</p>
+    <p style="margin-bottom:0"><b>Formant·phổ đồ</b> của buổi 1, <b>bộ tổng hợp từ</b> của buổi 2, <b>căn chỉnh (CTC)</b> của buổi 3, <b>cơ chế chú ý</b> của buổi 4, <b>tiếng thở·ㅅ·ㅎ</b> của buổi 5 đều gặp nhau ở đây.</p>
   </div>
   <nav class="toc box soft" aria-label="Mục lục các bước">
     <b>Các bước hôm nay</b>
@@ -191,7 +192,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="out" id="sfOut"></div>
   </div>
   <p><b>Giải thích.</b> Nâng cao độ chỉ làm khoảng cách giữa các thanh rộng ra, đường cong cam (bộ lọc) vẫn giữ nguyên. Nên nguyên âm được bảo toàn. Tuy nhiên khi f0 khoảng 400Hz các thanh thưa, không đủ thanh để vẽ hình đỉnh. Đó là lý do giọng càng cao càng khó phân biệt nguyên âm.</p>
-  <p class="limit">Giới hạn của bước này: mới chỉ kéo dài một nguyên âm. Lời nói thay đổi nguyên âm hàng chục lần, và tiếng Hàn có bảy nguyên âm đơn (theo chuẩn, khi gộp ㅐ và ㅔ).</p>
+  <p class="limit">Giới hạn của bước này: ta mới chỉ làm việc kéo dài một nguyên âm. Lời nói đổi nguyên âm hàng chục lần, và tiếng Hàn có bảy nguyên âm (theo nguyên âm đơn tiêu chuẩn, gộp ㅐ·ㅔ).</p>
   <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
     <pre><code>harmonics = f0 * np.arange(1, 5000 // f0)            # nguồn: vị trí họa âm
 gain = np.prod([resonance(harmonics, F, B) for F, B in formants], axis=0)   # bộ lọc</code></pre>
@@ -231,7 +232,7 @@ gain = np.prod([resonance(harmonics, F, B) for F, B in formants], axis=0)   # b�
     </div>
   </div>
   <div class="daily">
-    <div><b>Trong đời thường</b>, nhiều người ở Seoul không phân biệt "개" và "게" bằng âm thanh. Vì ㅐ và ㅔ gần như cùng một chỗ phát âm. Trang này cũng dùng chung cho cả hai.</div>
+    <div><b>Trong đời thường</b> Ngày nay nhiều người nói giọng Seoul không phân biệt "개" và "게" bằng âm thanh. Vì "địa chỉ nhà" của ㅐ và ㅔ đã gần như trùng nhau. Trang này cũng dùng hai âm đó như một.</div>
     <div><b>Trong xử lý âm thanh</b> khi tạo giọng nhân vật, người ta co giãn cả bộ formant một chút (hệ số) để tạo cảm giác vóc dáng. Haru 1,08 lần, Moa 0,95 lần.</div>
   </div>
   <div class="talk">
@@ -263,12 +264,12 @@ dist = lambda p, q: np.hypot(VOWELS[p][0] - VOWELS[q][0], VOWELS[p][1] - VOWELS[
 <section class="step" id="s3">
   <span class="badge tag">Bước 3</span><span class="badge">Phương pháp: tắc · bật · VOT</span>
   <h2>Tiếng bật và VOT</h2>
-  <p>Tiến sĩ hỏi: "'가', '카', '까' có cùng khẩu hình, vậy tại sao nghe khác nhau?" Cả ba âm đều <b>chặn</b> luồng hơi bằng gốc lưỡi (im lặng) rồi <b>bật ra</b> (tiếng nổ ngắn). Điểm khác nhau là khoảng thời gian từ lúc bật đến lúc dây thanh bắt đầu rung, gọi là <b>VOT</b>. Giữa khoảng đó là một luồng hơi như ㅎ ở bài 5.</p>
+  <p>Tiến sĩ hỏi: "'가', '카', '까' có khẩu hình giống nhau, sao nghe lại khác?" Cả ba âm đều <b>chặn</b> đường bằng gốc lưỡi (lặng) rồi <b>bật ra</b> (nhiễu ngắn). Khác nhau ở thời gian từ lúc bật ra đến khi dây thanh bắt đầu rung, tức <b>VOT</b>. Ở giữa đó có hơi thở chảy, như "ㅎ" ở buổi 5.</p>
   <div class="pair">
     <div class="why">
       <h4>Vì sao làm thế này</h4>
-      <p>Vấn đề: bộ tổng hợp ở bài 2 chỉ phát được nguyên âm, âm mũi, ㅅ và ㅎ, nên không đọc được từ có ㄱ·ㄷ·ㅂ.</p>
-      <p>Giải pháp: chia âm bật thành ba phần. ① Chặn (im lặng 30–70ms) ② Bật (tiếng ồn ngắn khoảng 10ms, ㄱ quanh 2kHz, ㄷ quanh 4kHz, ㅂ quanh 1kHz) ③ Hơi (VOT). Âm căng, âm thường và âm bật hơi được phân biệt bằng độ dài của phần ③.</p>
+      <p>Vấn đề: bộ tổng hợp ở buổi 2 chỉ phát được nguyên âm·âm mũi·ㅅ·ㅎ nên không nói được các từ có "ㄱ·ㄷ·ㅂ".</p>
+      <p>Cách giải: tạo âm bật thành ba phần. ① Chặn (lặng 30~70ms) ② Bật (nhiễu ngắn khoảng 10ms, ㄱ gần 2kHz·ㄷ gần 4kHz·ㅂ gần 1kHz) ③ Hơi (VOT). Âm căng, âm thường và âm bật hơi được phân biệt bằng độ dài của ③.</p>
       <p><b>Nói đơn giản:</b> chặn miệng quả bóng bằng tay (tắc) rồi buông ra ("pặc" — bật), và thời gian khí rò ra (VOT) quyết định tính chất âm.</p>
     </div>
     <div class="mathq">
@@ -277,9 +278,9 @@ dist = lambda p, q: np.hypot(VOWELS[p][0] - VOWELS[q][0], VOWELS[p][1] - VOWELS[
       <p class="note" style="margin:0">Theo toán học phổ thông: đổi đơn vị, tỉ lệ</p>
       <div class="eq">Số mẫu = thời gian (giây) × tần số lấy mẫu (số mẫu mỗi giây)</div>
       <table>
-        <tr><td>âm căng ㄲ</td><td>VOT khoảng 10ms (giá trị trang này)</td></tr>
-        <tr><td>âm thường ㄱ</td><td>VOT khoảng 30ms (đầu lời), giữa nguyên âm ngắn hơn</td></tr>
-        <tr><td>âm bật hơi ㅋ</td><td>VOT khoảng 70ms</td></tr>
+        <tr><td>Âm căng ㄲ</td><td>VOT khoảng 10ms (giá trị trang này)</td></tr>
+        <tr><td>Âm thường ㄱ</td><td>VOT khoảng 30ms (đầu lời), giữa nguyên âm ngắn hơn</td></tr>
+        <tr><td>Âm bật hơi ㅋ</td><td>VOT khoảng 70ms</td></tr>
       </table>
       <div class="calc"><p><b>Thử bằng số</b> Ở 16kHz, VOT 70ms của âm bật hơi = 0,07 × 16.000 = <b>1.120 mẫu</b>. Âm căng 10ms là <b>160 mẫu</b>.</p>
         <p>Trong cửa sổ phân tích 25ms (400 mẫu) của buổi 1, VOT của âm căng nằm gọn trong một cửa sổ, còn VOT của âm bật hơi trải qua ba cửa sổ.</p></div>
@@ -292,18 +293,18 @@ dist = lambda p, q: np.hypot(VOWELS[p][0] - VOWELS[q][0], VOWELS[p][1] - VOWELS[
   </div>
   <div class="talk">
     <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Kéo núm VOT từ 0 đến 100ms và tìm điểm chuyển từ "kka → ga → ka". Trên dạng sóng cũng thấy ba phần.</p></div>
-    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Tiếng nổ càng mạnh thì càng thành "카"! Vì là âm bật hơi nên phải phát mạnh!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Nhiễu bật càng lớn thì thành "카" chứ gì! Âm bật hơi nên phải mạnh!</p></div>
     <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Giữ nguyên độ mạnh của tiếng bật, chỉ đổi VOT rồi nghe xem âm có đổi không.</p></div>
   </div>
   <div class="panel">
-    <h4>Sóng của "ㄱ+아" — chặn (xám) · bật (cam) · hơi VOT (xanh dương) · nguyên âm (xanh lá)</h4>
+    <h4>Dạng sóng của "ㄱ+a" — chặn (xám) · bật (cam) · hơi VOT (xanh dương) · nguyên âm (xanh lá)</h4>
     <canvas id="vtCv" width="900" height="240" aria-label="Dạng sóng tiếng bật và ba phần"></canvas>
     <div class="slid"><span>VOT</span><input type="range" id="vtV" min="0" max="100" step="5" value="30" aria-label="VOT (ms)"><b id="vtVo">30ms</b></div>
     <div class="ctl"><button data-vt="10">kka (10ms)</button><button data-vt="30">ga (30ms)</button><button data-vt="70">ka (70ms)</button><span>Vị trí bật</span><button data-vb="bk" class="on">ㄱ 2kHz</button><button data-vb="bt">ㄷ 4kHz</button><button data-vb="bp">ㅂ 1kHz</button><button id="vtPlay">Nghe</button></div>
     <div class="out" id="vtOut"></div>
   </div>
   <p><b>Giải thích.</b> VOT 0~15ms nghe chắc như "kka", 25~45ms là "ga", trên 60ms là "ka" có hơi. Khi dời vị trí bật lên 4kHz thì cùng VOT sẽ nghe "tta·da·ta", còn xuống 1kHz thì nghe "ppa·ba·pa". Tiếng bật chỉ khoảng 10ms nhưng vẫn là manh mối quan trọng cho vị trí phụ âm. Hình formant uốn cong khi chuyển sang nguyên âm sau cũng mang thông tin tương tự (trang này xử lý phần đó đơn giản).</p>
-  <p class="limit">Giới hạn của bước này: các mảnh âm thanh đã đủ. Nhưng đọc "국물" đúng như chữ viết ("국-물") nghe rất gượng. Tiếng Hàn có nhiều chỗ chữ viết và âm thanh không khớp nhau.</p>
+  <p class="limit">Giới hạn của bước này: các mảnh âm đã đủ cả. Nhưng nếu đọc "국물" đúng như viết là "국-물" thì nghe gượng. Trong tiếng Hàn, chữ và âm thường khác nhau.</p>
   <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
     <pre><code>units = [("_", 0.05), ("bk", 0.01), ("h", vot), ("a", 0.3)]   # tắc · bật · hơi · nguyên âm
 y = synth_units(units, keys, voice)</code></pre>
@@ -320,7 +321,7 @@ y = synth_units(units, keys, voice)</code></pre>
 <section class="step" id="s4">
   <span class="badge tag">Bước 4</span><span class="badge">Phương pháp: G2P (chữ → ký hiệu âm) · quy tắc phát âm chuẩn tiếng Hàn</span>
   <h2>Chữ thành ký hiệu âm</h2>
-  <p>Tiến sĩ hỏi: "Nếu viết '국물' theo đúng cách phát âm thì sao?" Là "궁물". Mỗi chữ Hangul có âm đầu, âm giữa và âm cuối, và khi gặp chữ bên cạnh, âm có thể đổi. Bộ tổng hợp phải nhận <b>âm đã đổi</b>, không phải chữ. Việc này gọi là G2P.</p>
+  <p>Tiến sĩ hỏi: "Nếu viết '국물' đúng như cách phát âm thì sao?" Là "궁물". Mỗi chữ Hàn có phụ âm đầu, nguyên âm giữa và phụ âm cuối, và khi gặp chữ bên cạnh thì âm thay đổi. Bộ tổng hợp phải nhận <b>âm đã biến đổi</b> chứ không phải chữ. Việc này gọi là G2P.</p>
   <div class="pair">
     <div class="why">
       <h4>Tại sao bước này cần thiết</h4>
@@ -330,27 +331,27 @@ y = synth_units(units, keys, voice)</code></pre>
     </div>
     <div class="mathq">
       <h4>Trợ lý ngại toán sẽ hỏi thay bạn</h4>
-      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Máy tính tách "한" thành ㅎ, ㅏ, ㄴ như thế nào?</p></div>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Máy tính tách "한" thành ㅎ, ㅏ, ㄴ bằng cách nào?</p></div>
       <p class="note" style="margin:0">Theo toán học phổ thông: thương và số dư của phép chia</p>
       <div class="eq">Số mã = mã ký tự − 44.032 · âm đầu = số mã ÷ 588 lấy phần nguyên · âm giữa = (phần dư ÷ 28) lấy phần nguyên · âm cuối = phần dư của số mã ÷ 28</div>
       <table>
-        <tr><td>44,032</td><td>Mã Unicode của "가" là (hệ 16) AC00.</td></tr>
+        <tr><td>44,032</td><td>Số Unicode của "가" (hệ 16 là AC00).</td></tr>
         <tr><td>588</td><td>21 (số âm giữa) × 28 (số âm cuối, kể cả không có).</td></tr>
         <tr><td>19 × 21 × 28</td><td>= 11.172. Tổng số chữ Hangul hiện đại.</td></tr>
       </table>
       <div class="calc"><p><b>Thử tính bằng số</b> Mã của "한" = 54,620 → 54,620 − 44,032 = <b>10,588</b>.</p>
-        <p>10,588 ÷ 588 = thương <b>18</b> (ㅎ, là chữ thứ 19 trong 19), dư 4 → 4 ÷ 28 = thương <b>0</b> (ㅏ), âm cuối = phần dư của 10,588 ÷ 28 = <b>4</b> (ㄴ). Vậy là ㅎ + ㅏ + ㄴ.</p></div>
+        <p>10,588 ÷ 588 = thương <b>18</b> (ㅎ, thứ 19 trong 19 âm), dư 4 → 4 ÷ 28 = thương <b>0</b> (ㅏ), phụ âm cuối = số dư của 10,588 ÷ 28 = <b>4</b> (ㄴ). Vậy là ㅎ + ㅏ + ㄴ.</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Chữ Hangul được đánh số theo quy tắc tổ hợp nên chỉ cần hai phép chia là đủ.</p></div>
     </div>
   </div>
   <div class="daily">
-    <div><b>Trong đời thường</b> giống hệt chuyện nghe chính tả "궁물" nhưng phải viết "국물". G2P nhìn "국물" và đọc thành "궁물".</div>
+    <div><b>Trong đời thường</b> Đúng là ngược hẳn với việc trong bài chính tả nghe "궁물" nhưng phải viết "국물". G2P nhìn "국물" và đọc thành "궁물".</div>
     <div><b>소리 작업에서는</b> 실제 한국어 TTS의 G2P는 수백 개의 규칙과 예외 사전(외래어, 숫자 읽기 "3시 → 세 시")을 갖습니다. 이 페이지는 규칙 여섯 개만 넣었습니다.</div>
   </div>
   <div class="talk">
     <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nhấn nút ví dụ để xem quy tắc nào áp dụng ở đâu. Cũng có thể tự viết câu.</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Sáu quy tắc là đủ để đọc hết phát âm tiếng Hàn!</p></div>
-    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>초파리</b>"맛있다", "3시", "AI"를 넣어 봐. 결과가 사람이 읽는 것과 같아?</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b> Thử nhập "맛있다", "3시", "AI" đi. Kết quả có giống cách người ta đọc không?</p></div>
   </div>
   <div class="panel">
     <h4>Chữ → âm đầu·âm giữa·âm cuối → quy tắc → đơn vị tổng hợp</h4>
@@ -360,20 +361,20 @@ y = synth_units(units, keys, voice)</code></pre>
   </div>
   <div class="ai-judge">
     <h4>Góc đánh giá AI — khi nghe câu trả lời "chuyển đổi phát âm đã xong"</h4>
-    <p style="margin:0">"맛있다"는 표준 발음으로 [마딛따]와 [마싣따]가 둘 다 인정되는데, 이 규칙표는 [마싣따] 하나만 냅니다. 규칙표가 고른 답이 "유일한 정답"은 아닙니다. "3시"의 숫자와 "AI"의 로마자는 아예 읽지 못하고 건너뜁니다. 물어볼 것: "숫자·외래어·약어는 어떻게 읽나?", "규칙끼리 부딪칠 때 어느 것이 먼저인가?", "사전에 없는 말에서 어떻게 되나?" 출력 소리가 매끄러워도, 읽은 내용이 틀릴 수 있습니다.</p>
+    <p style="margin:0">Theo phát âm chuẩn, "맛있다" được chấp nhận cả [마딛따] lẫn [마싣따], nhưng bảng quy tắc này chỉ cho ra một đáp án là [마싣따]. Đáp án mà bảng quy tắc chọn không phải "đáp án đúng duy nhất". Chữ số trong "3시" và chữ La-tinh trong "AI" thì hoàn toàn không đọc được nên bị bỏ qua. Câu cần hỏi: "Số, từ mượn, từ viết tắt được đọc thế nào?", "Khi các quy tắc xung đột nhau thì quy tắc nào được ưu tiên?", "Với từ không có trong từ điển thì sẽ ra sao?" Dù âm thanh đầu ra mượt, nội dung được đọc vẫn có thể sai.</p>
   </div>
-  <p><b>풀이.</b> "국물이"는 비음화(국→궁)와 연음(물이→무리)이, "신라면"은 유음화(신라→실라)가 적용됩니다. "학교"는 끝소리 ㄱ 뒤에서 ㄱ이 된소리(꾜)가 되고, "축하"는 ㄱ과 ㅎ이 합쳐 거센소리(추카)가 됩니다. 규칙은 이웃한 두 글자만 보고 차례대로 적용합니다. 띄어쓰기 너머로는 적용하지 않습니다(실제 발음에서는 이어 읽으면 넘어가기도 합니다).</p>
+  <p><b>Giải thích.</b> Với "국물이" áp dụng quy tắc âm mũi hóa (국→궁) và nối âm (물이→무리), với "신라면" áp dụng quy tắc âm lỏng hóa (신라→실라). Ở "학교", sau phụ âm cuối ㄱ thì ㄱ thành âm căng (꾜), còn ở "축하", ㄱ và ㅎ hợp lại thành âm bật hơi (추카). Các quy tắc chỉ nhìn hai chữ liền kề và áp dụng lần lượt. Quy tắc không áp dụng vượt qua dấu cách (trong phát âm thực tế, nếu đọc liền thì đôi khi vẫn vượt qua).</p>
   <p class="limit">Giới hạn của bước này: đã quyết định sẽ nói gì, nhưng chưa quyết định mỗi âm kéo dài bao lâu và ở cao độ nào. Cùng một chuỗi âm có thể thành câu kể hoặc câu hỏi tùy ngữ điệu.</p>
   <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
     <pre><code>c = ord(ch) - 0xAC00
-L, V, T = c // 588, (c % 588) // 28, c % 28      # 첫소리 · 가운데소리 · 끝소리 번호
+L, V, T = c // 588, (c % 588) // 28, c % 28      # số thứ tự phụ âm đầu · nguyên âm · phụ âm cuối
 syl, rules = g2p("국물이 신라면")                  # tools/voice_tts.py</code></pre>
   </details>
   <div class="quiz" data-answer="1">
     <div class="qq">Câu hỏi kiểm tra. Quy tắc đọc "신라" thành [실라] là gì?</div>
     <div class="opts"><button>Nối âm</button><button>L hóa</button><button>Nasal hóa</button></div>
     <div class="fb" aria-live="polite"></div>
-    <template>Khi ㄴ và ㄹ gặp nhau và phát âm thành ㄹㄹ, đó là biến âm lỏng.</template>
+    <template>Việc ㄴ và ㄹ gặp nhau và phát âm thành ㄹㄹ là âm lỏng hóa.</template>
   </div>
 </section>
 
@@ -431,13 +432,13 @@ syl, rules = g2p("국물이 신라면")                  # tools/voice_tts.py</c
       <button id="moGo">▶ Xem khi nói</button><button id="moSlow">Xem khi nói chậm</button></div>
     <div class="mo-strip" id="moStrip" aria-live="off"></div>
   </div>
-  <p><b>Giải thích.</b> Nguyên âm được phân biệt bởi độ cao và vị trí trước/sau của khối lưỡi, và độ tròn của môi. "이" lưỡi cao và ở trước, "우" cao và ở sau, môi tròn, "아" hàm hạ xuống nên lưỡi thấp nhất. Phụ âm phân biệt theo <b>chỗ chặn</b> (hai môi ㅂ·ㅁ, đầu lưỡi và lợi ㄷ·ㄴ·ㅅ, gốc lưỡi và ngạc mềm ㄱ·ㅇ) và <b>hơi có thoát qua mũi không</b> (ㅁ·ㄴ·ㅇ thì ngạc mềm hạ xuống). Khi bạn đọc chậm một câu, bạn có thể thấy lưỡi trượt liên tục sang vị trí tiếp theo. Sự trượt đó chính là khoảnh khắc ngắn (VOT) và chuyển tiếp formant ở bước 3.</p>
+  <p><b>Giải thích.</b> Nguyên âm được phân biệt theo độ cao và vị trí trước sau của khối lưỡi, cùng độ tròn của môi. "이" có lưỡi cao và ở trước, "우" cao và ở sau, môi cũng tròn. "아" có hàm hạ xuống nên lưỡi thấp nhất. Phụ âm được phân biệt bởi <b>chặn ở đâu</b> (hai môi ㅂ·ㅁ, đầu lưỡi và lợi ㄷ·ㄴ·ㅅ, sau lưỡi và vòm mềm ㄱ·ㅇ) và <b>hơi có thoát qua mũi không</b> (ㅁ·ㄴ·ㅇ khi vòm mềm hạ xuống). Nếu bảo nói chậm câu thì sẽ thấy lưỡi không ngừng trượt sang vị trí tiếp theo. Sự trượt này chính là khoảnh khắc ngắn (VOT) và sự chuyển formant ở bước 3.</p>
   <p class="limit">Giới hạn của hình này: không vẽ chuyển động chính xác của hình dạng bên của lưỡi (luồng hơi bên của ㄹ), gốc lưỡi và thanh môn. Miệng mỗi người khác nhau nên có khác biệt so với MRI thật. Hình chỉ là mô hình đơn giản cho thấy "chuyển động theo hướng nào".</p>
   <div class="quiz" data-answer="1">
     <div class="qq">Câu hỏi kiểm tra. ㅁ·ㄴ·ㅇ khác các phụ âm khác ở điểm nào?</div>
     <div class="opts"><button>Hoàn toàn không dùng lưỡi</button><button>Vòm mềm hạ xuống nên hơi thoát qua mũi</button><button>Dây thanh không rung</button></div>
     <div class="fb" aria-live="polite"></div>
-    <template>ㅁ·ㄴ·ㅇ là âm mũi (tỵ âm). Miệng chặn ở một chỗ, còn ngạc mềm hạ xuống để hơi thoát qua mũi. Dây thanh vẫn rung.</template>
+    <template>ㅁ·ㄴ·ㅇ là âm mũi. Chặn một chỗ nào đó trong miệng rồi hạ vòm mềm để thoát hơi qua mũi. Dây thanh vẫn rung.</template>
   </div>
 </section>
 
@@ -629,8 +630,8 @@ y_hat = librosa.griffinlim(S, n_iter=100, hop_length=128)</code></pre>
         <tr><td>khoảng cách khung</td><td>12,5ms (khoảng cách phổ đồ của Tacotron).</td></tr>
         <tr><td>r</td><td>Số khung ra mỗi bước. Bài báo gốc dùng r = 2.</td></tr>
       </table>
-      <div class="calc"><p><b>Thử tính bằng số</b> 2 giây ÷ 0,0125 giây = <b>160 mảnh</b> → nếu r = 2 thì 160 ÷ 2 = <b>80 bước</b>.</p>
-        <p>Nếu có 20 chữ thì mỗi chữ dừng trung bình 4 bước (8 mảnh, 100 ms). Trên hình cơ chế chú ý, đây chính là độ dốc của đường chéo.</p></div>
+      <div class="calc"><p><b>Thử tính bằng số</b> 2 giây ÷ 0.0125 giây = <b>160 lát</b> → r = 2 thì 160 ÷ 2 = <b>80 bước</b>.</p>
+        <p>Nếu có 20 chữ thì mỗi chữ dừng trung bình 4 bước (8 lát, 100ms). Trong hình chú ý, đây là độ dốc của đường chéo.</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Tăng r thì số bước ít hơn, nên nhanh hơn nhỉ.</p></div>
     </div>
   </div>

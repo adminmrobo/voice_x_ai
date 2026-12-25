@@ -71,6 +71,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media(max-width:760px){.say-wrap{grid-template-columns:1fr}}
 #fvText{width:100%;max-width:620px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Tập 8 · Từ nhiễu đến giọng nói — máy nghe âm thanh, máy tạo âm thanh">
 <meta name="dc.title" content="Tập 8 · Từ nhiễu đến giọng nói — máy nghe âm thanh, máy tạo âm thanh">
@@ -219,7 +220,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="why">
       <h4>Vì sao dùng lịch này</h4>
       <p>Vấn đề: khi chạy ngược, ta bắt đầu từ nhiễu thuần. Nhưng nếu ở bước cuối của quá trình thuận tín hiệu gốc còn lại nhiều, thì điểm xuất phát (nhiễu thuần) và kết thúc của quá trình thuận sẽ khác nhau.</p>
-      <p>Cách giải: Lịch mặc định của DiffWave (β cuối là 0.05) sau 50 bước vẫn để lại tín hiệu gốc với √ᾱ = 0.53. DiffWave không sao vì có điều kiện mạnh là phổ mel. Đồ chơi của chúng ta chỉ có điều kiện yếu là "nhãn nhân vật·nguyên âm", nên chúng ta tăng β cuối lên 0.2 để cuối cùng chỉ còn lại 0.07.</p>
+      <p>Cách giải: với lịch mặc định của DiffWave (β cuối 0.05), sau 50 bước tín hiệu gốc vẫn còn √ᾱ = 0.53. DiffWave có điều kiện mạnh là phổ mel nên vậy vẫn ổn. Đồ chơi của ta chỉ có điều kiện yếu là "nhãn nhân vật·nguyên âm", nên tăng β cuối lên 0.2 để cuối cùng chỉ còn 0.07.</p>
       <p><b>Nói đơn giản:</b> để đi ngược lại đường, điểm bắt đầu phải thật sự là nơi kết thúc trên bản đồ.</p>
     </div>
     <div class="mathq">
@@ -254,7 +255,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="ctl"><span>Nhân vật</span><button data-fwc="0">Haru</button><button data-fwc="1" class="on">Sia</button><button data-fwc="2">Moa</button><span>Lịch</span><button data-fws="ours" class="on">Lịch của trang này (β cuối 0,2)</button><button data-fws="dw">Mặc định DiffWave (0,05)</button><button id="fwPlay">Nghe âm thanh đã trộn</button></div>
     <div class="out" id="fwOut"></div>
   </div>
-  <p><b>Lời giải.</b> Với lịch trên trang này, khoảng t = 25 tín hiệu gốc và nhiễu có cường độ gần bằng nhau (SNR −4 dB), còn ở t = 50 phần tín hiệu gốc chỉ còn 0.07 nên nghe gần như chỉ là "xì xì". Lịch mặc định của DiffWave vẫn có SNR −4 dB sau 50 bước nên nghe được nguyên âm. Dù cùng số bước, kết quả cuối cùng hoàn toàn khác tùy theo lịch. Con số bạn thấy ở bước 8 bài 5 (+4 dB tại t = 25) là giá trị của lịch mặc định DiffWave.</p>
+  <p><b>Giải thích.</b> Với lịch của trang này, khoảng t = 25 thì tín hiệu gốc và nhiễu có cường độ ngang nhau (SNR −4dB), và ở t = 50 phần gốc chỉ còn 0.07 nên tai nghe gần như chỉ là tiếng "xì". Lịch mặc định của DiffWave vẫn có SNR −4dB ở cuối 50 bước nên còn nghe thấy nguyên âm. Dù số bước như nhau, kết thúc lại hoàn toàn khác tùy lịch. Con số đã thấy ở bước 8 buổi 5 (+4dB tại t = 25) là giá trị của lịch mặc định DiffWave.</p>
   <p class="limit">Giới hạn của bước này: quá trình thuận chỉ là tính toán, nên là phần dễ. Để đi ngược thì phải biết "trong phần đã trộn cái nào là nhiễu", và điều đó mạng nơron phải học.</p>
   <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
     <pre><code>beta = np.linspace(1e-4, 0.2, 50); abar = np.cumprod(1 - beta)
@@ -738,7 +739,7 @@ json.load(open("voices/final_check.json"))          # bảng kiểm tra trong kh
     <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Gỡ bỏ nhiễu thì giọng nói hiện ra. Thứ chỉ trộn ở tập 5 hôm nay đã nối lại đủ cả rồi ạ!</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="AbaBot"><p><b>AbaBot</b>Mô hình hoàn hảo chỉ sao chép thôi sao… hoàn hảo không nhất thiết là tốt nhỉ.</p></div>
     <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Quan trọng nhất là bảng kiểm tra có ghi cả "việc chưa làm". Điều đó tạo niềm tin hơn con số.</p></div>
-    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Nếu hôm nay có nhiều nội dung, bạn hãy chạy lại chỉ bước 3. "Bớt đi một chút rồi nhìn lại" — câu này chính là toàn bộ mô hình khuếch tán. Cảm ơn bạn đã đồng hành cùng chín buổi học.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nếu hôm nay nội dung nhiều, hãy chỉ chạy lại bước 3. "Gỡ bớt một chút rồi nhìn lại", một câu này là toàn bộ mô hình khuếch tán. Cảm ơn bạn đã đồng hành suốt chín buổi.</p></div>
   </div>
   <p><a href="../../index.html">← Về mục lục loạt bài</a> · <a href="../07_neural_speech/index.html">← Tập 7</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/08_diffusion_voices.ipynb">Sổ tay thực hành tập 8</a></p>
 </section>

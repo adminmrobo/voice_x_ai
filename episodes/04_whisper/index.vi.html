@@ -60,6 +60,7 @@ input.txt,textarea.txt{font-size:15px;padding:6px 10px;border:1px solid var(--li
 .ops span{display:inline-block;padding:2px 6px;margin:2px;border-radius:5px;font-size:15px}
 .ops .eq{background:#e6fcf5}.ops .S{background:#fff3bf}.ops .D{background:#ffe3e3;text-decoration:line-through}.ops .I{background:#e7f5ff}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Bài 4 · Máy nghe mọi âm thanh — máy nghe âm thanh, máy tạo âm thanh">
 <meta name="dc.title" content="Bài 4 · Máy nghe mọi âm thanh — máy nghe âm thanh, máy tạo âm thanh">
@@ -103,7 +104,7 @@ input.txt,textarea.txt{font-size:15px;padding:6px 10px;border:1px solid var(--li
     <div class="side listen"><h4>Nghe — nghe âm thanh và hiểu</h4>
       <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Mô hình lớn (Whisper) đọc log-mel 30 giây và chép lại. Chấm bằng tỉ lệ lỗi từ (WER).</p></div></div>
     <div class="side speak"><h4>Phát âm — tạo âm thanh và nói ra</h4>
-      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> chấm giọng nói tổng hợp bằng chép chính tả. Máy phải nghe được thì người nghe cũng dễ hiểu.</p></div></div>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> Chấm điểm giọng đã tạo bằng cách chép chính tả. Giọng mà máy nghe hiểu thì người nghe cũng dễ hiểu.</p></div></div>
   </div>
   <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> Điểm chép chính tả chính là điểm nói.</p></div>
 </section>
@@ -218,8 +219,8 @@ plt.bar(hours.keys(), hours.values()); plt.yscale("log")</code></pre>
         <tr><td>80</td><td>Số ô mel (từ large-v3 là 128 ô).</td></tr>
         <tr><td>1,500</td><td>Lớp tích chập trước bộ mã hóa bỏ qua một ô mỗi lần (bước nhảy 2), làm số khung giảm một nửa.</td></tr>
       </table>
-      <div class="calc"><p><b>Thử tính bằng số</b> 80 × 3.000 = <b>240.000 ô</b>. Nếu đoạn ghi âm dài 3 giây thì chỉ 300 mảnh đầu là âm thanh, còn 2.700 mảnh (90%) là phần đệm lấp đầy.</p>
-        <p>Bộ mã hóa đọc 3.000 mảnh nhưng thu gọn còn 1.500. Một mảnh tương đương 20 ms, nên token thị giác cũng theo đơn vị 20 ms.</p></div>
+      <div class="calc"><p><b>Thử tính bằng số</b> 80 × 3,000 = <b>240,000 ô</b>. Với bản ghi 3 giây, chỉ 300 lát đầu là âm thanh, 2,700 lát còn lại (90%) là phần đệm.</p>
+        <p>Bộ mã hóa đọc 3,000 lát rút thành 1,500. Mỗi lát tương đương 20ms nên token thời gian cũng theo đơn vị 20ms.</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Bản ghi ngắn thì phần lớn là khung trống. Tính toán tốn công nhưng hình dạng luôn giống nhau.</p></div>
     </div>
   </div>
@@ -315,7 +316,7 @@ print(result["text"])</code></pre>
 <section class="step" id="s4">
   <span class="badge tag">Bước 4</span><span class="badge">Phương pháp: cơ chế chú ý (chú ý chéo)</span>
   <h2>Cơ chế chú ý — mỗi chữ nhìn vào đâu trong âm thanh</h2>
-  <p>Tiến sĩ hỏi: "Nếu đến lượt bộ giải mã viết 'ㄹ', có nên xem cả 1.500 mảnh âm thanh như nhau không?" Cơ chế chú ý so sánh trạng thái hiện tại của bộ giải mã (câu hỏi) với bản tóm tắt của từng mảnh âm thanh (chìa khóa) và <b>dồn trọng số nhiều hơn cho các mảnh giống nhất</b>. Trọng số được tạo bằng softmax nên tổng bằng 1.</p>
+  <p>Tiến sĩ hỏi: "Nếu bộ giải mã đến lượt viết 'ㄹ', có nên nhìn cả 1,500 lát âm thanh như nhau không?" Cơ chế chú ý so sánh trạng thái hiện tại của bộ giải mã (câu hỏi) với bản tóm tắt của từng lát âm thanh (khóa) để <b>dành trọng số lớn hơn cho các lát giống nhau</b>. Trọng số được tạo bằng softmax nên tổng bằng 1.</p>
   <div class="pair">
     <div class="why">
       <h4>Vì sao dùng cách này</h4>
@@ -346,7 +347,7 @@ print(result["text"])</code></pre>
   <div class="talk">
     <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Ở đây không dùng Whisper đã học, mà lấy MFCC trung bình của mỗi âm vị làm truy vấn và so với các mảnh âm thanh của "Haru". Hãy thử di chuyển núm độ sắc nét.</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Độ sắc nét càng lớn càng tốt! Chỉ cần nhìn một khung thôi mà!</p></div>
-    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Hãy tăng độ nét lên tối đa rồi kiểm tra xem vạch "ㄹ" có thật sự chỉ nhìn vào một mảnh ở vị trí ㄹ hay không, hay nó đang nhìn chỗ khác.</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Khi tăng độ sắc nét lên tối đa, kiểm tra xem dòng "ㄹ" có thật sự chỉ nhìn đúng một lát ở vị trí ㄹ hay nhìn sai chỗ.</p></div>
   </div>
   <div class="panel">
     <h4>Bản đồ trọng số chú ý — ngang: khung âm thanh "Haru", dọc: âm vị sắp viết, càng sáng thì trọng số càng lớn (nếu nhìn đều mọi khung thì màu xanh đen tối)</h4>
@@ -391,8 +392,8 @@ context = weights @ V                # "nội dung đã nghe" của mỗi token<
         <tr><td>cặp</td><td>Hai token đứng liền nhau.</td></tr>
         <tr><td>Quy tắc gộp</td><td>Đăng ký cặp xuất hiện nhiều nhất thành token mới.</td></tr>
       </table>
-      <div class="calc"><p><b>숫자로 한 번 해 보기</b> "하루하루"는 4글자 × 3바이트 = <b>12토큰</b>에서 시작합니다.</p>
-        <p>Ba byte của "하" xuất hiện 2 lần và ba byte của "루" xuất hiện 2 lần. Nếu gộp các cặp byte để "하" và "루" mỗi cái thành một token thì còn 4 token, còn nếu gộp "하루" thành một token thì còn <b>2 token</b>.</p></div>
+      <div class="calc"><p><b>Thử với con số</b> "하루하루" bắt đầu từ 4 chữ × 3 byte = <b>12 token</b>.</p>
+        <p>3 byte của "하" xuất hiện 2 lần, 3 byte của "루" xuất hiện 2 lần. Nếu gộp các cặp byte để mỗi chữ "하" và "루" thành một token thì còn 4 token, và nếu "하루" thành một token thì còn <b>2 token</b>.</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Nếu tên mình hay xuất hiện thì sẽ có token riêng cho tên mình nhỉ!</p></div>
     </div>
   </div>
@@ -413,14 +414,14 @@ context = weights @ V                # "nội dung đã nghe" của mỗi token<
     <div class="tok" id="bpeTok"></div>
     <div class="out" id="bpeOut"></div>
   </div>
-  <p><b>풀이.</b> 합치기 0번에서 한글 문장의 토큰 수는 글자 수의 2.5배 안팎입니다(한글은 3바이트, 공백은 1바이트). 처음 몇 번의 합치기는 한글 한 글자를 이루는 바이트 세 개를 하나로 묶는 데 쓰이고, 그 뒤에야 "하루", "소리를" 같은 자주 나오는 덩어리가 생깁니다. 영어 문장은 처음부터 한 글자가 1바이트라 토큰이 빨리 줄어듭니다. Whisper의 다국어 사전은 약 5만 개 토큰을 갖고 있지만, 한국어 덩어리는 그중 일부입니다.</p>
+  <p><b>Giải thích.</b> Ở lần gộp thứ 0, số token của một câu tiếng Hàn xấp xỉ 2,5 lần số chữ (chữ Hàn là 3 byte, dấu cách là 1 byte). Vài lần gộp đầu dùng để ghép ba byte tạo nên một chữ Hàn thành một khối, rồi sau đó mới xuất hiện những khối hay gặp như "하루", "소리를". Câu tiếng Anh thì ngay từ đầu một chữ chỉ là 1 byte nên số token giảm nhanh. Từ điển đa ngôn ngữ của Whisper có khoảng 50.000 token, và các khối tiếng Hàn chỉ là một phần trong đó.</p>
   <p class="limit">Giới hạn của bước này: dù từ điển token đã cố định, nếu mỗi lần bộ giải mã chỉ chọn token có xác suất cao nhất thì toàn bộ câu vẫn có thể sai.</p>
   <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
     <pre><code>tok = whisper.tokenizer.get_tokenizer(multilingual=True)
 ids = tok.encode("하루 시아 모아"); print(len(ids), [tok.decode([i]) for i in ids])</code></pre>
   </details>
   <div class="quiz" data-answer="2">
-    <div class="qq">Câu hỏi kiểm tra. Với BPE byte chưa thực hiện bước gộp nào, "모아" gồm bao nhiêu token?</div>
+    <div class="qq">Câu hỏi kiểm tra. Với BPE byte chưa gộp lần nào, "모아" là bao nhiêu token?</div>
     <div class="opts"><button>1</button><button>2</button><button>6</button></div>
     <div class="fb" aria-live="polite"></div>
     <template>Hai chữ Hàn × 3 byte = 6 token.</template>
@@ -431,7 +432,7 @@ ids = tok.encode("하루 시아 모아"); print(len(ids), [tok.decode([i]) for i
 <section class="step" id="s6">
   <span class="badge tag">Bước 6</span><span class="badge">Phương pháp: beam search</span><span class="badge">So với Viterbi ở bài 2</span>
   <h2>Tham lam và beam search — lỗi khi chọn từng chữ</h2>
-  <p>Tiến sĩ hỏi: "Nếu token đầu tiên là '아' 0,5 và '하' 0,4 thì có nên chọn '아' không?" <b>Giải mã tham lam</b> luôn chọn token cao nhất ở mỗi bước nên bị trói vào lựa chọn đầu tiên. <b>Beam search</b> giữ đồng thời một số câu ứng viên (độ rộng beam) và cuối cùng chọn câu có xác suất toàn cục cao nhất. Whisper dùng beam width 5.</p>
+  <p>Tiến sĩ hỏi: "Nếu token đầu tiên là '아' 0.5 và '하' 0.4 thì chọn '아' có đúng không?" <b>Giải mã tham lam</b>, luôn chọn token cao nhất mỗi lần, bị vướng ở lựa chọn đầu tiên. <b>Tìm kiếm chùm</b> mang theo vài câu ứng viên (độ rộng chùm) rồi chọn câu có xác suất toàn bộ cao nhất. Whisper dùng độ rộng chùm 5.</p>
   <div class="pair">
     <div class="why">
       <h4>Vì sao dùng cách này</h4>
@@ -451,7 +452,7 @@ ids = tok.encode("하루 시아 모아"); print(len(ids), [tok.decode([i]) for i
       </table>
       <div class="calc"><p><b>숫자로 한 번 해 보기</b> 첫 토큰: 아 0.5, 하 0.4, 가 0.1. "아" 다음: 르 0.4, 루 0.35, 로 0.25. "하" 다음: 루 0.9, 로 0.1.</p>
         <p>탐욕: 아 → 르 = 0.5 × 0.4 = <b>0.20</b> ("아르"). 빔 폭 2: 아(0.5)·하(0.4)를 남김 → 하루 = 0.4 × 0.9 = <b>0.36</b>이 가장 높아 "하루"를 고릅니다.</p></div>
-      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Chỉ vì chênh lệch 0,1 ở chữ đầu mà tên tôi suýt thành "아르" rồi!</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Chỉ vì chênh 0.1 ở chữ đầu mà tên tôi suýt thành "아르"!</p></div>
     </div>
   </div>
   <div class="daily">
@@ -469,7 +470,7 @@ ids = tok.encode("하루 시아 모아"); print(len(ids), [tok.decode([i]) for i
     <div class="ctl"><span>Beam width</span><button data-beam="1" class="on">1 (tham lam)</button><button data-beam="2">2</button><button data-beam="3">3</button></div>
     <div class="out" id="beamOut"></div>
   </div>
-  <p><b>Lời giải.</b> Beam width 1 dừng ở "아르" (0,20). Từ beam width 2 trở lên, "하" không bị loại ở bước đầu nên ở bước sau "하루" (0,36) thắng mọi ứng viên khác. Mở rộng beam không phải lúc nào cũng tốt hơn: với câu dài, beam rộng có xu hướng chọn câu ngắn và nhạt, nên người ta chuẩn hóa điểm câu theo độ dài.</p>
+  <p><b>Giải thích.</b> Độ rộng chùm 1 dừng ở "아르" (0.20). Từ độ rộng chùm 2, ở bước đầu không bỏ "하" nên bước sau "하루" (0.36) thắng mọi ứng viên. Mở rộng chùm không phải lúc nào cũng tốt hơn. Với câu dài, chùm càng rộng càng có thói quen chọn câu ngắn và an toàn, nên người ta chia điểm câu cho độ dài để hiệu chỉnh.</p>
   <p class="limit">Giới hạn của bước này: câu được chọn có tốt hay không chỉ biết được khi so với đáp án đúng. Cần một cách tính để so sánh.</p>
   <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
     <pre><code>result = model.transcribe("haru.wav", language="ko", beam_size=5, best_of=5,
@@ -652,7 +653,7 @@ is_silence = no_speech_prob > 0.6 and avg_logprob < -1.0</code></pre>
       <li>Cách viết: token BPE byte, beam search (bước 5·6)</li>
       <li>Cách tin: WER·CER, tỷ lệ nén·xác suất log·xác suất im lặng, và ảo giác còn sót (bước 7·8)</li>
     </ol>
-    <p style="margin-bottom:0">Phần 1 (nghe hiểu) kết thúc ở đây. Từ lần thứ 5, bạn lật ngược mũi tên và <b>tạo ra âm thanh</b>. Nguyên liệu đầu tiên lại là tiếng ồn. Tiếng ồn từng là thứ cần loại bỏ ở lần 1-3, nay trở thành hơi thở của giọng nói, tiếng gió của âm "ㅅ", và điểm xuất phát của mô hình khuếch tán ở lần 8.</p>
+    <p style="margin-bottom:0">Màn 1 (nghe hiểu) kết thúc ở đây. Từ buổi 5 ta đảo chiều mũi tên để <b>tạo ra âm thanh</b>. Nguyên liệu đầu tiên lại là nhiễu. Nhiễu vốn là "thứ phải loại bỏ" đến buổi 3 sẽ trở thành tiếng thở của giọng nói, tiếng gió của "ㅅ" và điểm xuất phát của mô hình khuếch tán ở buổi 8.</p>
   </div>
   <div class="talk">
     <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Whisper cũng nhận ra tên tôi, dịch tiếng Anh và đọc giờ luôn bằng một mô hình!</p></div>

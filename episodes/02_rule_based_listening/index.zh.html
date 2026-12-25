@@ -59,6 +59,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .obs button{min-width:46px}
 table.alpha td,table.alpha th{text-align:center;font-variant-numeric:tabular-nums}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="第 2 回 · 用人制定的规则来听 — 听声音的机器，制造声音的机器">
 <meta name="dc.title" content="第 2 回 · 用人制定的规则来听 — 听声音的机器，制造声音的机器">
@@ -177,7 +178,7 @@ table.alpha td,table.alpha th{text-align:center;font-variant-numeric:tabular-num
   <div class="talk">
     <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>把较短的一方均匀拉长后再对齐会怎样？</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>均匀拉长就完美对齐了！毕竟是同一句话！</p></div>
-    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>看下面的图，“ㄹ”的位置是否和均匀拉伸的线条确实在同一处？</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>看下图里‘ㄹ’的位置。它和均匀拉伸的线真的在同一个地方吗？</p></div>
   </div>
   <div class="panel">
     <h4>快速「하루」（上）与慢速「하루」（下）的 MFCC 列 — 灰色虚线：均匀拉长的配对，橙色线：根据声音对齐的配对（第 3 步的 DTW）</h4>
@@ -401,7 +402,7 @@ answer = min(scores, key=scores.get)</code></pre>
     <div class="why">
       <h4>为什么用这个方法</h4>
       <p>问题：第 4 步的样本依赖一段录音，连这段录音的偶然习惯也会被照搬。</p>
-      <p>解法：在多段录音中学习“在 ㅏ 状态下常出现这种 MFCC”“ㅏ 之后会接 ㄹ”这些概率。只需三组数：① 初始状态概率 π ② 状态间转移概率 A ③ 状态输出特征的概率 B（发射）。</p>
+      <p>解法：从许多录音中，把“在ㅏ状态下经常出现这样的MFCC”“ㅏ后面会跟ㄹ”作为概率学下来。只需要三组数字：① 初始状态概率 π ② 状态之间转移的概率 A（转移）③ 状态给出特征的概率 B（发射）。</p>
       <p><b>简单说：</b>在看不到外面的房间里，只凭进来的人带的雨伞（观测）去猜外面的天气（隐藏状态）。</p>
     </div>
     <div class="mathq">
@@ -430,11 +431,11 @@ answer = min(scores, key=scores.get)</code></pre>
     <p class="note" style="margin:8px 0 0">上图：每个状态都有指向自身的环（停留），用于吸收语速差异。这相当于把 DTW 的“拉长”换成了概率。数字只是说明用的示例。</p>
   </div>
   <div class="talk">
-    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>“ㅏ”状态停留的概率为 0.8，那么平均持续几个帧（片段）是“ㅏ”呢？</p></div>
-    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>0.8 所以是 0.8 个帧！</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>如果停留在“ㅏ”状态的概率是0.8，平均会有多少个片段都是“ㅏ”呢？</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>是0.8，所以是0.8个片段！</p></div>
     <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>第 0 回第 9 步算过啦。1 / (1 − 0.8)。</p></div>
   </div>
-  <p><b>解答。</b>停留概率为 0.8 时，平均在该状态停留 1 / 0.2 = 5 个帧（50ms）。状态长度并不固定，而是按概率伸缩，因此语速不同，同一模型也能解释。</p>
+  <p><b>解答。</b>停留概率为0.8时，平均会在该状态停留1 / 0.2 = 5个片段（50ms）。状态的长度不是固定的，而是随概率时长时短，所以语速不同，同一个模型也能解释。</p>
   <p class="limit">本步骤的局限：模型画出来了，但要计算观测到的声音由该模型产生的概率，必须把所有可能的状态路径加起来。路径数随片段数爆炸式增长。</p>
   <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
     <pre><code>pi = np.array([0.4, 0.6])                  # V, C
@@ -535,7 +536,7 @@ P = alpha.sum()</code></pre>
       <div class="calc"><p><b>用数字试一下</b>观测 H, L, L。</p>
         <p>t=1：δ(V) 0.04，δ(C) 0.48。t=2：δ(V) = max(0.04×0.7, <b>0.48×0.6</b>) × 0.9 = 0.2592（来自 C），δ(C) = 0.0384。</p>
         <p>t=3：δ(V) = max(<b>0.2592×0.7</b>, 0.0384×0.6) × 0.9 = <b>0.163296</b>（来自 V）。回溯得到 <b>C → V → V</b>。</p></div>
-      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">“辅音之后接一个拉长的元音”，也就是像 'ㅅ' 之后接 '아' 这样的形状吧。</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">“一个辅音之后元音拉得很长”，也就是‘ㅅ’后面接‘아’这样的形状呢。</p></div>
     </div>
   </div>
   <div class="daily">
@@ -611,7 +612,7 @@ for t in range(1, T):
     <div class="ctl"><button id="bwStep">再学一次</button><button id="bwAuto">学 10 次</button><button id="bwReset">用初始数字</button></div>
     <div class="out" id="bwOut"></div>
   </div>
-  <p><b>解答。</b>刚开始两个状态的均值几乎相同，难以区分；反复迭代几次后，一个状态会分化为过零率高的 'ㅅ'，另一个分化为过零率低的元音。对数似然每次迭代都会上升，直到停止。不过 Baum-Welch 可能停在<b>附近的山峰</b>上，因此给出好的初始值也是关键。</p>
+  <p><b>解答。</b>刚开始两个状态的平均值几乎相同，区分很模糊；重复几次后，一个状态分化成过零率高的‘ㅅ’，另一个分化成过零率低的元音一侧。对数似然每次重复都会上升，然后停住。不过Baum-Welch可能停在<b>附近的山峰</b>，所以初始值给得好也是一种本事。</p>
   <p class="limit">本步骤的局限：模型结构（状态数、输出分布形状）和特征（MFCC）仍由人决定。学习的只是其中的数字。</p>
   <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
     <pre><code>from hmmlearn import hmm
@@ -634,7 +635,7 @@ m = hmm.GaussianHMM(n_components=2, n_iter=20).fit(zcr.reshape(-1, 1))</code></p
     <div class="why">
       <h4>为什么要做这个测试</h4>
       <p>问题：样本和 MFCC 都是以干净声音为基准制作的。</p>
-      <p>确认：噪声会填满高频的梅尔滤波器组，改变 MFCC 的形状。像 'ㅅ' 这样分布较宽的声音会最先被掩盖。然后用识别率来衡量这一结果。</p>
+      <p>确认：噪声会均匀填满高音一侧的梅尔格，改变MFCC的形状。像‘ㅅ’这样铺得很开的声音最先被淹没。用识别率来衡量这个结果。</p>
       <p><b>简单说：</b>只在安静的教室里练习听写的学生，去吵闹的餐厅参加考试。</p>
     </div>
     <div class="mathq">
@@ -669,7 +670,7 @@ m = hmm.GaussianHMM(n_components=2, n_iter=20).fit(zcr.reshape(-1, 1))</code></p
     <h4>AI 判断角 —— 听到“识别率 100%”的发布时</h4>
     <p style="margin:0">同一个识别器，在干净声音中为 100%，在 10dB 噪声下会降到 70% 以下。看识别率数字时，请同时问：<b>“测试声音与实际使用场景相似吗？”</b>、<b>“比偶然（33%）高多少？”</b>、<b>“做样本的人也参与了测试吗？”</b>。在这个测试中，小夏的声音和样本是同一个人，因此占有优势。</p>
   </div>
-  <p><b>解答。</b>噪声越大，“시아”最先被误识别成别的名字，因为 'ㅅ' 是类似噪声的宽频声音，最先被掩盖。基于规则的识别器依赖人工选择的特征（MFCC）和人工设定的结构（模板、状态数），因此噪声、口音或说话人一变就容易崩溃。<b>这一局限正是第 3 回合转向深度学习的原因</b>。</p>
+  <p><b>解答。</b>噪声越强，“西娅”被误识成别的名字这种情况就先出现。因为‘ㅅ’是和噪声相似的宽频声音，最先被淹没。基于规则的识别器被人选的特征（MFCC）和人定的结构（模板、状态数）束缚，所以一旦噪声、语调、说话人改变，就很容易崩溃。<b>这个局限正是要转向第3讲深度学习的原因</b>。</p>
   <p class="limit">本回的局限：今天的识别器只认识三个词。句子听写、各种噪声、大量说话人，将在第 3、4 回讨论。</p>
   <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
     <pre><code>for snr in [40, 20, 10, 5, 0]:

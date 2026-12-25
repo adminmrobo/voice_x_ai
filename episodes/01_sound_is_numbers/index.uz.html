@@ -48,6 +48,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:image" content="https://adminmrobo.github.io/voice_x_ai/assets/img/cover_ep01.webp">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="../../assets/css/voice.css">
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="1-dars · Tovush — bu raqamlar: tovushni eshitadigan mashina, tovush yasaydigan mashina">
 <meta name="dc.title" content="1-dars · Tovush — bu raqamlar: tovushni eshitadigan mashina, tovush yasaydigan mashina">
@@ -409,7 +410,7 @@ clipped = np.mean(np.abs(y) > 0.999)      # kesilish ulushi</code></pre>
         <tr><td>N</td><td>Boʻlak uzunligi (katakcha). 16 kHz da 25 ms = 400 katakcha.</td></tr>
         <tr><td>w[n]</td><td>Hann oynasi. n = 0 da 0, markazda 1.</td></tr>
       </table>
-      <div class="calc"><p><b>Raqamlar bilan bir marta sinab koʻring</b> 16kHz 1 soniya = 16,000 namuna, oyna 400 namuna, siljish 160 namuna boʻlsa, 1 + ⌊(16,000 − 400) / 160⌋ = 1 + 97 = <b>98 oyna</b> chiqadi.</p>
+      <div class="calc"><p><b>Raqamlar bilan bir sinab koʻring</b> 16 kHz da 1 soniya = 16 000 katak, boʻlak 400 katak, siljish 160 katak boʻlsa: 1 + ⌊(16 000 − 400) / 160⌋ = 1 + 97 = <b>98 boʻlak</b>.</p>
         <p>Oyna n = 0 da 0,5 − 0,5 × cos 0 = <b>0</b>, markaziy n ≈ 200 da 0,5 − 0,5 × cos π = <b>1</b>.</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">1 soniya 98 ta suratga aylanadi, har bir suratning chetini xiraytiradi ekan.</p></div>
     </div>
@@ -595,7 +596,7 @@ logM = librosa.power_to_db(M)</code></pre>
       </table>
       <div class="calc"><p><b>Raqam bilan bir marta sinab koʻring</b> [1, −1, −1, 1, 1] da qoʻshni juftliklar 4 ta, belgisi almashgan juftliklar (1,−1) va (−1,1) — <b>2 ta</b>. ZCR = 2/4 = <b>0.5</b>.</p>
         <p>'Aʼ ning takrorlanish namunasi 72.7 katak boʻlsa, F0 = 16,000 / 72.7 ≈ <b>220Hz</b>.</p></div>
-      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">'ㅅ' ovozi zich tebranadi, shuning uchun ZCR yuqori, '아' esa F0 ga ega bo‘ladi.</p></div>
+      <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">„s“ zich tebranadi, shuning uchun ZCR yuqori; „a“ da esa F0 boʻlsa kerak.</p></div>
     </div>
   </div>
   <div class="daily">
@@ -603,19 +604,19 @@ logM = librosa.power_to_db(M)</code></pre>
     <div><b>Ovoz ishida</b> 2-bobdagi DTW·HMM MFCC dan foydalanadi, 6-bobdagi tembr loyihasi F0 va formantlardan. Chuqur oʻrganish bu xulosani oʻzi oʻrganadi (3-bob).</div>
   </div>
   <div class="talk">
-    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>, F0 grafigida 'ㅅ' qismi necha Hz da bo‘ladi?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>F0 grafigida „s“ oraligʻi necha Hz boʻladi?</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Raqam chiqsa, balandlik bor degani! Ehtimol 6,000Hz atrofida!</p></div>
     <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Takrorlanish boʻlmasa, balandlik ham yoʻq deb 0-bobda koʻrgansan. Avtokorrelyatsiya choʻqqisi chegarasini oshirib koʻr.</p></div>
   </div>
   <div class="panel">
-    <h4>'사아' bo‘laklarining xususiyatlari: energiya · nol kesishish darajasi · F0 · 13 ta MFCC</h4>
+    <h4>„sa-a“ ning boʻlaklar boʻyicha xususiyatlari: energiya · nol kesishish tezligi · F0 · 13 ta MFCC</h4>
     <canvas id="featCv" width="900" height="460" aria-label="Kadr energiyasi, ZCR, F0 va MFCC issiqlik xaritasi"></canvas>
     <div class="ctl">
       <label>Ovozli undosh mezoni (avtokorrelyatsiya choʻqqisi) <input type="range" id="featV" min="0.1" max="0.9" step="0.05" value="0.5"><output id="featVo"></output></label>
     </div>
     <div class="out" id="featOut"></div>
   </div>
-  <p><b>Yechim.</b> 'ㅅ' ning energiyasi o‘rtacha, lekin nol kesishish darajasi juda yuqori va takrorlanish yo‘q, shuning uchun F0 yo‘q. '아' ning nol kesishish darajasi past, F0 esa taxminan 220Hz dan asta pasayadi. Ovozlilik mezonini juda past qo‘ysangiz, 'ㅅ' ga ham noto‘g‘ri F0 yoziladi. <b>F0 faqat "takrorlanish bo‘lganda" ishonchli raqam bo‘ladi</b>.</p>
+  <p><b>Yechim.</b> „s“ da energiya oʻrtacha, lekin nol kesishish tezligi juda yuqori va takrorlanish yoʻq, shuning uchun F0 yoʻq. „a“ da nol kesishish tezligi past, F0 esa taxminan 220 Hz dan sekin pasayadi. Jarangli tovush mezonini juda pasaytirsak, „s“ ga ham notoʻgʻri F0 qoʻyiladi. <b>F0 faqat „takrorlanish boʻlgandagina“ ishonchli raqam</b>.</p>
   <p class="limit">Bu bosqichning chegarasi: odam tanlagan raqamlar odam eʼtibor bermagan maʼlumotni saqlamaydi. Shovqin va ohang oʻzgarsa, osongina tebranadi. Shuning uchun oʻquv maʼlumotini ataylab silkitamiz (9-bob).</p>
   <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
     <pre><code>mfcc = librosa.feature.mfcc(y=y, sr=16000, n_mfcc=13)
@@ -624,7 +625,7 @@ f0, voiced, _ = librosa.pyin(y, fmin=80, fmax=400, sr=16000)</code></pre>
   </details>
   <div class="quiz" data-answer="0">
     <div class="qq">Tekshiruv savoli. ZCR yuqori va F0 yoʻq kadr qanday tovushga oʻxshash?</div>
-    <div class="opts"><button>'ㅅ' kabi shovqin tovushi (jarangsiz)</button><button>'Aʼ kabi unli</button><button>Toʻliq sukunat</button></div>
+    <div class="opts"><button>„s“ kabi shamol tovushi (jarangsiz tovush)</button><button>'Aʼ kabi unli</button><button>Toʻliq sukunat</button></div>
     <div class="fb" aria-live="polite"></div>
     <template>Tez tebranadi, lekin takrorlanish yoʻq: jarangsiz sirgʻaluvchi undosh. Sukunatda energiya deyarli nol.</template>
   </div>
@@ -662,12 +663,12 @@ f0, voiced, _ = librosa.pyin(y, fmin=80, fmax=400, sr=16000)</code></pre>
     <div><b>Ovoz ishida</b> bu yerda oq shovqin <b>toʻsiq</b>. 5-bobda shu shovqinni oʻzimiz yasaymiz, 8-bobda esa shovqin ovozning <b>asosiy materiali</b> boʻladi.</div>
   </div>
   <div class="talk">
-    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>, SNR ni 0dB gacha tushirsak ham '사아' ni tanish mumkinmi?</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Doktor"><p><b>Doktor</b>SNR ni 0 dB gacha tushirsak, „sa-a“ ni ajratib boʻladimi?</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Shovqin va signal bir xil kattalikda boʻlsa, hech narsa koʻrinmaydi!</p></div>
     <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Pashsha"><p><b>Meva pashshasi</b>Oq shovqin bir tekis tarqaladi, 'Aʼ esa bir necha chiziqqa toʻplangan. Rasmda oʻzing koʻr.</p></div>
   </div>
   <div class="panel">
-    <h4>Kuchaytirilgan '사아' ning log mel spektrogrammasi</h4>
+    <h4>Kuchaytirilgan „sa-a“ ning logarifmik mel spektrogrammasi</h4>
     <canvas id="augCv" width="900" height="300" aria-label="Shovqin, tezlik va yashirish qoʻllangan log-mel spektrogramma"></canvas>
     <div class="ctl">
       <label>SNR <input type="range" id="augS" min="-5" max="40" step="1" value="40"><output id="augSo"></output></label>
@@ -681,7 +682,7 @@ f0, voiced, _ = librosa.pyin(y, fmin=80, fmax=400, sr=16000)</code></pre>
     <h4>AI hukm burchagi — "aniqlik 99%" qayerda oʻlchangan?</h4>
     <p style="margin:0">Faqat toza yozuvda sinasangiz, kuchaytirishsiz oʻrgatilgan model ham aniqlik yuqori chiqadi. Haqiqatda ishlatiladigan joyga (metro, yigʻilish xonasi, telefon) oʻxshash shovqin qoʻshilgan sinov maʼlumotida qayta oʻlchamaguncha, avval <b>"qaysi sharoitda oʻlchangan 99%?"</b> deb soʻrang.</p>
   </div>
-  <p><b>Yechim.</b> 0dB da ham '아' ning garmonik chiziqlari shovqin ustida ko‘rinadi, chunki kuchi bir necha chiziqqa to‘plangan. Aksincha, 'ㅅ' keng tarqalgan tovush bo‘lgani uchun shovqinga tez botadi. Tezlikni o‘zgartirsak (bu yerda oddiygina qayta o‘lchaymiz), davomiylik bilan birga balandlik ham o‘zgaradi. Balandlikni saqlab, faqat tezlikni o‘zgartirish usuli 6-darsda ko‘riladi.</p>
+  <p><b>Yechim.</b> 0 dB da ham „a“ ning garmonik chiziqlari shovqin ustida koʻrinib turadi. Kuch bir necha chiziqda toʻplanganligi uchun shunday. Aksincha, „s“ keng yoyilgan tovush boʻlgani uchun shovqinda birinchi boʻlib yoʻqoladi. Tezlikni oʻzgartirsak (bu yerda oddiygina qayta oʻlchash), uzunlik bilan birga balandlik ham oʻzgaradi. Balandlikni saqlab faqat tezlikni oʻzgartirish usuli 6-darsda koʻriladi.</p>
   <p class="limit">Bu bobning chegarasi: raqamga aylantirishni oʻrgandik, ammo bu raqamlardan "qanday soʻz" ekanini hali aniqlamaymiz. 2-bobda MFCC va DTW·HMM bilan birinchi tanituvchini yasaymiz.</p>
   <details><summary>Darsdagi Python kodi bilan (bilish shart emas)</summary>
     <pre><code>noise = rng.standard_normal(len(y)) * np.sqrt(np.mean(y**2) / 10**(snr/10))
@@ -699,7 +700,7 @@ M[:, t0:t0+20] = M.min()                                 # vaqt chizig'ini yashi
 <!-- ===== 오늘의 목소리 ===== -->
 <section id="voice">
   <h2>Bugungi ovoz — uch qahramonning maqsad tembri rasmda</h2>
-  <p>0-darsda belgilangan balandlikka <b>formant koeffitsiyenti</b>ni qo‘shib, uch qahramonning '사아' deb aytishini sintez qildik. Bir xil oldindan ishlov (16kHz, 25ms·10ms, 80 mel kanal) bilan chizilganda uch ovoz farqi rasmda ko‘rinadi. Gorizontal chiziqlar (garmonikalar) orasidagi masofa balandlikni, yorqin tasmalarning (formantlar) joyi esa tembrni ko‘rsatadi.</p>
+  <p>0-darsda belgilangan balandlikka <b>formant koeffitsiyenti</b>ni qoʻshib, uch qahramonning „sa-a“ deyishini kod bilan sintez qildik. Bir xil oldindan ishlov (16 kHz, 25 ms·10 ms, 80 mel katak) bilan chizsak, uch ovoz farqi rasmda koʻrinadi. Gorizontal chiziqlar (garmonikalar) oraligʻi balandlikni, yorqin polosalar (formantlar) joylashuvi tembrni koʻrsatadi.</p>
   <div class="voice-cards" id="voiceCards"></div>
   <p class="note">Barcha qiymatlar <b>vaqtinchalik</b>(<a href="../../voices/voice_design.json">voices/voice_design.json</a>: Haru 220Hz·koeffitsiyent 1.00, Sia 262Hz·1.08, Moa 196Hz·0.94). Formant koeffitsiyenti '아' ning asosiy formantlari (800·1,200·2,500Hz) ga ko‘paytiriladi. Qahramon sozlamalarini olgach, ularni tuzatamiz.</p>
   <div class="talk">
@@ -759,7 +760,7 @@ M[:, t0:t0+20] = M.min()                                 # vaqt chizig'ini yashi
 <!-- /lab-kg:body -->
 <footer>
   <p>Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · M-Robo kompaniyasi rahbari</p>
-  <p>Bu sahifadagi barcha ovozlar kod bilan yaratilgan (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep01.py">tools/make_audio_ep01.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>, CC0). Tajriba paneli xuddi shu usulda sahifa ichida 16kHz '사아' ni qayta yaratib tahlil qiladi. Inson yozuvlari ishlatilmagan.</p>
+  <p>Bu sahifadagi barcha tovushlar kod bilan yaratilgan (<a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/make_audio_ep01.py">tools/make_audio_ep01.py</a>, <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/tools/voice_synth.py">tools/voice_synth.py</a>, CC0). Tajriba paneli xuddi shu usulda sahifaning oʻzida 16 kHz „sa-a“ ni qayta yaratib, tahlil qiladi. Odam yozuvlari ishlatilmagan.</p>
   <p>Manba: Davis, S. &amp; Mermelstein, P. (1980). Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences. <i>IEEE Trans. ASSP</i>, 28(4), 357–366. · Park, D. S. va boshq. (2019). SpecAugment: A Simple Data Augmentation Method for Automatic Speech Recognition. <i>Interspeech 2019</i>. · Radford, A. va boshq. (2022). Robust Speech Recognition via Large-Scale Weak Supervision (Whisper).</p>
 </footer>
 </div>

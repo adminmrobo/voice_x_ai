@@ -57,6 +57,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 input.mono{font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:220px}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="第3回 · 用数据来听——会听声音的机器，会发出声音的机器">
 <meta name="dc.title" content="第3回 · 用数据来听——会听声音的机器，会发出声音的机器">
@@ -257,7 +258,7 @@ p = np.exp(z) / np.exp(z).sum(1, keepdims=True)   # softmax</code></pre>
 <section class="step" id="s3">
   <span class="badge tag">第3步</span><span class="badge">问题：没有正确位置</span>
   <h2>每个片段有概率，但没有正确位置</h2>
-  <p>博士问道："录音文件通常只标注了“哈鲁”这几个字。至于“ㅎ”在哪一帧结束，没有人会标注。那么，该如何为每一帧给出正确答案呢？"第2步的神经网络对第1轮的每个MFCC帧运行后，会得到每帧的音素概率表。问题在于，没有用来评分的<b>逐帧正确答案</b>。</p>
+  <p>博士问道：“录音文件上通常只附有‘하루’这几个字。‘ㅎ’到第几个片段结束，没人写下来。那么怎样给每个片段正确答案呢？”把第2步的神经网络对第1讲的每个MFCC片段运行，每个片段都会得到音素概率表。问题是缺少给这张表打分的<b>逐片段正确答案</b>。</p>
   <div class="pair">
     <div class="why">
       <h4>为什么这是问题</h4>
@@ -274,7 +275,7 @@ p = np.exp(z) / np.exp(z).sum(1, keepdims=True)   # softmax</code></pre>
         <tr><td>0.01秒</td><td>片段移动间隔为10ms。</td></tr>
         <tr><td>音素表</td><td>조각마다 빈칸과 음소 8개(ㅎ·아·ㄹ·우·ㅅ·이·ㅁ·오), 모두 9칸의 확률.</td></tr>
       </table>
-      <div class="calc"><p><b>用数字试算一次</b> 1小时录音 = 3,600秒 → 3,600 / 0.01 = <b>360,000帧</b>。</p>
+      <div class="calc"><p><b>用数字试一次</b> 录音1小时 = 3,600秒 → 3,600 / 0.01 = <b>360,000个片段</b>。</p>
         <p>即使每个片段只花1秒标注，也需要100小时。第4回的Whisper学习了68万小时的数据。</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">手动是不可能完成的。应该只给出字符序列，让机器自己去对齐。</p></div>
     </div>
@@ -285,7 +286,7 @@ p = np.exp(z) / np.exp(z).sum(1, keepdims=True)   # softmax</code></pre>
   </div>
   <div class="talk">
     <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>还没学习的神经网络听到“Haru”，概率表会是什么样子？</p></div>
-    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>주판봇</b>신경망이니까 처음부터 "ㅎ아ㄹ우"가 보일 겁니다!</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>是神经网络，所以一开始就会看到 "ㅎ아ㄹ우"！</p></div>
     <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇</b>学习前的表大概只是模糊的条纹。比较一下上下的格子看看。</p></div>
   </div>
   <div class="panel">
@@ -296,14 +297,14 @@ p = np.exp(z) / np.exp(z).sum(1, keepdims=True)   # softmax</code></pre>
   <p><b>풀이.</b> 배우기 전 신경망은 거의 모든 조각에서 확률을 고르게 나눠 가집니다. 이 표를 "ㅎ·아·ㄹ·우" 쪽으로 밀어 줄 정답이 필요한데, 우리에게는 <b>글자 순서</b>만 있고 위치는 없습니다. 다음 단계의 빈칸 규칙이 이 틈을 메웁니다.</p>
   <p class="limit">这一步的局限：只是确认了问题，还没有解决方法。</p>
   <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
-    <pre><code>X = stack(mfcc(y), 3)      # 前后3帧拼接成的84个数字
-logp = net(X)              # (帧数, 9) 对数概率表</code></pre>
+    <pre><code>X = stack(mfcc(y), 3)      # 前后各3个片段拼接起来的84个数字
+logp = net(X)              # (片段数, 9) 对数概率表</code></pre>
   </details>
   <div class="quiz" data-answer="1">
     <div class="qq">确认问题。10分钟的录音有多少个10ms片段？</div>
     <div class="opts"><button>6,000</button><button>60,000</button><button>600,000</button></div>
     <div class="fb" aria-live="polite"></div>
-    <template>600秒 / 0.01秒 = 60,000帧。</template>
+    <template>600秒 / 0.01秒 = 60,000个片段。</template>
   </div>
 </section>
 
@@ -347,11 +348,11 @@ logp = net(X)              # (帧数, 9) 对数概率表</code></pre>
   <div class="panel">
     <h4>折叠计算器与正确路径计数（下划线 _ = 空白）</h4>
     <p style="margin:0 0 6px">输入片段序列： <input id="ctcIn" class="mono" value="hh_aaa_ruu" aria-label="输入片段序列"> → 折叠结果：<b id="ctcCol" class="mono"></b></p>
-    <div class="ctl"><span>正确答案 · 片段数</span><button data-lab="a,3" class="on">"a" · 3帧</button><button data-lab="ha,4">"ha" · 4帧</button><button data-lab="aa,4">"aa" · 4帧</button><button data-lab="ha,5">"ha" · 5帧</button></div>
+    <div class="ctl"><span>正确答案 · 片段数</span><button data-lab="a,3" class="on">“a” · 3个片段</button><button data-lab="ha,4">“ha” · 4个片段</button><button data-lab="aa,4">“aa” · 4个片段</button><button data-lab="ha,5">“ha” · 5个片段</button></div>
     <div class="paths" id="ctcPaths"></div>
     <div class="out" id="ctcOut"></div>
   </div>
-  <p><b>解答。</b>"aa"只有在中间至少有一个空白时，折叠后才会保留两个a。因此把"aa"放进4帧的路径比"ha"少。每多一帧，可行路径就快速增加，所以不应逐条数路径，而应像第2轮的Forward那样填表计算。</p>
+  <p><b>解答。</b>“aa”只有中间至少有一个空白，折叠之后才仍有两个a。所以把“aa”放进4个片段的路径比“ha”少。每增加一个片段，正确的路径就迅速增多，所以不要一条条数路径，而要像第2讲的Forward那样填表计算。</p>
   <p class="limit">这一步的局限：已经确定了什么是正确路径，但还没有用来衡量“错了多少”的损失，无法训练神经网络。</p>
   <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
     <pre><code>import itertools
@@ -408,8 +409,8 @@ ok = [p for p in itertools.product('_a', repeat=3) if collapse(p) == 'a']   # 6�
     <h4>3个片段的CTC计算器——正确答案“a”</h4>
     <div class="slid">
       <span>片段1的p(a)</span><input type="range" id="pA1" min="0" max="1" step="0.05" value="0.6" aria-label="片段1的a概率"><b id="pA1o">0.60</b>
-      <span>帧2的p(a)</span><input type="range" id="pA2" min="0" max="1" step="0.05" value="0.6" aria-label="片段2的a概率"><b id="pA2o">0.60</b>
-      <span>帧3的p(a)</span><input type="range" id="pA3" min="0" max="1" step="0.05" value="0.2" aria-label="片段3的a概率"><b id="pA3o">0.20</b>
+      <span>片段2的p(a)</span><input type="range" id="pA2" min="0" max="1" step="0.05" value="0.6" aria-label="片段2的a概率"><b id="pA2o">0.60</b>
+      <span>片段3的p(a)</span><input type="range" id="pA3" min="0" max="1" step="0.05" value="0.2" aria-label="片段3的a概率"><b id="pA3o">0.20</b>
     </div>
     <canvas id="ctc3Cv" width="900" height="250" aria-label="6条正确路径的概率柱状图与总和"></canvas>
     <div class="out" id="ctc3Out"></div>
@@ -446,7 +447,7 @@ loss = F.ctc_loss(log_probs, targets, input_lengths, target_lengths, blank=0)</c
       <p class="note" style="margin:0">学校数学的角度看：乘法与加法</p>
       <div class="eq">输入84 → 隐藏48 → 输出9（空白 + 音素8）</div>
       <table>
-        <tr><td>84</td><td>MFCC 12个 × 前后最多3帧，共7帧。</td></tr>
+        <tr><td>84</td><td>MFCC 12个 × 前后各3个片段，共7个片段。</td></tr>
         <tr><td>权重</td><td>84 × 48 + 48（偏置）+ 48 × 9 + 9（偏置）。</td></tr>
         <tr><td>一轮</td><td>把240个例子全部看一遍。</td></tr>
       </table>
@@ -493,7 +494,7 @@ loss = F.ctc_loss(log_probs, targets, input_lengths, target_lengths, blank=0)</c
 <section class="step" id="s7">
   <span class="badge tag">第7步</span><span class="badge">测试：学习中没有出现过的条件</span>
   <h2>面对数据中没有的情况时</h2>
-  <p>博士问道：“基于规则的 DTW 在 10dB 噪声下 27 个中答对了 18 个。刚学的神经网络能答对几个呢？”还有一个问题：如果训练样本中去掉<b>元音后紧接元音</b>的情况（西娅的“이→아”，茉雅的“오→아”）再重新教学，会怎样？</p>
+  <p>博士问道：“基于规则的DTW在10dB噪声下27个中答对了18个。刚学的神经网络能答对几个呢？”再问一个：如果去掉训练样例中<b>元音后面直接接元音的情况</b>（西娅的“이→아”、茉雅的“오→아”）重新训练，会怎样？</p>
   <div class="pair">
     <div class="why">
       <h4>为什么要做这个测试</h4>
@@ -507,7 +508,7 @@ loss = F.ctc_loss(log_probs, targets, input_lengths, target_lengths, blank=0)</c
       <p class="note" style="margin:0">学校数学的视角：比率</p>
       <div class="eq">音素错误率 = (替换 + 删除 + 插入) / 正确音素数</div>
       <table>
-        <tr><td>替换</td><td>把 ㄹ 写成了 ㅁ。</td></tr>
+        <tr><td>替换</td><td>把ㄹ写成了ㅁ。</td></tr>
         <tr><td>删除</td><td>漏掉了应该有的音素。</td></tr>
         <tr><td>插入</td><td>多写了不该有的音素。</td></tr>
       </table>
@@ -533,7 +534,7 @@ loss = F.ctc_loss(log_probs, targets, input_lengths, target_lengths, blank=0)</c
   </div>
   <div class="ai-judge">
     <h4>AI判断角——听到“深度学习识别器比规则强”这种说法时</h4>
-    <p style="margin:0">在干净的声音中，今天学的神经网络与第 2 次的 DTW 相近或更好；但如果训练时没有噪声，在 10dB 噪声下可能远不如 DTW。可以问：“用什么数据学的？”“测试声音在那个范围内吗？”“你亲自找过错误的例子吗？”去掉元音→元音的实验中，总分看起来相近，但会出现把“시아”写成“si”之类的新错误。结尾的“아”整个被漏掉，而神经网络在这种情况下仍会输出自信满满的结果。自信并不等于正确。</p>
+    <p style="margin:0">在干净的声音上，今天学的神经网络与第2讲的DTW相当或更好，但如果训练时没有噪声，在10dB噪声下可能远不如DTW。请问：“用什么数据学的？”“测试声音在那个范围之内吗？”“亲耳听过错误的例子吗？”在去掉元音→元音的实验中，即使整体分数看起来差不多，也会新出现把“西娅”写成“si”这样的错误。整段丢掉结尾的“아”，而神经网络此时仍给出信心十足的输出。信心不等于正确答案。</p>
   </div>
   <p><b>解读。</b>在噪声测试中，神经网络大部分都答错了。因为它是第一次看到噪声片段。第2回的DTW之所以赢，并不是因为它更聪明，而是它与模板比较的方式对噪声不那么敏感。去掉元音→元音的实验表明，数据中缺失的<b>小缝隙</b>不太能靠一个总分体现，而是表现为特定词的特定错误。这就是为什么必须逐个检查错误答案。第4回的Whisper用“68万小时的各种声音”解决了这个问题。</p>
   <p class="limit">本步骤的局限：加入带噪声的样本重新教学会有改善，但这个小神经网络（4,521个参数）很难恢复到干净声音时的水平。模型规模和数据量需要一起增长。</p>
@@ -623,12 +624,12 @@ loss = F.binary_cross_entropy(clip_p, labels)</code></pre>
     <div class="out" id="alignOut">请先在第6步完成学习。</div>
   </div>
   <div class="talk">
-    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p><b>哈鲁</b>我的名字里的“ㄹ”非常短呢。因为是舌头弹一下的声音。</p></div>
-    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="莉亚"><p><b>西娅</b>“ㅅ”很长，因为风声会持续一阵子。</p></div>
+    <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p><b>Haru</b>我名字里的“ㄹ”很短呢。因为是舌头弹一下的声音。</p></div>
+    <div class="line"><img src="../../assets/chars/sia_smile.webp" alt="莉亚"><p><b>西娅</b>“ㅅ”很长。因为风声会持续一会儿。</p></div>
     <div class="line"><img src="../../assets/chars/moa_cheer.webp" alt="茉雅"><p><b>茉雅</b>把这个时长反过来用，第6回我就能确定自己声音的节奏了。</p></div>
     <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>没错。不过现在正确的时长是我们直接输入给合成器的，所以这也是一个检验：对齐能恢复多少这个时长。可以和表中的“输入时长”比较一下。</p></div>
   </div>
-  <p class="note">CTC 对齐只学习了保持字符顺序，而不是学习精确的边界，因此边界可能会偏差数十毫秒，甚至提前或延后（在元音连续的“이→아”中尤其明显）。因此，在实际准备合成数据时，会同时使用 CTC 与 HMM 对齐，或者使用专门只学习对齐的模型。</p>
+  <p class="note">CTC对齐学的不是准确匹配边界，而是只匹配字的顺序，所以边界可能晚或早几十ms（在元音相连的“이→아”上尤其如此）。因此实际准备合成数据时，会同时使用CTC和HMM对齐，或使用只学习对齐的模型。</p>
 </section>
 
 <section id="links">

@@ -60,6 +60,7 @@ input.txt,textarea.txt{font-size:15px;padding:6px 10px;border:1px solid var(--li
 .ops span{display:inline-block;padding:2px 6px;margin:2px;border-radius:5px;font-size:15px}
 .ops .eq{background:#e6fcf5}.ops .S{background:#fff3bf}.ops .D{background:#ffe3e3;text-decoration:line-through}.ops .I{background:#e7f5ff}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="第4回 · 能听懂任何声音的机器 — 听声音的机器，制造声音的机器">
 <meta name="dc.title" content="第4回 · 能听懂任何声音的机器 — 听声音的机器，制造声音的机器">
@@ -103,7 +104,7 @@ input.txt,textarea.txt{font-size:15px;padding:6px 10px;border:1px solid var(--li
     <div class="side listen"><h4>听懂——听声音并理解</h4>
       <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b>大模型（Whisper）读取30秒对数梅尔谱并转写。以词错误率（WER）评分。</p></div></div>
     <div class="side speak"><h4>发声——制作声音并说出来</h4>
-      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> 用听写来为生成的声音评分。机器能听懂，人也就更容易听懂。</p></div></div>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b>用听写来给生成的声音打分。机器能听懂，人也更容易听懂的声音。</p></div></div>
   </div>
   <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b>听写的分数就是说话的分数哦。</p></div>
 </section>
@@ -218,8 +219,8 @@ plt.bar(hours.keys(), hours.values()); plt.yscale("log")</code></pre>
         <tr><td>80</td><td>梅尔格数（large-v3 起为 128 格）。</td></tr>
         <tr><td>1,500</td><td>编码器前的卷积每次跳过一格（步幅 2），把帧数减半。</td></tr>
       </table>
-      <div class="calc"><p><b>用数字试算一次</b> 80 × 3,000 = <b>240,000格</b>。3秒录音时只有前300帧是声音，其余2,700帧（90%）是填充的空白。</p>
-        <p>编码器把3,000帧压缩成1,500个读取位置，相当于每帧20ms，所以视觉词元也以20ms为单位。</p></div>
+      <div class="calc"><p><b>用数字试一次</b> 80 × 3,000 = <b>240,000格</b>。如果是3秒的录音，只有前300个片段是声音，其余2,700个片段（90%）是填充的空白。</p>
+        <p>编码器把3,000个片段缩减成1,500个来读。这样一个片段就是20ms，所以时间词元也以20ms为单位。</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">短录音大多是空相框呢。计算有点浪费，但形状总是一样。</p></div>
     </div>
   </div>
@@ -315,7 +316,7 @@ print(result["text"])</code></pre>
 <section class="step" id="s4">
   <span class="badge tag">第 4 步</span><span class="badge">方法：注意力（交叉注意力）</span>
   <h2>注意力——每个字符看声音的哪里</h2>
-  <p>博士问道：“如果解码器下一步该写‘ㄹ’，是否应该把1,500个声音帧一视同仁？”注意力就是把解码器当前的状态（查询）与每个声音帧的摘要（键）进行比较，给<b>相似的帧更大的权重</b>。权重由softmax生成，总和为1。</p>
+  <p>博士问道：“如果解码器轮到写‘ㄹ’，1,500个声音片段该一视同仁地看吗？”注意力是把解码器当前的状态（查询）和每个声音片段的摘要（键）相比较，<b>给相似的片段更多权重</b>的方法。权重由softmax生成，总和为1。</p>
   <div class="pair">
     <div class="why">
       <h4>为什么用这个方法</h4>
@@ -346,7 +347,7 @@ print(result["text"])</code></pre>
   <div class="talk">
     <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>这里不用训练好的 Whisper，而是以每个音素的“平均 MFCC”作为查询，与“哈鲁”的声音帧进行比较。请移动清晰度旋钮试试。</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>清晰度当然越大越好！只要看一帧就行了嘛！</p></div>
-    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>把清晰度调到最高后，确认“ㄹ”那一行是否真的只看ㄹ位置的那一帧，还是看了别处。</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>把清晰度调到最大时，确认“ㄹ”那一行是不是真的只看ㄹ位置的那一个片段，还是在看别的地方。</p></div>
   </div>
   <div class="panel">
     <h4>注意力权重图 — 横轴：“哈鲁”的声音帧，纵轴：要写的音素，越亮权重越大（若所有帧都同等看待则为深蓝色）</h4>
@@ -652,7 +653,7 @@ is_silence = no_speech_prob > 0.6 and avg_logprob < -1.0</code></pre>
       <li>书写：字节 BPE 词元、束搜索（第5·6步）</li>
       <li>相信：WER·CER、压缩率·对数概率·静音概率，以及仍然存在的幻觉（第7·8步）</li>
     </ol>
-    <p style="margin-bottom:0">第一幕（听懂）到此结束。从第5回开始，箭头反过来，<b>制造声音</b>。第一种材料出人意料地是噪声。前3回还是“必须去掉”的噪声，如今成了声音中的呼吸声、“ㅅ”的风声，以及第8回扩散模型的起点。</p>
+    <p style="margin-bottom:0">第1幕（听懂）到此结束。从第5讲开始，把箭头反过来，<b>制造声音</b>。第一个材料出人意料，是噪声。直到第3讲还是“该消除的东西”的噪声，将成为声音的呼吸声、“ㅅ”的风声，以及第8讲扩散模型的起点。</p>
   </div>
   <div class="talk">
     <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p><b>Haru</b>Whisper 连我的名字、英文翻译和时间都用一个模型完成！</p></div>

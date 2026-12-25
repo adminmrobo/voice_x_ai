@@ -52,6 +52,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="第7回 · ニューラルネットワークで話す — 音を聴く機械、音を作る機械">
 <meta name="dc.title" content="第7回 · ニューラルネットワークで話す — 音を聴く機械、音を作る機械">
@@ -147,7 +148,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <h4>数式が苦手な助手が代わりに質問します</h4>
       <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">0.01のような小さな値はどこへ行くんですか？</p></div>
       <p class="note" style="margin:0">学校の数学でいうと：対数関数</p>
-      <div class="eq">F(x) = sgn(x) × ln(1 + μ|x|) ÷ ln(1 + μ), &nbsp; μ = 255</div>
+      <div class="eq">F(x) = 符号(x) × ln(1 + μ|x|) ÷ ln(1 + μ), &nbsp; μ = 255</div>
       <table>
         <tr><td>x</td><td>元の標本（−1 〜 1）。</td></tr>
         <tr><td>F(x)</td><td>曲げた目盛り上の値（−1 〜 1）。これを256マスに均等に分ける。</td></tr>

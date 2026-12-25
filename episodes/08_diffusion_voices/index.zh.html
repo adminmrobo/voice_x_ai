@@ -71,6 +71,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media(max-width:760px){.say-wrap{grid-template-columns:1fr}}
 #fvText{width:100%;max-width:620px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="第8回 · 从噪声到声音 — 听声音的机器，造声音的机器">
 <meta name="dc.title" content="第8回 · 从噪声到声音 — 听声音的机器，造声音的机器">
@@ -219,7 +220,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="why">
       <h4>为什么要用这个计划</h4>
       <p>问题：倒着走时要从纯噪声出发。但如果前向过程的最后一步还残留大量原始信号，那么出发点（纯噪声）和前向过程的终点就会不一致。</p>
-      <p>解法：DiffWave 的默认时间表（β 终点 0.05）在 50 步后，原始信号仍保留 √ᾱ = 0.53 的比例。DiffWave 有梅尔频谱图这一很强的条件，所以这样也没问题。我们的小玩具的条件只有“角色、元音标签”，比较弱，因此把 β 终点提高到 0.2，使最后只剩 0.07。</p>
+      <p>解法：DiffWave默认日程（β末端0.05）在50步之后，原信号仍然剩下√ᾱ = 0.53。DiffWave有梅尔声谱图这个强条件，所以这样也没问题。我们的玩具模型条件只有“角色·元音标签”，比较弱，所以把β末端加大到0.2，最后只剩下0.07。</p>
       <p><b>简单说：</b>要沿原路返回，出发点必须真正是地图的终点。</p>
     </div>
     <div class="mathq">
@@ -254,7 +255,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="ctl"><span>角色</span><button data-fwc="0">小夏</button><button data-fwc="1" class="on">莉亚</button><button data-fwc="2">茉雅</button><span>计划</span><button data-fws="ours" class="on">本页（β终点 0.2）</button><button data-fws="dw">DiffWave默认（0.05）</button><button id="fwPlay">听加噪后的声音</button></div>
     <div class="out" id="fwOut"></div>
   </div>
-  <p><b>解读。</b>在本页的时间表下，t = 25 左右原始信号与噪声的强度接近（SNR −4dB），t = 50 时原始成分只剩 0.07，用耳朵听几乎就是“嘶嘶”声。DiffWave 的默认时间表即使到 50 步结束，SNR 仍为 −4dB，所以能听出元音。步数相同，时间表不同，结尾就完全不同。第 5 轮步骤 8 中看到的数字（t = 25 时为 +4dB）是 DiffWave 默认时间表的值。</p>
+  <p><b>解答。</b>在本页的日程中，t = 25左右原信号与噪声的强度相当（SNR −4dB），t = 50时原信号只剩0.07，用耳朵听几乎就是“嘶——”。DiffWave默认日程在50步结束时SNR是−4dB，所以还能听到元音。步数相同，日程不同，结局也完全不同。第5讲步骤8里看到的数字（t = 25时为+4dB）是DiffWave默认日程的值。</p>
   <p class="limit">本步骤的局限：前向过程只需计算，是比较容易的一侧。要倒着走，就必须知道“加噪后的东西里哪部分是噪声”，而这需要神经网络来学习。</p>
   <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
     <pre><code>beta = np.linspace(1e-4, 0.2, 50); abar = np.cumprod(1 - beta)
@@ -738,7 +739,7 @@ json.load(open("voices/final_check.json"))          # 仓库检验表</code></pr
     <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p><b>小一</b>去掉噪声，声音就出来了。第 5 回只是混合的东西，今天全部连起来了！</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="算盘宝"><p><b>算盘宝</b>完美的模型只会复制……完美不一定就是好事啊。</p></div>
     <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="果蝇"><p><b>果蝇</b>检验表上也写了“没做的事”，这才是最重要的。比起数字，这一点更能带来信任。</p></div>
-    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="博士"><p><b>博士</b>今天内容很多的话，只要把第3步再跑一遍就行。“先去掉一点噪声，再重新看”，这一句就是扩散模型的全部。感谢你陪我们走完这九轮。</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="博士"><p><b>博士</b>如果今天内容太多，只重新运行步骤3就好。“稍微去掉一点，再看一遍”，这一句话就是扩散模型的全部。感谢您陪伴走完这九讲。</p></div>
   </div>
   <p><a href="../../index.html">← 返回系列目录</a> · <a href="../07_neural_speech/index.html">← 第7集</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/08_diffusion_voices.ipynb">第8集实验笔记本</a></p>
 </section>

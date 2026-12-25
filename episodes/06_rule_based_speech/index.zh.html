@@ -66,6 +66,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .mo-strip span.on{background:#f08ca0;color:#fff}
 @media(max-width:760px){.mo-wrap{grid-template-columns:1fr}}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="第6回 · 按规则说话 — 听声音的机器，发出声音的机器">
 <meta name="dc.title" content="第6回 · 按规则说话 — 听声音的机器，发出声音的机器">
@@ -127,7 +128,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <h2>大图 — 今天要搭建的顺序</h2>
   <div class="box soft">
     <p style="margin-top:0">① 把声源和滤波器分开设定 → ② 韩语元音七个的位置 → ③ 爆发音与 VOT → ④ 把字母转成音标（发音规则）→ ⑤ 长度与音高（韵律）→ ⑥ 全部合起来读句子 → ⑦ 只靠频谱找回声音（Griffin-Lim）→ ⑧ 不靠规则，改为学习（Tacotron）</p>
-    <p style="margin-bottom:0">第1回的<b>共振峰·频谱图</b>、第2回的<b>单词合成器</b>、第3回的<b>对齐(CTC)</b>、第4回的<b>注意力</b>，以及第5回的<b>喘息声·ㅅ·ㅎ</b>，都会在这里汇合。</p>
+    <p style="margin-bottom:0">第1讲的<b>共振峰·声谱图</b>、第2讲的<b>词语合成器</b>、第3讲的<b>对齐（CTC）</b>、第4讲的<b>注意力</b>、第5讲的<b>呼吸声·ㅅ·ㅎ</b>，都在这里汇合。</p>
   </div>
   <nav class="toc box soft" aria-label="步骤目录">
     <b>今天的步骤</b>
@@ -191,7 +192,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="out" id="sfOut"></div>
   </div>
   <p><b>解说。</b>提高音高，只是线条之间的距离拉开，橙色曲线（滤波器）不变，所以元音保持不变。但 f0 到 400Hz 左右时，线条稀疏，没有足够的线条来“画出”峰形。这就是音越高越难分辨元音的原因。</p>
-  <p class="limit">这一阶段的局限：只做到了把一个元音拉长。话语中元音会变换几十次，而韩语有七个元音（以标准语单元音计，合并了ㅐ和ㅔ）。</p>
+  <p class="limit">这一步的局限：只做了把一个元音拉长。说话时元音会变化几十次，而韩语有七个元音（以标准语单元音为准，把ㅐ·ㅔ合并的情况）。</p>
   <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
     <pre><code>harmonics = f0 * np.arange(1, 5000 // f0)            # 声源：泛音位置
 gain = np.prod([resonance(harmonics, F, B) for F, B in formants], axis=0)   # 滤波器</code></pre>
@@ -231,7 +232,7 @@ gain = np.prod([resonance(harmonics, F, B) for F, B in formants], axis=0)   # �
     </div>
   </div>
   <div class="daily">
-    <div><b>用日常来比喻</b>，现在很多首尔人已经不区分"개"和"게"的读音了，因为ㅐ和ㅔ的"门牌地址"几乎相同。本页也把两者写成同一个音。</div>
+    <div><b>用日常来比喻</b> 现在的首尔话中，很多人在发音上不区分“개”和“게”。因为ㅐ和ㅔ的“家庭住址”几乎变得一样了。这个页面也把两者当作一个。</div>
     <div><b>声音制作中</b>做角色声音时，会把整体共振峰稍微拉长或缩短（倍率），营造体型感。小春是 1.08 倍，茉雅是 0.95 倍。</div>
   </div>
   <div class="talk">
@@ -263,12 +264,12 @@ dist = lambda p, q: np.hypot(VOWELS[p][0] - VOWELS[q][0], VOWELS[p][1] - VOWELS[
 <section class="step" id="s3">
   <span class="badge tag">步骤 3</span><span class="badge">方法：阻塞 · 爆发 · VOT</span>
   <h2>爆发音与 VOT</h2>
-  <p>博士提问："'가'、'카'、'까'的口型明明一样，为什么听起来不同呢？"这三个音都是用舌根<b>堵住</b>气流（无声），然后<b>爆开</b>（短促的杂音）。不同之处在于爆开之后声带开始振动所需的时间，即<b>VOT</b>。这段时间里会有第5回"ㅎ"那样的气息流过。</p>
+  <p>博士问道：“‘가’、‘카’、‘까’的口型相同，为什么听起来不一样呢？”这三个音都是用舌根把路<b>堵住</b>（无声）再<b>爆破</b>（短促的噪声）。不同的是爆破之后到声带开始振动的时间，即<b>VOT</b>。其间流过的是像第5讲“ㅎ”那样的气息。</p>
   <div class="pair">
     <div class="why">
       <h4>为什么要这样做</h4>
-      <p>问题：第2回的合成器只能发出元音、鼻音、ㅅ和ㅎ，因此无法说出含有"ㄱ·ㄷ·ㅂ"的词。</p>
-      <p>解决办法：把爆破音拆成三个片段。① 闭塞（无声，30~70ms）② 爆开（10ms左右的短促杂音，ㄱ在2kHz、ㄷ在4kHz、ㅂ在1kHz附近）③ 送气（VOT）。硬音、平音、送气音靠③的长度来区分。</p>
+      <p>问题：第2讲的合成器只能发元音、鼻音、ㅅ、ㅎ，所以说不出含有“ㄱ·ㄷ·ㅂ”的词。</p>
+      <p>解法：把爆破音做成三段。① 闭塞（无声30~70ms）② 爆破（10ms左右的短噪声，ㄱ在2kHz、ㄷ在4kHz、ㅂ在1kHz附近）③ 气息（VOT）。紧音、松音、送气音靠③的长度来区分。</p>
       <p><b>简单来说：</b>用手堵住气球口（阻塞），松开时“噗”（爆发），而气流漏多久（VOT）决定声音的性格。</p>
     </div>
     <div class="mathq">
@@ -277,9 +278,9 @@ dist = lambda p, q: np.hypot(VOWELS[p][0] - VOWELS[q][0], VOWELS[p][1] - VOWELS[
       <p class="note" style="margin:0">用学校数学来看：单位换算、比例</p>
       <div class="eq">采样数 = 时间（秒）× 采样率（每秒采样数）</div>
       <table>
-        <tr><td>硬音ㄲ</td><td>VOT 约 10ms（本页数值）</td></tr>
-        <tr><td>平音ㄱ</td><td>VOT 约 30ms（词首），元音之间更短</td></tr>
-        <tr><td>送气音ㅋ</td><td>VOT 约 70ms</td></tr>
+        <tr><td>紧音 ㄲ</td><td>VOT 约 10ms（本页数值）</td></tr>
+        <tr><td>松音 ㄱ</td><td>VOT 约 30ms（词首），元音之间更短</td></tr>
+        <tr><td>送气音 ㅋ</td><td>VOT 约 70ms</td></tr>
       </table>
       <div class="calc"><p><b>用数字试一下</b> 16kHz 下送气音的 VOT 70ms = 0.07 × 16,000 = <b>1,120 个</b>。硬音的 10ms 是 <b>160 个</b>。</p>
         <p>第 1 回看过的 25ms 分析窗（400 个）中，硬音的 VOT 刚好能装下，而送气音的 VOT 要跨三个窗。</p></div>
@@ -292,18 +293,18 @@ dist = lambda p, q: np.hypot(VOWELS[p][0] - VOWELS[q][0], VOWELS[p][1] - VOWELS[
   </div>
   <div class="talk">
     <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>把 VOT 旋钮从 0 移到 100ms，找找“嘠 → 嘎 → 卡”变化的位置。波形上也能看到三段。</p></div>
-    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>爆开的杂音越大，就越像"카"！因为是送气音，所以要用力！</p></div>
+    <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>爆破噪声越大就越是“카”吧！因为是送气音，所以要用力！</p></div>
     <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇</b>保持爆发的大小不变，只改 VOT，听听声音是否会变化。</p></div>
   </div>
   <div class="panel">
-    <h4>"ㄱ+아"的波形——闭塞（灰）· 爆开（橙）· 送气VOT（蓝）· 元音（绿）</h4>
+    <h4>“ㄱ+아”的波形——闭塞（灰）· 爆破（橙）· 气息VOT（蓝）· 元音（绿）</h4>
     <canvas id="vtCv" width="900" height="240" aria-label="爆发音的波形与三段"></canvas>
     <div class="slid"><span>VOT</span><input type="range" id="vtV" min="0" max="100" step="5" value="30" aria-label="VOT 毫秒"><b id="vtVo">30ms</b></div>
     <div class="ctl"><button data-vt="10">嘠 (10ms)</button><button data-vt="30">嘎 (30ms)</button><button data-vt="70">卡 (70ms)</button><span>爆发位置</span><button data-vb="bk" class="on">ㄱ 2kHz</button><button data-vb="bt">ㄷ 4kHz</button><button data-vb="bp">ㅂ 1kHz</button><button id="vtPlay">听</button></div>
     <div class="out" id="vtOut"></div>
   </div>
   <p><b>解说。</b>VOT 在 0~15ms 时听起来像硬而干脆的“嘠”，25~45ms 是“嘎”，超过 60ms 则是带风的“卡”。把爆发位置移到 4kHz，同样的 VOT 会偏向“的·哒·他”，移到 1kHz 则偏向“啪·巴·帕”。爆发只有 10ms 左右，却是标示辅音位置的重要线索。进入后接元音时共振峰弯曲的方式也提供同样的信息（本页合成器对此做了简化处理）。</p>
-  <p class="limit">这一阶段的局限：声音的片段已经齐全了。但如果把"국물"按写的样子读成"국-물"，就显得很不自然。韩语的文字和发音经常不一致。</p>
+  <p class="limit">这一步的局限：声音片段都齐了。可是把“국물”按字面读成“국-물”会很别扭。韩语中字和音不同的情况很多。</p>
   <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
     <pre><code>units = [("_", 0.05), ("bk", 0.01), ("h", vot), ("a", 0.3)]   # 阻塞 · 爆发 · 气息 · 元音
 y = synth_units(units, keys, voice)</code></pre>
@@ -320,7 +321,7 @@ y = synth_units(units, keys, voice)</code></pre>
 <section class="step" id="s4">
   <span class="badge tag">步骤 4</span><span class="badge">方法：G2P（字母 → 音标）· 韩语标准发音规则</span>
   <h2>把字母转成音标</h2>
-  <p>博士提问："如果把'국물'按发音写下来会是什么？"是"궁물"。韩字每个字都有初声、中声和终声，遇到相邻的字时发音会发生变化。合成器需要接收的不是文字，而是<b>变化后的音</b>。这项工作叫作G2P。</p>
+  <p>博士问道：“把‘국물’按发音写出来是什么？”是“궁물”。韩文的每个字都有声母、韵母和尾音，遇到相邻的字时声音会改变。合成器要接收的不是字，而是<b>变化后的声音</b>。这项工作叫G2P。</p>
   <div class="pair">
     <div class="why">
       <h4>为什么需要这一步</h4>
@@ -330,7 +331,7 @@ y = synth_units(units, keys, voice)</code></pre>
     </div>
     <div class="mathq">
       <h4>看不懂公式的助手替你提问</h4>
-      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">电脑是怎样把"한"拆成ㅎ、ㅏ、ㄴ的？</p></div>
+      <div class="q"><img src="../../assets/chars/asst_shock.webp" alt="小夏"><p style="margin:0">电脑是怎样把“한”拆成ㅎ、ㅏ、ㄴ的？</p></div>
       <p class="note" style="margin:0">用学校数学来看：除法的商与余数</p>
       <div class="eq">编号 = 字符编码 − 44,032 · 声首 = 编号 ÷ 588 的商 · 韵腹 =（余数 ÷ 28）的商 · 韵尾 = 编号 ÷ 28 的余数</div>
       <table>
@@ -338,19 +339,19 @@ y = synth_units(units, keys, voice)</code></pre>
         <tr><td>588</td><td>21（韵腹数）× 28（韵尾数，含无韵尾）。</td></tr>
         <tr><td>19 × 21 × 28</td><td>= 11,172。现代韩字总数。</td></tr>
       </table>
-      <div class="calc"><p><b>用数字试试看</b>"한"的编码 = 54,620 → 54,620 − 44,032 = <b>10,588</b>。</p>
-        <p>10,588 ÷ 588 = 商 <b>18</b>（ㅎ，19个中的第19个），余数4 → 4 ÷ 28 = 商 <b>0</b>（ㅏ），终声 = 10,588 ÷ 28的余数 = <b>4</b>（ㄴ）。所以是ㅎ + ㅏ + ㄴ。</p></div>
+      <div class="calc"><p><b>用数字试一次</b> “한”的编码 = 54,620 → 54,620 − 44,032 = <b>10,588</b>。</p>
+        <p>10,588 ÷ 588 = 商<b>18</b>（ㅎ，19个中的第19个），余数4 → 4 ÷ 28 = 商<b>0</b>（ㅏ），尾音 = 10,588 ÷ 28的余数 = <b>4</b>（ㄴ）。所以是ㅎ + ㅏ + ㄴ。</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">韩字是按组合规则编号的，所以两次除法就够了。</p></div>
     </div>
   </div>
   <div class="daily">
-    <div><b>用日常来比喻</b>，这正好与听写考试中听到"궁물"却应该写成"국물"的情况相反。G2P看到"국물"，就读成"궁물"。</div>
+    <div><b>用日常来比喻</b> 这和听写考试中听到“궁물”却要写成“국물”正好相反。G2P是看到“국물”读成“궁물”。</div>
     <div><b>소리 작업에서는</b> 실제 한국어 TTS의 G2P는 수백 개의 규칙과 예외 사전(외래어, 숫자 읽기 "3시 → 세 시")을 갖습니다. 이 페이지는 규칙 여섯 개만 넣었습니다.</div>
   </div>
   <div class="talk">
     <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="博士"><p><b>博士</b>点击示例按钮，看看哪条规则应用在哪里。也可以直接输入句子。</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>六条规则就能把韩语发音全部搞定！</p></div>
-    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>초파리</b>"맛있다", "3시", "AI"를 넣어 봐. 결과가 사람이 읽는 것과 같아?</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇"><p><b>果蝇研究员</b>试着输入 "맛있다"、"3시"、"AI"。结果和人读的一样吗？</p></div>
   </div>
   <div class="panel">
     <h4>字母 → 声首·韵腹·韵尾 → 规则 → 合成单位</h4>
@@ -360,20 +361,20 @@ y = synth_units(units, keys, voice)</code></pre>
   </div>
   <div class="ai-judge">
     <h4>AI 判断角 — 听到“发音转换已完成”这个回答时</h4>
-    <p style="margin:0">"맛있다"는 표준 발음으로 [마딛따]와 [마싣따]가 둘 다 인정되는데, 이 규칙표는 [마싣따] 하나만 냅니다. 규칙표가 고른 답이 "유일한 정답"은 아닙니다. "3시"의 숫자와 "AI"의 로마자는 아예 읽지 못하고 건너뜁니다. 물어볼 것: "숫자·외래어·약어는 어떻게 읽나?", "규칙끼리 부딪칠 때 어느 것이 먼저인가?", "사전에 없는 말에서 어떻게 되나?" 출력 소리가 매끄러워도, 읽은 내용이 틀릴 수 있습니다.</p>
+    <p style="margin:0">"맛있다" 的标准发音 [마딛따] 和 [마싣따] 都被承认，而这张规则表只输出 [마싣따]。规则表选出的答案并不是"唯一正确答案"。"3시" 的数字和 "AI" 的罗马字根本无法读出，会被跳过。值得追问："数字、外来语、缩写该怎么读？"、"规则相互冲突时哪个优先？"、"遇到词典里没有的词会怎样？"输出的声音即使流畅，读出的内容也可能有误。</p>
   </div>
-  <p><b>풀이.</b> "국물이"는 비음화(국→궁)와 연음(물이→무리)이, "신라면"은 유음화(신라→실라)가 적용됩니다. "학교"는 끝소리 ㄱ 뒤에서 ㄱ이 된소리(꾜)가 되고, "축하"는 ㄱ과 ㅎ이 합쳐 거센소리(추카)가 됩니다. 규칙은 이웃한 두 글자만 보고 차례대로 적용합니다. 띄어쓰기 너머로는 적용하지 않습니다(실제 발음에서는 이어 읽으면 넘어가기도 합니다).</p>
+  <p><b>解析。</b>"국물이" 适用鼻音化（국→궁）和连音（물이→무리），"신라면" 适用流音化（신라→실라）。"학교" 在尾音 ㄱ 之后 ㄱ 变为紧音（꾜），"축하" 中 ㄱ 与 ㅎ 合并成送气音（추카）。规则只看相邻两个字母，并依次应用。不跨越空格应用（实际发音中连读时有时会跨过去）。</p>
   <p class="limit">这一步的局限：虽然决定了要说什么，但还没决定每个声音要多长、用什么音高说。同样的声音序列，因为韵律不同，既可以是陈述句也可以是疑问句。</p>
   <details><summary>用教案中的Python代码来看（不懂也没关系）</summary>
     <pre><code>c = ord(ch) - 0xAC00
-L, V, T = c // 588, (c % 588) // 28, c % 28      # 첫소리 · 가운데소리 · 끝소리 번호
+L, V, T = c // 588, (c % 588) // 28, c % 28      # 初声 · 中声 · 终声编号
 syl, rules = g2p("국물이 신라면")                  # tools/voice_tts.py</code></pre>
   </details>
   <div class="quiz" data-answer="1">
-    <div class="qq">确认问题。把"신라"读成[실라]的规则是什么？</div>
+    <div class="qq">确认问题。把“신라”读成[실라]的规则是什么？</div>
     <div class="opts"><button>连音</button><button>流音化</button><button>鼻音化</button></div>
     <div class="fb" aria-live="polite"></div>
-    <template>ㄴ与ㄹ相遇时发成ㄹㄹ，这就是流音化。</template>
+    <template>ㄴ和ㄹ相遇读成ㄹㄹ，这就是流音化。</template>
   </div>
 </section>
 
@@ -431,13 +432,13 @@ syl, rules = g2p("국물이 신라면")                  # tools/voice_tts.py</c
       <button id="moGo">▶ 边说边看</button><button id="moSlow">慢慢说着看</button></div>
     <div class="mo-strip" id="moStrip" aria-live="off"></div>
   </div>
-  <p><b>解析。</b>元音由舌头的高低、前后以及嘴唇的圆展决定。"이"舌位高而靠前，"우"舌位高而靠后，并且嘴唇是圆的。"아"下颌下降，舌位最低。辅音则由<b>在哪里堵住</b>（双唇ㅂ·ㅁ，舌尖与齿龈ㄷ·ㄴ·ㅅ，舌背与软腭ㄱ·ㅇ）以及<b>气流是否从鼻子出去</b>（ㅁ·ㄴ·ㅇ时软腭下降）来区分。让人慢慢说出一句话，就能看到舌头不停地滑向下一个位置。这种滑动就是第3阶段的短暂时刻（VOT）和共振峰过渡。</p>
-  <p class="limit">这幅图的局限：没有画出舌头的侧面（ㄹ的漏气）、舌根以及声带的精确运动。每个人口腔大小不同，与真实的MRI剖面存在差异。图只是简化的模型，用来展示"朝哪个方向移动"。</p>
+  <p><b>解答。</b>元音由舌体的高低、前后和嘴唇的圆展来区分。“이”舌位高而靠前，“우”舌位高而靠后，嘴唇还要圆起来。“아”下巴下降，舌位最低。辅音由<b>在哪里堵住</b>（双唇ㅂ·ㅁ，舌尖和牙龈ㄷ·ㄴ·ㅅ，舌后和软腭ㄱ·ㅇ）以及<b>气息是否从鼻子出去</b>（ㅁ·ㄴ·ㅇ是软腭下降）来区分。让人慢慢说句子，可以看到舌头不停地滑向下一个位置。这种滑动就是步骤3的短暂瞬间（VOT）和共振峰转移。</p>
+  <p class="limit">这张图的局限：没有画出舌头的侧面形状（ㄹ从侧面漏出的气息）、舌根以及声带的准确运动。每个人口腔大小不同，所以和真实的MRI断面有差异。这张图是展示“向哪个方向运动”的简化模型。</p>
   <div class="quiz" data-answer="1">
-    <div class="qq">确认问题。ㅁ·ㄴ·ㅇ与其他辅音有什么不同？</div>
+    <div class="qq">确认问题。ㅁ·ㄴ·ㅇ和其他辅音有什么不同？</div>
     <div class="opts"><button>完全不用舌头</button><button>软腭下降，气流从鼻子出来</button><button>声带不振动</button></div>
     <div class="fb" aria-live="polite"></div>
-    <template>ㅁ·ㄴ·ㅇ是鼻音。口腔某处先被堵住，同时软腭下降，让气流从鼻子出去。声带会振动。</template>
+    <template>ㅁ·ㄴ·ㅇ是鼻音。在口腔某处堵住的同时，让软腭下降，气息从鼻子出去。声带振动。</template>
   </div>
 </section>
 
@@ -629,8 +630,8 @@ y_hat = librosa.griffinlim(S, n_iter=100, hop_length=128)</code></pre>
         <tr><td>帧间隔</td><td>12.5ms（Tacotron的频谱图间隔）。</td></tr>
         <tr><td>r</td><td>每一步输出的帧数。原论文中 r = 2。</td></tr>
       </table>
-      <div class="calc"><p><b>用数字算一遍。</b>2秒 ÷ 0.0125秒 = <b>160帧</b> → 若 r = 2，则 160 ÷ 2 = <b>80步</b>。</p>
-        <p>如果文字有20个，那么每个字平均停留4步（8帧，100ms）。在注意力图中，这表现为对角线的斜率。</p></div>
+      <div class="calc"><p><b>用数字试一次</b> 2秒 ÷ 0.0125秒 = <b>160个片段</b> → r = 2则160 ÷ 2 = <b>80步</b>。</p>
+        <p>如果有20个字，平均每个字停留4步（8个片段，100ms）。在注意力图中，这就是对角线的斜率。</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="小夏"><p style="margin:0">增大 r 步数会减少，应该会更快吧。</p></div>
     </div>
   </div>

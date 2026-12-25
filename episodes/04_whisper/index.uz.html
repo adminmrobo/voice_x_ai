@@ -60,6 +60,7 @@ input.txt,textarea.txt{font-size:15px;padding:6px 10px;border:1px solid var(--li
 .ops span{display:inline-block;padding:2px 6px;margin:2px;border-radius:5px;font-size:15px}
 .ops .eq{background:#e6fcf5}.ops .S{background:#fff3bf}.ops .D{background:#ffe3e3;text-decoration:line-through}.ops .I{background:#e7f5ff}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="4-dars · Har qanday tovushni tushunadigan mashina — tovushni eshitadigan mashina, tovush yasaydigan mashina">
 <meta name="dc.title" content="4-dars · Har qanday tovushni tushunadigan mashina — tovushni eshitadigan mashina, tovush yasaydigan mashina">
@@ -103,7 +104,7 @@ input.txt,textarea.txt{font-size:15px;padding:6px 10px;border:1px solid var(--li
     <div class="side listen"><h4>Eshitish — tovushni tinglab tushunish</h4>
       <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Katta model (Whisper) 30 soniyalik log-mel ni o'qib yozadi. So'z xato darajasi (WER) bilan baholanadi.</p></div></div>
     <div class="side speak"><h4>Nutq — tovushni yaratib gapirish</h4>
-      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> hosil qilingan ovozni yozuvga aylantirib tekshiramiz. Mashina tushunishi kerak, shunda odamga ham tushunarli boʻladi.</p></div></div>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> Yaratilgan ovozni diktant (ovozdan matnga) usulida baholaydi. Mashina tushunadigan ovozni odam ham osonroq tushunadi.</p></div></div>
   </div>
   <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> Yozuv bali ovoz aytish balliga teng bo'ladi.</p></div>
 </section>
@@ -218,8 +219,8 @@ plt.bar(hours.keys(), hours.values()); plt.yscale("log")</code></pre>
         <tr><td>80</td><td>Mel katagi soni (large-v3 dan boshlab 128 ta).</td></tr>
         <tr><td>1,500</td><td>Kodlovchi oldidagi konvolyutsiya har bir katakni bir oralatib o‘tadi (qadam 2) va bo‘laklar sonini ikki baravar kamaytiradi.</td></tr>
       </table>
-      <div class="calc"><p><b>Raqam bilan bir marta hisoblab ko‘ring</b> 80 × 3 000 = <b>240 000 katak</b>. 3 soniyalik yozuvda faqat oldingi 300 bo‘lak ovoz, qolgan 2 700 bo‘lak (90%) to‘ldirilgan bo‘sh joy.</p>
-        <p>Kodlovchi 3 000 boʻlakni 1 500 taga qisqartirib oʻqiydi. Bir boʻlak 20 ms boʻlgani uchun koʻrish tokenlari ham 20 ms birlikda.</p></div>
+      <div class="calc"><p><b>Raqamlar bilan bir sinab koʻring</b> 80 × 3 000 = <b>240 000 katak</b>. 3 soniyalik yozuvda faqat dastlabki 300 boʻlak tovush, qolgan 2 700 boʻlak (90%) toʻldirilgan boʻsh joy.</p>
+        <p>Enkoder 3 000 boʻlakni 1 500 taga qisqartirib oʻqiydi. Bu har bir boʻlak 20 ms boʻlishini bildiradi, shuning uchun vaqt tokenlari ham 20 ms birlikda.</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Qisqa yozuv ko‘pincha bo‘sh ramka ekan. Hisoblash behuda bo‘lsa-da, shakli doim bir xil ekan.</p></div>
     </div>
   </div>
@@ -315,7 +316,7 @@ print(result["text"])</code></pre>
 <section class="step" id="s4">
   <span class="badge tag">4-bosqich</span><span class="badge">Usul: e’tibor (kross-e’tibor)</span>
   <h2>E’tibor — har harf ovozning qayerini ko‘radi</h2>
-  <p>Doktor soʻraydi: "Dekoder endi «ㄹ» ni yozadigan navbatda boʻlsa, 1 500 ovoz boʻlagining hammasini bir xil koʻrishimiz kerakmi?" Attention dekoderning hozirgi holatini (savol) har bir ovoz boʻlagining xulosasi (kalit) bilan solishtirib, <b>oʻxshash boʻlaklarga koʻproq ogʻirlik</b> beradi. Ogʻirliklar softmax bilan hosil qilinadi va yigʻindisi 1 ga teng.</p>
+  <p>Doktor soʻraydi. "Dekoder „l“ ni yozadigan payt kelsa, 1 500 tovush boʻlagining hammasiga bir xil qarash kerakmi?" Attention dekoderning hozirgi holatini (soʻrov) har bir tovush boʻlagining xulosasi (kalit) bilan solishtirib, <b>oʻxshash boʻlaklarga koʻproq vazn beradi</b>. Vaznlar softmax bilan hosil qilinadi va yigʻindisi 1 ga teng.</p>
   <div class="pair">
     <div class="why">
       <h4>Nega bu usulni ishlatamiz</h4>

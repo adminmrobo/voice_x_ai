@@ -52,6 +52,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Серия 7 · Говорим с помощью нейросетей — машина, которая слушает, и машина, которая говорит">
 <meta name="dc.title" content="Серия 7 · Говорим с помощью нейросетей — машина, которая слушает, и машина, которая говорит">
@@ -436,7 +437,7 @@ g_loss = bce(D(G(z)), 1); g_opt.step()       # обманывать дискри
         <tr><td>8 × 8 × 2 × 2</td><td>четыре ступени растяжения HiFi-GAN V1 (транспонированные свёртки).</td></tr>
         <tr><td>2, 3, 5, 7, 11</td><td>периоды MPD. Взаимно простые, поэтому интервалы почти не перекрываются.</td></tr>
       </table>
-      <div class="calc"><p><b>Посчитаем на цифрах</b> При 22 050 Гц шаг мел-фрагмента 256 отсчётов → за секунду 22 050 ÷ 256 ≈ <b>86 фрагментов</b>. Генератор разворачивает каждый фрагмент в 256 отсчётов.</p>
+      <div class="calc"><p><b>Прикинем на числах.</b> При 22 050 Гц шаг мел-кусочков 256 отсчётов → в секунду 22 050 ÷ 256 ≈ <b>86 кусочков</b>. Генератор разворачивает один кусочек в 256 отсчётов.</p>
         <p>Если взять периоды 2 и 4 вместе, интервал 4 уже виден дискриминатору с периодом 2. Периоды 2 и 3 имеют наименьшее общее кратное 6, поэтому перекрытий мало.</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p style="margin:0">Значит, простые числа выбраны не случайно.</p></div>
     </div>
@@ -641,7 +642,7 @@ sim = emb_a @ emb_b / (np.linalg.norm(emb_a) * np.linalg.norm(emb_b))</code></pr
     <div class="line"><img src="../../assets/chars/asst_proud.webp" alt="Хару"><p><b>Хару</b> Угадываем по одному отсчёту, соревнуемся настоящее и поддельное. Два столпа нейросетевого голоса!</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_sigh.webp" alt="АбаБот"><p><b>АбаБот</b> Потери снижались, но звук всё равно не совпал с оригиналом…</p></div>
     <div class="line fly"><img src="../../assets/chars/fly_coffee.webp" alt="Дрозофила"><p><b>Дрозофила</b> Оценка при обучении показывает, насколько точно повторили материал. Что звучит приятно, надо слушать отдельно.</p></div>
-    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Доктор"><p><b>Доктор</b>Если сегодня материала было много, просто перезапустите шаг 4. «Смотри вперёд, угадай следующее, верни угаданное обратно» — эта одна фраза и есть отправная точка всего остального.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_magic.webp" alt="Доктор"><p><b>Доктор</b>Если сегодня было много материала, перепройдите только шаг 4. «Смотрим назад, угадываем следующее и подставляем угаданное обратно» — с этой фразы начинается всё остальное.</p></div>
   </div>
   <p><a href="../../index.html">← К оглавлению серии</a> · <a href="../06_rule_based_speech/index.html">← 6-й выпуск</a> · <a href="https://github.com/adminmrobo/voice_x_ai/blob/main/notebooks/07_neural_speech.ipynb">Блокнот практики 7-го выпуска</a> · <a href="../08_diffusion_voices/index.html">8-й выпуск →</a></p>
 </section>

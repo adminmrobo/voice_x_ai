@@ -41,7 +41,7 @@ function mount(){if(document.getElementById('i18nSel'))return;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bài 5 · Tiếng ồn là nguyên liệu của âm thanh — máy nghe âm thanh, máy tạo âm thanh</title>
-<meta name="description" content="Tiếng ồn cần loại bỏ trở thành nguyên liệu của giọng nói. Bạn sẽ tự nghe và thao tác: số ngẫu nhiên của máy tính, số ngẫu nhiên chuẩn bằng Box-Muller và Ziggurat, tiếng ồn có màu bằng bộ lọc Kasdin, hơi thở và âm &quot;ㅅ&quot;, cho đến bước đầu tiên của mô hình khuếch tán.">
+<meta name="description" content="Nhiễu cần loại bỏ trở thành nguyên liệu của giọng nói. Từ số ngẫu nhiên của máy tính, số ngẫu nhiên chuẩn tạo bằng Box-Muller và Ziggurat, nhiễu có màu tạo bằng bộ lọc Kasdin, tiếng thở và âm ㅅ, đến bước đầu của mô hình khuếch tán, bạn sẽ tự nghe và tự thao tác.">
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <meta property="og:title" content="Bài 5 · Tiếng ồn là nguyên liệu của âm thanh">
 <meta property="og:description" content="Tạo tiếng ồn bằng Box-Muller·Ziggurat·Kasdin, rồi chọn màu tiếng thở cho Haru·Sia·Moa.">
@@ -52,6 +52,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .slid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:620px}
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 </style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Bài 5 · Tiếng ồn là nguyên liệu của âm thanh — máy nghe âm thanh, máy tạo âm thanh">
 <meta name="dc.title" content="Bài 5 · Tiếng ồn là nguyên liệu của âm thanh — máy nghe âm thanh, máy tạo âm thanh">
@@ -69,7 +70,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <header class="top">
   <div class="crumb"><a href="../../index.html">Máy nghe âm thanh, máy tạo âm thanh</a> · Bài 5 · <a href="../04_whisper/index.html">← Bài 4</a></div>
   <h1>Tiếng ồn là nguyên liệu của âm thanh</h1>
-  <p class="sub">Ở Phần 1, tiếng ồn là kẻ thù cản trở nhận dạng. Từ Phần 2, bạn lật ngược mũi tên để tạo ra âm thanh. Nguyên liệu đầu tiên chính là tiếng ồn: hơi thở, tiếng gió của âm "ㅅ", và điểm xuất phát của mô hình khuếch tán ở lần 8 đều là tiếng ồn.</p>
+  <p class="sub">Ở màn 1, nhiễu là kẻ thù cản trở nhận dạng. Từ màn 2 ta đảo chiều mũi tên để tạo ra âm thanh. Nguyên liệu đầu tiên là nhiễu. Tiếng thở, tiếng gió của "ㅅ" và điểm xuất phát của mô hình khuếch tán ở buổi 8 đều là nhiễu.</p>
   <p class="by">Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu tác giả</a>) · Giám đốc điều hành M-Robo · v0.1(2026-12-19) · Bài báo tham chiếu: Box &amp; Muller (1958), Marsaglia &amp; Tsang (2000), Kasdin (1995)</p>
   <img class="hero-img" src="../../assets/img/cover_ep05.webp" width="1600" height="900" alt="X1·X2·X3 cầm lọ tiếng ồn trắng, hồng, nâu và Moa đang thở">
 </header>
@@ -79,7 +80,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <h3>Gửi người mới đọc — trang này trong 3 dòng</h3>
     <ol class="three">
       <li><b>Cái gì:</b> cách máy tính tạo số ngẫu nhiên, hai cách biến số đều thành số ngẫu nhiên hình chuông (phân phối chuẩn), và cách tô "màu" cho tiếng ồn — bạn sẽ tự nghe và xem.</li>
-      <li><b>Vì sao quan trọng:</b> hơi thở của giọng nói và các âm như "ㅅ·ㅎ" được tạo ra bằng cách tinh chỉnh tiếng ồn. Mô hình khuếch tán ở lần 8 bắt đầu hoàn toàn từ tiếng ồn thuần để tạo ra giọng nói.</li>
+      <li><b>Vì sao quan trọng:</b> Tiếng thở của giọng nói và các âm như "ㅅ·ㅎ" được tạo ra bằng cách gọt nhiễu. Mô hình khuếch tán ở buổi 8 thậm chí xuất phát từ nhiễu thuần túy để tạo ra giọng nói.</li>
       <li><b>Trên thực tế:</b> chọn sai "hình dạng" (phân phối) hoặc "màu" (cường độ theo tần số) của tiếng ồn thì giọng nói sẽ thô hoặc đục. Hôm nay ta chọn màu tiếng thở cho Haru·Sia·Moa.</li>
     </ol>
     <p class="note" style="margin:12px 0 0">Không cần biết code hay công thức. Mọi tiếng ồn đều được trang này tạo ra ngay tại chỗ và phát cho bạn nghe. Lần đầu hãy vặn nhỏ âm lượng.</p>
@@ -95,7 +96,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="side listen"><h4>Nghe — nghe âm thanh và hiểu</h4>
       <div class="who2"><img src="../../assets/chars/x1_smile.webp" alt="X1"><p><b>X1</b> Kiểm tra việc nghe khó đi thế nào khi có tiếng ồn (tỷ số tín hiệu–nhiễu).</p></div></div>
     <div class="side speak"><h4>Phát âm — tạo âm thanh và nói ra</h4>
-      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> Tiếng ồn được dùng làm <b>nguyên liệu</b>. Là nền của hơi thở, "ㅅ", "ㅎ", và là điểm xuất phát của mô hình khuếch tán ở lần 8.</p></div></div>
+      <div class="who2"><img src="../../assets/chars/x2_smile.webp" alt="X2"><p><b>X2</b> Dùng nhiễu làm <b>nguyên liệu</b>. Nó là nền của tiếng thở·ㅅ·ㅎ và là điểm xuất phát của mô hình khuếch tán ở buổi 8.</p></div></div>
   </div>
   <div class="lp-link"><img src="../../assets/chars/x3_smile.webp" alt="X3"><p style="margin:0"><b>X3</b> Khi nghe, tiếng ồn là thứ muốn xóa đi; khi nói, nó lại là nguyên liệu không thể thiếu.</p></div>
 </section>
@@ -112,7 +113,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section id="map">
   <h2>Bức tranh lớn — thứ tự hôm nay</h2>
   <div class="box soft">
-    <p style="margin-top:0">① Số ngẫu nhiên đều của máy tính → ② Box-Muller: biến số đều thành hình chuông → ③ Ziggurat: nhanh hơn → ④ Màu của tiếng ồn (trắng·hồng·nâu) → ⑤ Tạo màu bằng bộ lọc Kasdin → ⑥ Hơi thở = tiếng ồn đã tinh chỉnh → ⑦ "ㅅ"·"ㅎ" = tiếng ồn đã tinh chỉnh → ⑧ Thêm dần tiếng ồn vào âm thanh (bước đầu của khuếch tán)</p>
+    <p style="margin-top:0">① Số ngẫu nhiên đều của máy tính → ② Box-Muller: biến số ngẫu nhiên đều thành hình chuông → ③ Ziggurat: nhanh hơn → ④ Màu của nhiễu (trắng·hồng·nâu) → ⑤ Phủ màu bằng bộ lọc Kasdin → ⑥ Tiếng thở = nhiễu được gọt → ⑦ "ㅅ"·"ㅎ" = nhiễu được gọt → ⑧ Thêm nhiễu dần vào âm thanh (bước đầu của khuếch tán)</p>
     <p style="margin-bottom:0"><b>Box-Muller·phân phối chuẩn</b> (bước 7 của lượt 0) và <b>decibel·Fourier</b> (bước 2·3) nâng đỡ toàn bộ lượt này. Tiếng ồn trắng dùng trong phần tăng cường dữ liệu (bước 9) của lượt 1 nay trở thành nguyên liệu ở đây.</p>
   </div>
   <nav class="toc box soft" aria-label="Mục lục các bước">
@@ -124,7 +125,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <li><a href="#s4">Màu của tiếng ồn</a></li>
       <li><a href="#s5">Bộ lọc Kasdin — tô màu theo ý muốn</a></li>
       <li><a href="#s6">Tiếng thở là tiếng ồn đã làm mịn</a></li>
-      <li><a href="#s7">"ㅅ"và "ㅎ" cũng là tiếng ồn đã tinh chỉnh</a></li>
+      <li><a href="#s7">"ㅅ" và "ㅎ" cũng là nhiễu được gọt</a></li>
       <li><a href="#s8">Thêm dần tiếng ồn vào âm thanh — bước đầu của khuếch tán</a></li>
     </ol>
     <a href="#voice">→ Giọng nói hôm nay</a> · <a href="#links">→ Đọc thêm trên ahnboat.xyz</a>
@@ -465,7 +466,7 @@ colored = np.convolve(rng.standard_normal(n), h)[:n]</code></pre>
     <div class="out" id="brOut"></div>
   </div>
   <p><b>Giải thích.</b> Tăng hơi thở thì các vạch ngang (hài âm) bị lấp đầy bởi tiếng ồn và HNR giảm. Khi hơi bằng 0 thì trong nhưng giống tiếng máy, từ 0,05 đến 0,3 (HNR khoảng 10–25 dB) nghe gần giọng người. Gần 1 thì HNR xuống gần 0 dB và thành giọng khàn. Tăng màu α làm giảm tiếng "xì" ở tần số cao nên mềm hơn. Nút thì thầm tắt xung và chỉ cho hơi đi qua formant. Dù không còn cao độ (F0) vẫn nghe như "a" — đó là bằng chứng formant quyết định nguyên âm.</p>
-  <p class="limit">Giới hạn của bước này: chúng ta đã xử lý hơi thở ẩn trong nguyên âm, nhưng trong phụ âm có những âm mà tiếng ồn là thành phần chính ("ㅅ", "ㅎ").</p>
+  <p class="limit">Giới hạn của bước này: ta đã xử lý hơi thở trộn vào nguyên âm, nhưng trong các phụ âm có những âm mà nhiễu là nhân vật chính ("ㅅ", "ㅎ").</p>
   <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
     <pre><code>exc = pulses + breath * kasdin_noise(len(pulses), alpha)   # xung + hơi thở có màu
 y = formant_filter(exc, F=(800, 1200, 2500, 3500))</code></pre>
@@ -481,13 +482,13 @@ y = formant_filter(exc, F=(800, 1200, 2500, 3500))</code></pre>
 <!-- ===== 단계 7 ===== -->
 <section class="step" id="s7">
   <span class="badge tag">Bước 7</span><span class="badge">Phương pháp: tiếng ồn dải thông</span>
-  <h2>"ㅅ" và "ㅎ" cũng là tiếng ồn đã được tinh chỉnh</h2>
-  <p>Tiến sĩ hỏi: "Âm 'ㅅ' trong '사' và 'ㅎ' trong '하' đều là tiếng gió, vậy tại sao nghe khác nhau?" "ㅅ" là luồng gió đi qua khe hẹp giữa đầu lưỡi và lợi, nên năng lượng dồn vào <b>dải rất cao</b> (khoảng 4–8kHz). "ㅎ" là hơi thở từ cổ họng đi qua đúng <b>hình dạng miệng của nguyên âm theo sau</b>, nên trở thành tiếng ồn mang cùng formant với nguyên âm đó.</p>
+  <h2>"ㅅ" và "ㅎ" cũng là nhiễu được gọt</h2>
+  <p>Tiến sĩ hỏi: "'ㅅ' của 'sa' và 'ㅎ' của 'ha' đều là tiếng gió, vì sao nghe khác nhau?" "ㅅ" là gió thoát ra từ khe hẹp giữa đầu lưỡi và lợi nên năng lượng tập trung ở <b>dải rất cao</b> (khoảng 4~8kHz). Với "ㅎ", hơi từ cổ họng đi qua <b>hình dạng miệng của nguyên âm kế tiếp</b>, thành nhiễu mang cùng formant với nguyên âm.</p>
   <div class="pair">
     <div class="why">
       <h4>Vì sao làm thế này</h4>
-      <p>Vấn đề: cùng một tiếng ồn trắng, tùy vào dải tần nào được giữ lại mà ta có tiếng gió "ㅅ", "ㅆ", "ㅎ" hay "ㅍ".</p>
-      <p>Cách giải: cho tiếng ồn trắng đi qua bộ lọc thông dải để chọn tần số trung tâm và độ rộng. Với "ㅎ", thay vì dải, dùng bộ lọc formant của nguyên âm theo sau (ở bộ tổng hợp lần 2 ta đã làm như vậy).</p>
+      <p>Vấn đề: cùng là nhiễu trắng, tùy giữ lại dải nào mà thành tiếng gió "ㅅ", "ㅆ", "ㅎ", "ㅍ".</p>
+      <p>Cách giải: áp bộ lọc thông dải lên nhiễu trắng để định tần số trung tâm và độ rộng. Với "ㅎ" thì dùng bộ lọc formant của nguyên âm kế tiếp thay vì dải (bộ tổng hợp ở buổi 2 đã làm như vậy).</p>
       <p><b>Nói đơn giản:</b> cùng một luồng gió, thổi qua khe hẹp thì ra tiếng "xư", còn há miệng thở ra thì ra tiếng "ha".</p>
     </div>
     <div class="mathq">
@@ -500,22 +501,22 @@ y = formant_filter(exc, F=(800, 1200, 2500, 3500))</code></pre>
         <tr><td>Độ rộng dải</td><td>Khoảng cách giữa hai điểm mà năng lượng bằng một nửa (−3 dB).</td></tr>
         <tr><td>Q</td><td>Càng lớn thì dải càng hẹp và nhọn (gần tiếng huýt sáo).</td></tr>
       </table>
-      <div class="calc"><p><b>Thử bằng con số</b> Tần số trung tâm 5.500Hz, độ rộng 2.500Hz → Q = 5500 / 2500 = <b>2,2</b>. Đây là thiết lập "ㅅ" của loạt bài này.</p>
+      <div class="calc"><p><b>Thử tính bằng số</b> Trung tâm 5,500Hz, độ rộng 2,500Hz → Q = 5500 / 2500 = <b>2.2</b>. Đây là thiết lập "ㅅ" của loạt bài này.</p>
         <p>Thu hẹp độ rộng xuống 250 Hz thì Q = 22. Tiếng ồn gần như dồn vào một độ cao nên nghe như tiếng huýt "hiu".</p></div>
       <div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Q lớn thì tiếng ồn cũng có cao độ nhỉ.</p></div>
     </div>
   </div>
   <div class="daily">
-    <div><b>Trong đời thường</b> Nghe điện thoại mà nhầm "사" với "파" là vì máy điện thoại cắt phần trên 3,4kHz, nên dải cao của "ㅅ" biến mất.</div>
-    <div><b>Trong xử lý âm thanh</b> Một lý do dùng 16kHz (Nyquist 8kHz) ở lần 1 là để giữ được dải "ㅅ" này.</div>
+    <div><b>Trong đời thường</b> Việc nhầm "사" với "파" qua điện thoại là vì điện thoại cắt phần trên 3.4kHz nên dải cao của "ㅅ" biến mất.</div>
+    <div><b>Trong công việc âm thanh</b> Một trong những lý do dùng 16kHz (Nyquist 8kHz) ở buổi 1 là để giữ lại dải "ㅅ" này.</div>
   </div>
   <div class="talk">
-    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Thử dịch tần số trung tâm và độ rộng để tìm điểm mà "ㅅ" chuyển thành "ㅎ" hoặc tiếng huýt sáo.</p></div>
+    <div class="line doc"><img src="../../assets/chars/doc_think.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Hãy di chuyển tần số trung tâm và độ rộng để tìm điểm mà "ㅅ" chuyển thành "ㅎ" hoặc tiếng huýt sáo.</p></div>
     <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Chỉ cần chọn tần số trung tâm là được! Độ rộng không quan trọng!</p></div>
-    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b> Đặt ở 5.500Hz rồi chỉ thu hẹp độ rộng thôi nhé. Vẫn nghe như "ㅅ" chứ?</p></div>
+    <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Ruồi giấm"><p><b>Ruồi giấm</b>Đặt trung tâm ở 5,500Hz rồi chỉ thu hẹp độ rộng thử xem. Vẫn nghe ra "ㅅ" không?</p></div>
   </div>
   <div class="panel">
-    <h4>Phổ của tiếng ồn qua dải và "ㅅ+아"</h4>
+    <h4>Phổ của nhiễu thông dải và "ㅅ+a"</h4>
     <canvas id="frCv" width="900" height="260" aria-label="Phổ tiếng ồn dải thông"></canvas>
     <div class="slid">
       <span>Tần số trung tâm</span><input type="range" id="frF" min="500" max="7500" step="100" value="5500" aria-label="Tần số trung tâm"><b id="frFo">5500 Hz</b>
@@ -524,17 +525,17 @@ y = formant_filter(exc, F=(800, 1200, 2500, 3500))</code></pre>
     <div class="ctl"><button id="frPlay">Nghe chỉ tiếng ồn</button><button id="frSa">Nghe tiếng ồn + "a"</button><button id="frHa">So sánh: "ha" (hơi đi qua formant của "a")</button></div>
     <div class="out" id="frOut"></div>
   </div>
-  <p><b>Giải thích.</b> Đặt tần số trung tâm trên 4kHz và mở rộng độ rộng thì nghe như "ㅅ". Hạ xuống dưới 2kHz thì mờ dần về phía "ㅎ" hay "ㅍ"; thu độ rộng rất hẹp (Q lớn) thì có cao độ và thành tiếng huýt sáo. Nút so sánh "하" cho tiếng ồn cùng đi qua formant của "아", nên trong tiếng gió đã nghe thấy màu của "아".</p>
+  <p><b>Giải thích.</b> Đặt tần số trung tâm trên 4kHz và mở rộng độ rộng thì nghe giống "ㅅ". Hạ xuống dưới 2kHz thì mờ dần về phía "ㅎ" hoặc "ㅍ", còn thu hẹp độ rộng rất nhiều (Q lớn) thì xuất hiện cao độ và giống tiếng huýt sáo. Nút so sánh "ha" là cho cùng nhiễu đi qua formant của "a", nên ngay trong tiếng gió đã nghe thấy sắc thái của "a".</p>
   <p class="limit">Giới hạn của bước này: cho đến giờ ta đã dùng tiếng ồn như một phần của âm thanh. Ở lượt 8 ta làm ngược lại: bắt đầu từ tiếng ồn và khôi phục toàn bộ âm thanh.</p>
   <details><summary>Nhìn qua code Python trong giáo án (không biết cũng không sao)</summary>
     <pre><code>s = resonator(rng.standard_normal(n), freq=5500, bw=2500, sr=16000)   # 'ㅅ'
-h = formant_filter(rng.standard_normal(n), F=(800, 1200, 2500, 3500))  # 'ㅎ' (nguyên âm sau '아')</code></pre>
+h = formant_filter(rng.standard_normal(n), F=(800, 1200, 2500, 3500))  # 'ㅎ' (nguyên âm sau 'a')</code></pre>
   </details>
   <div class="quiz" data-answer="2">
     <div class="qq">Câu hỏi kiểm tra. Qua điện thoại (cắt trên 3,4 kHz) âm nào khó nghe nhất?</div>
     <div class="opts"><button>"a"</button><button>"ㅁ"</button><button>"ㅅ"</button></div>
     <div class="fb" aria-live="polite"></div>
-    <template>"ㅅ" có năng lượng dồn ở trên 4kHz nên bị cắt mất.</template>
+    <template>"ㅅ" có năng lượng tập trung trên 4kHz nên bị cắt mất.</template>
   </div>
 </section>
 
@@ -641,7 +642,7 @@ x_t = np.sqrt(alpha_bar[t]) * x0 + np.sqrt(1 - alpha_bar[t]) * rng.standard_norm
     <ol>
       <li>Tạo: số giả ngẫu nhiên → Box-Muller·Ziggurat để có tiếng ồn Gauss (bước 1~3)</li>
       <li>Tô màu: 1/f<sup>α</sup>, bộ lọc Kasdin (bước 4·5)</li>
-      <li>Ghi: tiếng thở, "ㅅ"·"ㅎ" (bước 6·7)</li>
+      <li>Viết: tiếng thở, "ㅅ"·"ㅎ" (bước 6·7)</li>
       <li>Xem trước: giai đoạn đầu khuếch tán làm tan âm thanh trong tiếng ồn (bước 8)</li>
     </ol>
     <p style="margin-bottom:0">Ở bài 6 "Nói theo quy tắc", ta gom xung, tiếng ồn và bộ lọc formant để Haru·Sia·Moa <b>nói câu</b>. Sau đó ta xem Griffin-Lim, cách khôi phục âm thanh chỉ từ phổ đồ, và ý tưởng Tacotron tạo phổ đồ từ chữ.</p>
