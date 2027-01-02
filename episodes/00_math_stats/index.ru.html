@@ -59,7 +59,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta name="dcterms.isPartOf" content="Машина, которая слушает звук, и машина, которая создаёт звук — голос × ИИ">
 <!-- /lab-kg:head -->
 <link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
-<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style><style>/* cast-fold */.castfold{display:block;margin:12px 0 18px;padding:0;border:1px solid var(--rule,#d5d8e2);border-radius:14px;background:var(--panel,transparent)}.castfold>summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0;padding:10px 16px;min-height:44px;cursor:pointer;list-style:none;font-size:16px;font-weight:700;color:inherit;background:none;border:0}.castfold>summary::-webkit-details-marker{display:none}.castfold>summary::before,.castfold>summary::after{content:none!important}.castfold>summary:focus-visible{outline:3px solid var(--info,#2f6fde);outline-offset:2px;border-radius:14px}.castfold .cf-faces{display:inline-flex;gap:2px}.castfold .cf-faces:empty{display:none}.castfold .cf-faces img{width:36px!important;height:36px!important;min-width:0;max-width:none;object-fit:contain;margin:0!important;padding:0;border:0;border-radius:0;background:none;transform:none;animation:none;position:static}.castfold .cf-arrow{margin-left:auto;transition:transform .15s}.castfold[open] .cf-arrow{transform:rotate(180deg)}.castfold .cf-hide,.castfold[open] .cf-show{display:none}.castfold[open] .cf-hide{display:inline}.castfold>.cf-body{padding:4px 16px 16px}@media (prefers-reduced-motion:reduce){.castfold .cf-arrow{transition:none}}</style></head>
 <body>
 <div class="wrap">
 
@@ -88,7 +88,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <section id="cast">
   <h2>Персонажи</h2>
-  <div class="cast">
+  <!-- cast-fold --><details class="castfold"><summary><span class="cf-faces" aria-hidden="true"></span><span class="cf-show">Познакомиться с персонажами</span><span class="cf-hide">Скрыть персонажей</span><span class="cf-arrow" aria-hidden="true">▾</span></summary><div class="cf-body"><div class="cast">
     <div class="who"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><b>Доктор</b> руководитель лаборатории. Сегодня он ещё и учитель математики.</div>
     <div class="who"><img src="../../assets/chars/asst_smile.webp" alt="Хару"><b>Хару</b> ассистент. Когда появляются формулы, задаёт вопросы за читателя. Обладательница первого голоса.</div>
     <div class="who"><img src="../../assets/chars/sia_smile.webp" alt="Сия"><b>Сия</b> стажёр. Обладательница второго голоса.</div>
@@ -99,7 +99,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="who"><img src="../../assets/chars/x2_smile.webp" alt="X2"><b>X2</b> новый член команды. В каждом уроке собирает то, что относится к <b>речи</b> (порождению голоса).</div>
     <div class="who"><img src="../../assets/chars/x3_smile.webp" alt="X3"><b>X3</b> новый член команды. Одной строкой связывает, как слушание и речь переходят друг в друга.</div>
     <div class="who"><img src="../../assets/chars/teacher_smile.webp" alt="Иллюстратор"><b>Художник-учитель</b> старший учитель лаборатории. В презентации голосов урока 8 участвует как четвёртый голос.</div>
-  </div>
+  </div></div></details><!-- /cast-fold -->
 </section>
 
 <section id="lp">
@@ -870,5 +870,5 @@ a = a - lr*grad                    # один шаг</code></pre>
 <!-- lab-kg:script -->
 <script src="../../kg/kgx.ru.js"></script>
 <!-- /lab-kg:script -->
-</body>
+<script>/* cast-fold */(function(){var d=document.querySelector('details.castfold');if(!d)return;function hit(h){if(!h||h.charAt(0)!=='#'||h.length<2)return;var t=document.getElementById(decodeURIComponent(h.slice(1)));if(!t)return;var s=d.closest('section')||d.parentNode;if(t===s||d.contains(t)||(s.contains(t)&&(t.contains(d)||/^H[1-6]$/.test(t.tagName))))d.open=true;}document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(a)hit(a.getAttribute('href'));});window.addEventListener('hashchange',function(){hit(location.hash);});hit(location.hash);var f=d.querySelector('.cf-faces');function fill(){if(f.children.length)return;var n=0;Array.prototype.forEach.call(d.querySelectorAll('.cf-body img'),function(i){if(n>5)return;var u=i.currentSrc||i.src;if(!u)return;if(i.closest('[hidden],.hiddencast,.hiddenrow,.secret,.xroster,.xrole'))return;var c=new Image();c.alt='';c.src=u;f.appendChild(c);n++;});}if(document.readyState==='complete')setTimeout(fill,300);else window.addEventListener('load',function(){setTimeout(fill,300);});})();</script></body>
 </html>
